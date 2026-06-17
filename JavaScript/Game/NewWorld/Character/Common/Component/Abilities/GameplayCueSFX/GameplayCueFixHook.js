@@ -1,58 +1,63 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.GameplayCueFixHook = void 0;
-const FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil"),
-    GameplayCueHookCommonItem_1 = require("./CommonItem/GameplayCueHookCommonItem"),
-    GameplayCueBase_1 = require("./GameplayCueBase");
-class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase {
-    constructor() {
-        super(...arguments), this.$$o = void 0, this.VWs = void 0, this._1n = () => {
+});
+exports.GameplayCueFixHook = void 0;
+const FNameUtil_1 = require("../../../../../../../Core/Utils/FNameUtil");
+GameplayCueHookCommonItem_1 = require("./CommonItem/GameplayCueHookCommonItem");
+GameplayCueBase_1 = require("./GameplayCueBase");
+class GameplayCueFixHook extends GameplayCueBase_1.GameplayCueBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.$$o = void 0;
+        this.VWs = void 0;
+        this._1n = () =>
+        {
             var t;
-            this.IsActive && this.VWs && (this.$$o && (this.$$o.Destroy(), this.$$o = void 0), t = this
-            .MTl(), this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this
-                .ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t,
-                this.CueConfig.Resources))
+            this.IsActive && this.VWs && (this.$$o && (this.$$o.Destroy(); this.$$o = void 0); t = this.MTl(); this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), t; this.CueConfig.Resources))
         }
     }
-    OnInit() {}
-    OnTick(t) {
+    OnInit()
+    {}
+    OnTick(t)
+    {
         this.$$o && this.$$o.Tick(this.STl())
     }
-    OnCreate() {
-        var t = this.EntityHandle.Entity?.GetComponent(1)
-            ?.IsAutonomousProxy,
-            e = t ? this.MTl() : this.STl();
-        this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1
-            .FNameUtil.GetDynamicFName(this.CueConfig.Socket), e, this.CueConfig.Resources), t && !this
-        .yTl() && (this.VWs = this.ETl(), this.VWs) && this.VWs.RoleTeleport.Add(this._1n)
+    OnCreate()
+    {
+        var t = this.EntityHandle.Entity?.GetComponent(1)?.IsAutonomousProxy;
+        e = t ? this.MTl() : this.STl();
+        this.$$o = GameplayCueHookCommonItem_1.GameplayCueHookCommonItem.Spawn(this.ActorInternal, FNameUtil_1.FNameUtil.GetDynamicFName(this.CueConfig.Socket), e; this.CueConfig.Resources), t && !this.yTl() && (this.VWs = this.ETl(); this.VWs) && this.VWs.RoleTeleport.Add(this._1n)
     }
-    OnDestroy() {
-        this.$$o && (this.$$o.Destroy(), this.$$o = void 0), this.VWs?.RoleTeleport.Remove(this._1n), this.VWs =
-            void 0
+    OnDestroy()
+    {
+        this.$$o && (this.$$o.Destroy(); this.$$o = void 0);
+        this.VWs?.RoleTeleport.Remove(this._1n);
+        this.VWs = void 0
     }
-    STl() {
-        return this.tV0()
-            .GetCurrentTargetLocation()
-            .ToUeVector()
+    STl()
+    {
+        return this.tV0().GetCurrentTargetLocation().ToUeVector()
     }
-    MTl() {
-        return this.tV0()
-            .GetCurrentPathwayEndLocation()
-            .ToUeVector()
+    MTl()
+    {
+        return this.tV0().GetCurrentPathwayEndLocation().ToUeVector()
     }
-    yTl() {
-        return this.tV0()
-            .GetIsInLastPathway()
+    yTl()
+    {
+        return this.tV0().GetIsInLastPathway()
     }
-    ETl() {
-        return this.tV0()
-            .GetCurrentTargetEnterPortalCapture()
+    ETl()
+    {
+        return this.tV0().GetCurrentTargetEnterPortalCapture()
     }
-    tV0() {
+    tV0()
+    {
         var t = this.EntityHandle.Entity.GetComponent(109);
-        return t || this.EntityHandle.Entity.GetComponent(254)
-            ?.Driver?.GetComponent(109)
+        return t || this.EntityHandle.Entity.GetComponent(254)?.Driver?.GetComponent(109)
     }
 }
 exports.GameplayCueFixHook = GameplayCueFixHook;

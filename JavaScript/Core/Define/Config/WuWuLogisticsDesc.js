@@ -1,46 +1,60 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WuWuLogisticsDesc = void 0;
+});
+exports.WuWuLogisticsDesc = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class WuWuLogisticsDesc {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class WuWuLogisticsDesc
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get GroupId() {
+    get GroupId()
+    {
         return this.groupid()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get UnlockTime() {
+    get UnlockTime()
+    {
         return this.unlocktime()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsWuWuLogisticsDesc(t, s) {
-        return (s || new WuWuLogisticsDesc)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsWuWuLogisticsDesc(t, s)
+    {
+        return (s || new WuWuLogisticsDesc).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    desc(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    desc(t)
+    {
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    unlocktime() {
+    unlocktime()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

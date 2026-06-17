@@ -1,15 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionAngularConstraintMotion = exports.unionToUnionAngularConstraintMotion = exports
-    .UnionAngularConstraintMotion = void 0;
-const acm_free_js_1 = require("../fb-physics/acm-free.js"),
-    acm_limited_js_1 = require("../fb-physics/acm-limited.js"),
-    acm_locked_js_1 = require("../fb-physics/acm-locked.js");
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionAngularConstraintMotion = exports.unionToUnionAngularConstraintMotion = exports.UnionAngularConstraintMotion = void 0;
+const acm_free_js_1 = require("../fb-physics/acm-free.js");
+acm_limited_js_1 = require("../fb-physics/acm-limited.js");
+acm_locked_js_1 = require("../fb-physics/acm-locked.js");
 var UnionAngularConstraintMotion;
 
-function unionToUnionAngularConstraintMotion(n, e) {
-    switch (UnionAngularConstraintMotion[n]) {
+function unionToUnionAngularConstraintMotion(n, e)
+{
+    switch (UnionAngularConstraintMotion[n])
+    {
         case "NONE":
             return;
         case "AcmFree":
@@ -23,8 +26,10 @@ function unionToUnionAngularConstraintMotion(n, e) {
     }
 }
 
-function unionListToUnionAngularConstraintMotion(n, e, t) {
-    switch (UnionAngularConstraintMotion[n]) {
+function unionListToUnionAngularConstraintMotion(n, e, t)
+{
+    switch (UnionAngularConstraintMotion[n])
+    {
         case "NONE":
             return;
         case "AcmFree":
@@ -36,10 +41,13 @@ function unionListToUnionAngularConstraintMotion(n, e, t) {
         default:
             return
     }
-}! function (n) {
-    n[n.NONE = 0] = "NONE", n[n.AcmFree = 1] = "AcmFree", n[n.AcmLimited = 2] = "AcmLimited", n[n.AcmLocked = 3] =
-        "AcmLocked"
-}(UnionAngularConstraintMotion = exports.UnionAngularConstraintMotion || (exports.UnionAngularConstraintMotion = {})),
-exports.unionToUnionAngularConstraintMotion = unionToUnionAngularConstraintMotion, exports
-    .unionListToUnionAngularConstraintMotion = unionListToUnionAngularConstraintMotion;
+}! function (n)
+{
+    n[n.NONE = 0] = "NONE";
+    n[n.AcmFree = 1] = "AcmFree";
+    n[n.AcmLimited = 2] = "AcmLimited";
+    n[n.AcmLocked = 3] = "AcmLocked"
+}(UnionAngularConstraintMotion = exports.UnionAngularConstraintMotion || (exports.UnionAngularConstraintMotion = {}));
+exports.unionToUnionAngularConstraintMotion = unionToUnionAngularConstraintMotion;
+exports.unionListToUnionAngularConstraintMotion = unionListToUnionAngularConstraintMotion;
 //# sourceMappingURL=union-angular-constraint-motion.js.map

@@ -1,67 +1,92 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FlagChallengeLevelData = void 0;
-const MathUtils_1 = require("../../../../Core/Utils/MathUtils"),
-    TimeUtil_1 = require("../../../Common/TimeUtil"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
-class FlagChallengeLevelData {
-    constructor(e) {
-        this.Id = void 0, this.LevelConfig = void 0, this.kaC = void 0, this.Gol = 0, this.qaC = 0, this.Id = e,
-            this.LevelConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(e)
+});
+exports.FlagChallengeLevelData = void 0;
+const MathUtils_1 = require("../../../../Core/Utils/MathUtils");
+TimeUtil_1 = require("../../../Common/TimeUtil");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+class FlagChallengeLevelData
+{
+    constructor(e)
+    {
+        this.Id = void 0;
+        this.LevelConfig = void 0;
+        this.kaC = void 0;
+        this.Gol = 0;
+        this.qaC = 0;
+        this.Id = e;
+        this.LevelConfig = ConfigManager_1.ConfigManager.FlagChallengeConfig.GetLevelConfig(e)
     }
-    get Index() {
+    get Index()
+    {
         return this.kaC
     }
-    set Index(e) {
+    set Index(e)
+    {
         this.kaC = e
     }
-    Refresh(e) {
-        this.Gol = MathUtils_1.MathUtils.LongToNumber(e.yzs), this.qaC = e.Y4n
+    Refresh(e)
+    {
+        this.Gol = MathUtils_1.MathUtils.LongToNumber(e.yzs);
+        this.qaC = e.Y4n
     }
-    GetUnlockTime() {
+    GetUnlockTime()
+    {
         return this.Gol
     }
-    GetRemainTime() {
-        return Math.max(0, this.Gol - TimeUtil_1.TimeUtil.GetServerTimeStamp())
+    GetRemainTime()
+    {
+        return Math.max(0; this.Gol - TimeUtil_1.TimeUtil.GetServerTimeStamp())
     }
-    GetLevelStatus() {
+    GetLevelStatus()
+    {
         return this.qaC
     }
-    IsReachUnlockTime() {
+    IsReachUnlockTime()
+    {
         return TimeUtil_1.TimeUtil.GetServerTimeStamp() >= this.GetUnlockTime()
     }
-    GetInstanceDungeonId() {
+    GetInstanceDungeonId()
+    {
         return this.LevelConfig.InstId
     }
-    GetPreLevelIds() {
+    GetPreLevelIds()
+    {
         return this.LevelConfig.PreLevelId
     }
-    GetUnlockLevel() {
+    GetUnlockLevel()
+    {
         return this.LevelConfig.UnlockLevel
     }
-    GetUiStyle() {
+    GetUiStyle()
+    {
         return this.LevelConfig.UiStyle
     }
-    IsHiddenLevel() {
+    IsHiddenLevel()
+    {
         return this.LevelConfig.IsHiddenLevel
     }
-    IsHidden() {
-        return !!this.IsHiddenLevel() && !ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this
-                .LevelConfig.ActivityId)
-            .IsAllLevelPassWithoutHidden()
+    IsHidden()
+    {
+        return !!this.IsHiddenLevel() && !ModelManager_1.ModelManager.FlagChallengeModel.GetFlagChallengeData(this.LevelConfig.ActivityId).IsAllLevelPassWithoutHidden()
     }
-    GetRecommendLevel() {
+    GetRecommendLevel()
+    {
         return this.LevelConfig.RecommendLevels
     }
-    IsLocked() {
+    IsLocked()
+    {
         return 0 === this.GetLevelStatus()
     }
-    IsCompleted() {
+    IsCompleted()
+    {
         return 2 === this.GetLevelStatus()
     }
-    IsUnlocked() {
+    IsUnlocked()
+    {
         return 1 === this.GetLevelStatus()
     }
 }

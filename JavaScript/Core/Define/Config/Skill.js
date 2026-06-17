@@ -1,269 +1,322 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.Skill = void 0;
+});
+exports.Skill = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class Skill {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class Skill
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get SkillGroupId() {
+    get SkillGroupId()
+    {
         return this.skillgroupid()
     }
-    get SkillType() {
+    get SkillType()
+    {
         return this.skilltype()
     }
-    get UpgradeCondition() {
+    get UpgradeCondition()
+    {
         return this.upgradecondition()
     }
-    get UpgradeSkillId() {
+    get UpgradeSkillId()
+    {
         return this.upgradeskillid()
     }
-    get SkillName() {
+    get SkillName()
+    {
         return this.skillname()
     }
-    get SkillLevelGroupId() {
+    get SkillLevelGroupId()
+    {
         return this.skilllevelgroupid()
     }
-    get LeftSkillEffect() {
+    get LeftSkillEffect()
+    {
         return this.leftskilleffect()
     }
-    get MaxSkillLevel() {
+    get MaxSkillLevel()
+    {
         return this.maxskilllevel()
     }
-    get SkillInfoList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillinfolistLength(), this.skillinfolist, this)
+    get SkillInfoList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillinfolistLength(); this.skillinfolist, this)
     }
-    get BuffList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.bufflistLength(), this.bufflist, this)
+    get BuffList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.bufflistLength(); this.bufflist, this)
     }
-    get DamageList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.damagelistLength(), this.damagelist, this)
+    get DamageList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.damagelistLength(); this.damagelist, this)
     }
-    get Icon() {
+    get Icon()
+    {
         return this.icon()
     }
-    get EffectSkillPath() {
+    get EffectSkillPath()
+    {
         return this.effectskillpath()
     }
-    get SortIndex() {
+    get SortIndex()
+    {
         return this.sortindex()
     }
-    get SkillDescribe() {
+    get SkillDescribe()
+    {
         return this.skilldescribe()
     }
-    get SkillResume() {
+    get SkillResume()
+    {
         return this.skillresume()
     }
-    get SkillTagList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skilltaglistLength(), this.skilltaglist, this)
+    get SkillTagList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.skilltaglistLength(); this.skilltaglist, this)
     }
-    get SkillDetailNum() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skilldetailnumLength(), this.skilldetailnum, this)
+    get SkillDetailNum()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.skilldetailnumLength(); this.skilldetailnum, this)
     }
-    get SkillResumeNum() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillresumenumLength(), this.skillresumenum, this)
+    get SkillResumeNum()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillresumenumLength(); this.skillresumenum, this)
     }
-    get MultiSkillDescribe() {
+    get MultiSkillDescribe()
+    {
         return this.multiskilldescribe()
     }
-    get MultiSkillDetailNum() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.multiskilldetailnumLength(), this.multiskilldetailnum,
-            this)
+    get MultiSkillDetailNum()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.multiskilldetailnumLength(); this.multiskilldetailnum, this)
     }
-    get SkillShowTagType() {
+    get SkillShowTagType()
+    {
         return this.skillshowtagtype()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSkill(t, i) {
-        return (i || new Skill)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSkill(t, i)
+    {
+        return (i || new Skill).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillgroupid() {
+    skillgroupid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skilltype() {
+    skilltype()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    upgradecondition() {
+    upgradecondition()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    upgradeskillid() {
+    upgradeskillid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillname(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    skillname(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    skilllevelgroupid() {
+    skilllevelgroupid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    leftskilleffect() {
+    leftskilleffect()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxskilllevel() {
+    maxskilllevel()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSkillinfolistAt(t) {
+    GetSkillinfolistAt(t)
+    {
         return this.skillinfolist(t)
     }
-    skillinfolist(t) {
+    skillinfolist(t)
+    {
         var i = this.J7.__offset(this.z7, 22);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    skillinfolistLength() {
+    skillinfolistLength()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skillinfolistArray() {
+    skillinfolistArray()
+    {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetBufflistAt(t) {
+    GetBufflistAt(t)
+    {
         return this.bufflist(t)
     }
-    bufflist(t) {
+    bufflist(t)
+    {
         var i = this.J7.__offset(this.z7, 24);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    bufflistLength() {
+    bufflistLength()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    bufflistArray() {
+    bufflistArray()
+    {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Float64Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDamagelistAt(t) {
+    GetDamagelistAt(t)
+    {
         return this.damagelist(t)
     }
-    damagelist(t) {
+    damagelist(t)
+    {
         var i = this.J7.__offset(this.z7, 26);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    damagelistLength() {
+    damagelistLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    damagelistArray() {
+    damagelistArray()
+    {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Float64Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    icon(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    effectskillpath(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    effectskillpath(t)
+    {
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    sortindex() {
+    sortindex()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skilldescribe(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    skilldescribe(t)
+    {
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    skillresume(t) {
-        var i = this.J7.__offset(this.z7, 36),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    skillresume(t)
+    {
+        var i = this.J7.__offset(this.z7, 36);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetSkilltaglistAt(t) {
+    GetSkilltaglistAt(t)
+    {
         return this.skilltaglist(t)
     }
-    skilltaglist(t) {
+    skilltaglist(t)
+    {
         var i = this.J7.__offset(this.z7, 38);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    skilltaglistLength() {
+    skilltaglistLength()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skilltaglistArray() {
+    skilltaglistArray()
+    {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSkilldetailnumAt(t) {
+    GetSkilldetailnumAt(t)
+    {
         return this.skilldetailnum(t)
     }
-    skilldetailnum(t, i) {
-        var s = this.J7.__offset(this.z7, 40),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    skilldetailnum(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 40);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    skilldetailnumLength() {
+    skilldetailnumLength()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetSkillresumenumAt(t) {
+    GetSkillresumenumAt(t)
+    {
         return this.skillresumenum(t)
     }
-    skillresumenum(t, i) {
-        var s = this.J7.__offset(this.z7, 42),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    skillresumenum(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 42);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    skillresumenumLength() {
+    skillresumenumLength()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    multiskilldescribe(t) {
-        var i = this.J7.__offset(this.z7, 44),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    multiskilldescribe(t)
+    {
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetMultiskilldetailnumAt(t) {
+    GetMultiskilldetailnumAt(t)
+    {
         return this.multiskilldetailnum(t)
     }
-    multiskilldetailnum(t, i) {
-        var s = this.J7.__offset(this.z7, 46),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    multiskilldetailnum(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 46);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    multiskilldetailnumLength() {
+    multiskilldetailnumLength()
+    {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skillshowtagtype() {
+    skillshowtagtype()
+    {
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

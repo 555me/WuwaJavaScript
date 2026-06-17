@@ -1,76 +1,101 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FloroRanchCardData = void 0;
-const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    FloroRanchTagData_1 = require("./FloroRanchTagData");
-class FloroRanchCardData {
-    constructor(t) {
-        this.Lo = void 0, this.TagData = new FloroRanchTagData_1.FloroRanchTagData, this.Lo = t, this.TagData
-            .SetTagId(this.Lo.Tag)
+});
+exports.FloroRanchCardData = void 0;
+const MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+ModelManager_1 = require("../../../Manager/ModelManager");
+FloroRanchTagData_1 = require("./FloroRanchTagData");
+class FloroRanchCardData
+{
+    constructor(t)
+    {
+        this.Lo = void 0;
+        this.TagData = new FloroRanchTagData_1.FloroRanchTagData;
+        this.Lo = t;
+        this.TagData.SetTagId(this.Lo.Tag)
     }
-    get Id() {
+    get Id()
+    {
         return this.Lo.Id
     }
-    GetName() {
+    GetName()
+    {
         return this.Lo.Name
     }
-    get Name() {
+    get Name()
+    {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(this.Lo.Name)
     }
-    get Desc() {
+    get Desc()
+    {
         return this.TagData.Desc
     }
-    GetCardQualityData() {
+    GetCardQualityData()
+    {
         var t = this.Lo.RarityId;
         return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(t)
     }
-    GetDeleteCost() {
+    GetDeleteCost()
+    {
         return this.Lo.Cost
     }
-    GetIcon() {
+    GetIcon()
+    {
         return this.Lo.Icon
     }
-    GetRaceName() {
+    GetRaceName()
+    {
         var t = this.Lo.Race;
-        return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(t)
-            .GetRaceName()
+        return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRaceData(t).GetRaceName()
     }
-    GetBasicSalary() {
+    GetBasicSalary()
+    {
         return this.Lo.Salary
     }
-    GetRace() {
+    GetRace()
+    {
         return this.Lo.Race
     }
-    GetRarity() {
+    GetRarity()
+    {
         return this.Lo.RarityId
     }
-    GetCardSalary() {
+    GetCardSalary()
+    {
         return this.Lo.Salary
     }
-    GetSpineAtlas() {
+    GetSpineAtlas()
+    {
         return this.Lo.Spine
     }
-    GetSpineData() {
+    GetSpineData()
+    {
         return this.Lo.SpineSkeletonData
     }
-    GetEvolveItemOffsetY() {
+    GetEvolveItemOffsetY()
+    {
         return this.Lo.EvolveItemOffsetY
     }
-    GetCardDefaultDirection() {
+    GetCardDefaultDirection()
+    {
         return this.Lo.Towards
     }
-    GetCardSpecialEffect() {
+    GetCardSpecialEffect()
+    {
         return this.Lo.SpeicalEffectshow
     }
-    get IsShowInHandBook() {
+    get IsShowInHandBook()
+    {
         return this.Lo.Illustration
     }
-    get IsSpecialPhantom() {
+    get IsSpecialPhantom()
+    {
         return this.Lo.IsSpecial
     }
-    get Video() {
+    get Video()
+    {
         return this.Lo.Video
     }
 }

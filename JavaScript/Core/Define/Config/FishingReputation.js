@@ -1,41 +1,53 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FishingReputation = void 0;
+});
+exports.FishingReputation = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class FishingReputation {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class FishingReputation
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Level() {
+    get Level()
+    {
         return this.level()
     }
-    get Exp() {
+    get Exp()
+    {
         return this.exp()
     }
-    get SailRating() {
+    get SailRating()
+    {
         return this.sailrating()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsFishingReputation(t, i) {
-        return (i || new FishingReputation)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsFishingReputation(t, i)
+    {
+        return (i || new FishingReputation).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    level() {
+    level()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    exp() {
+    exp()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sailrating(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    sailrating(t)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.FishingReputation = FishingReputation;

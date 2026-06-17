@@ -1,27 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionActionParams1 = exports.unionToUnionActionParams1 = exports.UnionActionParams1 = void 0;
-const exec_resurrection_js_1 = require("../fb-action/exec-resurrection.js"),
-    exec_risk_harvest_effect_js_1 = require("../fb-action/exec-risk-harvest-effect.js"),
-    hide_group_js_1 = require("../fb-action/hide-group.js"),
-    hide_specific_entities_js_1 = require("../fb-action/hide-specific-entities.js"),
-    hide_target_range_js_1 = require("../fb-action/hide-target-range.js"),
-    mowing_tower_goto_next_floor_js_1 = require("../fb-action/mowing-tower-goto-next-floor.js"),
-    open_system_board_with_return_js_1 = require("../fb-action/open-system-board-with-return.js"),
-    performer_ai_move_to_js_1 = require("../fb-action/performer-ai-move-to.js"),
-    performer_ai_spline_move_js_1 = require("../fb-action/performer-ai-spline-move.js"),
-    set_audio_state_js_1 = require("../fb-action/set-audio-state.js"),
-    setup_morale_system_js_1 = require("../fb-action/setup-morale-system.js"),
-    show_hided_group_js_1 = require("../fb-action/show-hided-group.js"),
-    show_specific_entities_js_1 = require("../fb-action/show-specific-entities.js"),
-    show_target_range_js_1 = require("../fb-action/show-target-range.js"),
-    slash_and_tower_goto_next_floor_js_1 = require("../fb-action/slash-and-tower-goto-next-floor.js"),
-    summon_entity_js_1 = require("../fb-action/summon-entity.js");
+});
+exports.unionListToUnionActionParams1 = exports.unionToUnionActionParams1 = exports.UnionActionParams1 = void 0;
+const exec_resurrection_js_1 = require("../fb-action/exec-resurrection.js");
+exec_risk_harvest_effect_js_1 = require("../fb-action/exec-risk-harvest-effect.js");
+hide_group_js_1 = require("../fb-action/hide-group.js");
+hide_specific_entities_js_1 = require("../fb-action/hide-specific-entities.js");
+hide_target_range_js_1 = require("../fb-action/hide-target-range.js");
+mowing_tower_goto_next_floor_js_1 = require("../fb-action/mowing-tower-goto-next-floor.js");
+open_system_board_with_return_js_1 = require("../fb-action/open-system-board-with-return.js");
+performer_ai_move_to_js_1 = require("../fb-action/performer-ai-move-to.js");
+performer_ai_spline_move_js_1 = require("../fb-action/performer-ai-spline-move.js");
+set_audio_state_js_1 = require("../fb-action/set-audio-state.js");
+setup_morale_system_js_1 = require("../fb-action/setup-morale-system.js");
+show_hided_group_js_1 = require("../fb-action/show-hided-group.js");
+show_specific_entities_js_1 = require("../fb-action/show-specific-entities.js");
+show_target_range_js_1 = require("../fb-action/show-target-range.js");
+slash_and_tower_goto_next_floor_js_1 = require("../fb-action/slash-and-tower-goto-next-floor.js");
+summon_entity_js_1 = require("../fb-action/summon-entity.js");
 var UnionActionParams1;
 
-function unionToUnionActionParams1(e, r) {
-    switch (UnionActionParams1[e]) {
+function unionToUnionActionParams1(e, r)
+{
+    switch (UnionActionParams1[e])
+    {
         case "NONE":
             return;
         case "SetAudioState":
@@ -61,8 +65,10 @@ function unionToUnionActionParams1(e, r) {
     }
 }
 
-function unionListToUnionActionParams1(e, r, t) {
-    switch (UnionActionParams1[e]) {
+function unionListToUnionActionParams1(e, r, t)
+{
+    switch (UnionActionParams1[e])
+    {
         case "NONE":
             return;
         case "SetAudioState":
@@ -100,17 +106,26 @@ function unionListToUnionActionParams1(e, r, t) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.SetAudioState = 1] = "SetAudioState", e[e.PerformerAiSplineMove = 2] =
-        "PerformerAiSplineMove", e[e.PerformerAiMoveTo = 3] = "PerformerAiMoveTo", e[e.HideTargetRange = 4] =
-        "HideTargetRange", e[e.ShowTargetRange = 5] = "ShowTargetRange", e[e.HideSpecificEntities = 6] =
-        "HideSpecificEntities", e[e.ShowSpecificEntities = 7] = "ShowSpecificEntities", e[e.HideGroup = 8] =
-        "HideGroup", e[e.ShowHidedGroup = 9] = "ShowHidedGroup", e[e.ExecResurrection = 10] = "ExecResurrection", e[e
-            .OpenSystemBoardWithReturn = 11] = "OpenSystemBoardWithReturn", e[e.ExecRiskHarvestEffect = 12] =
-        "ExecRiskHarvestEffect", e[e.MowingTowerGotoNextFloor = 13] = "MowingTowerGotoNextFloor", e[e
-            .SlashAndTowerGotoNextFloor = 14] = "SlashAndTowerGotoNextFloor", e[e.SummonEntity = 15] = "SummonEntity",
-        e[e.SetupMoraleSystem = 16] = "SetupMoraleSystem"
-}(UnionActionParams1 = exports.UnionActionParams1 || (exports.UnionActionParams1 = {})), exports
-    .unionToUnionActionParams1 = unionToUnionActionParams1, exports.unionListToUnionActionParams1 =
-    unionListToUnionActionParams1;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.SetAudioState = 1] = "SetAudioState";
+    e[e.PerformerAiSplineMove = 2] = "PerformerAiSplineMove";
+    e[e.PerformerAiMoveTo = 3] = "PerformerAiMoveTo";
+    e[e.HideTargetRange = 4] = "HideTargetRange";
+    e[e.ShowTargetRange = 5] = "ShowTargetRange";
+    e[e.HideSpecificEntities = 6] = "HideSpecificEntities";
+    e[e.ShowSpecificEntities = 7] = "ShowSpecificEntities";
+    e[e.HideGroup = 8] = "HideGroup";
+    e[e.ShowHidedGroup = 9] = "ShowHidedGroup";
+    e[e.ExecResurrection = 10] = "ExecResurrection";
+    e[e.OpenSystemBoardWithReturn = 11] = "OpenSystemBoardWithReturn";
+    e[e.ExecRiskHarvestEffect = 12] = "ExecRiskHarvestEffect";
+    e[e.MowingTowerGotoNextFloor = 13] = "MowingTowerGotoNextFloor";
+    e[e.SlashAndTowerGotoNextFloor = 14] = "SlashAndTowerGotoNextFloor";
+    e[e.SummonEntity = 15] = "SummonEntity";
+    e[e.SetupMoraleSystem = 16] = "SetupMoraleSystem"
+}(UnionActionParams1 = exports.UnionActionParams1 || (exports.UnionActionParams1 = {}));
+exports.unionToUnionActionParams1 = unionToUnionActionParams1;
+exports.unionListToUnionActionParams1 = unionListToUnionActionParams1;
 //# sourceMappingURL=union-action-params1.js.map

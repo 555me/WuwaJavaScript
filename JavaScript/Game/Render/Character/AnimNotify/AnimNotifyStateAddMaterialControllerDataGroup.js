@@ -1,75 +1,75 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
-const UE = require("ue"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
-class MaterialControllerData {
-    constructor() {
-        this.HandleId = -1, this.CharRenderingComponent = void 0
+const UE = require("ue");
+Log_1 = require("../../../../Core/Common/Log");
+TsBaseCharacter_1 = require("../../../Character/TsBaseCharacter");
+class MaterialControllerData
+{
+    constructor()
+    {
+        this.HandleId = -1;
+        this.CharRenderingComponent = void 0
     }
 }
 const materialControllerStateHandleMap = new Map;
-class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifyState {
-    constructor() {
-        super(...arguments), this.MaterialAssetData = void 0, this.OnlyAddOnTsBaseCharacter = !1, this
-            .OnlyAddOnUiActor = !1
+class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifyState
+{
+    constructor()
+    {
+        super(...arguments);
+        this.MaterialAssetData = void 0;
+        this.OnlyAddOnTsBaseCharacter = !1;
+        this.OnlyAddOnUiActor = !1
     }
-    Constructor() {}
-    K2_NotifyBegin(r, a, t) {
+    Constructor()
+    {}
+    K2_NotifyBegin(r, a, t)
+    {
         let o = -1;
-        if (this.IsAllValid(r, a)) {
+        if (this.IsAllValid(r, a))
+        {
             a = r.GetOwner();
-            if (a && (!this.OnlyAddOnTsBaseCharacter || a instanceof TsBaseCharacter_1.default) && (!this
-                    .OnlyAddOnUiActor || a instanceof UE.TsUiSceneRoleActor_C || a instanceof UE
-                    .TsSkeletalObserver_C)) {
+            if (a && (!this.OnlyAddOnTsBaseCharacter || a instanceof TsBaseCharacter_1.default) && (!this.OnlyAddOnUiActor || a instanceof UE.TsUiSceneRoleActor_C || a instanceof UE.TsSkeletalObserver_C))
+            {
                 let e = void 0;
-                if (0 <= (o = (a instanceof UE.TsBaseCharacter_C ? (e = a.CharRenderingComponent)
-                        .CheckInit() || e.Init(a.RenderType) : (e = a.GetComponentByClass(UE
-                            .CharRenderingComponent_C.StaticClass())) || ((e = a.AddComponentByClass(UE
-                                .CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1))
-                            .Init(8), e.SetLogicOwner(a)), e.AddMaterialControllerDataGroupWithAnimObject(
-                            this.MaterialAssetData, r)))) {
+                if (0 <= (o = (a instanceof UE.TsBaseCharacter_C ? (e = a.CharRenderingComponent).CheckInit() || e.Init(a.RenderType) : (e = a.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || ((e = a.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8); e.SetLogicOwner(a)), e.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r))))
+                {
                     let t = materialControllerStateHandleMap.get(r);
                     t || (t = new Map, materialControllerStateHandleMap.set(r, t));
                     a = new MaterialControllerData;
-                    return a.HandleId = o, a.CharRenderingComponent = e, t.set(this, a), !0
+                    return a.HandleId = o;
+                    a.CharRenderingComponent = e, t.set(this, a), !0
                 }
             }
         }
         return !1
     }
-    K2_NotifyEnd(t, e) {
+    K2_NotifyEnd(t, e)
+    {
         var r = materialControllerStateHandleMap.get(t);
         if (!r) return !0;
         var a = r.get(this);
         if (!a) return !0;
         r.delete(this), r.size || materialControllerStateHandleMap.delete(t);
-        try {
+        try
+        {
             return a.CharRenderingComponent?.RemoveMaterialControllerDataGroupWithEnding(a.HandleId), !0
-        } catch {
-            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25,
-                "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", t?.GetOwner()
-                    ?.GetName()
-                ], ["动画", e?.GetName()], ["handleId", a.HandleId])
+        }
+        catch
+        {
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()], ["handleId", a.HandleId])
         }
         return !1
     }
-    IsAllValid(t, e) {
-        return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? t && UE.KismetSystemLibrary.IsValid(t) ?
-            !!UE.KismetSystemLibrary.IsValid(t.GetOwner()) || (Log_1.Log.CheckError() && Log_1.Log.Error(
-                "RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()
-                    ?.GetName()
-                ], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter",
-                13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()
-                    ?.GetName()
-                ], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter",
-                13, "错误：特效DA不合法", ["Actor", t?.GetOwner()
-                    ?.GetName()
-                ], ["动画", e?.GetName()]), !1)
+    IsAllValid(t, e)
+    {
+        return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? t && UE.KismetSystemLibrary.IsValid(t) ? !!UE.KismetSystemLibrary.IsValid(t.GetOwner()) || (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1)
     }
-    GetNotifyName() {
+    GetNotifyName()
+    {
         var t = this.MaterialAssetData.GetName();
         return t ? "材质控制器组:" + UE.BlueprintPathsLibrary.GetBaseFilename(t, !0) : "材质控制器组"
     }

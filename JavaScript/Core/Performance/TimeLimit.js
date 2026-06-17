@@ -1,30 +1,43 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.TimeLimit = void 0;
-class TimeLimit {
-    constructor(t) {
-        this.FY = 0, this.VY = 0, this.cY = !0, t && (this.VY = t)
+});
+exports.TimeLimit = void 0;
+class TimeLimit
+{
+    constructor(t)
+    {
+        this.FY = 0;
+        this.VY = 0;
+        this.cY = !0, t && (this.VY = t)
     }
-    SetEnable(t) {
+    SetEnable(t)
+    {
         this.cY = t
     }
-    get CurrentCost() {
+    get CurrentCost()
+    {
         return this.FY
     }
-    ResetCost() {
+    ResetCost()
+    {
         this.FY = 0
     }
-    set TimeLimit(t) {
+    set TimeLimit(t)
+    {
         this.VY = t
     }
-    get TimeLimit() {
+    get TimeLimit()
+    {
         return this.VY
     }
-    AddCost(t) {
+    AddCost(t)
+    {
         this.FY += t
     }
-    IsTimeLimitExceeded() {
+    IsTimeLimitExceeded()
+    {
         return this.cY && 0 < this.VY && this.FY >= this.VY
     }
 }

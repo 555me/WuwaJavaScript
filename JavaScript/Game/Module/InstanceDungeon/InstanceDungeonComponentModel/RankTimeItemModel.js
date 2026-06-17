@@ -1,17 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RankTimeItemModelBase = void 0;
-class RankTimeItemModelBase {
-    constructor() {
-        this.InstanceId = 0, this.ButtonClick = () => {
+});
+exports.RankTimeItemModelBase = void 0;
+class RankTimeItemModelBase
+{
+    constructor()
+    {
+        this.InstanceId = 0;
+        this.ButtonClick = () =>
+        {
             this.OnButtonClick()
         }
     }
-    RefreshInstance(e) {
+    RefreshInstance(e)
+    {
         this.InstanceId = e
     }
-    GetContent() {
+    GetContent()
+    {
         return this.OnGetContent()
     }
 }

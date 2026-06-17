@@ -1,8 +1,11 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.NetWorkConfirmBoxView = void 0;
+});
+exports.NetWorkConfirmBoxView = void 0;
 const ConfirmBoxView_1 = require("../../ConfirmBox/New/ConfirmBoxView");
-class NetWorkConfirmBoxView extends ConfirmBoxView_1.ConfirmBoxView {}
+class NetWorkConfirmBoxView extends ConfirmBoxView_1.ConfirmBoxView
+{}
 exports.NetWorkConfirmBoxView = NetWorkConfirmBoxView;
 //# sourceMappingURL=NetWorkConfirmBoxView.js.map

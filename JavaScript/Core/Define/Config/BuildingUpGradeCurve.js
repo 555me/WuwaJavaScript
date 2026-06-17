@@ -1,106 +1,139 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BuildingUpGradeCurve = void 0;
-class BuildingUpGradeCurve {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.BuildingUpGradeCurve = void 0;
+class BuildingUpGradeCurve
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get GroupId() {
+    get GroupId()
+    {
         return this.groupid()
     }
-    get Level() {
+    get Level()
+    {
         return this.level()
     }
-    get UpGradePrice() {
+    get UpGradePrice()
+    {
         return this.upgradeprice()
     }
-    get HeatAddition() {
+    get HeatAddition()
+    {
         return this.heataddition()
     }
-    get GoldAddition() {
+    get GoldAddition()
+    {
         return this.goldaddition()
     }
-    get GoldAdditionFix() {
+    get GoldAdditionFix()
+    {
         return this.goldadditionfix()
     }
-    get WishAddition() {
+    get WishAddition()
+    {
         return this.wishaddition()
     }
-    get WishAdditionFix() {
+    get WishAdditionFix()
+    {
         return this.wishadditionfix()
     }
-    get EnergyAddition() {
+    get EnergyAddition()
+    {
         return this.energyaddition()
     }
-    get ModelId() {
+    get ModelId()
+    {
         return this.modelid()
     }
-    get IdeaRatioAddition() {
+    get IdeaRatioAddition()
+    {
         return this.idearatioaddition()
     }
-    get SuccessAddition() {
+    get SuccessAddition()
+    {
         return this.successaddition()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsBuildingUpGradeCurve(t, i) {
-        return (i || new BuildingUpGradeCurve)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsBuildingUpGradeCurve(t, i)
+    {
+        return (i || new BuildingUpGradeCurve).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    upgradeprice() {
+    upgradeprice()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    heataddition() {
+    heataddition()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    goldaddition() {
+    goldaddition()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    goldadditionfix() {
+    goldadditionfix()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    wishaddition() {
+    wishaddition()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    wishadditionfix() {
+    wishadditionfix()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    energyaddition() {
+    energyaddition()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    modelid() {
+    modelid()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    idearatioaddition() {
+    idearatioaddition()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    successaddition() {
+    successaddition()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

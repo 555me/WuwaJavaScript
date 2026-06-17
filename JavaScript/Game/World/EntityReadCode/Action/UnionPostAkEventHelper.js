@@ -1,13 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionPostAkEventHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbPostAkEventGlobal_1 = require("./FbPostAkEventGlobal"),
-    FbPostAkEventTargeted_1 = require("./FbPostAkEventTargeted");
-class UnionPostAkEventHelper {
-    static GetUnionPostAkEventObject(t) {
-        switch (t) {
+});
+exports.UnionPostAkEventHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbPostAkEventGlobal_1 = require("./FbPostAkEventGlobal");
+FbPostAkEventTargeted_1 = require("./FbPostAkEventTargeted");
+class UnionPostAkEventHelper
+{
+    static GetUnionPostAkEventObject(t)
+    {
+        switch (t)
+        {
             case fb_action_1.UnionPostAkEvent.PostAkEventGlobal:
                 return new fb_action_1.PostAkEventGlobal;
             case fb_action_1.UnionPostAkEvent.PostAkEventTargeted:
@@ -16,8 +21,10 @@ class UnionPostAkEventHelper {
                 return
         }
     }
-    static ReadUnionPostAkEvent(t, e) {
-        if (void 0 !== e) switch (t) {
+    static ReadUnionPostAkEvent(t, e)
+    {
+        if (void 0 !== e) switch (t)
+        {
             case fb_action_1.UnionPostAkEvent.PostAkEventGlobal:
                 return FbPostAkEventGlobal_1.FbPostAkEventGlobal.Create(e);
             case fb_action_1.UnionPostAkEvent.PostAkEventTargeted:

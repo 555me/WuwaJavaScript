@@ -1,70 +1,97 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleDevRoleViewItemDataBase = void 0;
+});
+exports.RoleDevRoleViewItemDataBase = void 0;
 const RoleDevUtils_1 = require("../../RoleDevUtils");
-class RoleDevRoleViewItemDataBase {
-    constructor() {
-        this.RoleIdInternal = 0, this.RoleTypeInternal = 0
+class RoleDevRoleViewItemDataBase
+{
+    constructor()
+    {
+        this.RoleIdInternal = 0;
+        this.RoleTypeInternal = 0
     }
-    InitByRoleId(e, t) {
-        this.RoleIdInternal = e, this.RoleTypeInternal = t, this.InitByRoleType(e)
+    InitByRoleId(e, t)
+    {
+        this.RoleIdInternal = e;
+        this.RoleTypeInternal = t;
+        this.InitByRoleType(e)
     }
-    get RoleId() {
+    get RoleId()
+    {
         return this.RoleIdInternal
     }
-    get RoleType() {
+    get RoleType()
+    {
         return this.RoleTypeInternal
     }
-    get RoleLevel() {
+    get RoleLevel()
+    {
         return this.GetRoleLevel()
     }
-    get RoleBreachLevel() {
+    get RoleBreachLevel()
+    {
         return this.GetRoleBreachLevel()
     }
-    get RoleGoalUpgradeLevel() {
+    get RoleGoalUpgradeLevel()
+    {
         return this.GetRoleGoalUpgradeLevel()
     }
-    get RoleGoalBreakLevel() {
+    get RoleGoalBreakLevel()
+    {
         return this.GetRoleGoalBreakLevel()
     }
-    get DetailItems() {
+    get DetailItems()
+    {
         return this.GetDetailItems()
     }
-    get RoleName() {
+    get RoleName()
+    {
         return this.GetRoleName()
     }
-    get IsCanUpgrade() {
+    get IsCanUpgrade()
+    {
         return this.GetIsCanUpgrade()
     }
-    get IsCanBreach() {
+    get IsCanBreach()
+    {
         return this.GetIsCanBreach()
     }
-    get IsCall() {
+    get IsCall()
+    {
         return this.GetIsCall()
     }
-    get GachaId() {
+    get GachaId()
+    {
         return this.GetGachaId()
     }
-    get IsForecast() {
+    get IsForecast()
+    {
         return this.GetIsForecast()
     }
-    get IsCanShowUpgradeItem() {
+    get IsCanShowUpgradeItem()
+    {
         return this.RoleLevel < this.RoleGoalUpgradeLevel
     }
-    get IsCanShowBreachItem() {
+    get IsCanShowBreachItem()
+    {
         return this.RoleBreachLevel < this.RoleGoalBreakLevel
     }
-    get IsFinish() {
+    get IsFinish()
+    {
         return !this.IsCanShowUpgradeItem && !this.IsCanShowBreachItem
     }
-    get IsAllMaterialEnough() {
+    get IsAllMaterialEnough()
+    {
         return RoleDevUtils_1.RoleDevUtils.CheckAllItemsUp(this.DetailItems)
     }
-    get IsRoleObtained() {
+    get IsRoleObtained()
+    {
         return 0 === this.RoleType
     }
-    get RoleLevelIsMax() {
+    get RoleLevelIsMax()
+    {
         return this.RoleLevel >= this.GetMaxLevel()
     }
 }

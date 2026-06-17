@@ -1,148 +1,181 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.Slide = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntFloat_1 = require("./SubType/DicIntFloat"),
-    FloatRange_1 = require("./SubType/FloatRange");
-class Slide {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.Slide = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntFloat_1 = require("./SubType/DicIntFloat");
+FloatRange_1 = require("./SubType/FloatRange");
+class Slide
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get FallingLateralFrictions() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.fallinglateralfrictionsLength(), this
-            .fallinglateralfrictionsKey, this.fallinglateralfrictionsValue, this)
+    get FallingLateralFrictions()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.fallinglateralfrictionsLength(); this.fallinglateralfrictionsKey; this.fallinglateralfrictionsValue, this)
     }
-    fallinglateralfrictionsKey(t) {
-        return this.fallinglateralfrictions(t)
-            ?.key()
+    fallinglateralfrictionsKey(t)
+    {
+        return this.fallinglateralfrictions(t)?.key()
     }
-    fallinglateralfrictionsValue(t) {
-        return this.fallinglateralfrictions(t)
-            ?.value()
+    fallinglateralfrictionsValue(t)
+    {
+        return this.fallinglateralfrictions(t)?.value()
     }
-    get SlideFriction() {
+    get SlideFriction()
+    {
         return this.slidefriction()
     }
-    get SlideAccel() {
+    get SlideAccel()
+    {
         return this.slideaccel()
     }
-    get SlideAccelUp() {
+    get SlideAccelUp()
+    {
         return this.slideaccelup()
     }
-    get SlideAccelDown() {
+    get SlideAccelDown()
+    {
         return this.slideacceldown()
     }
-    get MaxSlideHorizontalSeed() {
+    get MaxSlideHorizontalSeed()
+    {
         return this.maxslidehorizontalseed()
     }
-    get SlideModeSwitchRange() {
+    get SlideModeSwitchRange()
+    {
         return this.slidemodeswitchrange()
     }
-    get Ski() {
+    get Ski()
+    {
         return this.ski()
     }
-    get SkiMaxSpHor() {
+    get SkiMaxSpHor()
+    {
         return this.skimaxsphor()
     }
-    get SkiMaxSpVer() {
+    get SkiMaxSpVer()
+    {
         return this.skimaxspver()
     }
-    get JumpRate() {
+    get JumpRate()
+    {
         return this.jumprate()
     }
-    get TurnSpeed() {
+    get TurnSpeed()
+    {
         return this.turnspeed()
     }
-    get SkiHorizontalInputSpeedThreshold() {
+    get SkiHorizontalInputSpeedThreshold()
+    {
         return this.skihorizontalinputspeedthreshold()
     }
-    get SpeedReduceCurve() {
+    get SpeedReduceCurve()
+    {
         return this.speedreducecurve()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSlide(t, i) {
-        return (i || new Slide)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSlide(t, i)
+    {
+        return (i || new Slide).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id(t) {
-        var i = this.J7.__offset(this.z7, 4),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    id(t)
+    {
+        var i = this.J7.__offset(this.z7, 4);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetFallinglateralfrictionsAt(t, i) {
+    GetFallinglateralfrictionsAt(t, i)
+    {
         return this.fallinglateralfrictions(t)
     }
-    fallinglateralfrictions(t, i) {
+    fallinglateralfrictions(t, i)
+    {
         var e = this.J7.__offset(this.z7, 6);
-        return e ? (i || new DicIntFloat_1.DicIntFloat)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntFloat_1.DicIntFloat).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
-    fallinglateralfrictionsLength() {
+    fallinglateralfrictionsLength()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    slidefriction() {
+    slidefriction()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readFloat32(this.z7 + t) : 2
     }
-    slideaccel() {
+    slideaccel()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    slideaccelup() {
+    slideaccelup()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    slideacceldown() {
+    slideacceldown()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    maxslidehorizontalseed() {
+    maxslidehorizontalseed()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readFloat32(this.z7 + t) : 500
     }
-    slidemodeswitchrange(t) {
+    slidemodeswitchrange(t)
+    {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (t || new FloatRange_1.FloatRange)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    ski() {
+    ski()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    skimaxsphor() {
+    skimaxsphor()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readFloat32(this.z7 + t) : 2e3
     }
-    skimaxspver() {
+    skimaxspver()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readFloat32(this.z7 + t) : 2e3
     }
-    jumprate() {
+    jumprate()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    turnspeed() {
+    turnspeed()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readFloat32(this.z7 + t) : 720
     }
-    skihorizontalinputspeedthreshold(t) {
+    skihorizontalinputspeedthreshold(t)
+    {
         var i = this.J7.__offset(this.z7, 30);
-        return i ? (t || new FloatRange_1.FloatRange)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    speedreducecurve(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    speedreducecurve(t)
+    {
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.Slide = Slide;

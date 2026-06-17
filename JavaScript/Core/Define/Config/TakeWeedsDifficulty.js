@@ -1,55 +1,71 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.TakeWeedsDifficulty = void 0;
+});
+exports.TakeWeedsDifficulty = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class TakeWeedsDifficulty {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class TakeWeedsDifficulty
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Magnification() {
+    get Magnification()
+    {
         return this.magnification()
     }
-    get RecommendedLevel() {
+    get RecommendedLevel()
+    {
         return this.recommendedlevel()
     }
-    get Reward() {
+    get Reward()
+    {
         return this.reward()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsTakeWeedsDifficulty(t, e) {
-        return (e || new TakeWeedsDifficulty)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsTakeWeedsDifficulty(t, e)
+    {
+        return (e || new TakeWeedsDifficulty).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    magnification() {
+    magnification()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    recommendedlevel() {
+    recommendedlevel()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    reward() {
+    reward()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    desc(t) {
-        var e = this.J7.__offset(this.z7, 12),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    desc(t)
+    {
+        var e = this.J7.__offset(this.z7, 12);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }
 exports.TakeWeedsDifficulty = TakeWeedsDifficulty;

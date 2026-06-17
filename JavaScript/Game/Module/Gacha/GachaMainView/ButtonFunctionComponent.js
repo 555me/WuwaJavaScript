@@ -1,23 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ButtonFunctionComponent = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-class ButtonFunctionComponent extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.Gvr = () => {}, this.Fr = () => {
+});
+exports.ButtonFunctionComponent = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
+class ButtonFunctionComponent extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Gvr = () =>
+        {};
+        this.Fr = () =>
+        {
             this.Gvr()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIButtonComponent]
-        ], this.BtnBindInfo = [
-            [0, this.Fr]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent]];
+        this.BtnBindInfo = [[0;
+this.Fr]]
     }
-    SetFunction(e) {
+    SetFunction(e)
+    {
         this.Gvr = e
     }
 }

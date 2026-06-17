@@ -1,14 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionChangeEntityStateHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbChangeEntityStateBatchDirectly_1 = require("./FbChangeEntityStateBatchDirectly"),
-    FbChangeEntityStateDirectly_1 = require("./FbChangeEntityStateDirectly"),
-    FbChangeEntityStateLoop_1 = require("./FbChangeEntityStateLoop");
-class UnionChangeEntityStateHelper {
-    static GetUnionChangeEntityStateObject(t) {
-        switch (t) {
+});
+exports.UnionChangeEntityStateHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbChangeEntityStateBatchDirectly_1 = require("./FbChangeEntityStateBatchDirectly");
+FbChangeEntityStateDirectly_1 = require("./FbChangeEntityStateDirectly");
+FbChangeEntityStateLoop_1 = require("./FbChangeEntityStateLoop");
+class UnionChangeEntityStateHelper
+{
+    static GetUnionChangeEntityStateObject(t)
+    {
+        switch (t)
+        {
             case fb_action_1.UnionChangeEntityState.ChangeEntityStateBatchDirectly:
                 return new fb_action_1.ChangeEntityStateBatchDirectly;
             case fb_action_1.UnionChangeEntityState.ChangeEntityStateDirectly:
@@ -19,8 +24,10 @@ class UnionChangeEntityStateHelper {
                 return
         }
     }
-    static ReadUnionChangeEntityState(t, e) {
-        if (void 0 !== e) switch (t) {
+    static ReadUnionChangeEntityState(t, e)
+    {
+        if (void 0 !== e) switch (t)
+        {
             case fb_action_1.UnionChangeEntityState.ChangeEntityStateBatchDirectly:
                 return FbChangeEntityStateBatchDirectly_1.FbChangeEntityStateBatchDirectly.Create(e);
             case fb_action_1.UnionChangeEntityState.ChangeEntityStateDirectly:

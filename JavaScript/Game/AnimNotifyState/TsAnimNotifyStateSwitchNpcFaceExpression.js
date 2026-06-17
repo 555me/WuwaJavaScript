@@ -1,30 +1,34 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
-const UE = require("ue"),
-    TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
-class TsAnimNotifyStateSwitchNpcFaceExpression extends UE.KuroAnimNotifyState {
-    constructor() {
-        super(...arguments), this.FaceExpressionId = -1, this.PlayExpressionHandle = 0
-    }
-    Constructor() {
+const UE = require("ue");
+TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+class TsAnimNotifyStateSwitchNpcFaceExpression extends UE.KuroAnimNotifyState
+{
+    constructor()
+    {
+        super(...arguments);
+        this.FaceExpressionId = -1;
         this.PlayExpressionHandle = 0
     }
-    K2_NotifyBegin(t, e, s) {
-        var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(
-            203)) && (this.PlayExpressionHandle || (this.PlayExpressionHandle = t.ExpressionController
-            .ChangeFaceForExpressionFromAnimNotify(this.FaceExpressionId)), !0)
+    Constructor()
+    {
+        this.PlayExpressionHandle = 0
     }
-    K2_NotifyEnd(t, e) {
+    K2_NotifyBegin(t, e, s)
+    {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(
-            203)) && (this.PlayExpressionHandle && (t.ExpressionController
-            .ResetFaceForExpressionFromAnimNotify(this.PlayExpressionHandle), this
-            .PlayExpressionHandle = 0), !0)
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(203)) && (this.PlayExpressionHandle || (this.PlayExpressionHandle = t.ExpressionController.ChangeFaceForExpressionFromAnimNotify(this.FaceExpressionId)), !0)
     }
-    GetNotifyName() {
+    K2_NotifyEnd(t, e)
+    {
+        var t = t.GetOwner();
+        return t instanceof TsBaseCharacter_1.default && !!(t = t.CharacterActorComponent?.Entity.GetComponent(203)) && (this.PlayExpressionHandle && (t.ExpressionController.ResetFaceForExpressionFromAnimNotify(this.PlayExpressionHandle); this.PlayExpressionHandle = 0), !0)
+    }
+    GetNotifyName()
+    {
         return "切换Npc表情"
     }
 }

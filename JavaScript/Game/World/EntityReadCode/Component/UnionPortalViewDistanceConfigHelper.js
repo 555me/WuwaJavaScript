@@ -1,15 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionPortalViewDistanceConfigHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbCustomViewDistance_1 = require("./FbCustomViewDistance"),
-    FbHighViewDistance_1 = require("./FbHighViewDistance"),
-    FbLowViewDistance_1 = require("./FbLowViewDistance"),
-    FbMidViewDistance_1 = require("./FbMidViewDistance");
-class UnionPortalViewDistanceConfigHelper {
-    static GetUnionPortalViewDistanceConfigObject(e) {
-        switch (e) {
+});
+exports.UnionPortalViewDistanceConfigHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbCustomViewDistance_1 = require("./FbCustomViewDistance");
+FbHighViewDistance_1 = require("./FbHighViewDistance");
+FbLowViewDistance_1 = require("./FbLowViewDistance");
+FbMidViewDistance_1 = require("./FbMidViewDistance");
+class UnionPortalViewDistanceConfigHelper
+{
+    static GetUnionPortalViewDistanceConfigObject(e)
+    {
+        switch (e)
+        {
             case fb_component_1.UnionPortalViewDistanceConfig.CustomViewDistance:
                 return new fb_component_1.CustomViewDistance;
             case fb_component_1.UnionPortalViewDistanceConfig.HighViewDistance:
@@ -22,8 +27,10 @@ class UnionPortalViewDistanceConfigHelper {
                 return
         }
     }
-    static ReadUnionPortalViewDistanceConfig(e, n) {
-        if (void 0 !== n) switch (e) {
+    static ReadUnionPortalViewDistanceConfig(e, n)
+    {
+        if (void 0 !== n) switch (e)
+        {
             case fb_component_1.UnionPortalViewDistanceConfig.CustomViewDistance:
                 return FbCustomViewDistance_1.FbCustomViewDistance.Create(n);
             case fb_component_1.UnionPortalViewDistanceConfig.HighViewDistance:

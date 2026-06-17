@@ -1,57 +1,83 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MingSuInstance = void 0;
+});
+exports.MingSuInstance = void 0;
 const DragonPoolById_1 = require("../../../Core/Define/ConfigQuery/DragonPoolById");
-class MingSuInstance {
-    constructor(t) {
-        this.DragonPoolId = 0, this.DragonPoolState = 0, this.DragonPoolLevel = 0, this.HadCoreCount = 0, this
-            .DropItemList = void 0, this.DragonPoolConfig = void 0, this.DragonPoolId = t, this.DragonPoolConfig =
-            DragonPoolById_1.configDragonPoolById.GetConfig(this.DragonPoolId), this.DragonPoolState = 0, this
-            .DragonPoolLevel = 0, this.HadCoreCount = 0
+class MingSuInstance
+{
+    constructor(t)
+    {
+        this.DragonPoolId = 0;
+        this.DragonPoolState = 0;
+        this.DragonPoolLevel = 0;
+        this.HadCoreCount = 0;
+        this.DropItemList = void 0;
+        this.DragonPoolConfig = void 0;
+        this.DragonPoolId = t;
+        this.DragonPoolConfig = DragonPoolById_1.configDragonPoolById.GetConfig(this.DragonPoolId);
+        this.DragonPoolState = 0;
+        this.DragonPoolLevel = 0;
+        this.HadCoreCount = 0
     }
-    SetDragonPoolLevel(t) {
+    SetDragonPoolLevel(t)
+    {
         this.DragonPoolLevel = t
     }
-    GetDragonPoolLevel() {
+    GetDragonPoolLevel()
+    {
         return this.DragonPoolLevel
     }
-    SetDragonPoolState(t) {
+    SetDragonPoolState(t)
+    {
         var e = this.GetDragonPoolMaxLevel();
         this.DragonPoolState = e <= t ? 2 : 1
     }
-    GetDragonPoolState() {
+    GetDragonPoolState()
+    {
         return this.DragonPoolState
     }
-    SetHadCoreCount(t) {
+    SetHadCoreCount(t)
+    {
         this.HadCoreCount = t
     }
-    GetHadCoreCount() {
+    GetHadCoreCount()
+    {
         return this.HadCoreCount
     }
-    GetDragonPoolMaxLevel() {
+    GetDragonPoolMaxLevel()
+    {
         return this.DragonPoolConfig.Goal.length
     }
-    GetNeedCoreCount(t) {
+    GetNeedCoreCount(t)
+    {
         return this.DragonPoolConfig.Goal[t]
     }
-    IsMaxLevel() {
+    IsMaxLevel()
+    {
         return this.GetDragonPoolLevel() >= this.GetDragonPoolMaxLevel()
     }
-    GetGoalList() {
+    GetGoalList()
+    {
         return this.DragonPoolConfig.Goal
     }
-    GetRewardId(t) {
+    GetRewardId(t)
+    {
         return this.DragonPoolConfig.DropIds[t]
     }
-    GetCoreId() {
+    GetCoreId()
+    {
         return this.DragonPoolConfig.CoreId
     }
-    SetLevelGainList(t) {}
-    SetDropItemList(t) {
+    SetLevelGainList(t)
+    {}
+    SetDropItemList(t)
+    {
         this.DropItemList = t
     }
-    GetDropItemList() {
+    GetDropItemList()
+    {
         return this.DropItemList
     }
 }

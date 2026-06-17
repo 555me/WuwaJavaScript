@@ -1,61 +1,79 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PlotHintView = void 0;
-const puerts_1 = require("puerts"),
-    UE = require("ue"),
-    TransitionPopupById_1 = require("../../../../Core/Define/ConfigQuery/TransitionPopupById"),
-    UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
-class PlotHintView extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.Hnt = void 0, this.wPC = [], this.PPC = [], this.APC = 0, this.DPC = 0
+});
+exports.PlotHintView = void 0;
+const puerts_1 = require("puerts");
+UE = require("ue");
+TransitionPopupById_1 = require("../../../../Core/Define/ConfigQuery/TransitionPopupById");
+UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+class PlotHintView extends UiViewBase_1.UiViewBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Hnt = void 0;
+        this.wPC = [];
+        this.PPC = [];
+        this.APC = 0;
+        this.DPC = 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIItem]]
     }
-    OnStart() {
-        var t = this.OpenParam,
-            t = TransitionPopupById_1.configTransitionPopupById.GetConfig(t.BoardId),
-            i = this.GetText(0);
-        t ? (t.Title ? i?.ShowTextNew(t.Title) : i?.SetUIActive(!1), this.Est(1)) : i?.SetUIActive(!1)
+    OnStart()
+    {
+        var t = this.OpenParam;
+        t = TransitionPopupById_1.configTransitionPopupById.GetConfig(t.BoardId);
+        i = this.GetText(0);
+        t ? (t.Title ? i?.ShowTextNew(t.Title) : i?.SetUIActive(!1); this.Est(1)) : i?.SetUIActive(!1)
     }
-    Est(t) {
-        var i = [],
-            e = this.GetItem(t)
-            .GetOwner()
-            .K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass()),
-            s = e.Num();
+    Est(t)
+    {
+        var i = [];
+        e = this.GetItem(t).GetOwner().K2_GetComponentsByClass(UE.LGUIPlayTweenComponent.StaticClass());
+        s = e.Num();
         for (let t = 0; t < s; t++) i.push(e.Get(t));
-        this.Hnt || (this.Hnt = new Map), this.Hnt.set(t, i)
+        this.Hnt || (this.Hnt = new Map);
+        this.Hnt.set(t, i)
     }
-    OnAfterShow() {
+    OnAfterShow()
+    {
         var i = this.Hnt?.get(1);
-        if (i && 0 < i.length) {
+        if (i && 0 < i.length)
+        {
             this.APC = i.length;
-            for (let t = this.DPC = 0; t < i.length; t++) {
-                var e, s = i[t],
-                    r = s.GetPlayTween();
-                r && (e = this.UPC(t), this.PPC.push(e), r = r.RegisterOnComplete((0, puerts_1
-                    .toManualReleaseDelegate)(e)), this.wPC.push(r), s.Play())
+            for (let t = this.DPC = 0; t < i.length; t++)
+            {
+                var e;
+                s = i[t];
+                r = s.GetPlayTween();
+                r && (e = this.UPC(t); this.PPC.push(e); r = r.RegisterOnComplete((0, puerts_1.toManualReleaseDelegate)(e)); this.wPC.push(r), s.Play())
             }
         }
     }
-    UPC(t) {
-        return () => {
+    UPC(t)
+    {
+        return () =>
+        {
             this.jwC(t)
         }
     }
-    jwC(t) {
-        this.DPC++, this.DPC >= this.APC && this.CloseMe()
+    jwC(t)
+    {
+        this.DPC++;
+        this.DPC >= this.APC && this.CloseMe()
     }
-    OnBeforeDestroy() {
+    OnBeforeDestroy()
+    {
         var i = this.Hnt?.get(1);
         if (i && 0 < i.length)
-            for (let t = 0; t < this.wPC.length; t++) {
-                var e, s = this.wPC[t];
+            for (let t = 0; t < this.wPC.length; t++)
+            {
+                var e;
+                s = this.wPC[t];
                 s && t < i.length && (e = i[t].GetPlayTween()) && e.UnregisterOnComplete(s)
             }
         this.wPC = [];

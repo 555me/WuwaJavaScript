@@ -1,63 +1,76 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PayShopConfig = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
-    MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang"),
-    PayShopById_1 = require("../../../Core/Define/ConfigQuery/PayShopById"),
-    PayShopConditionById_1 = require("../../../Core/Define/ConfigQuery/PayShopConditionById"),
-    PayShopDirectGoodsByGoodsId_1 = require("../../../Core/Define/ConfigQuery/PayShopDirectGoodsByGoodsId"),
-    PayShopRecommendById_1 = require("../../../Core/Define/ConfigQuery/PayShopRecommendById"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
-class PayShopConfig extends ConfigBase_1.ConfigBase {
-    GetPayShopGoodsLocalText(o) {
+});
+exports.PayShopConfig = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+MultiTextLang_1 = require("../../../Core/Define/ConfigQuery/MultiTextLang");
+PayShopById_1 = require("../../../Core/Define/ConfigQuery/PayShopById");
+PayShopConditionById_1 = require("../../../Core/Define/ConfigQuery/PayShopConditionById");
+PayShopDirectGoodsByGoodsId_1 = require("../../../Core/Define/ConfigQuery/PayShopDirectGoodsByGoodsId");
+PayShopRecommendById_1 = require("../../../Core/Define/ConfigQuery/PayShopRecommendById");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+class PayShopConfig extends ConfigBase_1.ConfigBase
+{
+    GetPayShopGoodsLocalText(o)
+    {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)
     }
-    GetPayShopConfig(o) {
+    GetPayShopConfig(o)
+    {
         var e = PayShopById_1.configPayShopById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商城数据失败,查看商业化商城表格PayShop", [
-            "商城ID", o
-        ]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商城数据失败,查看商业化商城表格PayShop", ["商城ID", o]), e
     }
-    GetPayShopDirectGoods(o) {
+    GetPayShopDirectGoods(o)
+    {
         var e = PayShopDirectGoodsByGoodsId_1.configPayShopDirectGoodsByGoodsId.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10,
-            "查询直购商品ID数据失败,查看商业化商城表格PayShopDirectGoods", ["直购商品ID", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询直购商品ID数据失败,查看商业化商城表格PayShopDirectGoods", ["直购商品ID", o]), e
     }
-    GetPayShopCondition(o) {
+    GetPayShopCondition(o)
+    {
         var e = PayShopConditionById_1.configPayShopConditionById.GetConfig(o);
-        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10,
-            "查询商品条件ID数据失败,查看商业化商城表格PayShopCondition", ["商品条件ID", o]), e
+        return e || Log_1.Log.CheckError() && Log_1.Log.Error("Config", 10, "查询商品条件ID数据失败,查看商业化商城表格PayShopCondition", ["商品条件ID", o]), e
     }
-    GetPayShopConditionLocalText(o) {
+    GetPayShopConditionLocalText(o)
+    {
         return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o)
     }
-    GetShopDiscountLabel(o) {
+    GetShopDiscountLabel(o)
+    {
         return "ShopDiscountLabel_" + o
     }
-    GetMonthCardShopId() {
+    GetMonthCardShopId()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("MonthCardPayItemId")
     }
-    GetMonthCardRewardId() {
+    GetMonthCardRewardId()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("MonthCardRewardId")
     }
-    GetRecommendRoleSkinIdList() {
+    GetRecommendRoleSkinIdList()
+    {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("RecommendRoleSkinId")
     }
-    GetRecommendDataById(o) {
+    GetRecommendDataById(o)
+    {
         return PayShopRecommendById_1.configPayShopRecommendById.GetConfig(o)
     }
-    GetBuySkinDetailWeaponCameraId() {
+    GetBuySkinDetailWeaponCameraId()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("BuySkinDetailWeaponCameraId")
     }
-    GetBuySkinDetailRoleCameraId() {
+    GetBuySkinDetailRoleCameraId()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("BuySkinDetailRoleCameraId")
     }
-    GetBuySkinDetailRoleCameraConfigId() {
+    GetBuySkinDetailRoleCameraConfigId()
+    {
         return CommonParamById_1.configCommonParamById.GetStringConfig("BuySkinDetailRoleCameraConfigId")
     }
-    GetBuySkinDetailWeaponCameraConfigId() {
+    GetBuySkinDetailWeaponCameraConfigId()
+    {
         return CommonParamById_1.configCommonParamById.GetStringConfig("BuySkinDetailWeaponCameraConfigId")
     }
 }

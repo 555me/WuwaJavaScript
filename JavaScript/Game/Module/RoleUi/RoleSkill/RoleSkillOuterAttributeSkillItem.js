@@ -1,30 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleSkillOuterAttributeSkillItem = void 0;
-const UE = require("ue"),
-    RoleSkillTreeSkillItemBase_1 = require("./RoleSkillTreeSkillItemBase");
-class RoleSkillOuterAttributeSkillItem extends RoleSkillTreeSkillItemBase_1.RoleSkillTreeSkillItemBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem],
-            [2, UE.UIItem]
-        ]
+});
+exports.RoleSkillOuterAttributeSkillItem = void 0;
+const UE = require("ue");
+RoleSkillTreeSkillItemBase_1 = require("./RoleSkillTreeSkillItemBase");
+class RoleSkillOuterAttributeSkillItem extends RoleSkillTreeSkillItemBase_1.RoleSkillTreeSkillItemBase
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
-    GetSkillIconItem() {
+    GetSkillIconItem()
+    {
         return this.GetItem(0)
     }
-    GetLockItem() {
+    GetLockItem()
+    {
         return this.GetItem(1)
     }
-    GetStrongArrowUpItem() {
+    GetStrongArrowUpItem()
+    {
         return this.GetItem(2)
     }
-    GetType() {
+    GetType()
+    {
         return 4
     }
-    IsIconTexture() {
+    IsIconTexture()
+    {
         return !0
     }
 }

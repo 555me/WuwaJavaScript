@@ -1,14 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionEffectPos2Helper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbAbsolutePos2_1 = require("./FbAbsolutePos2"),
-    FbEffectEntityPos2_1 = require("./FbEffectEntityPos2"),
-    FbEffectPlayerPos2_1 = require("./FbEffectPlayerPos2");
-class UnionEffectPos2Helper {
-    static GetUnionEffectPos2Object(e) {
-        switch (e) {
+});
+exports.UnionEffectPos2Helper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbAbsolutePos2_1 = require("./FbAbsolutePos2");
+FbEffectEntityPos2_1 = require("./FbEffectEntityPos2");
+FbEffectPlayerPos2_1 = require("./FbEffectPlayerPos2");
+class UnionEffectPos2Helper
+{
+    static GetUnionEffectPos2Object(e)
+    {
+        switch (e)
+        {
             case fb_action_1.UnionEffectPos2.AbsolutePos2:
                 return new fb_action_1.AbsolutePos2;
             case fb_action_1.UnionEffectPos2.EffectEntityPos2:
@@ -19,8 +24,10 @@ class UnionEffectPos2Helper {
                 return
         }
     }
-    static ReadUnionEffectPos2(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionEffectPos2(e, t)
+    {
+        if (void 0 !== t) switch (e)
+        {
             case fb_action_1.UnionEffectPos2.AbsolutePos2:
                 return FbAbsolutePos2_1.FbAbsolutePos2.Create(t);
             case fb_action_1.UnionEffectPos2.EffectEntityPos2:

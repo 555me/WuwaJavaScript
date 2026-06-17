@@ -1,55 +1,66 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BcView = exports.Code12 = exports.Code54 = exports.Code64 = exports.Converter = void 0;
-const cpp_1 = require("cpp"),
-    puerts_1 = require("puerts"),
-    UE = require("ue"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiViewBase_1 = require("../../../Ui/Base/UiViewBase"),
-    UiLayer_1 = require("../../../Ui/UiLayer"),
-    LguiUtil_1 = require("../../Util/LguiUtil");
-class Converter {
-    static Convert(e, t, r) {
+});
+exports.BcView = exports.Code12 = exports.Code54 = exports.Code64 = exports.Converter = void 0;
+const cpp_1 = require("cpp");
+puerts_1 = require("puerts");
+UE = require("ue");
+Log_1 = require("../../../../Core/Common/Log");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
+UiLayer_1 = require("../../../Ui/UiLayer");
+LguiUtil_1 = require("../../Util/LguiUtil");
+class Converter
+{
+    static Convert(e, t, r)
+    {
         if (t === r) return e;
         if (r < 2 || 62 < r || t < 2 || 62 < t) return "";
-        let o = this.mml(e, t),
-            s = "";
-        for (; 0 < o;) s = this.dml[o % r] + s, o = Math.floor(o / r);
+        let o = this.mml(e, t);
+        s = "";
+        for (; 0 < o;) s = this.dml[o % r] + s;
+        o = Math.floor(o / r);
         return s
     }
-    static mml(t, r) {
+    static mml(t, r)
+    {
         let o = 0;
         for (let e = 0; e < t.length; e++) o += this.dml.indexOf(t[e]) * Math.pow(r, t.length - e - 1);
         return o
     }
-}(exports.Converter = Converter)
-.dml = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
-class CodeNBase {
-    GetCodeTable() {
+}(exports.Converter = Converter).dml = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+class CodeNBase
+{
+    GetCodeTable()
+    {
         return {}
     }
-    SingleCodeLength() {
+    SingleCodeLength()
+    {
         return 0
     }
-    SupportCharCount() {
-        return Object.keys(this.GetCodeTable())
-            .length
+    SupportCharCount()
+    {
+        return Object.keys(this.GetCodeTable()).length
     }
 }
-class Code64 extends CodeNBase {
-    GetCodeTable() {
+class Code64 extends CodeNBase
+{
+    GetCodeTable()
+    {
         return Code64.CodeTable
     }
-    SingleCodeLength() {
+    SingleCodeLength()
+    {
         return 8
     }
-    SupportCharCount() {
+    SupportCharCount()
+    {
         return 62
     }
-}(exports.Code64 = Code64)
-.CodeTable = {
+}(exports.Code64 = Code64).CodeTable = {
     "+": [1, 0, 0, 0, 0, 0, 0],
     "-": [1, 0, 0, 0, 0, 0, 1],
     0: [1, 0, 0, 0, 0, 1, 0],
@@ -115,18 +126,21 @@ class Code64 extends CodeNBase {
     Y: [1, 1, 1, 1, 1, 1, 0],
     Z: [1, 1, 1, 1, 1, 1, 1]
 };
-class Code54 extends CodeNBase {
-    GetCodeTable() {
+class Code54 extends CodeNBase
+{
+    GetCodeTable()
+    {
         return Code54.CodeTable
     }
-    SingleCodeLength() {
+    SingleCodeLength()
+    {
         return 5
     }
-    SupportCharCount() {
+    SupportCharCount()
+    {
         return 52
     }
-}(exports.Code54 = Code54)
-.CodeTable = {
+}(exports.Code54 = Code54).CodeTable = {
     "+": [1, 0, 0, 0],
     "-": [1, 0, 0, 1],
     0: [1, 0, 0, 2],
@@ -182,18 +196,21 @@ class Code54 extends CodeNBase {
     O: [2, 2, 2, 1],
     P: [2, 2, 2, 2]
 };
-class Code12 extends CodeNBase {
-    GetCodeTable() {
+class Code12 extends CodeNBase
+{
+    GetCodeTable()
+    {
         return Code12.CodeTable
     }
-    SingleCodeLength() {
+    SingleCodeLength()
+    {
         return 4
     }
-    SupportCharCount() {
+    SupportCharCount()
+    {
         return 10
     }
-}(exports.Code12 = Code12)
-.CodeTable = {
+}(exports.Code12 = Code12).CodeTable = {
     "+": [2, 0, 0, 0],
     "-": [2, 0, 0, 1],
     0: [2, 0, 1, 0],
@@ -207,81 +224,77 @@ class Code12 extends CodeNBase {
     8: [2, 1, 2, 0],
     9: [2, 1, 2, 1]
 };
-const ITEM_WIDTH_MIN = 10,
-    ITEM_WIDTH_MAX = 14,
-    ITEM_HEIGHT_1 = 5,
-    ITEM_HEIGHT_2 = 7;
-class BcView extends UiViewBase_1.UiViewBase {
-    constructor() {
-        super(...arguments), this.gdl = new Code54
+const ITEM_WIDTH_MIN = 10;
+ITEM_WIDTH_MAX = 14;
+ITEM_HEIGHT_1 = 5;
+ITEM_HEIGHT_2 = 7;
+class BcView extends UiViewBase_1.UiViewBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.gdl = new Code54
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIItem],
-            [5, UE.UIItem],
-            [6, UE.UIItem],
-            [7, UE.UIItem]
-        ], this.gdl = new Code12
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem]];
+        this.gdl = new Code12
     }
-    OnStart() {
-        if (!(cpp_1.KuroApplication.IsBuildShipping() && "Product" === cpp_1.KuroApplication
-            .GetAppReleaseType() || "Marketing" === UE.KuroLauncherLibrary.GetAppInternalUseType())) {
+    OnStart()
+    {
+        if (!(cpp_1.KuroApplication.IsBuildShipping() && "Product" === cpp_1.KuroApplication.GetAppReleaseType() || "Marketing" === UE.KuroLauncherLibrary.GetAppInternalUseType()))
+        {
             let e = ModelManager_1.ModelManager.LoginModel.GetLoginUid();
-            var t = Number(e),
-                t = (!Number.isNaN(t) && t.toString() === e || (e = "1", ModelManager_1.ModelManager
-                    .FunctionModel.PlayerId ? e = ModelManager_1.ModelManager.FunctionModel.PlayerId
-                    .toString() : (t = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt)), UE.KuroStaticLibrary
-                        .GetLocalAdapterAddressesUint32(t), 0 < (t = (0, puerts_1.$unref)(t))
-                        .Num() && (e = t.Get(0)
-                            .toString()))), e),
-                r = this.GetItem(0),
-                o = this.GetItem(1),
-                r = (this.Ovi(r, o, t, 0), this.GetItem(2)),
-                o = this.GetItem(3),
-                r = (this.Ovi(r, o, t, 0), this.GetItem(4)),
-                o = this.GetItem(5),
-                r = (this.Ovi(r, o, t, 1), this.GetItem(6)),
-                o = this.GetItem(7);
+            var t = Number(e);
+            t = (!Number.isNaN(t) && t.toString() === e || (e = "1", ModelManager_1.ModelManager.FunctionModel.PlayerId ? e = ModelManager_1.ModelManager.FunctionModel.PlayerId.toString() : (t = (0, puerts_1.$ref)(UE.NewArray(UE.BuiltinInt)), UE.KuroStaticLibrary.GetLocalAdapterAddressesUint32(t), 0 < (t = (0, puerts_1.$unref)(t)).Num() && (e = t.Get(0).toString()))), e);
+            r = this.GetItem(0);
+            o = this.GetItem(1);
+            r = (this.Ovi(r, o, t, 0); this.GetItem(2));
+            o = this.GetItem(3);
+            r = (this.Ovi(r, o, t, 0); this.GetItem(4));
+            o = this.GetItem(5);
+            r = (this.Ovi(r, o, t, 1); this.GetItem(6));
+            o = this.GetItem(7);
             this.Ovi(r, o, t, 1)
         }
     }
-    Ovi(t, r, e, o) {
+    Ovi(t, r, e, o)
+    {
         t?.SetAlpha(.4);
-        var s, i, a = 0 === o ? UiLayer_1.UiLayer.UiRootItem.GetWidth() : UiLayer_1.UiLayer.UiRootItem
-            .GetHeight(),
-            n = "+" + e + "-",
-            u = this.gdl.SingleCodeLength(),
-            _ = n.length * u,
-            e = _ * ITEM_WIDTH_MAX,
-            e = Math.floor(a / e);
-        let C = ITEM_WIDTH_MAX,
-            M = 1;
-        1 < e ? (s = Math.floor(a / (_ * ITEM_WIDTH_MIN)), M = 1 < s ? (i = Math.floor(a / (_ * s)), C = Math
-                .max(ITEM_WIDTH_MIN, i), s) : (C = ITEM_WIDTH_MAX, e)) : C = Math.floor(a / _), 0 === o ? r
-            ?.SetWidth(C) : r?.SetHeight(C);
-        var h = M * _,
-            p = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 30, "" + h, ["repeatCount", M]), []);
+        var s, i;
+        a = 0 === o ? UiLayer_1.UiLayer.UiRootItem.GetWidth() : UiLayer_1.UiLayer.UiRootItem.GetHeight();
+        n = "+" + e + "-";
+        u = this.gdl.SingleCodeLength();
+        _ = n.length * u;
+        e = _ * ITEM_WIDTH_MAX;
+        e = Math.floor(a / e);
+        let C = ITEM_WIDTH_MAX;
+        M = 1;
+        1 < e ? (s = Math.floor(a / (_ * ITEM_WIDTH_MIN)); M = 1 < s ? (i = Math.floor(a / (_ * s)); C = Math.max(ITEM_WIDTH_MIN, i), s) : (C = ITEM_WIDTH_MAX, e)) : C = Math.floor(a / _);
+        0 === o ? r?.SetWidth(C) : r?.SetHeight(C);
+        var h = M * _;
+        p = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 30, "" + h, ["repeatCount", M]), []);
         p.push(r);
-        for (let e = 1; e < h; e++) {
+        for (let e = 1; e < h; e++)
+        {
             var d = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), t);
             p.push(d.GetComponentByClass(UE.UIItem.StaticClass()))
         }
-        var l = [],
-            E = this.gdl.GetCodeTable();
+        var l = [];
+        E = this.gdl.GetCodeTable();
         for (let r = 0; r < M; r++)
-            for (let t = 0; t < _; t++) {
-                var U = p[t + r * _],
-                    c = n[Math.floor(t / u)],
-                    I = t % u,
-                    c = E[c],
-                    c = u - 1 < I ? 0 : c[I];
-                l.push(c), U.SetAlpha(0 < c ? 1 : 0);
+            for (let t = 0; t < _; t++)
+            {
+                var U = p[t + r * _];
+                c = n[Math.floor(t / u)];
+                I = t % u;
+                c = E[c];
+                c = u - 1 < I ? 0 : c[I];
+                l.push(c);
+                U.SetAlpha(0 < c ? 1 : 0);
                 let e = 0;
-                switch (c) {
+                switch (c)
+                {
                     case 1:
                         e = ITEM_HEIGHT_1;
                         break;

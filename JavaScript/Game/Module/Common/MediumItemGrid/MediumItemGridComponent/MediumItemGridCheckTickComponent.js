@@ -1,40 +1,42 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MediumItemGridCheckTickComponent = void 0;
-const UE = require("ue"),
-    MediumItemGridComponent_1 = require("./MediumItemGridComponent");
-class MediumItemGridCheckTickComponent extends MediumItemGridComponent_1.MediumItemGridComponent {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite],
-            [1, UE.UISprite]
-        ]
+});
+exports.MediumItemGridCheckTickComponent = void 0;
+const UE = require("ue");
+MediumItemGridComponent_1 = require("./MediumItemGridComponent");
+class MediumItemGridCheckTickComponent extends MediumItemGridComponent_1.MediumItemGridComponent
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite]]
     }
-    GetResourceId() {
+    GetResourceId()
+    {
         return "UiItem_ItemSelTick"
     }
-    OnRefresh(e) {
+    OnRefresh(e)
+    {
         var t = e.IsCheckTick;
-        void 0 !== t && (this.SetActive(t), void 0 !== (t = e.HexColor) && this.SetSpriteColor(t), void 0 !== (
-                t = e.Alpha) && this.SetSpriteAlpha(t), void 0 !== (t = e.TickHexColor)) && this
-            .SetSpriteTickColor(t)
+        void 0 !== t && (this.SetActive(t), void 0 !== (t = e.HexColor) && this.SetSpriteColor(t), void 0 !== (t = e.Alpha) && this.SetSpriteAlpha(t), void 0 !== (t = e.TickHexColor)) && this.SetSpriteTickColor(t)
     }
-    SetSpriteColor(e) {
+    SetSpriteColor(e)
+    {
         e = UE.Color.FromHex(e);
-        this.GetSprite(0)
-            .SetColor(e)
+        this.GetSprite(0).SetColor(e)
     }
-    SetSpriteAlpha(e) {
-        this.GetSprite(0)
-            .SetAlpha(e)
+    SetSpriteAlpha(e)
+    {
+        this.GetSprite(0).SetAlpha(e)
     }
-    SetSpriteTickColor(e) {
+    SetSpriteTickColor(e)
+    {
         e = UE.Color.FromHex(e);
-        this.GetSprite(1)
-            .SetColor(e)
+        this.GetSprite(1).SetColor(e)
     }
-    GetLayoutLevel() {
+    GetLayoutLevel()
+    {
         return 1
     }
 }

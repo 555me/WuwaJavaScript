@@ -1,78 +1,96 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MotorDecalQuest = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class MotorDecalQuest {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.MotorDecalQuest = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class MotorDecalQuest
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get TaskId() {
+    get TaskId()
+    {
         return this.taskid()
     }
-    get Ip() {
+    get Ip()
+    {
         return this.ip()
     }
-    get Sort() {
+    get Sort()
+    {
         return this.sort()
     }
-    get TaskName() {
+    get TaskName()
+    {
         return this.taskname()
     }
-    get AccessId() {
+    get AccessId()
+    {
         return this.accessid()
     }
-    get RewardInfo() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.rewardinfoLength(), this.rewardinfoKey, this.rewardinfoValue,
-            this)
+    get RewardInfo()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.rewardinfoLength(); this.rewardinfoKey; this.rewardinfoValue, this)
     }
-    rewardinfoKey(t) {
-        return this.rewardinfo(t)
-            ?.key()
+    rewardinfoKey(t)
+    {
+        return this.rewardinfo(t)?.key()
     }
-    rewardinfoValue(t) {
-        return this.rewardinfo(t)
-            ?.value()
+    rewardinfoValue(t)
+    {
+        return this.rewardinfo(t)?.value()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsMotorDecalQuest(t, s) {
-        return (s || new MotorDecalQuest)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMotorDecalQuest(t, s)
+    {
+        return (s || new MotorDecalQuest).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    taskid() {
+    taskid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ip() {
+    ip()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sort() {
+    sort()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    taskname(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    taskname(t)
+    {
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    accessid() {
+    accessid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetRewardinfoAt(t, s) {
+    GetRewardinfoAt(t, s)
+    {
         return this.rewardinfo(t)
     }
-    rewardinfo(t, s) {
+    rewardinfo(t, s)
+    {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (s || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    rewardinfoLength() {
+    rewardinfoLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

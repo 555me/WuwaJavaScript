@@ -1,102 +1,135 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleDevSkillViewItemDataBase = void 0;
-class RoleDevSkillViewItemDataBase {
-    constructor() {
-        this.RoleIdInternal = 0, this.RoleTypeInternal = 0
+});
+exports.RoleDevSkillViewItemDataBase = void 0;
+class RoleDevSkillViewItemDataBase
+{
+    constructor()
+    {
+        this.RoleIdInternal = 0;
+        this.RoleTypeInternal = 0
     }
-    InitByRoleId(t, e, r) {
-        this.RoleIdInternal = t, this.RoleTypeInternal = e, this.InitByRoleType(t, r)
+    InitByRoleId(t, e, r)
+    {
+        this.RoleIdInternal = t;
+        this.RoleTypeInternal = e;
+        this.InitByRoleType(t, r)
     }
-    get RoleId() {
+    get RoleId()
+    {
         return this.RoleIdInternal
     }
-    get RoleType() {
+    get RoleType()
+    {
         return this.RoleTypeInternal
     }
-    get IsRoleOwned() {
+    get IsRoleOwned()
+    {
         return this.GetIsRoleOwned()
     }
-    get IsPerfectPlan() {
+    get IsPerfectPlan()
+    {
         return this.GetIsPerfectPlan()
     }
-    get IsNormalPlanFinished() {
+    get IsNormalPlanFinished()
+    {
         return this.GetIsNormalPlanFinished()
     }
-    get IsPerfectPlanFinished() {
+    get IsPerfectPlanFinished()
+    {
         return this.GetIsPerfectPlanFinished()
     }
-    get SkillSlots() {
+    get SkillSlots()
+    {
         return this.GetSkillSlots()
     }
-    get SkillGoalUpgradeLevel() {
+    get SkillGoalUpgradeLevel()
+    {
         return this.GetSkillGoalUpgradeLevel()
     }
-    get NormalDetailItems() {
+    get NormalDetailItems()
+    {
         return this.GetNormalDetailItems()
     }
-    get IsNormalAllMaterialEnough() {
+    get IsNormalAllMaterialEnough()
+    {
         return this.GetIsNormalAllMaterialEnough()
     }
-    get IsCurrentPlanAllMaterialEnough() {
+    get IsCurrentPlanAllMaterialEnough()
+    {
         return this.GetIsCurrentPlanAllMaterialEnough()
     }
-    get IsUnlockedPerfect() {
+    get IsUnlockedPerfect()
+    {
         return this.GetIsUnlockedPerfect()
     }
-    get PerfectGoalUpgradeLevel() {
+    get PerfectGoalUpgradeLevel()
+    {
         return this.GetPerfectGoalUpgradeLevel()
     }
-    get PerfectDetailItems() {
+    get PerfectDetailItems()
+    {
         return this.GetPerfectDetailItems()
     }
-    get IsPerfectMaterialEnough() {
+    get IsPerfectMaterialEnough()
+    {
         return this.GetIsPerfectMaterialEnough()
     }
-    get IsBreakthroughLevelLow() {
+    get IsBreakthroughLevelLow()
+    {
         return this.GetIsBreakthroughLevelLow()
     }
-    get IsHideMaterialList() {
+    get IsHideMaterialList()
+    {
         return this.GetIsHideMaterialList()
     }
-    get IsForecast() {
+    get IsForecast()
+    {
         return this.GetIsForecast()
     }
-    get ShouldForcePerfectPlan() {
+    get ShouldForcePerfectPlan()
+    {
         return this.GetShouldForcePerfectPlan()
     }
-    get CurrentPlanMaterialEnough() {
+    get CurrentPlanMaterialEnough()
+    {
         return this.IsPerfectPlan ? this.IsPerfectMaterialEnough : this.IsNormalAllMaterialEnough
     }
-    get CurrentPlanFinished() {
+    get CurrentPlanFinished()
+    {
         return this.IsPerfectPlan ? this.IsPerfectPlanFinished : this.IsNormalPlanFinished
     }
-    get IsRoleObtained() {
+    get IsRoleObtained()
+    {
         return 0 === this.RoleType
     }
-    GetJumpTarget() {
+    GetJumpTarget()
+    {
         return this.IsRoleOwned ? 1 : 2
     }
-    GetButtonState() {
+    GetButtonState()
+    {
         return {
             Text: this.IsRoleOwned ? "RoleProject_Button01" : "RoleProject_Button02",
-            IsHighlight: this.IsRoleOwned && (this.IsPerfectPlan ? this.IsPerfectMaterialEnough : this
-                .IsNormalAllMaterialEnough)
+            IsHighlight: this.IsRoleOwned && (this.IsPerfectPlan ? this.IsPerfectMaterialEnough : this.IsNormalAllMaterialEnough)
         }
     }
-    GetPlanSwitchButtonState() {
+    GetPlanSwitchButtonState()
+    {
         return {
             IsShow: 0 < this.PerfectGoalUpgradeLevel.length,
-            Text: this.IsPerfectPlan ? "RoleProject_Button_SkillUpgradeBasic" :
-                "RoleProject_Button_SkillUpgradePrefect",
+            Text: this.IsPerfectPlan ? "RoleProject_Button_SkillUpgradeBasic" : "RoleProject_Button_SkillUpgradePrefect",
             IsHighlight: !this.IsPerfectPlan && this.IsNormalPlanFinished && !this.IsPerfectPlanFinished
         }
     }
-    SwitchPlan() {
+    SwitchPlan()
+    {
         throw new Error("SwitchPlan must be implemented by subclass")
     }
-    GetIsCurrentPlanAllMaterialEnough() {
+    GetIsCurrentPlanAllMaterialEnough()
+    {
         return this.IsPerfectPlan ? this.IsPerfectMaterialEnough : this.IsNormalAllMaterialEnough
     }
 }

@@ -1,62 +1,79 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.VideoSound = void 0;
+});
+exports.VideoSound = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class VideoSound {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class VideoSound
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get CaptionId() {
+    get CaptionId()
+    {
         return this.captionid()
     }
-    get CgName() {
+    get CgName()
+    {
         return this.cgname()
     }
-    get GirlOrBoy() {
+    get GirlOrBoy()
+    {
         return this.girlorboy()
     }
-    get EventPath() {
+    get EventPath()
+    {
         return this.eventpath()
     }
-    get StartMoment() {
+    get StartMoment()
+    {
         return this.startmoment()
     }
-    get EndMoment() {
+    get EndMoment()
+    {
         return this.endmoment()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsVideoSound(t, i) {
-        return (i || new VideoSound)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsVideoSound(t, i)
+    {
+        return (i || new VideoSound).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    captionid() {
+    captionid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cgname(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    cgname(t)
+    {
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    girlorboy() {
+    girlorboy()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    eventpath(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    eventpath(t)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    startmoment() {
+    startmoment()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    endmoment() {
+    endmoment()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readFloat32(this.z7 + t) : -1
     }

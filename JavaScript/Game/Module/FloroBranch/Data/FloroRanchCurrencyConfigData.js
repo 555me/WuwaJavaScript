@@ -1,25 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FloroRanchCurrencyConfigData = void 0;
+});
+exports.FloroRanchCurrencyConfigData = void 0;
 const ModelManager_1 = require("../../../Manager/ModelManager");
-class FloroRanchCurrencyConfigData {
-    constructor(e) {
-        this.Lo = void 0, this.Lo = e
+class FloroRanchCurrencyConfigData
+{
+    constructor(e)
+    {
+        this.Lo = void 0;
+        this.Lo = e
     }
-    GetName() {
+    GetName()
+    {
         return this.Lo.Name
     }
-    GetDesc() {
+    GetDesc()
+    {
         return this.Lo.Desc
     }
-    GetIcon() {
+    GetIcon()
+    {
         return this.Lo.Icon
     }
-    GetSmallIcon() {
+    GetSmallIcon()
+    {
         return this.Lo.SmallIcon
     }
-    GetQualityData() {
+    GetQualityData()
+    {
         var e = this.Lo.RarityId;
         return ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchRarity(e)
     }

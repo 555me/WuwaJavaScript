@@ -1,35 +1,47 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LevelAiWorldState = void 0;
-class LevelAiWorldState {
-    constructor() {
-        this.Uid = ++LevelAiWorldState.MIe, this.BooleanWorldState = new Map, this.IntWorldState = new Map
+});
+exports.LevelAiWorldState = void 0;
+class LevelAiWorldState
+{
+    constructor()
+    {
+        this.Uid = ++LevelAiWorldState.MIe;
+        this.BooleanWorldState = new Map;
+        this.IntWorldState = new Map
     }
-    SetBooleanWorldState(t, e) {
+    SetBooleanWorldState(t, e)
+    {
         this.BooleanWorldState.set(t, e)
     }
-    SetIntWorldState(t, e) {
+    SetIntWorldState(t, e)
+    {
         this.IntWorldState.set(t, e)
     }
-    RemoveBooleanWorldState(t) {
+    RemoveBooleanWorldState(t)
+    {
         this.BooleanWorldState.delete(t)
     }
-    RemoveIntWorldState(t) {
+    RemoveIntWorldState(t)
+    {
         this.IntWorldState.delete(t)
     }
-    GetBooleanWorldState(t) {
+    GetBooleanWorldState(t)
+    {
         return this.BooleanWorldState.get(t)
     }
-    GetIntWorldState(t) {
+    GetIntWorldState(t)
+    {
         return this.IntWorldState.get(t)
     }
-    MakeCopy() {
+    MakeCopy()
+    {
         var t = new LevelAiWorldState;
         for (const e of this.BooleanWorldState) t.BooleanWorldState.set(e[0], e[1]);
         for (const o of this.IntWorldState) t.IntWorldState.set(o[0], o[1]);
         return t
     }
-}(exports.LevelAiWorldState = LevelAiWorldState)
-.MIe = 0;
+}(exports.LevelAiWorldState = LevelAiWorldState).MIe = 0;
 //# sourceMappingURL=LevelAiWorldState.js.map

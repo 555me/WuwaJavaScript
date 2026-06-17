@@ -1,38 +1,57 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UiModelComponentBase = void 0;
-class UiModelComponentBase {
-    constructor() {
-        this.NeedTick = !1, this.wxo = void 0
+});
+exports.UiModelComponentBase = void 0;
+class UiModelComponentBase
+{
+    constructor()
+    {
+        this.NeedTick = !1;
+        this.wxo = void 0
     }
-    get Owner() {
+    get Owner()
+    {
         return this.wxo
     }
-    Create(t) {
-        this.wxo = t, this.OnCreate()
+    Create(t)
+    {
+        this.wxo = t;
+        this.OnCreate()
     }
-    Init() {
+    Init()
+    {
         this.OnInit()
     }
-    Start() {
+    Start()
+    {
         this.OnStart()
     }
-    Tick(t) {
+    Tick(t)
+    {
         this.OnTick(t)
     }
-    End() {
+    End()
+    {
         this.OnEnd()
     }
-    Clear() {
+    Clear()
+    {
         this.OnClear()
     }
-    OnCreate() {}
-    OnInit() {}
-    OnStart() {}
-    OnTick(t) {}
-    OnEnd() {}
-    OnClear() {}
-}(exports.UiModelComponentBase = UiModelComponentBase)
-.Id = -1, UiModelComponentBase.InterfacesMap = new Map;
+    OnCreate()
+    {}
+    OnInit()
+    {}
+    OnStart()
+    {}
+    OnTick(t)
+    {}
+    OnEnd()
+    {}
+    OnClear()
+    {}
+}(exports.UiModelComponentBase = UiModelComponentBase).Id = -1;
+UiModelComponentBase.InterfacesMap = new Map;
 //# sourceMappingURL=UiModelComponentBase.js.map

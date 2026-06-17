@@ -1,45 +1,61 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleOnlineInstanceData = void 0;
-const ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    WeaponTrialData_1 = require("../../Weapon/Data/WeaponTrialData"),
-    RoleDataBase_1 = require("./RoleDataBase");
-class RoleOnlineInstanceData extends RoleDataBase_1.RoleDataBase {
-    constructor(e) {
-        super(e), this.WeaponTrialData = void 0, this.SetDefaultData()
+});
+exports.RoleOnlineInstanceData = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
+WeaponTrialData_1 = require("../../Weapon/Data/WeaponTrialData");
+RoleDataBase_1 = require("./RoleDataBase");
+class RoleOnlineInstanceData extends RoleDataBase_1.RoleDataBase
+{
+    constructor(e)
+    {
+        super(e);
+        this.WeaponTrialData = void 0;
+        this.SetDefaultData()
     }
-    SetDefaultData() {
+    SetDefaultData()
+    {
         var e = this.GetRoleConfig();
-        this.WeaponTrialData = new WeaponTrialData_1.WeaponTrialData, this.WeaponTrialData.SetTrialId(e
-            .WeaponType)
+        this.WeaponTrialData = new WeaponTrialData_1.WeaponTrialData;
+        this.WeaponTrialData.SetTrialId(e.WeaponType)
     }
-    IsTrialRole() {
+    IsTrialRole()
+    {
         return !1
     }
-    GetRoleId() {
+    GetRoleId()
+    {
         return this.Id
     }
-    GetName(e) {
+    GetName(e)
+    {
         var a = this.GetRoleConfig();
         return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(a.Name)
     }
-    CanChangeName() {
+    CanChangeName()
+    {
         return !1
     }
-    GetShowAttributeValueById(e) {
+    GetShowAttributeValueById(e)
+    {
         return 0
     }
-    IsOnlineRole() {
+    IsOnlineRole()
+    {
         return !0
     }
-    GetWeaponData() {
+    GetWeaponData()
+    {
         return this.WeaponTrialData
     }
-    GetRoleCreateTime() {
+    GetRoleCreateTime()
+    {
         return 0
     }
-    GetIsNew() {
+    GetIsNew()
+    {
         return !1
     }
 }

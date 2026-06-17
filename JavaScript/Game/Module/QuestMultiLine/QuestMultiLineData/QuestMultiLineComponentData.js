@@ -1,67 +1,91 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.QuestMultiLineComponentData = void 0;
+});
+exports.QuestMultiLineComponentData = void 0;
 const QuestMultiLineConfig_1 = require("../QuestMultiLineConfig");
-class QuestMultiLineComponentData {
-    constructor(t) {
-        this.Lo = void 0, this.Lo = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentConfigById(t)
+class QuestMultiLineComponentData
+{
+    constructor(t)
+    {
+        this.Lo = void 0;
+        this.Lo = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentConfigById(t)
     }
-    get Id() {
+    get Id()
+    {
         return this.Lo.Id
     }
-    get Location() {
+    get Location()
+    {
         return this.Lo.Location
     }
-    get TipsTitle() {
+    get TipsTitle()
+    {
         return this.Lo.TipsTitle
     }
-    get TipsDesc() {
+    get TipsDesc()
+    {
         return this.Lo.TipsDesc
     }
-    get AnimMovePoint() {
+    get AnimMovePoint()
+    {
         return this.Lo.AnimMovePoint
     }
-    get Type() {
+    get Type()
+    {
         return this.Lo.Type
     }
-    get FightingArea() {
+    get FightingArea()
+    {
         return this.Lo.Location.X
     }
-    get StatusType() {
+    get StatusType()
+    {
         return this.Lo.StatusType
     }
-    get ComponentIcon() {
+    get ComponentIcon()
+    {
         return this.Lo.ComponentIcon
     }
-    get ComponentQualityFrame() {
+    get ComponentQualityFrame()
+    {
         return this.Lo.ComponentQualityFrame
     }
-    get ComponentQualityFrameHold() {
+    get ComponentQualityFrameHold()
+    {
         return this.Lo.ComponentQualityFrameHold
     }
-    get TipsQualityBg() {
+    get TipsQualityBg()
+    {
         return this.Lo.TipsQualityBg
     }
-    get TipsArea() {
+    get TipsArea()
+    {
         return this.Lo.TipsArea
     }
-    get TipsStatusDesc() {
+    get TipsStatusDesc()
+    {
         return this.Lo.TipsStatusDesc
     }
-    get BranchFinishQuestNode() {
+    get BranchFinishQuestNode()
+    {
         return this.Lo.BranchFinishQuestNode
     }
-    get OnGoingDesc() {
+    get OnGoingDesc()
+    {
         return this.Lo.OnGoingDesc
     }
-    get MoveSpeed() {
+    get MoveSpeed()
+    {
         return this.Lo.MoveSpeed
     }
-    get PathSpeed() {
+    get PathSpeed()
+    {
         return this.Lo.PathSpeed
     }
-    get HeadLoopEffect() {
+    get HeadLoopEffect()
+    {
         return this.Lo.HeadLoopEffect
     }
 }

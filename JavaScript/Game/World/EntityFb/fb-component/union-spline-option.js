@@ -1,21 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionSplineOption = exports.unionToUnionSplineOption = exports.UnionSplineOption = void 0;
-const air_passage_spline_js_1 = require("../fb-component/air-passage-spline.js"),
-    butterfly_spline_js_1 = require("../fb-component/butterfly-spline.js"),
-    common_spline_js_1 = require("../fb-component/common-spline.js"),
-    continues_variable_speed_movement_spline_js_1 = require(
-        "../fb-component/continues-variable-speed-movement-spline.js"),
-    effect_spline_js_1 = require("../fb-component/effect-spline.js"),
-    level_aispline_js_1 = require("../fb-component/level-aispline.js"),
-    parkour_spline_js_1 = require("../fb-component/parkour-spline.js"),
-    patrol_spline_js_1 = require("../fb-component/patrol-spline.js"),
-    time_patrol_spline_js_1 = require("../fb-component/time-patrol-spline.js");
+});
+exports.unionListToUnionSplineOption = exports.unionToUnionSplineOption = exports.UnionSplineOption = void 0;
+const air_passage_spline_js_1 = require("../fb-component/air-passage-spline.js");
+butterfly_spline_js_1 = require("../fb-component/butterfly-spline.js");
+common_spline_js_1 = require("../fb-component/common-spline.js");
+continues_variable_speed_movement_spline_js_1 = require("../fb-component/continues-variable-speed-movement-spline.js");
+effect_spline_js_1 = require("../fb-component/effect-spline.js");
+level_aispline_js_1 = require("../fb-component/level-aispline.js");
+parkour_spline_js_1 = require("../fb-component/parkour-spline.js");
+patrol_spline_js_1 = require("../fb-component/patrol-spline.js");
+time_patrol_spline_js_1 = require("../fb-component/time-patrol-spline.js");
 var UnionSplineOption;
 
-function unionToUnionSplineOption(e, n) {
-    switch (UnionSplineOption[e]) {
+function unionToUnionSplineOption(e, n)
+{
+    switch (UnionSplineOption[e])
+    {
         case "NONE":
             return;
         case "AirPassageSpline":
@@ -41,8 +44,10 @@ function unionToUnionSplineOption(e, n) {
     }
 }
 
-function unionListToUnionSplineOption(e, n, i) {
-    switch (UnionSplineOption[e]) {
+function unionListToUnionSplineOption(e, n, i)
+{
+    switch (UnionSplineOption[e])
+    {
         case "NONE":
             return;
         case "AirPassageSpline":
@@ -66,12 +71,19 @@ function unionListToUnionSplineOption(e, n, i) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.AirPassageSpline = 1] = "AirPassageSpline", e[e.ButterflySpline = 2] =
-        "ButterflySpline", e[e.CommonSpline = 3] = "CommonSpline", e[e.ContinuesVariableSpeedMovementSpline = 4] =
-        "ContinuesVariableSpeedMovementSpline", e[e.EffectSpline = 5] = "EffectSpline", e[e.LevelAISpline = 6] =
-        "LevelAISpline", e[e.ParkourSpline = 7] = "ParkourSpline", e[e.PatrolSpline = 8] = "PatrolSpline", e[e
-            .TimePatrolSpline = 9] = "TimePatrolSpline"
-}(UnionSplineOption = exports.UnionSplineOption || (exports.UnionSplineOption = {})), exports.unionToUnionSplineOption =
-    unionToUnionSplineOption, exports.unionListToUnionSplineOption = unionListToUnionSplineOption;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.AirPassageSpline = 1] = "AirPassageSpline";
+    e[e.ButterflySpline = 2] = "ButterflySpline";
+    e[e.CommonSpline = 3] = "CommonSpline";
+    e[e.ContinuesVariableSpeedMovementSpline = 4] = "ContinuesVariableSpeedMovementSpline";
+    e[e.EffectSpline = 5] = "EffectSpline";
+    e[e.LevelAISpline = 6] = "LevelAISpline";
+    e[e.ParkourSpline = 7] = "ParkourSpline";
+    e[e.PatrolSpline = 8] = "PatrolSpline";
+    e[e.TimePatrolSpline = 9] = "TimePatrolSpline"
+}(UnionSplineOption = exports.UnionSplineOption || (exports.UnionSplineOption = {}));
+exports.unionToUnionSplineOption = unionToUnionSplineOption;
+exports.unionListToUnionSplineOption = unionListToUnionSplineOption;
 //# sourceMappingURL=union-spline-option.js.map

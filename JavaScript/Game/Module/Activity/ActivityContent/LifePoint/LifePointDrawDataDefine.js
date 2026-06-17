@@ -1,33 +1,53 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LifePointChallengeData = void 0;
+});
+exports.LifePointChallengeData = void 0;
 const MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
-class LifePointChallengeData {
-    constructor() {
-        this.xe = 0, this.Tvc = !1, this.APu = 0, this.Jkt = 0, this.HYo = 0, this.Mxu = !1
+class LifePointChallengeData
+{
+    constructor()
+    {
+        this.xe = 0;
+        this.Tvc = !1;
+        this.APu = 0;
+        this.Jkt = 0;
+        this.HYo = 0;
+        this.Mxu = !1
     }
-    GetId() {
+    GetId()
+    {
         return this.xe
     }
-    GetHasGetReward() {
+    GetHasGetReward()
+    {
         return this.Tvc
     }
-    GetOpenTime() {
+    GetOpenTime()
+    {
         return this.APu / 1e3
     }
-    GetRewardId() {
+    GetRewardId()
+    {
         return this.Jkt
     }
-    GetEntityConfigId() {
+    GetEntityConfigId()
+    {
         return this.HYo
     }
-    GetPreChallengeState() {
+    GetPreChallengeState()
+    {
         return this.Mxu
     }
-    Phrase(t) {
-        this.xe = t.e8n, this.Tvc = t.mLs, this.APu = Number(MathUtils_1.MathUtils.LongToBigInt(t.pDs)), this.Jkt =
-            t.N6n, this.HYo = t.A5n, this.Mxu = t.hAu
+    Phrase(t)
+    {
+        this.xe = t.e8n;
+        this.Tvc = t.mLs;
+        this.APu = Number(MathUtils_1.MathUtils.LongToBigInt(t.pDs));
+        this.Jkt = t.N6n;
+        this.HYo = t.A5n;
+        this.Mxu = t.hAu
     }
 }
 exports.LifePointChallengeData = LifePointChallengeData;

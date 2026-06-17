@@ -1,100 +1,126 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, e, i, a) {
-    var s, r = arguments.length,
-        h = r < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, i) : a;
+var __decorate = this && this.__decorate || function (t, e, i, a)
+{
+    var s;
+    r = arguments.length;
+    h = r < 3 ? e : null === a ? a = Object.getOwnPropertyDescriptor(e, i) : a;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, a);
     else
-        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (r < 3 ? s(h) : 3 < r ? s(e, i, h) : s(e, i)) ||
-            h);
+        for (var n = t.length - 1; 0 <= n; n--)(s = t[n]) && (h = (r < 3 ? s(h) : 3 < r ? s(e, i, h) : s(e, i)) || h);
     return 3 < r && h && Object.defineProperty(e, i, h), h
 };
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleGaitComponent = void 0;
-const Info_1 = require("../../../../../Core/Common/Info"),
-    Log_1 = require("../../../../../Core/Common/Log"),
-    EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent"),
-    RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent"),
-    MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
-    TsBaseRoleConfig_1 = require("../../../../Character/TsBaseRoleConfig"),
-    FormationAttributeController_1 = require("../../../../Module/Abilities/FormationAttributeController"),
-    CharacterUnifiedStateTypes_1 = require("../../Common/Component/Abilities/CharacterUnifiedStateTypes"),
-    RoleGaitStatic_1 = require("./Define/RoleGaitStatic"),
-    RoleForbidMovementHelper_1 = require("./Helper/RoleForbidMovementHelper"),
-    RoleStrengthComponent_1 = require("./RoleStrengthComponent"),
-    STOP_SPEED = 5;
-let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.EntityComponent {
-    constructor() {
-        super(...arguments), this.Hte = void 0, this.Nce = void 0, this.Gce = void 0, this.$zo = void 0, this
-            .HBr = void 0, this.Xte = void 0, this.RoleForbidMovementHelper = void 0, this
-            .RoleGaitUnEnableState = new Map, this.RXp = !1, this.Xin = t => {
-                t ? (this.Xte.RemoveTag(388142570), this.$zo.RemoveBuffByTag(388142570), this
-                    .RoleGaitUnEnableState.get(2)
-                    .add(-63548288), this.RoleGaitUnEnableState.get(3)
-                    .add(-63548288)) : (this.RoleGaitUnEnableState.get(2)
-                    .delete(-63548288), this.RoleGaitUnEnableState.get(3)
-                    .delete(-63548288)), this.$in()
-            }, this.Yin = t => {
-                t ? (this.Xte.RemoveTag(388142570), this.$zo.RemoveBuffByTag(388142570), this
-                    .RoleGaitUnEnableState.get(1)
-                    .add(229513169), this.RoleGaitUnEnableState.get(3)
-                    .add(229513169)) : (this.RoleGaitUnEnableState.get(1)
-                    .delete(229513169), this.RoleGaitUnEnableState.get(3)
-                    .delete(229513169)), this.$in()
-            }, this.Jin = t => {
-                t ? this.RoleGaitUnEnableState.get(1)
-                    .add(930178923) : this.RoleGaitUnEnableState.get(1)
-                    .delete(930178923), this.$in()
-            }, this.zin = t => {
-                t ? this.RoleGaitUnEnableState.get(3)
-                    .add(477750727) : this.RoleGaitUnEnableState.get(3)
-                    .delete(477750727), this.$in()
-            }, this.hng = !0, this.Ogp = !1
+});
+exports.RoleGaitComponent = void 0;
+const Info_1 = require("../../../../../Core/Common/Info");
+Log_1 = require("../../../../../Core/Common/Log");
+EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
+RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
+MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+TsBaseRoleConfig_1 = require("../../../../Character/TsBaseRoleConfig");
+FormationAttributeController_1 = require("../../../../Module/Abilities/FormationAttributeController");
+CharacterUnifiedStateTypes_1 = require("../../Common/Component/Abilities/CharacterUnifiedStateTypes");
+RoleGaitStatic_1 = require("./Define/RoleGaitStatic");
+RoleForbidMovementHelper_1 = require("./Helper/RoleForbidMovementHelper");
+RoleStrengthComponent_1 = require("./RoleStrengthComponent");
+STOP_SPEED = 5;
+let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.EntityComponent
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Hte = void 0;
+        this.Nce = void 0;
+        this.Gce = void 0;
+        this.$zo = void 0;
+        this.HBr = void 0;
+        this.Xte = void 0;
+        this.RoleForbidMovementHelper = void 0;
+        this.RoleGaitUnEnableState = new Map;
+        this.RXp = !1;
+        this.Xin = t =>
+        {
+            t ? (this.Xte.RemoveTag(388142570); this.$zo.RemoveBuffByTag(388142570); this.RoleGaitUnEnableState.get(2).add(-63548288); this.RoleGaitUnEnableState.get(3).add(-63548288)) : (this.RoleGaitUnEnableState.get(2).delete(-63548288); this.RoleGaitUnEnableState.get(3).delete(-63548288));
+            this.$in()
+        };
+        this.Yin = t =>
+        {
+            t ? (this.Xte.RemoveTag(388142570); this.$zo.RemoveBuffByTag(388142570); this.RoleGaitUnEnableState.get(1).add(229513169); this.RoleGaitUnEnableState.get(3).add(229513169)) : (this.RoleGaitUnEnableState.get(1).delete(229513169); this.RoleGaitUnEnableState.get(3).delete(229513169));
+            this.$in()
+        };
+        this.Jin = t =>
+        {
+            t ? this.RoleGaitUnEnableState.get(1).add(930178923) : this.RoleGaitUnEnableState.get(1).delete(930178923);
+            this.$in()
+        };
+        this.zin = t =>
+        {
+            t ? this.RoleGaitUnEnableState.get(3).add(477750727) : this.RoleGaitUnEnableState.get(3).delete(477750727);
+            this.$in()
+        };
+        this.hng = !0;
+        this.Ogp = !1
     }
-    static get Dependencies() {
+    static get Dependencies()
+    {
         return [3, 192]
     }
-    OnInitData() {
+    OnInitData()
+    {
         return this.RoleForbidMovementHelper = new RoleForbidMovementHelper_1.RoleForbidMovementHelper, !0
     }
-    OnStart() {
-        return this.Hte = this.Entity.CheckGetComponent(3), this.Gce = this.Entity.CheckGetComponent(192), this
-            .HBr = this.Entity.CheckGetComponent(189), this.Xte = this.Entity.CheckGetComponent(221), this.Nce =
-            this.Entity.CheckGetComponent(69), this.$zo = this.Entity.CheckGetComponent(188), RoleGaitStatic_1
-            .RoleGaitStatic.Init(), this.InitRoleForbidMovementHelper(), !0
+    OnStart()
+    {
+        return this.Hte = this.Entity.CheckGetComponent(3);
+        this.Gce = this.Entity.CheckGetComponent(192);
+        this.HBr = this.Entity.CheckGetComponent(189);
+        this.Xte = this.Entity.CheckGetComponent(221);
+        this.Nce = this.Entity.CheckGetComponent(69);
+        this.$zo = this.Entity.CheckGetComponent(188), RoleGaitStatic_1.RoleGaitStatic.Init();
+        this.InitRoleForbidMovementHelper(), !0
     }
-    InitRoleForbidMovementHelper() {
-        this.RoleGaitUnEnableState.set(2, new Set), this.RoleGaitUnEnableState.set(1, new Set), this
-            .RoleGaitUnEnableState.set(3, new Set), this.RoleForbidMovementHelper.TagComp = this.Entity
-            .CheckGetComponent(221), this.RoleForbidMovementHelper.CreateTagHandler(-63548288, 1, this.Xin),
-            this.RoleForbidMovementHelper.CreateTagHandler(229513169, 1, this.Yin), this
-            .RoleForbidMovementHelper.CreateTagHandler(930178923, 0, this.Jin), this.RoleForbidMovementHelper
-            .RegisterMutuallyTags([-63548288, 930178923]), this.RoleForbidMovementHelper.CreateTagHandler(
-                477750727, 0, this.zin), this.RoleForbidMovementHelper.Awake()
+    InitRoleForbidMovementHelper()
+    {
+        this.RoleGaitUnEnableState.set(2, new Set);
+        this.RoleGaitUnEnableState.set(1, new Set);
+        this.RoleGaitUnEnableState.set(3, new Set);
+        this.RoleForbidMovementHelper.TagComp = this.Entity.CheckGetComponent(221);
+        this.RoleForbidMovementHelper.CreateTagHandler(-63548288, 1; this.Xin);
+        this.RoleForbidMovementHelper.CreateTagHandler(229513169, 1; this.Yin);
+        this.RoleForbidMovementHelper.CreateTagHandler(930178923, 0; this.Jin);
+        this.RoleForbidMovementHelper.RegisterMutuallyTags([-63548288, 930178923]);
+        this.RoleForbidMovementHelper.CreateTagHandler(477750727, 0; this.zin);
+        this.RoleForbidMovementHelper.Awake()
     }
-    OnClear() {
+    OnClear()
+    {
         return this.RoleForbidMovementHelper.Clear(), !0
     }
-    OnTick(t) {
+    OnTick(t)
+    {
         this.$in()
     }
-    $in() {
+    $in()
+    {
         var t, e, i, a;
-        this.Hte.IsAutonomousProxy && (this.Zin(), t = this.HBr.MoveState, e = this.HBr.PositionState, i = this
-            .Xte.HasTag(388142570), a = this.HBr.DirectionState, this.Gce.HasMoveInput ? this
-            .UpdateMovePressing(i, e, t, a) : this.UpdateMoveReleasing(i, e, t, a))
+        this.Hte.IsAutonomousProxy && (this.Zin(); t = this.HBr.MoveState; e = this.HBr.PositionState; i = this.Xte.HasTag(388142570); a = this.HBr.DirectionState; this.Gce.HasMoveInput ? this.UpdateMovePressing(i, e, t, a) : this.UpdateMoveReleasing(i, e, t, a))
     }
-    EnableRoleGaitState(t) {
-        return 0 === this.RoleGaitUnEnableState.get(t)
-            .size
+    EnableRoleGaitState(t)
+    {
+        return 0 === this.RoleGaitUnEnableState.get(t).size
     }
-    FindEnableGaitState() {
+    FindEnableGaitState()
+    {
         for (var [t, e] of this.RoleGaitUnEnableState)
             if (0 === e.size) return t
     }
-    FindEnableCharMoveState() {
+    FindEnableCharMoveState()
+    {
         var t = this.FindEnableGaitState();
-        if (t) switch (t) {
+        if (t) switch (t)
+        {
             case 1:
                 return CharacterUnifiedStateTypes_1.ECharMoveState.Walk;
             case 2:
@@ -102,42 +128,40 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
                 return CharacterUnifiedStateTypes_1.ECharMoveState.Run
         }
     }
-    UpdateMovePressing(t, e, i, a) {
-        switch (e) {
+    UpdateMovePressing(t, e, i, a)
+    {
+        switch (e)
+        {
             case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
-                if (t && this.EnableRoleGaitState(3)) {
+                if (t && this.EnableRoleGaitState(3))
+                {
                     var s = FormationAttributeController_1.FormationAttributeController.GetValue(1);
-                    if (i !== CharacterUnifiedStateTypes_1.ECharMoveState.Sprint) {
-                        if (s >= RoleStrengthComponent_1.STRENGTH_TOLERANCE) {
+                    if (i !== CharacterUnifiedStateTypes_1.ECharMoveState.Sprint)
+                    {
+                        if (s >= RoleStrengthComponent_1.STRENGTH_TOLERANCE)
+                        {
                             this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Sprint);
                             break
                         }
-                    } else if (0 < s) break
+                    }
+                    else if (0 < s) break
                 }
-                this.HBr.IsWalkBaseMode ? !this.EnableRoleGaitState(1) && this.EnableRoleGaitState(2) ? this.HBr
-                    .SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run) : this.HBr.SetMoveState(
-                        CharacterUnifiedStateTypes_1.ECharMoveState.Walk) : !this.EnableRoleGaitState(2) && this
-                    .EnableRoleGaitState(1) ? this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState
-                        .Walk) : this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run);
+                this.HBr.IsWalkBaseMode ? !this.EnableRoleGaitState(1) && this.EnableRoleGaitState(2) ? this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run) : this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk) : !this.EnableRoleGaitState(2) && this.EnableRoleGaitState(1) ? this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk) : this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Run);
                 break;
             case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
-                i !== CharacterUnifiedStateTypes_1.ECharMoveState.FastSwim && i !== CharacterUnifiedStateTypes_1
-                    .ECharMoveState.NormalSwim && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1
-                        .ECharMoveState.NormalSwim);
+                i !== CharacterUnifiedStateTypes_1.ECharMoveState.FastSwim && i !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.NormalSwim);
                 break;
             case CharacterUnifiedStateTypes_1.ECharPositionState.Climb:
-                i !== CharacterUnifiedStateTypes_1.ECharMoveState.EnterClimb && i !==
-                    CharacterUnifiedStateTypes_1.ECharMoveState.ExitClimb && i !== CharacterUnifiedStateTypes_1
-                    .ECharMoveState.FastClimb && i !== CharacterUnifiedStateTypes_1.ECharMoveState
-                    .NormalClimb && (this.Xte.HasTag(1401984924) ? this.HBr.SetMoveState(
-                        CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb) : this.HBr.SetMoveState(
-                        CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb))
+                i !== CharacterUnifiedStateTypes_1.ECharMoveState.EnterClimb && i !== CharacterUnifiedStateTypes_1.ECharMoveState.ExitClimb && i !== CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb && i !== CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb && (this.Xte.HasTag(1401984924) ? this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.FastClimb) : this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.NormalClimb))
         }
     }
-    UpdateMoveReleasing(t, e, i, a) {
-        switch (t && (this.Xte.RemoveTag(388142570), this.$zo.RemoveBuffByTag(388142570)), e) {
+    UpdateMoveReleasing(t, e, i, a)
+    {
+        switch (t && (this.Xte.RemoveTag(388142570); this.$zo.RemoveBuffByTag(388142570)), e)
+        {
             case CharacterUnifiedStateTypes_1.ECharPositionState.Ground:
-                if (a !== CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) switch (i) {
+                if (a !== CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) switch (i)
+                {
                     case CharacterUnifiedStateTypes_1.ECharMoveState.KnockDown:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Parry:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.SoftKnock:
@@ -149,25 +173,23 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Run:
                     case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
-                        this.RXp ? this.Gce.Speed < STOP_SPEED && this.HBr.SetMoveState(
-                            CharacterUnifiedStateTypes_1.ECharMoveState.Stand) : this.SetRunStop();
+                        this.RXp ? this.Gce.Speed < STOP_SPEED && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand) : this.SetRunStop();
                         break;
                     default:
-                        this.Gce.Speed < STOP_SPEED && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1
-                            .ECharMoveState.Stand)
+                        this.Gce.Speed < STOP_SPEED && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Stand)
                 }
                 break;
             case CharacterUnifiedStateTypes_1.ECharPositionState.Water:
                 this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Other);
                 break;
             case CharacterUnifiedStateTypes_1.ECharPositionState.Climb:
-                this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.EnterClimb && this.HBr
-                    .MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.ExitClimb && this.HBr
-                    .SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Other)
+                this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.EnterClimb && this.HBr.MoveState !== CharacterUnifiedStateTypes_1.ECharMoveState.ExitClimb && this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Other)
         }
     }
-    SetRunStop() {
-        switch (this.HBr.MoveState) {
+    SetRunStop()
+    {
+        switch (this.HBr.MoveState)
+        {
             case CharacterUnifiedStateTypes_1.ECharMoveState.Walk:
                 this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.WalkStop);
                 break;
@@ -175,42 +197,38 @@ let RoleGaitComponent = class RoleGaitComponent extends EntityComponent_1.Entity
             case CharacterUnifiedStateTypes_1.ECharMoveState.Sprint:
             case CharacterUnifiedStateTypes_1.ECharMoveState.Dodge:
             case CharacterUnifiedStateTypes_1.ECharMoveState.LandRoll:
-                this.Fgp() ? this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.SprintStop) :
-                    this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.RunStop)
+                this.Fgp() ? this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.SprintStop) : this.HBr.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.RunStop)
         }
     }
-    Zin() {
-        this.Gce?.IsMovingToLocation() || (Info_1.Info.IsInKeyBoard() ? (this.hng || this.HBr.MarkWalkOrRun(!1,
-            !1) && this.HBr.WalkPress(), this.hng = !0) : (this.hng = !1, Info_1.Info.IsInGamepad() ?
-            this.eon() : Info_1.Info.IsInTouch() && this.ton()))
+    Zin()
+    {
+        this.Gce?.IsMovingToLocation() || (Info_1.Info.IsInKeyBoard() ? (this.hng || this.HBr.MarkWalkOrRun(!1, !1) && this.HBr.WalkPress(); this.hng = !0) : (this.hng = !1, Info_1.Info.IsInGamepad() ? this.eon() : Info_1.Info.IsInTouch() && this.ton()))
     }
-    eon() {
-        var t = this.Nce.GetMoveVectorCache()
-            .SizeSquared();
-        MathUtils_1.MathUtils.IsNearlyZero(t) || t > MathUtils_1.MathUtils.Square(RoleGaitStatic_1
-                .RoleGaitStatic.GetWalkOrRunRate()) ? this.HBr.MarkWalkOrRun(!1, !1) && this.HBr.WalkPress() :
-            this.HBr.MarkWalkOrRun(!0, !1) && this.HBr.WalkPress()
+    eon()
+    {
+        var t = this.Nce.GetMoveVectorCache().SizeSquared();
+        MathUtils_1.MathUtils.IsNearlyZero(t) || t > MathUtils_1.MathUtils.Square(RoleGaitStatic_1.RoleGaitStatic.GetWalkOrRunRate()) ? this.HBr.MarkWalkOrRun(!1, !1) && this.HBr.WalkPress() : this.HBr.MarkWalkOrRun(!0, !1) && this.HBr.WalkPress()
     }
-    ton() {
-        this.Nce.GetMoveVectorCache()
-            .SizeSquared() > MathUtils_1.MathUtils.Square(RoleGaitStatic_1.RoleGaitStatic.GetWalkOrRunRate()) ?
-            this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && this.HBr.WalkPress() :
-            this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Run && this.HBr.WalkPress()
+    ton()
+    {
+        this.Nce.GetMoveVectorCache().SizeSquared() > MathUtils_1.MathUtils.Square(RoleGaitStatic_1.RoleGaitStatic.GetWalkOrRunRate()) ? this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Walk && this.HBr.WalkPress() : this.HBr.MoveState === CharacterUnifiedStateTypes_1.ECharMoveState.Run && this.HBr.WalkPress()
     }
-    EnableSprintStop(t) {
+    EnableSprintStop(t)
+    {
         this.Ogp === t && (this.Ogp = !t)
     }
-    Fgp() {
+    Fgp()
+    {
         var t, e;
-        return !this.Ogp && (t = this.Gce.MovementData.FaceDirection.Standing.SprintSpeed, e =
-            TsBaseRoleConfig_1.tsBaseRoleConfig.MaxRunStopSpeed, this.Gce.Speed + e >= t)
+        return !this.Ogp && (t = this.Gce.MovementData.FaceDirection.Standing.SprintSpeed; e = TsBaseRoleConfig_1.tsBaseRoleConfig.MaxRunStopSpeed; this.Gce.Speed + e >= t)
     }
-    SetDisableStopAnim(t) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 6, "设置禁用跑停动作", ["EntityId", this.Entity.Id], [
-            "enable", t
-        ]), this.RXp = t
+    SetDisableStopAnim(t)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Role", 6, "设置禁用跑停动作", ["EntityId";
+this.Entity.Id], ["enable", t]);
+        this.RXp = t
     }
 };
-RoleGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(104)], RoleGaitComponent), exports
-    .RoleGaitComponent = RoleGaitComponent;
+RoleGaitComponent = __decorate([(0, RegisterComponent_1.RegisterComponent)(104)], RoleGaitComponent);
+exports.RoleGaitComponent = RoleGaitComponent;
 //# sourceMappingURL=RoleGaitComponent.js.map

@@ -1,40 +1,54 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SpecialEnergyBarXuanlingSlot = void 0;
-const SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot"),
-    KEY_ACTION_SP_ENERGY_NOT_FULL = 0,
-    KEY_ACTION_SP_ENERGY_FULL = 1,
-    TOTAL_EFFECT_POINT_NUM = 41;
-class SpecialEnergyBarXuanlingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot {
-    constructor() {
-        super(...arguments), this.Nav = !1
+});
+exports.SpecialEnergyBarXuanlingSlot = void 0;
+const SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
+KEY_ACTION_SP_ENERGY_NOT_FULL = 0;
+KEY_ACTION_SP_ENERGY_FULL = 1;
+TOTAL_EFFECT_POINT_NUM = 41;
+class SpecialEnergyBarXuanlingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Nav = !1
     }
-    OnStart() {
-        this.OverrideColor = !0, this.SetUseEffectMode(1), super.OnStart()
+    OnStart()
+    {
+        this.OverrideColor = !0;
+        this.SetUseEffectMode(1), super.OnStart()
     }
-    RefreshBarPercent(e = !1) {
-        var r = this.PercentMachine.GetCurPercent(),
-            t = this.GetKeyEnable();
-        for (let t = 0; t < this.SlotItemList.length; t++) {
-            var _ = this.SlotItemList[t],
-                s = Math.max(0, Math.min(1, r)),
-                s = this.Vav(s);
+    RefreshBarPercent(e = !1)
+    {
+        var r = this.PercentMachine.GetCurPercent();
+        t = this.GetKeyEnable();
+        for (let t = 0; t < this.SlotItemList.length; t++)
+        {
+            var _ = this.SlotItemList[t];
+            s = Math.max(0, Math.min(1, r));
+            s = this.Vav(s);
             _.UpdatePercentWithFullEffect(s, s, e)
         }
         this.KeyItem?.RefreshKeyEnable(t, e)
     }
-    Vav(t) {
+    Vav(t)
+    {
         t = Math.max(0, Math.min(1, t));
         return Math.ceil(t * TOTAL_EFFECT_POINT_NUM) / TOTAL_EFFECT_POINT_NUM
     }
-    GetKeyEnable() {
+    GetKeyEnable()
+    {
         return !((this.AttributeComponent?.GetCurrentValue(this.AttributeId) ?? 0) <= 0) && super.GetKeyEnable()
     }
-    SetKeyActionBySpEnergy(t, e = !1) {
-        if (this.Nav !== t || e) {
+    SetKeyActionBySpEnergy(t; e = !1)
+    {
+        if (this.Nav !== t || e)
+        {
             const r = (this.Nav = t) ? KEY_ACTION_SP_ENERGY_FULL : KEY_ACTION_SP_ENERGY_NOT_FULL;
-            e = this.Config.KeyInfoList.map(t => ({
+            e = this.Config.KeyInfoList.map(t => (
+            {
                 Action: r,
                 ActionType: t.ActionType
             }));

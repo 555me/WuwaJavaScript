@@ -1,62 +1,80 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SpecialCook = void 0;
+});
+exports.SpecialCook = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class SpecialCook {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class SpecialCook
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get RoleId() {
+    get RoleId()
+    {
         return this.roleid()
     }
-    get FormulaId() {
+    get FormulaId()
+    {
         return this.formulaid()
     }
-    get CookProbability() {
+    get CookProbability()
+    {
         return this.cookprobability()
     }
-    get ItemId() {
+    get ItemId()
+    {
         return this.itemid()
     }
-    get AttributesDescription() {
+    get AttributesDescription()
+    {
         return this.attributesdescription()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSpecialCook(t, i) {
-        return (i || new SpecialCook)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSpecialCook(t, i)
+    {
+        return (i || new SpecialCook).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roleid() {
+    roleid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    formulaid() {
+    formulaid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cookprobability() {
+    cookprobability()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemid() {
+    itemid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    attributesdescription(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    attributesdescription(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.SpecialCook = SpecialCook;

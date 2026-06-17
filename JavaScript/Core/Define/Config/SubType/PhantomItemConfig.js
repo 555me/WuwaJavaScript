@@ -1,57 +1,76 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomItemConfig = void 0;
-class PhantomItemConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhantomItemConfig = void 0;
+class PhantomItemConfig
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ItemId() {
+    get ItemId()
+    {
         return this.itemid()
     }
-    get Level() {
+    get Level()
+    {
         return this.level()
     }
-    get MainType() {
+    get MainType()
+    {
         return this.maintype()
     }
-    get MainVal() {
+    get MainVal()
+    {
         return this.mainval()
     }
-    get SubProperty() {
+    get SubProperty()
+    {
         return this.subproperty()
     }
-    get SubVal() {
+    get SubVal()
+    {
         return this.subval()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhantomItemConfig(t, i) {
-        return (i || new PhantomItemConfig)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPhantomItemConfig(t, i)
+    {
+        return (i || new PhantomItemConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    itemid() {
+    itemid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maintype() {
+    maintype()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mainval() {
+    mainval()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    subproperty() {
+    subproperty()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    subval() {
+    subval()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

@@ -1,14 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionRange = exports.unionToUnionRange = exports.UnionRange = void 0;
-const box_range_js_1 = require("../fb-shape/box-range.js"),
-    circle_range_js_1 = require("../fb-shape/circle-range.js"),
-    cylinder_js_1 = require("../fb-shape/cylinder.js");
+});
+exports.unionListToUnionRange = exports.unionToUnionRange = exports.UnionRange = void 0;
+const box_range_js_1 = require("../fb-shape/box-range.js");
+circle_range_js_1 = require("../fb-shape/circle-range.js");
+cylinder_js_1 = require("../fb-shape/cylinder.js");
 var UnionRange;
 
-function unionToUnionRange(e, n) {
-    switch (UnionRange[e]) {
+function unionToUnionRange(e, n)
+{
+    switch (UnionRange[e])
+    {
         case "NONE":
             return;
         case "BoxRange":
@@ -22,8 +26,10 @@ function unionToUnionRange(e, n) {
     }
 }
 
-function unionListToUnionRange(e, n, r) {
-    switch (UnionRange[e]) {
+function unionListToUnionRange(e, n, r)
+{
+    switch (UnionRange[e])
+    {
         case "NONE":
             return;
         case "BoxRange":
@@ -35,9 +41,13 @@ function unionListToUnionRange(e, n, r) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.BoxRange = 1] = "BoxRange", e[e.CircleRange = 2] = "CircleRange", e[e.Cylinder = 3] =
-        "Cylinder"
-}(UnionRange = exports.UnionRange || (exports.UnionRange = {})), exports.unionToUnionRange = unionToUnionRange, exports
-    .unionListToUnionRange = unionListToUnionRange;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.BoxRange = 1] = "BoxRange";
+    e[e.CircleRange = 2] = "CircleRange";
+    e[e.Cylinder = 3] = "Cylinder"
+}(UnionRange = exports.UnionRange || (exports.UnionRange = {}));
+exports.unionToUnionRange = unionToUnionRange;
+exports.unionListToUnionRange = unionListToUnionRange;
 //# sourceMappingURL=union-range.js.map

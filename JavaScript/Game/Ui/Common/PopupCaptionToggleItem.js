@@ -1,37 +1,45 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PopupCaptionToggleItem = void 0;
-const UE = require("ue"),
-    LguiUtil_1 = require("../../Module/Util/LguiUtil"),
-    UiPanelBase_1 = require("../Base/UiPanelBase");
-class PopupCaptionToggleItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.OnClickToggleCallback = e => {}, this.kqe = e => {
+});
+exports.PopupCaptionToggleItem = void 0;
+const UE = require("ue");
+LguiUtil_1 = require("../../Module/Util/LguiUtil");
+UiPanelBase_1 = require("../Base/UiPanelBase");
+class PopupCaptionToggleItem extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.OnClickToggleCallback = e =>
+        {};
+        this.kqe = e =>
+        {
             this.OnClickToggleCallback(e)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIExtendToggle],
-            [1, UE.UIText]
-        ], this.BtnBindInfo = [
-            [0, this.kqe]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText]];
+        this.BtnBindInfo = [[0;
+this.kqe]]
     }
-    SetClickToggleCallback(e) {
+    SetClickToggleCallback(e)
+    {
         this.OnClickToggleCallback = e
     }
-    SetNameText(e) {
+    SetNameText(e)
+    {
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), e)
     }
-    GetToggleState() {
-        return this.GetExtendToggle(0)
-            .ToggleState
+    GetToggleState()
+    {
+        return this.GetExtendToggle(0).ToggleState
     }
-    InitToggleState(e) {
-        this.GetExtendToggle(0)
-            .SetToggleState(e, !1, !1, !0)
+    InitToggleState(e)
+    {
+        this.GetExtendToggle(0).SetToggleState(e, !1, !1, !0)
     }
 }
 exports.PopupCaptionToggleItem = PopupCaptionToggleItem;

@@ -40,8 +40,8 @@ exports.configRoleDevProsProjectAll = {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
                 var n = void 0;
                 if ([e, n] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !e)
-                return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
-                    void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                    return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
+                        void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
                 n = RoleDevProsProject_1.RoleDevProsProject.getRootAsRoleDevProsProject(new byte_buffer_1
                     .ByteBuffer(new Uint8Array(n.buffer)));
                 i.push(n)

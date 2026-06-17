@@ -1,54 +1,72 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.CharSceneInteraction = void 0;
-const FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil"),
-    RenderConfig_1 = require("../../../Config/RenderConfig"),
-    SceneCharacterInteraction_1 = require("../../../Scene/Interaction/SceneCharacterInteraction"),
-    CharRenderBase_1 = require("../../Manager/CharRenderBase");
-class CharSceneInteraction extends CharRenderBase_1.CharRenderBase {
-    constructor() {
-        super(...arguments), this.OwnerCharacter = void 0, this.CharacterInteraction = void 0
+});
+exports.CharSceneInteraction = void 0;
+const FNameUtil_1 = require("../../../../../Core/Utils/FNameUtil");
+RenderConfig_1 = require("../../../Config/RenderConfig");
+SceneCharacterInteraction_1 = require("../../../Scene/Interaction/SceneCharacterInteraction");
+CharRenderBase_1 = require("../../Manager/CharRenderBase");
+class CharSceneInteraction extends CharRenderBase_1.CharRenderBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.OwnerCharacter = void 0;
+        this.CharacterInteraction = void 0
     }
-    Start() {
-        super.Start(), this.OwnerCharacter = this.RenderComponent.GetOwner(), this.CharacterInteraction =
-            void 0, this.PossCharacter(this.RenderComponent.InteractionConfig), this.OnInitSuccess()
+    Start()
+    {
+        super.Start();
+        this.OwnerCharacter = this.RenderComponent.GetOwner();
+        this.CharacterInteraction = void 0;
+        this.PossCharacter(this.RenderComponent.InteractionConfig);
+        this.OnInitSuccess()
     }
-    Update() {
+    Update()
+    {
         this.CharacterInteraction && this.CharacterInteraction.Update(this.GetDeltaTime())
     }
-    Destroy() {
+    Destroy()
+    {
         this.UnpossCharacter(), super.Destroy()
     }
-    GetIsPossed() {
+    GetIsPossed()
+    {
         return void 0 !== this.CharacterInteraction
     }
-    PossCharacter(e, t = 1) {
-        e && this.OwnerCharacter && (this.CharacterInteraction = new SceneCharacterInteraction_1.default, this
-            .CharacterInteraction.Start(this.OwnerCharacter, e, t))
+    PossCharacter(e; t = 1)
+    {
+        e && this.OwnerCharacter && (this.CharacterInteraction = new SceneCharacterInteraction_1.default; this.CharacterInteraction.Start(this.OwnerCharacter, e, t))
     }
-    UnpossCharacter() {
-        this.CharacterInteraction && (this.CharacterInteraction.Destroy(), this.CharacterInteraction = void 0)
+    UnpossCharacter()
+    {
+        this.CharacterInteraction && (this.CharacterInteraction.Destroy(); this.CharacterInteraction = void 0)
     }
-    GetComponentId() {
+    GetComponentId()
+    {
         return RenderConfig_1.RenderConfig.IdSceneInteraction
     }
-    GetStatName() {
+    GetStatName()
+    {
         return "CharSceneInteraction"
     }
-    GetInWater(e) {
-        return !!this.CharacterInteraction && this.CharacterInteraction.GetInWater() && this
-            .CharacterInteraction.GetWaterDepth() > e
+    GetInWater(e)
+    {
+        return !!this.CharacterInteraction && this.CharacterInteraction.GetInWater() && this.CharacterInteraction.GetWaterDepth() > e
     }
-    GetWaterHitLocationZ() {
+    GetWaterHitLocationZ()
+    {
         return this.CharacterInteraction ? this.CharacterInteraction.GetWaterHitLocationZ() : 0
     }
-    GetInAudioShr() {
+    GetInAudioShr()
+    {
         return !!this.CharacterInteraction && this.CharacterInteraction.GetInAudioShr()
     }
-    GetAudioShrTag() {
-        return this.CharacterInteraction ? this.CharacterInteraction.GetAudioShrTag() : FNameUtil_1.FNameUtil
-            .NONE
+    GetAudioShrTag()
+    {
+        return this.CharacterInteraction ? this.CharacterInteraction.GetAudioShrTag() : FNameUtil_1.FNameUtil.NONE
     }
 }
 exports.CharSceneInteraction = CharSceneInteraction;

@@ -1,26 +1,32 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.OpenSystemSheriffMainStoryError = void 0;
-const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ActivityControllerHolder_1 = require("../../../Module/Activity/ActivityControllerHolder"),
-    UiManager_1 = require("../../../Ui/UiManager"),
-    OpenSystemBase_1 = require("./OpenSystemBase");
-class OpenSystemSheriffMainStoryError extends OpenSystemBase_1.OpenSystemBase {
-    constructor() {
-        super(...arguments), this.W80 = void 0, this.K80 = e => {
+});
+exports.OpenSystemSheriffMainStoryError = void 0;
+const CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ActivityControllerHolder_1 = require("../../../Module/Activity/ActivityControllerHolder");
+UiManager_1 = require("../../../Ui/UiManager");
+OpenSystemBase_1 = require("./OpenSystemBase");
+class OpenSystemSheriffMainStoryError extends OpenSystemBase_1.OpenSystemBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.W80 = void 0;
+        this.K80 = e =>
+        {
             "SheriffMapPanel" === e && this.W80?.SetResult()
         }
     }
-    async ExecuteOpenView(e, r) {
-        return this.W80 = new CustomPromise_1.CustomPromise, ActivityControllerHolder_1.ActivityControllerHolder
-            .SheriffController?.OpenSheriffMap(), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName
-                .OnWorldMapExtraUiOpen, this.K80), await this.W80.Promise, (this.W80 = void 0) !==
-            await UiManager_1.UiManager.OpenViewAsync("SheriffErrorView")
+    async ExecuteOpenView(e, r)
+    {
+        return this.W80 = new CustomPromise_1.CustomPromise, ActivityControllerHolder_1.ActivityControllerHolder.SheriffController?.OpenSheriffMap(), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OnWorldMapExtraUiOpen; this.K80), await this.W80.Promise, (this.W80 = void 0) !== await UiManager_1.UiManager.OpenViewAsync("SheriffErrorView")
     }
-    GetViewName(e) {
+    GetViewName(e)
+    {
         return "SheriffErrorView"
     }
 }

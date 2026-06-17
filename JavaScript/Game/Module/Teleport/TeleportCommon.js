@@ -58,7 +58,7 @@ class TeleportCommon {
         var e;
         if (UE.KuroStaticLibrary.IsLowMemoryDevice() && (e = UE.KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(
                 GlobalData_1.GlobalData.World, UE.WorldPartitionSubsystem.StaticClass())) && (Log_1.Log
-            .CheckInfo() && Log_1.Log.Info("Teleport", 60, "清理卸载流送单元(开始)", ["PhysicalMemory",
+                .CheckInfo() && Log_1.Log.Info("Teleport", 60, "清理卸载流送单元(开始)", ["PhysicalMemory",
                     GameSettingsDeviceRender_1.GameSettingsDeviceRender.PhysicalGBRam
                 ]), e.FlushUnloadingStreamingCells(), Log_1.Log.CheckInfo())) {
             Log_1.Log.Info("Teleport", 60, "清理卸载流送单元(结束)");

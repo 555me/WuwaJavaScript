@@ -1,42 +1,44 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.QuestTreeCollectBtnItem = void 0;
-const UE = require("ue"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LogReportDefine_1 = require("../../../LogReport/LogReportDefine");
-class QuestTreeCollectBtnItem extends UiPanelBase_1.UiPanelBase {
-    constructor(e) {
-        super(), this.Pe = e, this.aKd = () => {
+});
+exports.QuestTreeCollectBtnItem = void 0;
+const UE = require("ue");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LogReportDefine_1 = require("../../../LogReport/LogReportDefine");
+class QuestTreeCollectBtnItem extends UiPanelBase_1.UiPanelBase
+{
+    constructor(e)
+    {
+        super();
+        this.Pe = e;
+        this.aKd = () =>
+        {
             var e = this.Pe.GetAcceptableNodeList();
-            0 !== e.length && (ControllerHolder_1.ControllerHolder.QuestTreeController
-                .OpenAvailableListView(e), this.GetItem(2)
-                .SetUIActive(!1), (e = new LogReportDefine_1.QuestTreeClickAcceptableLogEvent)
-                .i_chapter_id = this.Pe.Id, ControllerHolder_1.ControllerHolder.LogReportController
-                .LogReport(e))
+            0 !== e.length && (ControllerHolder_1.ControllerHolder.QuestTreeController.OpenAvailableListView(e); this.GetItem(2).SetUIActive(!1), (e = new LogReportDefine_1.QuestTreeClickAcceptableLogEvent).i_chapter_id = this.Pe.Id, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e))
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIButtonComponent],
-            [1, UE.UIItem],
-            [2, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [0, this.aKd]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIItem], [2, UE.UIItem]];
+        this.BtnBindInfo = [[0;
+this.aKd]]
     }
-    OnStart() {
+    OnStart()
+    {
         this.Refresh()
     }
-    Refresh() {
-        var e = this.Pe.GetAcceptableNodeList()
-            .some(e => e.HasNewTag());
-        this.GetItem(2)
-            .SetUIActive(e)
+    Refresh()
+    {
+        var e = this.Pe.GetAcceptableNodeList().some(e => e.HasNewTag());
+        this.GetItem(2).SetUIActive(e)
     }
-    RefreshByData(e) {
-        this.Pe = e, this.Refresh()
+    RefreshByData(e)
+    {
+        this.Pe = e;
+        this.Refresh()
     }
 }
 exports.QuestTreeCollectBtnItem = QuestTreeCollectBtnItem;

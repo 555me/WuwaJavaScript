@@ -1,89 +1,110 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FunPlayActivityChallenge = void 0;
+});
+exports.FunPlayActivityChallenge = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class FunPlayActivityChallenge {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class FunPlayActivityChallenge
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get InstId() {
+    get InstId()
+    {
         return this.instid()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get OpenDay() {
+    get OpenDay()
+    {
         return this.openday()
     }
-    get RewardId() {
+    get RewardId()
+    {
         return this.rewardid()
     }
-    get Title() {
+    get Title()
+    {
         return this.title()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get TabTitle() {
+    get TabTitle()
+    {
         return this.tabtitle()
     }
-    get BackGroundTexture() {
+    get BackGroundTexture()
+    {
         return this.backgroundtexture()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsFunPlayActivityChallenge(t, i) {
-        return (i || new FunPlayActivityChallenge)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsFunPlayActivityChallenge(t, i)
+    {
+        return (i || new FunPlayActivityChallenge).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    openday() {
+    openday()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rewardid() {
+    rewardid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    title(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    desc(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    desc(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tabtitle(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    tabtitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    backgroundtexture(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    backgroundtexture(t)
+    {
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.FunPlayActivityChallenge = FunPlayActivityChallenge;

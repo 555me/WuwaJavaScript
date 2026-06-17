@@ -1,26 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleSkillBranchTipsContentItem = void 0;
-const UE = require("ue"),
-    GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
-class RoleSkillBranchTipsContentItem extends GridProxyAbstract_1.GridProxyAbstract {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite],
-            [1, UE.UISprite],
-            [2, UE.UISprite],
-            [3, UE.UIText],
-            [4, UE.UIText]
-        ]
+});
+exports.RoleSkillBranchTipsContentItem = void 0;
+const UE = require("ue");
+GridProxyAbstract_1 = require("../../Util/Grid/GridProxyAbstract");
+class RoleSkillBranchTipsContentItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UIText], [4, UE.UIText]]
     }
-    Refresh(t, e, s) {
-        this.GetSprite(0)
-            .SetUIActive(t.IsHighlight), this.GetSprite(1)
-            .SetUIActive(t.IsHighlight), this.SetSpriteByPath(t.IconPath, this.GetSprite(2), !1), this.GetText(
-                3)
-            .ShowTextNew(t.TitleKey), this.GetText(4)
-            .ShowTextNew(t.DescKey)
+    Refresh(t, e, s)
+    {
+        this.GetSprite(0).SetUIActive(t.IsHighlight);
+        this.GetSprite(1).SetUIActive(t.IsHighlight);
+        this.SetSpriteByPath(t.IconPath; this.GetSprite(2), !1);
+        this.GetText(3).ShowTextNew(t.TitleKey);
+        this.GetText(4).ShowTextNew(t.DescKey)
     }
 }
 exports.RoleSkillBranchTipsContentItem = RoleSkillBranchTipsContentItem;

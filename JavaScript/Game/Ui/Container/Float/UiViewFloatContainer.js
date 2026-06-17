@@ -1,167 +1,179 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UiViewFloatContainer = void 0;
-const Log_1 = require("../../../../Core/Common/Log"),
-    StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    ConfigManager_1 = require("../../../../Game/Manager/ConfigManager"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiLayerType_1 = require("../../Define/UiLayerType"),
-    UiLayer_1 = require("../../UiLayer"),
-    UiModel_1 = require("../../UiModel"),
-    UiViewContainer_1 = require("../UiViewContainer"),
-    FloatQueue_1 = require("./FloatQueue");
-class UiViewFloatContainer extends UiViewContainer_1.UiViewContainer {
-    constructor(e, i, t) {
-        super(), this.Ecr = new Map, this.Scr = new Map, this.ycr = new Map, this.Ecr = e, this.Scr = i, this
-            .ycr = t
+});
+exports.UiViewFloatContainer = void 0;
+const Log_1 = require("../../../../Core/Common/Log");
+StringUtils_1 = require("../../../../Core/Utils/StringUtils");
+ConfigManager_1 = require("../../../../Game/Manager/ConfigManager");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiLayerType_1 = require("../../Define/UiLayerType");
+UiLayer_1 = require("../../UiLayer");
+UiModel_1 = require("../../UiModel");
+UiViewContainer_1 = require("../UiViewContainer");
+FloatQueue_1 = require("./FloatQueue");
+class UiViewFloatContainer extends UiViewContainer_1.UiViewContainer
+{
+    constructor(e, i, t)
+    {
+        super();
+        this.Ecr = new Map;
+        this.Scr = new Map;
+        this.ycr = new Map;
+        this.Ecr = e;
+        this.Scr = i;
+        this.ycr = t
     }
-    async OpenViewAsync(e) {
+    async OpenViewAsync(e)
+    {
         var i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(e.Info.Name);
         this.Icr(i, e) || (this.RefreshParentUiItem(e), await this.OpenViewImplementAsync(e))
     }
-    async CloseViewAsync(e) {
-        var i, t = e.Info.Name,
-            o = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(t),
-            r = StringUtils_1.StringUtils.IsEmpty(o.Area) ? t : o.Area;
-        e.IsDestroyByClear ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10,
-            "界面无需再次关闭,界面被ClearAsync销毁", ["区域", r], ["当前界面", t]) : (i = e.GetViewId(), await this.Tcr(r, o
-            .OnlyShowInMain, t, i) || this.Lcr(r, t, i) || (this.Ecr.get(r)
-            ?.Delete(t, i) ? (e.ClosePromise?.SetResult(void 0), Log_1.Log.CheckInfo() && Log_1.Log
-                .Info("UiFloatContainer", 10, "界面关闭成功,队列中关闭", ["区域", r], ["当前界面", t]), EventSystem_1
-                .EventSystem.Emit(EventDefine_1.EEventName.FloatQueueCloseView, t, i)) : Log_1.Log
-            .CheckError() && Log_1.Log.Error("UiFloatContainer", 10, "界面关闭失败", ["区域", r], ["当前界面", t])))
+    async CloseViewAsync(e)
+    {
+        var i;
+        t = e.Info.Name;
+        o = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(t);
+        r = StringUtils_1.StringUtils.IsEmpty(o.Area) ? t : o.Area;
+        e.IsDestroyByClear ? Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面无需再次关闭,界面被ClearAsync销毁", ["区域", r], ["当前界面", t]) : (i = e.GetViewId(), await this.Tcr(r, o.OnlyShowInMain, t, i) || this.Lcr(r, t, i) || (this.Ecr.get(r)?.Delete(t, i) ? (e.ClosePromise?.SetResult(void 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面关闭成功,队列中关闭", ["区域", r], ["当前界面", t]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.FloatQueueCloseView, t, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("UiFloatContainer", 10, "界面关闭失败", ["区域", r], ["当前界面", t])))
     }
-    async Tcr(e, i, t, o) {
+    async Tcr(e, i, t, o)
+    {
         var r = this.Scr.get(e);
-        return !!r && !!this.Dcr(r, t, o) && (await this.$Oe(e, r) && (this.Rcr(i) ? this.ycr.get(e)
-            ?.GetViewId() === o ? this.ycr.delete(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn(
-                "UiFloatContainer", 10, "[HideViewMap.delete]可能存在同个界面执行多次关闭,业务需要关注", ["区域", e], ["界面",
-                    t]) : this.Scr.get(e)
-            ?.GetViewId() === o ? this.Ucr(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn(
-                "UiFloatContainer", 10, "[HandleNextViewFromQueue]可能存在同个界面执行多次关闭,业务需要关注", ["区域", e], [
-                    "界面", t
-                ])), !0)
+        return !!r && !!this.Dcr(r, t, o) && (await this.$Oe(e, r) && (this.Rcr(i) ? this.ycr.get(e)?.GetViewId() === o ? this.ycr.delete(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiFloatContainer", 10, "[HideViewMap.delete]可能存在同个界面执行多次关闭,业务需要关注", ["区域", e], ["界面", t]) : this.Scr.get(e)?.GetViewId() === o ? this.Ucr(e) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("UiFloatContainer", 10, "[HandleNextViewFromQueue]可能存在同个界面执行多次关闭,业务需要关注", ["区域", e], ["界面", t])), !0)
     }
-    Lcr(e, i, t) {
+    Lcr(e, i, t)
+    {
         var o = this.ycr.get(e);
-        return !!o && !!this.Dcr(o, i, t) && (o.Destroy(), this.ycr.delete(e), Log_1.Log.CheckInfo() && Log_1
-            .Log.Info("UiFloatContainer", 10, "界面关闭成功,隐藏中关闭", ["区域", e], ["当前界面", i]), !0)
+        return !!o && !!this.Dcr(o, i, t) && (o.Destroy(); this.ycr.delete(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面关闭成功,隐藏中关闭", ["区域", e], ["当前界面", i]), !0)
     }
-    Dcr(e, i, t) {
-        return !(e.Info.Name !== i || t && e.GetViewId() !== t) || (Log_1.Log.CheckError() && Log_1.Log.Error(
-            "UiFloatContainer", 10, "界面检查失败", ["view.Info.Name", e.Info.Name], ["name", i], [
-                "view.GetViewId()", e.GetViewId()
-            ], ["viewId", t]), !1)
+    Dcr(e, i, t)
+    {
+        return !(e.Info.Name !== i || t && e.GetViewId() !== t) || (Log_1.Log.CheckError() && Log_1.Log.Error("UiFloatContainer", 10, "界面检查失败", ["view.Info.Name", e.Info.Name], ["name", i], ["view.GetViewId()";
+e.GetViewId()], ["viewId", t]), !1)
     }
-    async $Oe(e, i) {
-        return !!await this.CloseViewImplementAsync(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info(
-            "UiFloatContainer", 10, "界面关闭成功,显示中关闭", ["区域", e], ["当前界面", i.Info.Name]), !0)
+    async $Oe(e, i)
+    {
+        return !!await this.CloseViewImplementAsync(i) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面关闭成功,显示中关闭", ["区域", e], ["当前界面", i.Info.Name]), !0)
     }
-    Rcr(e) {
+    Rcr(e)
+    {
         return e && !UiModel_1.UiModel.IsInMainView
     }
-    Acr(e) {
+    Acr(e)
+    {
         return !(!e.IsWaitNormal || !UiModel_1.UiModel.InNormalQueue)
     }
-    Ucr(e) {
+    Ucr(e)
+    {
         var i = this.Pcr(e);
-        i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "从队列中获取要显示的界面", ["区域", e], ["界面",
-            i.Info.Name
-        ]), this.RefreshParentUiItem(i), this.OpenViewImplementAsync(i))
+        i && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "从队列中获取要显示的界面", ["区域", e], ["界面", i.Info.Name]); this.RefreshParentUiItem(i); this.OpenViewImplementAsync(i))
     }
-    Pcr(e) {
+    Pcr(e)
+    {
         var i = this.Ecr.get(e);
-        if (i) {
+        if (i)
+        {
             var t = i.Pop(UiModel_1.UiModel.IsInMainView);
-            if (t) return i.Size <= 0 && this.Ecr.delete(e), this.Scr.set(e, t.ViewBase), t.ViewBase
+            if (t) return i.Size <= 0 && this.Ecr.delete(e);
+            this.Scr.set(e, t.ViewBase), t.ViewBase
         }
         this.Scr.delete(e)
     }
-    Icr(i, t) {
+    Icr(i, t)
+    {
         var o = StringUtils_1.StringUtils.IsEmpty(i.Area) ? t.Info.Name : i.Area;
-        if (this.Scr.has(o) || this.Rcr(i.OnlyShowInMain) || this.Acr(i)) {
+        if (this.Scr.has(o) || this.Rcr(i.OnlyShowInMain) || this.Acr(i))
+        {
             let e = this.Ecr.get(o);
-            return e || (e = new FloatQueue_1.FloatViewQueue, this.Ecr.set(o, e)), e.Push(t, i.Priority, i
-                .OnlyShowInMain), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10,
-                "界面添加到区域队列中", ["区域", o], ["界面", t.Info.Name]), !0
+            return e || (e = new FloatQueue_1.FloatViewQueue; this.Ecr.set(o, e)), e.Push(t, i.Priority, i.OnlyShowInMain), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面添加到区域队列中", ["区域", o], ["界面", t.Info.Name]), !0
         }
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面直接在区域中显示", ["区域", o], ["界面", t
-            .Info.Name
-        ]), this.Scr.set(o, t), !1
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面直接在区域中显示", ["区域", o], ["界面", t.Info.Name]);
+        this.Scr.set(o, t), !1
     }
-    ClearContainer() {
+    ClearContainer()
+    {
         for (const a of this.Ecr.values()) a.Clear();
-        var e, i, t, o, r = [];
-        for ([e, i] of this.Scr) i.IsExistInLeaveLevel = !0, i.Info.IsPermanent || (this
-            .TryCatchViewDestroyCompatible(i), r.push(e));
+        var e, i, t, o;
+        r = [];
+        for ([e, i] of this.Scr) i.IsExistInLeaveLevel = !0, i.Info.IsPermanent || (this.TryCatchViewDestroyCompatible(i), r.push(e));
         for (const n of r) this.Scr.delete(n);
         r.length = 0;
-        for ([t, o] of this.ycr) o.IsExistInLeaveLevel = !0, o.Info.IsPermanent || (this
-            .TryCatchViewDestroyCompatible(o), r.push(t));
+        for ([t, o] of this.ycr) o.IsExistInLeaveLevel = !0, o.Info.IsPermanent || (this.TryCatchViewDestroyCompatible(o), r.push(t));
         for (const s of r) this.ycr.delete(s)
     }
-    ShowFloatTips() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "主界面显示"), this.xcr(), this.wcr()
+    ShowFloatTips()
+    {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "主界面显示");
+        this.xcr();
+        this.wcr()
     }
-    HideFloatTips() {
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "主界面隐藏"), this.Bcr()
+    HideFloatTips()
+    {
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "主界面隐藏");
+        this.Bcr()
     }
-    StartWaitingNormalView() {
+    StartWaitingNormalView()
+    {
         for (const e of Array.from(this.Ecr.keys())) this.Scr.has(e) || this.Ucr(e)
     }
-    xcr() {
-        for (const t of Array.from(this.ycr.keys())) {
-            var e = this.ycr.get(t),
-                i = (this.ycr.delete(t), this.Scr.get(t));
-            this.Scr.set(t, e), this.bcr(e, !0), i && this.$Oe(t, i)
+    xcr()
+    {
+        for (const t of Array.from(this.ycr.keys()))
+        {
+            var e = this.ycr.get(t);
+            i = (this.ycr.delete(t); this.Scr.get(t));
+            this.Scr.set(t, e);
+            this.bcr(e, !0), i && this.$Oe(t, i)
         }
     }
-    wcr() {
+    wcr()
+    {
         for (const e of Array.from(this.Ecr.keys())) this.Scr.get(e) || this.Ucr(e)
     }
-    Bcr() {
-        for (const t of Array.from(this.Scr.keys())) {
-            var e = this.Scr.get(t),
-                i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(e.Info.Name);
-            this.Rcr(i.OnlyShowInMain) && (this.ycr.set(t, e), this.Scr.delete(t), this.Ucr(t), this.bcr(e, !1))
+    Bcr()
+    {
+        for (const t of Array.from(this.Scr.keys()))
+        {
+            var e = this.Scr.get(t);
+            i = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(e.Info.Name);
+            this.Rcr(i.OnlyShowInMain) && (this.ycr.set(t, e); this.Scr.delete(t); this.Ucr(t); this.bcr(e, !1))
         }
     }
-    bcr(e, i) {
-        e.OpenPromise?.IsPending() ? (e.SetLoadingFinishOperation(() => {
+    bcr(e, i)
+    {
+        e.OpenPromise?.IsPending() ? (e.SetLoadingFinishOperation(() =>
+        {
             this.qcr(e, i)
-        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面在打开中", ["view", e.Info
-            .Name
-        ], ["bActive", i])) : this.qcr(e, i)
+        }), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面在打开中", ["view", e.Info.Name], ["bActive", i])) : this.qcr(e, i)
     }
-    qcr(e, i) {
-        i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面唤醒界面动画", ["view", e.Info.Name],
-            ["bActive", i]), e.SetActive(!0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer",
-            10, "界面暂停界面动画", ["view", e.Info.Name], ["bActive", i]), e.SetActive(!1))
+    qcr(e, i)
+    {
+        i ? (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面唤醒界面动画", ["view", e.Info.Name], ["bActive", i]); e.SetActive(!0)) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiFloatContainer", 10, "界面暂停界面动画", ["view", e.Info.Name], ["bActive", i]); e.SetActive(!1))
     }
-    async PreOpenViewAsync(e) {
-        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], [
-            "type", e.Info.Type
-        ]), Promise.resolve()
+    async PreOpenViewAsync(e)
+    {
+        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], ["type", e.Info.Type]), Promise.resolve()
     }
-    async OpenViewAfterPreOpenedAsync(e) {
-        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], [
-            "type", e.Info.Type
-        ]), Promise.reject(TypeError("此类型容器不支持预打开界面"))
+    async OpenViewAfterPreOpenedAsync(e)
+    {
+        return Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "此类型容器不支持预打开界面", ["name", e.Info.Name], ["type", e.Info.Type]), Promise.reject(TypeError("此类型容器不支持预打开界面"))
     }
-    RefreshByPureModeChanged() {
+    RefreshByPureModeChanged()
+    {
         for (const e of this.Scr.values()) this.RefreshParentUiItem(e);
         for (const i of this.ycr.values()) this.RefreshParentUiItem(i)
     }
-    RefreshParentUiItem(i) {
+    RefreshParentUiItem(i)
+    {
         var t = ConfigManager_1.ConfigManager.UiViewConfig.GetUiFloatConfig(i.Info.Name);
-        if (t.OnlyShowInMain) {
+        if (t.OnlyShowInMain)
+        {
             let e = void 0;
-            (e = t.HideInPureMode && ModelManager_1.ModelManager.BattleUiModel?.PureModeData?.IsOpen ? UiLayer_1
-                .UiLayer.GetPureModeFloatUnit(UiLayerType_1.ELayerType.BattleFloat) : UiLayer_1.UiLayer
-                .GetFloatUnit(UiLayerType_1.ELayerType.BattleFloat, t.RootItemIndex)) && i.SetParentUiItem(e)
+            (e = t.HideInPureMode && ModelManager_1.ModelManager.BattleUiModel?.PureModeData?.IsOpen ? UiLayer_1.UiLayer.GetPureModeFloatUnit(UiLayerType_1.ELayerType.BattleFloat) : UiLayer_1.UiLayer.GetFloatUnit(UiLayerType_1.ELayerType.BattleFloat, t.RootItemIndex)) && i.SetParentUiItem(e)
         }
     }
 }

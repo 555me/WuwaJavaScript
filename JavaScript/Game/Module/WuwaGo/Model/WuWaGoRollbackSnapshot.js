@@ -1,21 +1,30 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WuWaGoRollbackSnapshot = void 0;
-class WuWaGoRollbackSnapshot {
-    constructor(t, e) {
-        this.Round = t, this.oW0 = e
+});
+exports.WuWaGoRollbackSnapshot = void 0;
+class WuWaGoRollbackSnapshot
+{
+    constructor(t, e)
+    {
+        this.Round = t;
+        this.oW0 = e
     }
-    static CreateFromCaptures(t, e) {
+    static CreateFromCaptures(t, e)
+    {
         return new WuWaGoRollbackSnapshot(t, e)
     }
-    get Size() {
+    get Size()
+    {
         return this.oW0.size
     }
-    GetCaptures() {
+    GetCaptures()
+    {
         return Array.from(this.oW0.values())
     }
-    RestoreToGameData(t) {
+    RestoreToGameData(t)
+    {
         t.Round = this.Round;
         for (var [, e] of this.oW0) e.Restore()
     }

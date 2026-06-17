@@ -1,34 +1,46 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ActivityPreWarmCollectItemData = void 0;
-const TimeUtil_1 = require("../../../../Common/TimeUtil"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    ActivityData_1 = require("../../ActivityData"),
-    ActivityPreWarmDefine_1 = require("./ActivityPreWarmDefine");
-class ActivityPreWarmCollectItemData extends ActivityData_1.ActivityExData {
-    constructor() {
-        super(...arguments), this.xe = 0
+});
+exports.ActivityPreWarmCollectItemData = void 0;
+const TimeUtil_1 = require("../../../../Common/TimeUtil");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+ActivityData_1 = require("../../ActivityData");
+ActivityPreWarmDefine_1 = require("./ActivityPreWarmDefine");
+class ActivityPreWarmCollectItemData extends ActivityData_1.ActivityExData
+{
+    constructor()
+    {
+        super(...arguments);
+        this.xe = 0
     }
-    SetId(e) {
+    SetId(e)
+    {
         this.xe = e
     }
-    GetId() {
+    GetId()
+    {
         return this.xe
     }
-    GetPreviewReward() {
+    GetPreviewReward()
+    {
         var e = ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe);
-        if (e) {
-            e = ModelManager_1.ModelManager.QuestNewModel?.GetQuestConfig(e.QuestId)
-                ?.RewardId;
-            if (e) {
-                e = ConfigManager_1.ConfigManager.RewardConfig?.GetDropPackage(e)
-                    ?.DropPreview;
-                if (e) {
-                    var t, r, a = [];
-                    for ([t, r] of e) {
-                        var i = [{
+        if (e)
+        {
+            e = ModelManager_1.ModelManager.QuestNewModel?.GetQuestConfig(e.QuestId)?.RewardId;
+            if (e)
+            {
+                e = ConfigManager_1.ConfigManager.RewardConfig?.GetDropPackage(e)?.DropPreview;
+                if (e)
+                {
+                    var t, r;
+                    a = [];
+                    for ([t, r] of e)
+                    {
+                        var i = [
+                        {
                             IncId: 0,
                             ItemId: t
                         }, r];
@@ -39,71 +51,74 @@ class ActivityPreWarmCollectItemData extends ActivityData_1.ActivityExData {
             }
         }
     }
-    GetTitleNumIconPath() {
-        return ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(ActivityPreWarmDefine_1
-            .titleNumIcons[this.xe])
+    GetTitleNumIconPath()
+    {
+        return ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath(ActivityPreWarmDefine_1.titleNumIcons[this.xe])
     }
-    GetTitle() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.Title
+    GetTitle()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.Title
     }
-    GetDesc() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.Desc
+    GetDesc()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.Desc
     }
-    GetIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.IconPath
+    GetIconPath()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.IconPath
     }
-    GetShadowIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.ShadowIconPath
+    GetShadowIconPath()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ShadowIconPath
     }
-    GetBgPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.BgPath
+    GetBgPath()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.BgPath
     }
-    GetQuestId() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.QuestId
+    GetQuestId()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.QuestId
     }
-    GetQuestState() {
+    GetQuestState()
+    {
         var e = ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe);
         if (e) return ModelManager_1.ModelManager.QuestNewModel?.GetQuestState(e.QuestId)
     }
-    GetItemIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.ItemIconPath
+    GetItemIconPath()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ItemIconPath
     }
-    GetShadowItemIconPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.ShadowItemIconPath
+    GetShadowItemIconPath()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ShadowItemIconPath
     }
-    TNe() {
-        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId)
-            .BeginOpenTime,
-            e = new Date(e * TimeUtil_1.TimeUtil.InverseMillisecond),
-            e = (e.setHours(TimeUtil_1.TimeUtil.CrossDayHour), e.getTime() * TimeUtil_1.TimeUtil.Millisecond);
+    TNe()
+    {
+        var e = ModelManager_1.ModelManager.ActivityModel.GetActivityById(this.ActivityId).BeginOpenTime;
+        e = new Date(e * TimeUtil_1.TimeUtil.InverseMillisecond);
+        e = (e.setHours(TimeUtil_1.TimeUtil.CrossDayHour), e.getTime() * TimeUtil_1.TimeUtil.Millisecond);
         return e + this.GetOpenDay() * TimeUtil_1.TimeUtil.OneDaySeconds
     }
-    GetIsUnlock() {
-        var e = TimeUtil_1.TimeUtil.GetServerTime(),
-            t = this.TNe();
-        return t <= e ? {
+    GetIsUnlock()
+    {
+        var e = TimeUtil_1.TimeUtil.GetServerTime();
+        t = this.TNe();
+        return t <= e ?
+        {
             IsUnlock: !0
-        } : (t = Math.max(t - e, 1), {
+        } : (t = Math.max(t - e, 1),
+        {
             IsUnlock: !1,
-            CdTime: TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t)
-                .CountDownText ?? ""
+            CdTime: TimeUtil_1.TimeUtil.GetRemainTimeDataFormat(t).CountDownText ?? ""
         })
     }
-    GetOpenDay() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.OpenDay ?? 0
+    GetOpenDay()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.OpenDay ?? 0
     }
-    GetParsingMatPath() {
-        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))
-            ?.ParsingMatPath
+    GetParsingMatPath()
+    {
+        return (ConfigManager_1.ConfigManager.ActivityPreWarmConfig?.GetPreWarmConfig(this.xe))?.ParsingMatPath
     }
 }
 exports.ActivityPreWarmCollectItemData = ActivityPreWarmCollectItemData;

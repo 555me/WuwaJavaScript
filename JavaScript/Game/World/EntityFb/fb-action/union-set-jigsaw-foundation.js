@@ -1,13 +1,16 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionSetJigsawFoundation = exports.unionToUnionSetJigsawFoundation = exports
-    .UnionSetJigsawFoundation = void 0;
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionSetJigsawFoundation = exports.unionToUnionSetJigsawFoundation = exports.UnionSetJigsawFoundation = void 0;
 const set_piece_state_js_1 = require("../fb-action/set-piece-state.js");
 var UnionSetJigsawFoundation;
 
-function unionToUnionSetJigsawFoundation(e, t) {
-    switch (UnionSetJigsawFoundation[e]) {
+function unionToUnionSetJigsawFoundation(e, t)
+{
+    switch (UnionSetJigsawFoundation[e])
+    {
         case "NONE":
             return;
         case "SetPieceState":
@@ -17,8 +20,10 @@ function unionToUnionSetJigsawFoundation(e, t) {
     }
 }
 
-function unionListToUnionSetJigsawFoundation(e, t, n) {
-    switch (UnionSetJigsawFoundation[e]) {
+function unionListToUnionSetJigsawFoundation(e, t, n)
+{
+    switch (UnionSetJigsawFoundation[e])
+    {
         case "NONE":
             return;
         case "SetPieceState":
@@ -26,9 +31,11 @@ function unionListToUnionSetJigsawFoundation(e, t, n) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.SetPieceState = 1] = "SetPieceState"
-}(UnionSetJigsawFoundation = exports.UnionSetJigsawFoundation || (exports.UnionSetJigsawFoundation = {})), exports
-    .unionToUnionSetJigsawFoundation = unionToUnionSetJigsawFoundation, exports.unionListToUnionSetJigsawFoundation =
-    unionListToUnionSetJigsawFoundation;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.SetPieceState = 1] = "SetPieceState"
+}(UnionSetJigsawFoundation = exports.UnionSetJigsawFoundation || (exports.UnionSetJigsawFoundation = {}));
+exports.unionToUnionSetJigsawFoundation = unionToUnionSetJigsawFoundation;
+exports.unionListToUnionSetJigsawFoundation = unionListToUnionSetJigsawFoundation;
 //# sourceMappingURL=union-set-jigsaw-foundation.js.map

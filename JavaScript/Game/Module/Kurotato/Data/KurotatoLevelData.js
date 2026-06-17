@@ -1,102 +1,142 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.KurotatoLevelData = void 0;
-const TimeUtil_1 = require("../../../Common/TimeUtil"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
-class KurotatoLevelData {
-    constructor(t, e) {
-        this.Lo = void 0, this.LOe = 0, this.P4e = !1, this.jqc = !1, this.cTp = 0, this.dTp = 0, this.mTp = 0, this
-            .gTp = 0, this.Ls0 = void 0, this.Lo = t, this.LOe = e
+});
+exports.KurotatoLevelData = void 0;
+const TimeUtil_1 = require("../../../Common/TimeUtil");
+ModelManager_1 = require("../../../Manager/ModelManager");
+class KurotatoLevelData
+{
+    constructor(t, e)
+    {
+        this.Lo = void 0;
+        this.LOe = 0;
+        this.P4e = !1;
+        this.jqc = !1;
+        this.cTp = 0;
+        this.dTp = 0;
+        this.mTp = 0;
+        this.gTp = 0;
+        this.Ls0 = void 0;
+        this.Lo = t;
+        this.LOe = e
     }
-    set UnlockTime(t) {
+    set UnlockTime(t)
+    {
         this.cTp = t
     }
-    get UnlockTime() {
+    get UnlockTime()
+    {
         return this.cTp
     }
-    IsReachUnlockTime() {
+    IsReachUnlockTime()
+    {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         return 0 === this.cTp || this.UnlockTime < t
     }
-    set IsUnLock(t) {
+    set IsUnLock(t)
+    {
         this.P4e = t
     }
-    get IsUnLock() {
+    get IsUnLock()
+    {
         return !!this.IsReachUnlockTime() && this.P4e
     }
-    set IsFinished(t) {
+    set IsFinished(t)
+    {
         this.jqc = t
     }
-    get IsFinished() {
+    get IsFinished()
+    {
         return this.jqc
     }
-    set HistoryWave(t) {
+    set HistoryWave(t)
+    {
         this.dTp = t
     }
-    get HistoryWave() {
+    get HistoryWave()
+    {
         return this.dTp
     }
-    set HistoryKillNum(t) {
+    set HistoryKillNum(t)
+    {
         this.mTp = t
     }
-    get HistoryKillNum() {
+    get HistoryKillNum()
+    {
         return this.mTp
     }
-    set HistoryRoleId(t) {
+    set HistoryRoleId(t)
+    {
         this.gTp = t
     }
-    get HistoryRoleId() {
+    get HistoryRoleId()
+    {
         return this.gTp
     }
-    get ArchiveWave() {
+    get ArchiveWave()
+    {
         return this.Ls0?.PEp ?? -1
     }
-    set ArchivedData(t) {
+    set ArchivedData(t)
+    {
         this.Ls0 = t
     }
-    get ArchivedData() {
+    get ArchivedData()
+    {
         return this.Ls0
     }
-    get HasArchivedData() {
+    get HasArchivedData()
+    {
         return void 0 !== this.Ls0
     }
-    get HasHistory() {
+    get HasHistory()
+    {
         return 0 !== this.gTp
     }
-    get HasRedDot() {
-        return !!this.IsUnLock && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0,
-            4, this.Id, 0)
+    get HasRedDot()
+    {
+        return !!this.IsUnLock && 0 === ModelManager_1.ModelManager.ActivityModel.GetActivityCacheData(this.LOe, 0, 4; this.Id, 0)
     }
-    ReadRedDot() {
-        this.IsUnLock && this.HasRedDot && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 4,
-            this.Id, 0, 1)
+    ReadRedDot()
+    {
+        this.IsUnLock && this.HasRedDot && ModelManager_1.ModelManager.ActivityModel.SaveActivityData(this.LOe, 4; this.Id, 0, 1)
     }
-    get Id() {
+    get Id()
+    {
         return this.Lo.Id
     }
-    get Name() {
+    get Name()
+    {
         return this.Lo.Name
     }
-    get PreId() {
+    get PreId()
+    {
         return this.Lo.PerId
     }
-    get Number() {
+    get Number()
+    {
         return this.Lo.Number
     }
-    get IsEndless() {
+    get IsEndless()
+    {
         return 3 === this.Lo.LevelGroup
     }
-    get TotalWave() {
+    get TotalWave()
+    {
         return this.Lo.TotalWave
     }
-    get SortId() {
+    get SortId()
+    {
         return this.Lo.SortId
     }
-    get LevelGroup() {
+    get LevelGroup()
+    {
         return this.Lo.LevelGroup
     }
-    get Difficulty() {
+    get Difficulty()
+    {
         return this.Lo.Difficulty
     }
 }

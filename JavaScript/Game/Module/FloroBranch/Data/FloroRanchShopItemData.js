@@ -1,97 +1,139 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.FloroRanchShopItemToyData = exports.FloroRanchShopItemCardGroupData = exports
-    .FloroRanchShopItemCardData = exports.FloroRanchShopItemDataBase = void 0;
-const Protocol_1 = require("../../../../Core/Define/Net/Protocol"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
-class FloroRanchShopItemDataBase {
-    constructor(t) {
-        this.IncId = 0, this.Id = 0, this.Price = 0, this.Type = Protocol_1.Aki.Protocol.bou.Sdu, this.IsSold = !1,
-            this.IncId = t.w5n, this.Id = t.s5n, this.Price = t.MBs, this.Type = t.h5n, this.IsSold = t.oRu
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.FloroRanchShopItemToyData = exports.FloroRanchShopItemCardGroupData = exports.FloroRanchShopItemCardData = exports.FloroRanchShopItemDataBase = void 0;
+const Protocol_1 = require("../../../../Core/Define/Net/Protocol");
+ModelManager_1 = require("../../../Manager/ModelManager");
+class FloroRanchShopItemDataBase
+{
+    constructor(t)
+    {
+        this.IncId = 0;
+        this.Id = 0;
+        this.Price = 0;
+        this.Type = Protocol_1.Aki.Protocol.bou.Sdu;
+        this.IsSold = !1;
+        this.IncId = t.w5n;
+        this.Id = t.s5n;
+        this.Price = t.MBs;
+        this.Type = t.h5n;
+        this.IsSold = t.oRu
     }
-    GetIsSpecialPhantom() {
+    GetIsSpecialPhantom()
+    {
         return !1
     }
-    GetToyRaceData() {}
+    GetToyRaceData()
+    {}
 }
-class FloroRanchShopItemCardData extends(exports.FloroRanchShopItemDataBase = FloroRanchShopItemDataBase) {
-    constructor(t) {
-        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel
-            .GetFloroRanchCardData(this.Id)
+class FloroRanchShopItemCardData extends(exports.FloroRanchShopItemDataBase = FloroRanchShopItemDataBase)
+{
+    constructor(t)
+    {
+        super(t);
+        this.ConfigData = void 0;
+        this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardData(this.Id)
     }
-    GetName() {
+    GetName()
+    {
         return this.ConfigData.GetName()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.ConfigData.Desc
     }
-    GetIcon() {
+    GetIcon()
+    {
         return this.ConfigData.GetIcon()
     }
-    GetQualityData() {
+    GetQualityData()
+    {
         return this.ConfigData.GetCardQualityData()
     }
-    GetRace() {
+    GetRace()
+    {
         return this.ConfigData.GetRace()
     }
-    GetEarnCount() {
+    GetEarnCount()
+    {
         return this.ConfigData.GetCardSalary()
     }
-    GetIsSpecialPhantom() {
+    GetIsSpecialPhantom()
+    {
         return this.ConfigData.IsSpecialPhantom
     }
 }
 exports.FloroRanchShopItemCardData = FloroRanchShopItemCardData;
-class FloroRanchShopItemCardGroupData extends FloroRanchShopItemDataBase {
-    constructor(t) {
-        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel
-            .GetFloroRanchCardGroup(this.Id)
+class FloroRanchShopItemCardGroupData extends FloroRanchShopItemDataBase
+{
+    constructor(t)
+    {
+        super(t);
+        this.ConfigData = void 0;
+        this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchCardGroup(this.Id)
     }
-    GetName() {
+    GetName()
+    {
         return this.ConfigData.GetName()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.ConfigData.Desc
     }
-    GetIcon() {
+    GetIcon()
+    {
         return this.ConfigData.GetIcon()
     }
-    GetQualityData() {
+    GetQualityData()
+    {
         return this.ConfigData.GetQualityData()
     }
-    GetRace() {
+    GetRace()
+    {
         return this.ConfigData.GetRaceId()
     }
-    GetEarnCount() {
+    GetEarnCount()
+    {
         return 0
     }
 }
 exports.FloroRanchShopItemCardGroupData = FloroRanchShopItemCardGroupData;
-class FloroRanchShopItemToyData extends FloroRanchShopItemDataBase {
-    constructor(t) {
-        super(t), this.ConfigData = void 0, this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel
-            .GetFloroRanchToyData(this.Id)
+class FloroRanchShopItemToyData extends FloroRanchShopItemDataBase
+{
+    constructor(t)
+    {
+        super(t);
+        this.ConfigData = void 0;
+        this.ConfigData = ModelManager_1.ModelManager.FloroRanchModel.GetFloroRanchToyData(this.Id)
     }
-    GetName() {
+    GetName()
+    {
         return this.ConfigData.GetName()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.ConfigData.Desc
     }
-    GetIcon() {
+    GetIcon()
+    {
         return this.ConfigData.GetIcon()
     }
-    GetQualityData() {
+    GetQualityData()
+    {
         return this.ConfigData.GetToyQualityData()
     }
-    GetRace() {
+    GetRace()
+    {
         return 0
     }
-    GetEarnCount() {
+    GetEarnCount()
+    {
         return 0
     }
-    GetToyRaceData() {
+    GetToyRaceData()
+    {
         return this.ConfigData.GetToyRaceData()
     }
 }

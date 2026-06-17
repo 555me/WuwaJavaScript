@@ -1,31 +1,36 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.CharEnviInteractionEffect = void 0;
-const UE = require("ue"),
-    RenderConfig_1 = require("../../../Config/RenderConfig"),
-    CharRenderBase_1 = require("../../Manager/CharRenderBase");
-class CharEnviInteractionEffect extends CharRenderBase_1.CharRenderBase {
-    constructor() {
-        super(...arguments), this.EnviInteractionComponent = void 0
+});
+exports.CharEnviInteractionEffect = void 0;
+const UE = require("ue");
+RenderConfig_1 = require("../../../Config/RenderConfig");
+CharRenderBase_1 = require("../../Manager/CharRenderBase");
+class CharEnviInteractionEffect extends CharRenderBase_1.CharRenderBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.EnviInteractionComponent = void 0
     }
-    Start() {
+    Start()
+    {
         var e;
-        this.EnviInteractionComponent || (e = this.GetRenderingComponent()
-                .GetOwner(), this.EnviInteractionComponent = e.AddComponentByClass(UE
-                    .KuroEnviInteractionComponent.StaticClass(), !1, new UE.Transform, !1)), this
-            .EnviInteractionComponent && (this.EnviInteractionComponent.bCalEnviInteractionData = !0, this
-                .EnviInteractionComponent.RegisterComponentToSystem(), this.EnviInteractionComponent
-                .bUpdateWaterEID = !1, this.EnviInteractionComponent.RayToOffset.Z = -3e3), this.OnInitSuccess()
+        this.EnviInteractionComponent || (e = this.GetRenderingComponent().GetOwner(); this.EnviInteractionComponent = e.AddComponentByClass(UE.KuroEnviInteractionComponent.StaticClass(), !1, new UE.Transform, !1));
+        this.EnviInteractionComponent && (this.EnviInteractionComponent.bCalEnviInteractionData = !0; this.EnviInteractionComponent.RegisterComponentToSystem(); this.EnviInteractionComponent.bUpdateWaterEID = !1; this.EnviInteractionComponent.RayToOffset.Z = -3e3);
+        this.OnInitSuccess()
     }
-    Destroy() {
-        this.EnviInteractionComponent && this.EnviInteractionComponent.GetOwner()
-            ?.K2_DestroyComponent(this.EnviInteractionComponent)
+    Destroy()
+    {
+        this.EnviInteractionComponent && this.EnviInteractionComponent.GetOwner()?.K2_DestroyComponent(this.EnviInteractionComponent)
     }
-    GetStatName() {
+    GetStatName()
+    {
         return "CharEnviInteractionEffect"
     }
-    GetComponentId() {
+    GetComponentId()
+    {
         return RenderConfig_1.RenderConfig.IdEnviInteractionEffect
     }
 }

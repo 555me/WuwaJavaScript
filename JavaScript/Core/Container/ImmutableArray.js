@@ -1,61 +1,84 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ImmutableArray = void 0;
+});
+exports.ImmutableArray = void 0;
 const Log_1 = require("../Common/Log");
-class ImmutableArray extends Array {
-    constructor() {
-        super(...arguments), this.cJa = void 0
+class ImmutableArray extends Array
+{
+    constructor()
+    {
+        super(...arguments);
+        this.cJa = void 0
     }
-    get JYa() {
-        return this.cJa || (this.cJa = Array.from(this)), this.cJa
+    get JYa()
+    {
+        return this.cJa || (this.cJa = Array.from(this));
+        this.cJa
     }
-    push() {
+    push()
+    {
         return this.ZYa("push"), NaN
     }
-    pop() {
+    pop()
+    {
         this.ZYa("pop")
     }
-    shift() {
+    shift()
+    {
         this.ZYa("shift")
     }
-    unshift() {
+    unshift()
+    {
         return this.ZYa("unshift"), NaN
     }
-    splice(t, r) {
+    splice(t, r)
+    {
         return this.ZYa("splice"), new Array
     }
-    sort(t) {
+    sort(t)
+    {
         return this.ZYa("sort"), this
     }
-    reverse() {
+    reverse()
+    {
         return this.ZYa("reverse"), this
     }
-    fill(t, r, e) {
+    fill(t, r, e)
+    {
         return this.ZYa("fill"), this
     }
-    copyWithin(t, r, e) {
+    copyWithin(t, r, e)
+    {
         return this.ZYa("copyWithin"), this
     }
-    set length(t) {
+    set length(t)
+    {
         this.ZYa("set length")
     }
-    get length() {
+    get length()
+    {
         return super.length
     }
-    concat(...t) {
+    concat(...t)
+    {
         return this.JYa.concat(...t)
     }
-    map(t, r) {
+    map(t, r)
+    {
         return this.JYa.map(t, r)
     }
-    slice(t, r) {
+    slice(t, r)
+    {
         return this.JYa.slice(t, r)
     }
-    filter(t, r) {
+    filter(t, r)
+    {
         return this.JYa.filter(t, r)
     }
-    ZYa(t) {
+    ZYa(t)
+    {
         Log_1.Log.CheckError() && Log_1.Log.Error("Core", 62, "ImmutableArray 不允许修改", ["函数名", t])
     }
 }

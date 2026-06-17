@@ -1,101 +1,147 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WuWaGoMovableFloorEntity = void 0;
-const Log_1 = require("../../../../../Core/Common/Log"),
-    Vector_1 = require("../../../../../Core/Utils/Math/Vector"),
-    IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent"),
-    WuWaGoUtil_1 = require("../../WuWaGoUtil"),
-    WuWaGoGameplayEntityBase_1 = require("./WuWaGoGameplayEntityBase");
-class MovableFloorRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityRollbackCapture {
-    constructor(t) {
-        super(t), this.hv0 = 0, this.Z$0 = void 0, this.hv0 = t.StateIndex, this.Z$0 = Vector_1.Vector.Create(),
-            this.Z$0.DeepCopy(t.Coordinate)
+});
+exports.WuWaGoMovableFloorEntity = void 0;
+const Log_1 = require("../../../../../Core/Common/Log");
+Vector_1 = require("../../../../../Core/Utils/Math/Vector");
+IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
+WuWaGoUtil_1 = require("../../WuWaGoUtil");
+WuWaGoGameplayEntityBase_1 = require("./WuWaGoGameplayEntityBase");
+class MovableFloorRollbackCapture extends WuWaGoGameplayEntityBase_1.GameplayEntityRollbackCapture
+{
+    constructor(t)
+    {
+        super(t);
+        this.hv0 = 0;
+        this.Z$0 = void 0;
+        this.hv0 = t.StateIndex;
+        this.Z$0 = Vector_1.Vector.Create();
+        this.Z$0.DeepCopy(t.Coordinate)
     }
-    Restore() {
-        super.Restore(), this.Entity.RestoreMoveStateForRollback(this.hv0), this.Entity.SetCoordinate(this.Z$0)
+    Restore()
+    {
+        super.Restore();
+        this.Entity.RestoreMoveStateForRollback(this.hv0);
+        this.Entity.SetCoordinate(this.Z$0)
     }
 }
-class WuWaGoMovableFloorEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase {
-    constructor(t, e, i, s) {
-        super(IComponent_1.EWuWaGoEntityType.MovableFloor, t, e, i), this.MoveData = [], this.sv0 = [], this
-            .av0 = 0, this.hv0 = 0, this.lv0 = !1, this._v0 = 0, this.MoveData = s.MoveData ?? []
+class WuWaGoMovableFloorEntity extends WuWaGoGameplayEntityBase_1.WuWaGoGameplayEntityBase
+{
+    constructor(t, e, i, s)
+    {
+        super(IComponent_1.EWuWaGoEntityType.MovableFloor, t, e, i);
+        this.MoveData = [];
+        this.sv0 = [];
+        this.av0 = 0;
+        this.hv0 = 0;
+        this.lv0 = !1;
+        this._v0 = 0;
+        this.MoveData = s.MoveData ?? []
     }
-    get StateIndex() {
+    get StateIndex()
+    {
         return this.hv0
     }
-    get NeedMove() {
+    get NeedMove()
+    {
         return this.lv0
     }
-    get TargetIndex() {
+    get TargetIndex()
+    {
         return this._v0
     }
-    InitializeMoveCoordinates(t) {
+    InitializeMoveCoordinates(t)
+    {
         this.uv0(t)
     }
-    Unlock() {
-        super.Unlock(), this.av0 = this.cv0(this.State), this.hv0 = this.av0, this._v0 = this.hv0, this.lv0 = !1
+    Unlock()
+    {
+        super.Unlock();
+        this.av0 = this.cv0(this.State);
+        this.hv0 = this.av0;
+        this._v0 = this.hv0;
+        this.lv0 = !1
     }
-    Destroy() {
+    Destroy()
+    {
         this.ResetToInitialState(), super.Destroy()
     }
-    CaptureRollback() {
+    CaptureRollback()
+    {
         return new MovableFloorRollbackCapture(this)
     }
-    RestoreMoveStateForRollback(t) {
-        this.hv0 = t, this._v0 = t, this.lv0 = !1
+    RestoreMoveStateForRollback(t)
+    {
+        this.hv0 = t;
+        this._v0 = t;
+        this.lv0 = !1
     }
-    RequestMove(e) {
+    RequestMove(e)
+    {
         var t = this.MoveData.findIndex(t => t.EntityState === e);
-        t < 0 || t === this.hv0 || (this.MarkRollbackDirty(), this._v0 = t, this.lv0 = !0)
+        t < 0 || t === this.hv0 || (this.MarkRollbackDirty(); this._v0 = t; this.lv0 = !0)
     }
-    FinishMove() {
-        this.hv0 === this._v0 && !this.lv0 || (this.MarkRollbackDirty(), this.hv0 = this._v0, this.lv0 = !1)
+    FinishMove()
+    {
+        this.hv0 === this._v0 && !this.lv0 || (this.MarkRollbackDirty(); this.hv0 = this._v0; this.lv0 = !1)
     }
-    CancelPendingMove() {
-        this._v0 === this.hv0 && !this.lv0 || (this.MarkRollbackDirty(), this._v0 = this.hv0, this.lv0 = !1,
-            this.SetStateSilently(this.Fk0(this.hv0)))
+    CancelPendingMove()
+    {
+        this._v0 === this.hv0 && !this.lv0 || (this.MarkRollbackDirty(); this._v0 = this.hv0; this.lv0 = !1; this.SetStateSilently(this.Fk0(this.hv0)))
     }
-    GetTargetPositionConfig() {
+    GetTargetPositionConfig()
+    {
         return this.MoveData[this._v0]
     }
-    GetTargetCoordinate() {
+    GetTargetCoordinate()
+    {
         return this.sv0[this._v0]
     }
-    GetCurrentPositionConfig() {
+    GetCurrentPositionConfig()
+    {
         return this.MoveData[this.hv0]
     }
-    GetCurrentCoordinate() {
+    GetCurrentCoordinate()
+    {
         return this.sv0[this.hv0]
     }
-    GetInitialCoordinate() {
+    GetInitialCoordinate()
+    {
         return this.sv0[this.av0]
     }
-    ResetToInitialState() {
-        this.hv0 = this.av0, this._v0 = this.av0, this.lv0 = !1;
+    ResetToInitialState()
+    {
+        this.hv0 = this.av0;
+        this._v0 = this.av0;
+        this.lv0 = !1;
         var t = this.GetInitialCoordinate();
         t && this.SetCoordinate(t)
     }
-    OnStateChanged(t) {
+    OnStateChanged(t)
+    {
         "Locked" !== t && "关卡.Common.状态.完成" !== t && this.RequestMove(t)
     }
-    Fk0(t) {
+    Fk0(t)
+    {
         return this.MoveData[t]?.EntityState ?? this.State
     }
-    cv0(e) {
+    cv0(e)
+    {
         var t;
-        return "Locked" !== e && "关卡.Common.状态.完成" !== e && 0 <= (t = this.MoveData.findIndex(t => t
-            .EntityState === e)) ? t : 0
+        return "Locked" !== e && "关卡.Common.状态.完成" !== e && 0 <= (t = this.MoveData.findIndex(t => t.EntityState === e)) ? t : 0
     }
-    uv0(e) {
-        for (let t = this.sv0.length = 0; t < this.MoveData.length; t++) {
-            var i = this.MoveData[t],
-                i = Vector_1.Vector.Create(i.GridPos.X ?? 0, i.GridPos.Y ?? 0, i.GridPos.Z ?? 0),
-                s = Vector_1.Vector.Create();
-            void 0 === WuWaGoUtil_1.WuWaGoUtil.ConvertWorldPositionToGridCoordinate(e, i, s) && Log_1.Log
-                .CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板状态坐标不合法，无法推断Shape", ["pbDataId", this
-                    .EntityPbDataId
-                ], ["stateIndex", t], ["worldPosition", i.ToString()]), this.sv0.push(s)
+    uv0(e)
+    {
+        for (let t = this.sv0.length = 0; t < this.MoveData.length; t++)
+        {
+            var i = this.MoveData[t];
+            i = Vector_1.Vector.Create(i.GridPos.X ?? 0, i.GridPos.Y ?? 0, i.GridPos.Z ?? 0);
+            s = Vector_1.Vector.Create();
+            void 0 === WuWaGoUtil_1.WuWaGoUtil.ConvertWorldPositionToGridCoordinate(e, i, s) && Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "移动板状态坐标不合法，无法推断Shape", ["pbDataId";
+this.EntityPbDataId], ["stateIndex", t], ["worldPosition", i.ToString()]);
+            this.sv0.push(s)
         }
     }
 }

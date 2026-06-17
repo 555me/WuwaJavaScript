@@ -1,20 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionSplineOptionHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbAirPassageSpline_1 = require("./FbAirPassageSpline"),
-    FbButterflySpline_1 = require("./FbButterflySpline"),
-    FbCommonSpline_1 = require("./FbCommonSpline"),
-    FbContinuesVariableSpeedMovementSpline_1 = require("./FbContinuesVariableSpeedMovementSpline"),
-    FbEffectSpline_1 = require("./FbEffectSpline"),
-    FbLevelAISpline_1 = require("./FbLevelAISpline"),
-    FbParkourSpline_1 = require("./FbParkourSpline"),
-    FbPatrolSpline_1 = require("./FbPatrolSpline"),
-    FbTimePatrolSpline_1 = require("./FbTimePatrolSpline");
-class UnionSplineOptionHelper {
-    static GetUnionSplineOptionObject(e) {
-        switch (e) {
+});
+exports.UnionSplineOptionHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbAirPassageSpline_1 = require("./FbAirPassageSpline");
+FbButterflySpline_1 = require("./FbButterflySpline");
+FbCommonSpline_1 = require("./FbCommonSpline");
+FbContinuesVariableSpeedMovementSpline_1 = require("./FbContinuesVariableSpeedMovementSpline");
+FbEffectSpline_1 = require("./FbEffectSpline");
+FbLevelAISpline_1 = require("./FbLevelAISpline");
+FbParkourSpline_1 = require("./FbParkourSpline");
+FbPatrolSpline_1 = require("./FbPatrolSpline");
+FbTimePatrolSpline_1 = require("./FbTimePatrolSpline");
+class UnionSplineOptionHelper
+{
+    static GetUnionSplineOptionObject(e)
+    {
+        switch (e)
+        {
             case fb_component_1.UnionSplineOption.AirPassageSpline:
                 return new fb_component_1.AirPassageSpline;
             case fb_component_1.UnionSplineOption.ButterflySpline:
@@ -37,8 +42,10 @@ class UnionSplineOptionHelper {
                 return
         }
     }
-    static ReadUnionSplineOption(e, n) {
-        if (void 0 !== n) switch (e) {
+    static ReadUnionSplineOption(e, n)
+    {
+        if (void 0 !== n) switch (e)
+        {
             case fb_component_1.UnionSplineOption.AirPassageSpline:
                 return FbAirPassageSpline_1.FbAirPassageSpline.Create(n);
             case fb_component_1.UnionSplineOption.ButterflySpline:
@@ -46,8 +53,7 @@ class UnionSplineOptionHelper {
             case fb_component_1.UnionSplineOption.CommonSpline:
                 return FbCommonSpline_1.FbCommonSpline.Create(n);
             case fb_component_1.UnionSplineOption.ContinuesVariableSpeedMovementSpline:
-                return FbContinuesVariableSpeedMovementSpline_1.FbContinuesVariableSpeedMovementSpline.Create(
-                n);
+                return FbContinuesVariableSpeedMovementSpline_1.FbContinuesVariableSpeedMovementSpline.Create(n);
             case fb_component_1.UnionSplineOption.EffectSpline:
                 return FbEffectSpline_1.FbEffectSpline.Create(n);
             case fb_component_1.UnionSplineOption.LevelAISpline:

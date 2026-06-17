@@ -1,13 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionResetEntityConfigHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbJigsawItemEntity_1 = require("./FbJigsawItemEntity"),
-    FbResetTeleControlEntity_1 = require("./FbResetTeleControlEntity");
-class UnionResetEntityConfigHelper {
-    static GetUnionResetEntityConfigObject(t) {
-        switch (t) {
+});
+exports.UnionResetEntityConfigHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbJigsawItemEntity_1 = require("./FbJigsawItemEntity");
+FbResetTeleControlEntity_1 = require("./FbResetTeleControlEntity");
+class UnionResetEntityConfigHelper
+{
+    static GetUnionResetEntityConfigObject(t)
+    {
+        switch (t)
+        {
             case fb_action_1.UnionResetEntityConfig.JigsawItemEntity:
                 return new fb_action_1.JigsawItemEntity;
             case fb_action_1.UnionResetEntityConfig.ResetTeleControlEntity:
@@ -16,8 +21,10 @@ class UnionResetEntityConfigHelper {
                 return
         }
     }
-    static ReadUnionResetEntityConfig(t, e) {
-        if (void 0 !== e) switch (t) {
+    static ReadUnionResetEntityConfig(t, e)
+    {
+        if (void 0 !== e) switch (t)
+        {
             case fb_action_1.UnionResetEntityConfig.JigsawItemEntity:
                 return FbJigsawItemEntity_1.FbJigsawItemEntity.Create(e);
             case fb_action_1.UnionResetEntityConfig.ResetTeleControlEntity:

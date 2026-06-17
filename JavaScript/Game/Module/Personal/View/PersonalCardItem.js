@@ -1,25 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PersonalCardItem = void 0;
-const UE = require("ue"),
-    PersonalController_1 = require("../Controller/PersonalController"),
-    PersonalCardBaseItem_1 = require("./PersonalCardBaseItem");
-class PersonalCardItem extends PersonalCardBaseItem_1.PersonalCardBaseItem {
-    constructor() {
-        super(...arguments), this.Hvm = !1
+});
+exports.PersonalCardItem = void 0;
+const UE = require("ue");
+PersonalController_1 = require("../Controller/PersonalController");
+PersonalCardBaseItem_1 = require("./PersonalCardBaseItem");
+class PersonalCardItem extends PersonalCardBaseItem_1.PersonalCardBaseItem
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Hvm = !1
     }
-    OnRegisterComponent() {
-        super.OnRegisterComponent(), this.ComponentRegisterInfos.push([3, UE.UIItem], [4, UE.UIItem])
+    OnRegisterComponent()
+    {
+        super.OnRegisterComponent();
+        this.ComponentRegisterInfos.push([3, UE.UIItem], [4, UE.UIItem])
     }
-    Refresh(e, r, s) {
+    Refresh(e, r, s)
+    {
         super.Refresh(e, r, s);
-        var r = this.GetItem(3),
-            s = this.GetItem(4),
-            t = PersonalController_1.PersonalController.CheckCardIsUsing(this.CardConfig.Id);
-        r.SetUIActive(t && !this.Hvm), s.SetUIActive(!e.IsUnLock)
+        var r = this.GetItem(3);
+        s = this.GetItem(4);
+        t = PersonalController_1.PersonalController.CheckCardIsUsing(this.CardConfig.Id);
+        r.SetUIActive(t && !this.Hvm);
+        s.SetUIActive(!e.IsUnLock)
     }
-    SetIsOtherCardItem(e) {
+    SetIsOtherCardItem(e)
+    {
         this.Hvm = e
     }
 }

@@ -1,23 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FrenchLanguageKeyTrans = void 0;
-const StringUtils_1 = require("../../../Core/Utils/StringUtils"),
-    LanguageKeyTransBase_1 = require("./LanguageKeyTransBase");
-class FrenchLanguageKeyTrans extends LanguageKeyTransBase_1.LanguageKeyTransBase {
-    GetOtherPcKey(e) {
+});
+exports.FrenchLanguageKeyTrans = void 0;
+const StringUtils_1 = require("../../../Core/Utils/StringUtils");
+LanguageKeyTransBase_1 = require("./LanguageKeyTransBase");
+class FrenchLanguageKeyTrans extends LanguageKeyTransBase_1.LanguageKeyTransBase
+{
+    GetOtherPcKey(e)
+    {
         return e.FrenchKeyName
     }
-    GetActionPcKeys(e) {
+    GetActionPcKeys(e)
+    {
         return e.FrancePcKeys
     }
-    GetAxisPcKeys(e) {
+    GetAxisPcKeys(e)
+    {
         return e.FrancePcKeys
     }
-    GetCombinationActionPcKeys(e) {
+    GetCombinationActionPcKeys(e)
+    {
         return e.FrancePcKeys
     }
-    GetPcKeyIconPath(e) {
+    GetPcKeyIconPath(e)
+    {
         return StringUtils_1.StringUtils.IsBlank(e.FrenchKeyIconPath) ? e.KeyIconPath : e.FrenchKeyIconPath
     }
 }

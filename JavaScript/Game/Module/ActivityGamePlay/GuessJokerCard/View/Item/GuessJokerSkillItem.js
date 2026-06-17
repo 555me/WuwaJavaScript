@@ -1,31 +1,40 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.GuessJokerSkillItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase"),
-    ToggleActionItem_1 = require("../../../../Common/Toggle/ToggleActionItem");
-class GuessJokerSkillItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.$_i = void 0, this.NTt = () => {}
+});
+exports.GuessJokerSkillItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
+ToggleActionItem_1 = require("../../../../Common/Toggle/ToggleActionItem");
+class GuessJokerSkillItem extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.$_i = void 0;
+        this.NTt = () =>
+        {}
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem]]
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
         var e = this.GetItem(0);
-        this.$_i = new ToggleActionItem_1.ToggleActionItem, await this.$_i.CreateThenShowByActorAsync(e
-            .GetOwner())
+        this.$_i = new ToggleActionItem_1.ToggleActionItem, await this.$_i.CreateThenShowByActorAsync(e.GetOwner())
     }
-    OnStart() {
+    OnStart()
+    {
         this.$_i.SetFunction(this.NTt)
     }
-    BindClickCallback(e) {
+    BindClickCallback(e)
+    {
         this.NTt = e
     }
-    SetText(e) {
+    SetText(e)
+    {
         this.$_i.SetToggleText(e)
     }
 }

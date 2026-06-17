@@ -1,148 +1,177 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FavorWord = void 0;
+});
+exports.FavorWord = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class FavorWord {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class FavorWord
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get RoleId() {
+    get RoleId()
+    {
         return this.roleid()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get Sort() {
+    get Sort()
+    {
         return this.sort()
     }
-    get Title() {
+    get Title()
+    {
         return this.title()
     }
-    get Content() {
+    get Content()
+    {
         return this.content()
     }
-    get Voice() {
+    get Voice()
+    {
         return this.voice()
     }
-    get CVCn() {
+    get CVCn()
+    {
         return this.cvcn()
     }
-    get CVJp() {
+    get CVJp()
+    {
         return this.cvjp()
     }
-    get CVEn() {
+    get CVEn()
+    {
         return this.cven()
     }
-    get CVKo() {
+    get CVKo()
+    {
         return this.cvko()
     }
-    get CondGroupId() {
+    get CondGroupId()
+    {
         return this.condgroupid()
     }
-    get MotionImg() {
+    get MotionImg()
+    {
         return this.motionimg()
     }
-    get AniBlueprint() {
+    get AniBlueprint()
+    {
         return this.aniblueprint()
     }
-    get AniMontage() {
+    get AniMontage()
+    {
         return this.animontage()
     }
-    get Morph() {
+    get Morph()
+    {
         return this.morph()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsFavorWord(t, i) {
-        return (i || new FavorWord)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsFavorWord(t, i)
+    {
+        return (i || new FavorWord).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roleid() {
+    roleid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sort() {
+    sort()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    title(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    content(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    content(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    voice(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    voice(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    cvcn(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    cvcn(t)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    cvjp(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    cvjp(t)
+    {
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    cven(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    cven(t)
+    {
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    cvko(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    cvko(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    condgroupid() {
+    condgroupid()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    motionimg(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    motionimg(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    aniblueprint(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    aniblueprint(t)
+    {
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    animontage(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    animontage(t)
+    {
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    morph() {
+    morph()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

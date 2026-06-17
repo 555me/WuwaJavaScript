@@ -1,103 +1,128 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.OnlineMotorGlobalTask = void 0;
+});
+exports.OnlineMotorGlobalTask = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class OnlineMotorGlobalTask {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class OnlineMotorGlobalTask
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get DropId() {
+    get DropId()
+    {
         return this.dropid()
     }
-    get PlayCount() {
+    get PlayCount()
+    {
         return this.playcount()
     }
-    get PlayCountDes() {
+    get PlayCountDes()
+    {
         return this.playcountdes()
     }
-    get Champion() {
+    get Champion()
+    {
         return this.champion()
     }
-    get ChampionDes() {
+    get ChampionDes()
+    {
         return this.championdes()
     }
-    get SpeedLap() {
+    get SpeedLap()
+    {
         return this.speedlap()
     }
-    get SpeedLapDes() {
+    get SpeedLapDes()
+    {
         return this.speedlapdes()
     }
-    get FirstRunner() {
+    get FirstRunner()
+    {
         return this.firstrunner()
     }
-    get FirstRunnerDes() {
+    get FirstRunnerDes()
+    {
         return this.firstrunnerdes()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsOnlineMotorGlobalTask(t, s) {
-        return (s || new OnlineMotorGlobalTask)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsOnlineMotorGlobalTask(t, s)
+    {
+        return (s || new OnlineMotorGlobalTask).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    playcount() {
+    playcount()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    playcountdes(t) {
-        var s = this.J7.__offset(this.z7, 12),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    playcountdes(t)
+    {
+        var s = this.J7.__offset(this.z7, 12);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    champion() {
+    champion()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    championdes(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    championdes(t)
+    {
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    speedlap() {
+    speedlap()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    speedlapdes(t) {
-        var s = this.J7.__offset(this.z7, 20),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    speedlapdes(t)
+    {
+        var s = this.J7.__offset(this.z7, 20);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    firstrunner() {
+    firstrunner()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    firstrunnerdes(t) {
-        var s = this.J7.__offset(this.z7, 24),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    firstrunnerdes(t)
+    {
+        var s = this.J7.__offset(this.z7, 24);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.OnlineMotorGlobalTask = OnlineMotorGlobalTask;

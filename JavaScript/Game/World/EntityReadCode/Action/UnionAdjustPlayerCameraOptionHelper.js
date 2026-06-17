@@ -1,17 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionAdjustPlayerCameraOptionHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbAdjustAxisLockCamera_1 = require("./FbAdjustAxisLockCamera"),
-    FbAdjustBasicCamera_1 = require("./FbAdjustBasicCamera"),
-    FbAdjustDialogCamera_1 = require("./FbAdjustDialogCamera"),
-    FbAdjustFirstPersonCamera_1 = require("./FbAdjustFirstPersonCamera"),
-    FbAdjustFixedCamera_1 = require("./FbAdjustFixedCamera"),
-    FbAdjustHorizontalCamera_1 = require("./FbAdjustHorizontalCamera");
-class UnionAdjustPlayerCameraOptionHelper {
-    static GetUnionAdjustPlayerCameraOptionObject(a) {
-        switch (a) {
+});
+exports.UnionAdjustPlayerCameraOptionHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbAdjustAxisLockCamera_1 = require("./FbAdjustAxisLockCamera");
+FbAdjustBasicCamera_1 = require("./FbAdjustBasicCamera");
+FbAdjustDialogCamera_1 = require("./FbAdjustDialogCamera");
+FbAdjustFirstPersonCamera_1 = require("./FbAdjustFirstPersonCamera");
+FbAdjustFixedCamera_1 = require("./FbAdjustFixedCamera");
+FbAdjustHorizontalCamera_1 = require("./FbAdjustHorizontalCamera");
+class UnionAdjustPlayerCameraOptionHelper
+{
+    static GetUnionAdjustPlayerCameraOptionObject(a)
+    {
+        switch (a)
+        {
             case fb_action_1.UnionAdjustPlayerCameraOption.AdjustAxisLockCamera:
                 return new fb_action_1.AdjustAxisLockCamera;
             case fb_action_1.UnionAdjustPlayerCameraOption.AdjustBasicCamera:
@@ -28,8 +33,10 @@ class UnionAdjustPlayerCameraOptionHelper {
                 return
         }
     }
-    static ReadUnionAdjustPlayerCameraOption(a, e) {
-        if (void 0 !== e) switch (a) {
+    static ReadUnionAdjustPlayerCameraOption(a, e)
+    {
+        if (void 0 !== e) switch (a)
+        {
             case fb_action_1.UnionAdjustPlayerCameraOption.AdjustAxisLockCamera:
                 return FbAdjustAxisLockCamera_1.FbAdjustAxisLockCamera.Create(e);
             case fb_action_1.UnionAdjustPlayerCameraOption.AdjustBasicCamera:

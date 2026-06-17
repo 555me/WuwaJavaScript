@@ -1,18 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
-const UE = require("ue"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
-class TsDecoratorCheckWeather extends UE.BTDecorator_BlueprintBase {
-    constructor() {
-        super(...arguments), this.CheckWeatherState = 0
+const UE = require("ue");
+ModelManager_1 = require("../../../Manager/ModelManager");
+class TsDecoratorCheckWeather extends UE.BTDecorator_BlueprintBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.CheckWeatherState = 0
     }
-    Constructor() {}
-    PerformConditionCheckAI(e, r) {
+    Constructor()
+    {}
+    PerformConditionCheckAI(e, r)
+    {
         var s = ModelManager_1.ModelManager.WeatherModel?.GetCurrentWeatherType();
         let t = !1;
-        if (void 0 !== s) switch (s) {
+        if (void 0 !== s) switch (s)
+        {
             case 1:
                 t = 0 === this.CheckWeatherState;
                 break;

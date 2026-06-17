@@ -1,106 +1,140 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UiCameraPhotographerStructure = void 0;
-const UE = require("ue"),
-    ActorSystem_1 = require("../../../../Core/Actor/ActorSystem"),
-    Global_1 = require("../../../Global"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    PhotographDefine_1 = require("../../Photograph/PhotographDefine"),
-    UiCameraStructure_1 = require("./UiCameraStructure");
-class UiCameraPhotographerStructure extends UiCameraStructure_1.UiCameraStructure {
-    constructor() {
-        super(...arguments), this.$Uo = void 0
+});
+exports.UiCameraPhotographerStructure = void 0;
+const UE = require("ue");
+ActorSystem_1 = require("../../../../Core/Actor/ActorSystem");
+Global_1 = require("../../../Global");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+PhotographDefine_1 = require("../../Photograph/PhotographDefine");
+UiCameraStructure_1 = require("./UiCameraStructure");
+class UiCameraPhotographerStructure extends UiCameraStructure_1.UiCameraStructure
+{
+    constructor()
+    {
+        super(...arguments);
+        this.$Uo = void 0
     }
-    OnSpawnStructureActor() {
+    OnSpawnStructureActor()
+    {
         var t = new UE.TransformDouble(new UE.Quat(0), new UE.VectorDouble(0), new UE.VectorDouble(1, 1, 1));
-        return this.$Uo = ActorSystem_1.ActorSystem.Get(UE.TsPhotographer_C.StaticClass(), t, void 0), this.$Uo
-            .SetTickableWhenPaused(!0), this.$Uo.SetActorTickEnabled(!0), this.$Uo.Initialize(), this.$Uo
-            .CameraArm.SetTickableWhenPaused(!0), this.$Uo
+        return this.$Uo = ActorSystem_1.ActorSystem.Get(UE.TsPhotographer_C.StaticClass(), t, void 0);
+        this.$Uo.SetTickableWhenPaused(!0);
+        this.$Uo.SetActorTickEnabled(!0);
+        this.$Uo.Initialize();
+        this.$Uo.CameraArm.SetTickableWhenPaused(!0);
+        this.$Uo
     }
-    OnSetSpringArmComponent() {
+    OnSetSpringArmComponent()
+    {
         return this.$Uo.CameraArm
     }
-    OnDestroy() {
+    OnDestroy()
+    {
         this.YUo()
     }
-    OnActivate() {
-        var t = this.JUo(),
-            r = this.DWi(),
-            e = Global_1.Global.BaseCharacter,
-            r = (r.SetIsDitherEffectEnable(!1), e.SetDitherEffect(1, 1), e.Mesh.D_GetSocketLocation(
-                PhotographDefine_1.SPAWN_SOCKET_NAME)),
-            e = t.D_GetTransform();
-        this.$Uo.SetPlayerSourceLocation(r), this.$Uo.SetCameraInitializeTransform(e), this.$Uo.ActivateCamera(
-            this.CameraActor)
+    OnActivate()
+    {
+        var t = this.JUo();
+        r = this.DWi();
+        e = Global_1.Global.BaseCharacter;
+        r = (r.SetIsDitherEffectEnable(!1); e.SetDitherEffect(1, 1), e.Mesh.D_GetSocketLocation(PhotographDefine_1.SPAWN_SOCKET_NAME));
+        e = t.D_GetTransform();
+        this.$Uo.SetPlayerSourceLocation(r);
+        this.$Uo.SetCameraInitializeTransform(e);
+        this.$Uo.ActivateCamera(this.CameraActor)
     }
-    OnDeactivate() {
+    OnDeactivate()
+    {
         this.$Uo.DeactivateCamera()
     }
-    YUo() {
-        this.$Uo?.IsValid() && (this.$Uo.DeactivateCamera(), ActorSystem_1.ActorSystem.Put(
-            "UiCameraPhotographerStructure.DestroyPhotographer", this.$Uo)), this.$Uo = void 0
+    YUo()
+    {
+        this.$Uo?.IsValid() && (this.$Uo.DeactivateCamera(), ActorSystem_1.ActorSystem.Put("UiCameraPhotographerStructure.DestroyPhotographer"; this.$Uo));
+        this.$Uo = void 0
     }
-    DWi() {
+    DWi()
+    {
         var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera;
         if (t) return t.GetComponent(5)
     }
-    JUo() {
+    JUo()
+    {
         var t = ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera;
-        if (t) {
+        if (t)
+        {
             t = t.GetComponent(4);
             if (t.Valid) return t.CameraActor
         }
     }
-    SetPlayerSourceLocation(t) {
+    SetPlayerSourceLocation(t)
+    {
         this.$Uo.SetPlayerSourceLocation(t)
     }
-    SetCameraInitializeTransform(t) {
+    SetCameraInitializeTransform(t)
+    {
         this.$Uo.SetCameraInitializeTransform(t)
     }
-    GetCameraInitializeTransform() {
+    GetCameraInitializeTransform()
+    {
         return this.$Uo.GetCameraInitializeTransform()
     }
-    SetCameraInitializeFov(t) {
+    SetCameraInitializeFov(t)
+    {
         this.$Uo.SetCameraInitializeFov(t)
     }
-    GetCameraInitialFov() {
+    GetCameraInitialFov()
+    {
         return this.$Uo.GetCameraInitializeFov()
     }
-    SetCameraTransform(t) {
+    SetCameraTransform(t)
+    {
         this.$Uo.SetCameraTransform(t)
     }
-    MoveUp(t) {
+    MoveUp(t)
+    {
         this.$Uo.MoveUp(t)
     }
-    MoveRight(t) {
+    MoveRight(t)
+    {
         this.$Uo.MoveRight(t)
     }
-    MoveForward(t) {
+    MoveForward(t)
+    {
         this.$Uo.MoveForward(t)
     }
-    AddCameraArmPitchInput(t) {
+    AddCameraArmPitchInput(t)
+    {
         this.$Uo.AddCameraArmPitchInput(t)
     }
-    AddCameraArmYawInput(t) {
+    AddCameraArmYawInput(t)
+    {
         this.$Uo.AddCameraArmYawInput(t)
     }
-    SetCameraArmRoll(t) {
+    SetCameraArmRoll(t)
+    {
         this.$Uo.SetCameraArmRoll(t)
     }
-    SetFov(t) {
+    SetFov(t)
+    {
         this.$Uo.SetFov(t)
     }
-    GetFov() {
+    GetFov()
+    {
         return this.$Uo.GetFov()
     }
-    ResetCamera() {
+    ResetCamera()
+    {
         this.$Uo.ResetCamera()
     }
-    SetCameraArmTargetOffset(t, r = !1) {
+    SetCameraArmTargetOffset(t; r = !1)
+    {
         this.$Uo.SetCameraArmTargetOffset(t, r)
     }
-    SetCameraLUT(t) {
+    SetCameraLUT(t)
+    {
         this.$Uo.SetCameraLUT(t)
     }
 }

@@ -1,68 +1,94 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ItemDataBase = void 0;
+});
+exports.ItemDataBase = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
-class ItemDataBase {
-    constructor(t, e, r) {
-        this.LastCount = 0, this.ConfigId = t, this.Count = e, this.ItemDataType = r
+class ItemDataBase
+{
+    constructor(t, e, r)
+    {
+        this.LastCount = 0;
+        this.ConfigId = t;
+        this.Count = e;
+        this.ItemDataType = r
     }
-    GetConfigId() {
+    GetConfigId()
+    {
         return this.ConfigId
     }
-    GetUniqueId() {
+    GetUniqueId()
+    {
         return 0
     }
-    SetCount(t) {
-        this.LastCount = this.Count, this.Count = t
+    SetCount(t)
+    {
+        this.LastCount = this.Count;
+        this.Count = t
     }
-    GetCount() {
+    GetCount()
+    {
         return this.Count
     }
-    GetLastCount() {
+    GetLastCount()
+    {
         return this.LastCount
     }
-    GetItemDataType() {
+    GetItemDataType()
+    {
         return this.ItemDataType
     }
-    GetItemTypeConfig() {
+    GetItemTypeConfig()
+    {
         var t = this.GetType();
         if (t) return ConfigManager_1.ConfigManager.InventoryConfig.GetItemTypeConfig(t)
     }
-    CanLock() {
+    CanLock()
+    {
         var t = this.GetItemTypeConfig();
         return !!t && t.Lock
     }
-    CanDeprecate() {
+    CanDeprecate()
+    {
         var t = this.GetItemTypeConfig();
         return !!t && t.Deprecate
     }
-    GetQualityConfig() {
+    GetQualityConfig()
+    {
         var t = this.GetQuality();
         return ConfigManager_1.ConfigManager.InventoryConfig.GetItemQualityConfig(t)
     }
-    GetIsLock() {
+    GetIsLock()
+    {
         return !1
     }
-    GetIsDeprecated() {
+    GetIsDeprecated()
+    {
         return !1
     }
-    GetIsShowUseButton() {
+    GetIsShowUseButton()
+    {
         return !1
     }
-    IsBuffEquipItem() {
+    IsBuffEquipItem()
+    {
         return !1
     }
-    IsBuffEquippedItem() {
+    IsBuffEquippedItem()
+    {
         return !1
     }
-    IsBuffItem() {
+    IsBuffItem()
+    {
         return !1
     }
-    IsShowInInventory() {
+    IsShowInInventory()
+    {
         return this.OnIsShowInInventory()
     }
-    OnIsShowInInventory() {
+    OnIsShowInInventory()
+    {
         return 0 !== this.GetType()
     }
 }

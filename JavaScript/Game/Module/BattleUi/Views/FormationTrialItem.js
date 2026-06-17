@@ -1,36 +1,47 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FormationTrialItem = void 0;
-const UE = require("ue"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-class FormationTrialItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.fht = void 0, this.Ddt = void 0
+});
+exports.FormationTrialItem = void 0;
+const UE = require("ue");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
+class FormationTrialItem extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.fht = void 0;
+        this.Ddt = void 0
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText],
-            [1, UE.UISprite]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UISprite]]
     }
-    OnStart() {
-        this.fht && this.U$f(this.fht), this.fht = void 0, this.Ddt && this.POf(this.Ddt), this.Ddt = void 0
+    OnStart()
+    {
+        this.fht && this.U$f(this.fht);
+        this.fht = void 0;
+        this.Ddt && this.POf(this.Ddt);
+        this.Ddt = void 0
     }
-    SetNameText(t) {
+    SetNameText(t)
+    {
         this.InAsyncLoading() ? this.fht = t : this.U$f(t)
     }
-    SetTrialIcon(t) {
+    SetTrialIcon(t)
+    {
         this.InAsyncLoading() ? this.Ddt = t : this.POf(t)
     }
-    U$f(t) {
-        this.GetText(0)
-            .SetText(t)
+    U$f(t)
+    {
+        this.GetText(0).SetText(t)
     }
-    POf(t) {
+    POf(t)
+    {
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
-        this.SetSpriteByPath(t, this.GetSprite(1), !1)
+        this.SetSpriteByPath(t; this.GetSprite(1), !1)
     }
 }
 exports.FormationTrialItem = FormationTrialItem;

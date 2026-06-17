@@ -1,71 +1,81 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.InviteNewbieSubView = void 0;
-const UE = require("ue"),
-    StringUtils_1 = require("../../../../../../Core/Utils/StringUtils"),
-    EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../../Common/Event/EventSystem"),
-    ModelManager_1 = require("../../../../../Manager/ModelManager"),
-    ActivityControllerHolder_1 = require("../../../ActivityControllerHolder"),
-    ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase"),
-    InviteNewbieActivityItem_1 = require("./InviteNewbieActivityItem"),
-    InviteNewbieBgItem_1 = require("./InviteNewbieBgItem"),
-    InviteNewbieRewardItem_1 = require("./InviteNewbieRewardItem");
-class InviteNewbieSubView extends ActivitySubViewBase_1.ActivitySubViewBase {
-    constructor() {
-        super(...arguments), this.C5c = void 0, this.qsi = void 0, this.iJs = void 0, this.jWu = () => {
-            ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController
-                .HandleOnCopyInviteCodeClick()
-        }, this.Xk1 = e => {
-            this.GetText(3)
-                ?.SetText(e ?? "")
+});
+exports.InviteNewbieSubView = void 0;
+const UE = require("ue");
+StringUtils_1 = require("../../../../../../Core/Utils/StringUtils");
+EventDefine_1 = require("../../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../../Common/Event/EventSystem");
+ModelManager_1 = require("../../../../../Manager/ModelManager");
+ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
+ActivitySubViewBase_1 = require("../../../View/SubView/ActivitySubViewBase");
+InviteNewbieActivityItem_1 = require("./InviteNewbieActivityItem");
+InviteNewbieBgItem_1 = require("./InviteNewbieBgItem");
+InviteNewbieRewardItem_1 = require("./InviteNewbieRewardItem");
+class InviteNewbieSubView extends ActivitySubViewBase_1.ActivitySubViewBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.C5c = void 0;
+        this.qsi = void 0;
+        this.iJs = void 0;
+        this.jWu = () =>
+        {
+            ActivityControllerHolder_1.ActivityControllerHolder.ActivityInviteNewbieController.HandleOnCopyInviteCodeClick()
+        };
+        this.Xk1 = e =>
+        {
+            this.GetText(3)?.SetText(e ?? "")
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem],
-            [2, UE.UIButtonComponent],
-            [3, UE.UIText],
-            [4, UE.UIItem],
-            [5, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [2, this.jWu]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UIText], [4, UE.UIItem], [5, UE.UIItem]];
+        this.BtnBindInfo = [[2;
+this.jWu]]
     }
-    OnAddEventListener() {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged, this.Xk1)
+    OnAddEventListener()
+    {
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged; this.Xk1)
     }
-    OnRemoveEventListener() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged, this.Xk1)
+    OnRemoveEventListener()
+    {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InviteNewbieInviteCodeChanged; this.Xk1)
     }
-    async OnBeforeStartAsync() {
-        this.C5c = new InviteNewbieActivityItem_1.InviteNewbieActivityItem, this.qsi =
-            new InviteNewbieRewardItem_1.InviteNewbieRewardItem;
-        var e = this.ActivityBaseData,
-            e = (this.qsi.SetActivityData(e), this.iJs = new InviteNewbieBgItem_1.InviteNewbieBgItem, e
-                .BgPath ?? "");
-        await Promise.all([this.C5c.CreateThenShowByActorAsync(this.GetItem(0)
-                .GetOwner(), this.ActivityBaseData), this.qsi.CreateThenShowByActorAsync(this.GetItem(1)
-                .GetOwner()), this.iJs.CreateThenShowByResourceIdAsync(e, this.GetItem(4))]), this.qsi
-            .SetUiActive(!1)
+    async OnBeforeStartAsync()
+    {
+        this.C5c = new InviteNewbieActivityItem_1.InviteNewbieActivityItem;
+        this.qsi = new InviteNewbieRewardItem_1.InviteNewbieRewardItem;
+        var e = this.ActivityBaseData;
+        e = (this.qsi.SetActivityData(e); this.iJs = new InviteNewbieBgItem_1.InviteNewbieBgItem, e.BgPath ?? "");
+        await Promise.all([this.C5c.CreateThenShowByActorAsync(this.GetItem(0).GetOwner(); this.ActivityBaseData);
+this.qsi.CreateThenShowByActorAsync(this.GetItem(1).GetOwner());
+this.iJs.CreateThenShowByResourceIdAsync(e; this.GetItem(4))]);
+        this.qsi.SetUiActive(!1)
     }
-    OnRefreshView() {
+    OnRefreshView()
+    {
         var e = ModelManager_1.ModelManager.InviteNewbieModel;
-        this.sSt(), this.GetText(3)
-            ?.SetText(e.InviteCode), this.HWu()
+        this.sSt();
+        this.GetText(3)?.SetText(e.InviteCode);
+        this.HWu()
     }
-    OnTimer(e) {
+    OnTimer(e)
+    {
         this.sSt()
     }
-    sSt() {
+    sSt()
+    {
         var [e, t] = this.GetTimeVisibleAndRemainTime();
         this.C5c?.RefreshTimerTextByData(e, t)
     }
-    HWu() {
-        var e = ModelManager_1.ModelManager.InviteNewbieModel.InviteCode,
-            t = this.GetItem(5);
+    HWu()
+    {
+        var e = ModelManager_1.ModelManager.InviteNewbieModel.InviteCode;
+        t = this.GetItem(5);
         t && t.SetUIActive(!StringUtils_1.StringUtils.IsEmpty(e))
     }
 }

@@ -1,13 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MediumItemGridWarningTipsComponent = void 0;
+});
+exports.MediumItemGridWarningTipsComponent = void 0;
 const MediumItemGridComponent_1 = require("./MediumItemGridComponent");
-class MediumItemGridWarningTipsComponent extends MediumItemGridComponent_1.MediumItemGridComponent {
-    GetResourceId() {
+class MediumItemGridWarningTipsComponent extends MediumItemGridComponent_1.MediumItemGridComponent
+{
+    GetResourceId()
+    {
         return "UiItem_WarningIcon"
     }
-    OnRefresh(e) {
+    OnRefresh(e)
+    {
         this.SetActive(e)
     }
 }

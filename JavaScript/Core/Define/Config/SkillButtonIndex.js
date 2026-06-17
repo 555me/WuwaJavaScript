@@ -1,234 +1,265 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SkillButtonIndex = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntIntArray_1 = require("./SubType/DicIntIntArray"),
-    GameplayTagArray_1 = require("./SubType/GameplayTagArray"),
-    IntArray_1 = require("./SubType/IntArray");
-class SkillButtonIndex {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.SkillButtonIndex = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntIntArray_1 = require("./SubType/DicIntIntArray");
+GameplayTagArray_1 = require("./SubType/GameplayTagArray");
+IntArray_1 = require("./SubType/IntArray");
+class SkillButtonIndex
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get DesktopButtonTypeList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.desktopbuttontypelistLength(), this.desktopbuttontypelist,
-            this)
+    get DesktopButtonTypeList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.desktopbuttontypelistLength(); this.desktopbuttontypelist, this)
     }
-    get PadButtonTypeList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.padbuttontypelistLength(), this.padbuttontypelist, this)
+    get PadButtonTypeList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.padbuttontypelistLength(); this.padbuttontypelist, this)
     }
-    get TagList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.taglistLength(), this.taglist, this)
+    get TagList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.taglistLength(); this.taglist, this)
     }
-    get TagDesktopButtonTypeList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.tagdesktopbuttontypelistLength(), this
-            .tagdesktopbuttontypelist, this)
+    get TagDesktopButtonTypeList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.tagdesktopbuttontypelistLength(); this.tagdesktopbuttontypelist, this)
     }
-    get TagPadButtonTypeList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.tagpadbuttontypelistLength(), this.tagpadbuttontypelist,
-            this)
+    get TagPadButtonTypeList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.tagpadbuttontypelistLength(); this.tagpadbuttontypelist, this)
     }
-    get DesktopButtonTypeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.desktopbuttontypemapLength(), this.desktopbuttontypemapKey,
-            this.desktopbuttontypemapValue, this)
+    get DesktopButtonTypeMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.desktopbuttontypemapLength(); this.desktopbuttontypemapKey; this.desktopbuttontypemapValue, this)
     }
-    desktopbuttontypemapKey(t) {
-        return this.desktopbuttontypemap(t)
-            ?.key()
+    desktopbuttontypemapKey(t)
+    {
+        return this.desktopbuttontypemap(t)?.key()
     }
-    desktopbuttontypemapValue(t) {
-        return this.desktopbuttontypemap(t)
-            ?.value()
+    desktopbuttontypemapValue(t)
+    {
+        return this.desktopbuttontypemap(t)?.value()
     }
-    get PadButtonTypeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.padbuttontypemapLength(), this.padbuttontypemapKey, this
-            .padbuttontypemapValue, this)
+    get PadButtonTypeMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.padbuttontypemapLength(); this.padbuttontypemapKey; this.padbuttontypemapValue, this)
     }
-    padbuttontypemapKey(t) {
-        return this.padbuttontypemap(t)
-            ?.key()
+    padbuttontypemapKey(t)
+    {
+        return this.padbuttontypemap(t)?.key()
     }
-    padbuttontypemapValue(t) {
-        return this.padbuttontypemap(t)
-            ?.value()
+    padbuttontypemapValue(t)
+    {
+        return this.padbuttontypemap(t)?.value()
     }
-    get GamepadButtonTypeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.gamepadbuttontypemapLength(), this.gamepadbuttontypemapKey,
-            this.gamepadbuttontypemapValue, this)
+    get GamepadButtonTypeMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.gamepadbuttontypemapLength(); this.gamepadbuttontypemapKey; this.gamepadbuttontypemapValue, this)
     }
-    gamepadbuttontypemapKey(t) {
-        return this.gamepadbuttontypemap(t)
-            ?.key()
+    gamepadbuttontypemapKey(t)
+    {
+        return this.gamepadbuttontypemap(t)?.key()
     }
-    gamepadbuttontypemapValue(t) {
-        return this.gamepadbuttontypemap(t)
-            ?.value()
+    gamepadbuttontypemapValue(t)
+    {
+        return this.gamepadbuttontypemap(t)?.value()
     }
-    get MotorPadButtonTypeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.motorpadbuttontypemapLength(), this.motorpadbuttontypemapKey,
-            this.motorpadbuttontypemapValue, this)
+    get MotorPadButtonTypeMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.motorpadbuttontypemapLength(); this.motorpadbuttontypemapKey; this.motorpadbuttontypemapValue, this)
     }
-    motorpadbuttontypemapKey(t) {
-        return this.motorpadbuttontypemap(t)
-            ?.key()
+    motorpadbuttontypemapKey(t)
+    {
+        return this.motorpadbuttontypemap(t)?.key()
     }
-    motorpadbuttontypemapValue(t) {
-        return this.motorpadbuttontypemap(t)
-            ?.value()
+    motorpadbuttontypemapValue(t)
+    {
+        return this.motorpadbuttontypemap(t)?.value()
     }
-    get MotorJoystickPadButtonTypeMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.motorjoystickpadbuttontypemapLength(), this
-            .motorjoystickpadbuttontypemapKey, this.motorjoystickpadbuttontypemapValue, this)
+    get MotorJoystickPadButtonTypeMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.motorjoystickpadbuttontypemapLength(); this.motorjoystickpadbuttontypemapKey; this.motorjoystickpadbuttontypemapValue, this)
     }
-    motorjoystickpadbuttontypemapKey(t) {
-        return this.motorjoystickpadbuttontypemap(t)
-            ?.key()
+    motorjoystickpadbuttontypemapKey(t)
+    {
+        return this.motorjoystickpadbuttontypemap(t)?.key()
     }
-    motorjoystickpadbuttontypemapValue(t) {
-        return this.motorjoystickpadbuttontypemap(t)
-            ?.value()
+    motorjoystickpadbuttontypemapValue(t)
+    {
+        return this.motorjoystickpadbuttontypemap(t)?.value()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsSkillButtonIndex(t, s) {
-        return (s || new SkillButtonIndex)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSkillButtonIndex(t, s)
+    {
+        return (s || new SkillButtonIndex).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDesktopbuttontypelistAt(t) {
+    GetDesktopbuttontypelistAt(t)
+    {
         return this.desktopbuttontypelist(t)
     }
-    desktopbuttontypelist(t) {
+    desktopbuttontypelist(t)
+    {
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    desktopbuttontypelistLength() {
+    desktopbuttontypelistLength()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    desktopbuttontypelistArray() {
+    desktopbuttontypelistArray()
+    {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetPadbuttontypelistAt(t) {
+    GetPadbuttontypelistAt(t)
+    {
         return this.padbuttontypelist(t)
     }
-    padbuttontypelist(t) {
+    padbuttontypelist(t)
+    {
         var s = this.J7.__offset(this.z7, 8);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    padbuttontypelistLength() {
+    padbuttontypelistLength()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    padbuttontypelistArray() {
+    padbuttontypelistArray()
+    {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetTaglistAt(t, s) {
+    GetTaglistAt(t, s)
+    {
         return this.taglist(t)
     }
-    taglist(t, s) {
+    taglist(t, s)
+    {
         var i = this.J7.__offset(this.z7, 10);
-        return i ? (s || new GameplayTagArray_1.GameplayTagArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new GameplayTagArray_1.GameplayTagArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    taglistLength() {
+    taglistLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetTagdesktopbuttontypelistAt(t, s) {
+    GetTagdesktopbuttontypelistAt(t, s)
+    {
         return this.tagdesktopbuttontypelist(t)
     }
-    tagdesktopbuttontypelist(t, s) {
+    tagdesktopbuttontypelist(t, s)
+    {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (s || new IntArray_1.IntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    tagdesktopbuttontypelistLength() {
+    tagdesktopbuttontypelistLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetTagpadbuttontypelistAt(t, s) {
+    GetTagpadbuttontypelistAt(t, s)
+    {
         return this.tagpadbuttontypelist(t)
     }
-    tagpadbuttontypelist(t, s) {
+    tagpadbuttontypelist(t, s)
+    {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (s || new IntArray_1.IntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    tagpadbuttontypelistLength() {
+    tagpadbuttontypelistLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetDesktopbuttontypemapAt(t, s) {
+    GetDesktopbuttontypemapAt(t, s)
+    {
         return this.desktopbuttontypemap(t)
     }
-    desktopbuttontypemap(t, s) {
+    desktopbuttontypemap(t, s)
+    {
         var i = this.J7.__offset(this.z7, 16);
-        return i ? (s || new DicIntIntArray_1.DicIntIntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    desktopbuttontypemapLength() {
+    desktopbuttontypemapLength()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetPadbuttontypemapAt(t, s) {
+    GetPadbuttontypemapAt(t, s)
+    {
         return this.padbuttontypemap(t)
     }
-    padbuttontypemap(t, s) {
+    padbuttontypemap(t, s)
+    {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (s || new DicIntIntArray_1.DicIntIntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    padbuttontypemapLength() {
+    padbuttontypemapLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetGamepadbuttontypemapAt(t, s) {
+    GetGamepadbuttontypemapAt(t, s)
+    {
         return this.gamepadbuttontypemap(t)
     }
-    gamepadbuttontypemap(t, s) {
+    gamepadbuttontypemap(t, s)
+    {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (s || new DicIntIntArray_1.DicIntIntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    gamepadbuttontypemapLength() {
+    gamepadbuttontypemapLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetMotorpadbuttontypemapAt(t, s) {
+    GetMotorpadbuttontypemapAt(t, s)
+    {
         return this.motorpadbuttontypemap(t)
     }
-    motorpadbuttontypemap(t, s) {
+    motorpadbuttontypemap(t, s)
+    {
         var i = this.J7.__offset(this.z7, 22);
-        return i ? (s || new DicIntIntArray_1.DicIntIntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    motorpadbuttontypemapLength() {
+    motorpadbuttontypemapLength()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetMotorjoystickpadbuttontypemapAt(t, s) {
+    GetMotorjoystickpadbuttontypemapAt(t, s)
+    {
         return this.motorjoystickpadbuttontypemap(t)
     }
-    motorjoystickpadbuttontypemap(t, s) {
+    motorjoystickpadbuttontypemap(t, s)
+    {
         var i = this.J7.__offset(this.z7, 24);
-        return i ? (s || new DicIntIntArray_1.DicIntIntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    motorjoystickpadbuttontypemapLength() {
+    motorjoystickpadbuttontypemapLength()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

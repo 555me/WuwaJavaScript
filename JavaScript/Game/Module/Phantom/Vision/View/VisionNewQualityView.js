@@ -116,7 +116,7 @@ class VisionNewQualityView extends UiTickViewBase_1.UiTickViewBase {
     }
     CloseViewOrShowNextData() {
         0 < ModelManager_1.ModelManager.PhantomBattleModel.QualityUnlockTipsList.length ? (Log_1.Log
-        .CheckInfo() && Log_1.Log.Info("Calabash", 27, "刷新下个声骸数据"), this.Refresh(), this.UiViewSequence
+            .CheckInfo() && Log_1.Log.Info("Calabash", 27, "刷新下个声骸数据"), this.Refresh(), this.UiViewSequence
             ?.PlaySequence("Start")) : this.CloseMe()
     }
     OnTick(e) {

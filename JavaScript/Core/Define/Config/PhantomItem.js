@@ -1,376 +1,448 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomItem = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    PhantomPropRandom_1 = require("./SubType/PhantomPropRandom");
-class PhantomItem {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhantomItem = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+PhantomPropRandom_1 = require("./SubType/PhantomPropRandom");
+class PhantomItem
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ItemId() {
+    get ItemId()
+    {
         return this.itemid()
     }
-    get MonsterId() {
+    get MonsterId()
+    {
         return this.monsterid()
     }
-    get ParentMonsterId() {
+    get ParentMonsterId()
+    {
         return this.parentmonsterid()
     }
-    get MonsterName() {
+    get MonsterName()
+    {
         return this.monstername()
     }
-    get ElementType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.elementtypeLength(), this.elementtype, this)
+    get ElementType()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.elementtypeLength(); this.elementtype, this)
     }
-    get MainProp() {
+    get MainProp()
+    {
         return this.mainprop()
     }
-    get LevelUpGroupId() {
+    get LevelUpGroupId()
+    {
         return this.levelupgroupid()
     }
-    get SkillId() {
+    get SkillId()
+    {
         return this.skillid()
     }
-    get CalabashBuffs() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.calabashbuffsLength(), this.calabashbuffs, this)
+    get CalabashBuffs()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.calabashbuffsLength(); this.calabashbuffs, this)
     }
-    get Rarity() {
+    get Rarity()
+    {
         return this.rarity()
     }
-    get MeshId() {
+    get MeshId()
+    {
         return this.meshid()
     }
-    get Zoom() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.zoomLength(), this.zoom, this)
+    get Zoom()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.zoomLength(); this.zoom, this)
     }
-    get Location() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.locationLength(), this.location, this)
+    get Location()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.locationLength(); this.location, this)
     }
-    get Rotator() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rotatorLength(), this.rotator, this)
+    get Rotator()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.rotatorLength(); this.rotator, this)
     }
-    get StandAnim() {
+    get StandAnim()
+    {
         return this.standanim()
     }
-    get TypeDescription() {
+    get TypeDescription()
+    {
         return this.typedescription()
     }
-    get AttributesDescription() {
+    get AttributesDescription()
+    {
         return this.attributesdescription()
     }
-    get Icon() {
+    get Icon()
+    {
         return this.icon()
     }
-    get IconBig() {
+    get IconBig()
+    {
         return this.iconbig()
     }
-    get IconMiddle() {
+    get IconMiddle()
+    {
         return this.iconmiddle()
     }
-    get IconSmall() {
+    get IconSmall()
+    {
         return this.iconsmall()
     }
-    get Mesh() {
+    get Mesh()
+    {
         return this.mesh()
     }
-    get QualityId() {
+    get QualityId()
+    {
         return this.qualityid()
     }
-    get MaxCapcity() {
+    get MaxCapcity()
+    {
         return this.maxcapcity()
     }
-    get ItemAccess() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.itemaccessLength(), this.itemaccess, this)
+    get ItemAccess()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.itemaccessLength(); this.itemaccess, this)
     }
-    get ObtainedShow() {
+    get ObtainedShow()
+    {
         return this.obtainedshow()
     }
-    get ObtainedShowDescription() {
+    get ObtainedShowDescription()
+    {
         return this.obtainedshowdescription()
     }
-    get NumLimit() {
+    get NumLimit()
+    {
         return this.numlimit()
     }
-    get ShowInBag() {
+    get ShowInBag()
+    {
         return this.showinbag()
     }
-    get SortIndex() {
+    get SortIndex()
+    {
         return this.sortindex()
     }
-    get SkillIcon() {
+    get SkillIcon()
+    {
         return this.skillicon()
     }
-    get Destructible() {
+    get Destructible()
+    {
         return this.destructible()
     }
-    get RedDotDisableRule() {
+    get RedDotDisableRule()
+    {
         return this.reddotdisablerule()
     }
-    get FetterGroup() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.fettergroupLength(), this.fettergroup, this)
+    get FetterGroup()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.fettergroupLength(); this.fettergroup, this)
     }
-    get PhantomType() {
+    get PhantomType()
+    {
         return this.phantomtype()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhantomItem(t, i) {
-        return (i || new PhantomItem)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPhantomItem(t, i)
+    {
+        return (i || new PhantomItem).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    itemid() {
+    itemid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    monsterid() {
+    monsterid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    parentmonsterid() {
+    parentmonsterid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    monstername(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    monstername(t)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetElementtypeAt(t) {
+    GetElementtypeAt(t)
+    {
         return this.elementtype(t)
     }
-    elementtype(t) {
+    elementtype(t)
+    {
         var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    elementtypeLength() {
+    elementtypeLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    elementtypeArray() {
+    elementtypeArray()
+    {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    mainprop(t) {
+    mainprop(t)
+    {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (t || new PhantomPropRandom_1.PhantomPropRandom)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new PhantomPropRandom_1.PhantomPropRandom).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    levelupgroupid() {
+    levelupgroupid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillid() {
+    skillid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetCalabashbuffsAt(t) {
+    GetCalabashbuffsAt(t)
+    {
         return this.calabashbuffs(t)
     }
-    calabashbuffs(t) {
+    calabashbuffs(t)
+    {
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readFloat64(this.J7.__vector(this.z7 + i) + 8 * t) : 0
     }
-    calabashbuffsLength() {
+    calabashbuffsLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    calabashbuffsArray() {
+    calabashbuffsArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float64Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    rarity() {
+    rarity()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    meshid() {
+    meshid()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetZoomAt(t) {
+    GetZoomAt(t)
+    {
         return this.zoom(t)
     }
-    zoom(t) {
+    zoom(t)
+    {
         var i = this.J7.__offset(this.z7, 26);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    zoomLength() {
+    zoomLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    zoomArray() {
+    zoomArray()
+    {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetLocationAt(t) {
+    GetLocationAt(t)
+    {
         return this.location(t)
     }
-    location(t) {
+    location(t)
+    {
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    locationLength() {
+    locationLength()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    locationArray() {
+    locationArray()
+    {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRotatorAt(t) {
+    GetRotatorAt(t)
+    {
         return this.rotator(t)
     }
-    rotator(t) {
+    rotator(t)
+    {
         var i = this.J7.__offset(this.z7, 30);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    rotatorLength() {
+    rotatorLength()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rotatorArray() {
+    rotatorArray()
+    {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    standanim(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    standanim(t)
+    {
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    typedescription(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    typedescription(t)
+    {
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    attributesdescription(t) {
-        var i = this.J7.__offset(this.z7, 36),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    attributesdescription(t)
+    {
+        var i = this.J7.__offset(this.z7, 36);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 38),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    icon(t)
+    {
+        var i = this.J7.__offset(this.z7, 38);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconbig(t) {
-        var i = this.J7.__offset(this.z7, 40),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    iconbig(t)
+    {
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconmiddle(t) {
-        var i = this.J7.__offset(this.z7, 42),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    iconmiddle(t)
+    {
+        var i = this.J7.__offset(this.z7, 42);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconsmall(t) {
-        var i = this.J7.__offset(this.z7, 44),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    iconsmall(t)
+    {
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    mesh(t) {
-        var i = this.J7.__offset(this.z7, 46),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    mesh(t)
+    {
+        var i = this.J7.__offset(this.z7, 46);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    qualityid() {
+    qualityid()
+    {
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxcapcity() {
+    maxcapcity()
+    {
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readInt32(this.z7 + t) : 999999999
     }
-    GetItemaccessAt(t) {
+    GetItemaccessAt(t)
+    {
         return this.itemaccess(t)
     }
-    itemaccess(t) {
+    itemaccess(t)
+    {
         var i = this.J7.__offset(this.z7, 52);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    itemaccessLength() {
+    itemaccessLength()
+    {
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    itemaccessArray() {
+    itemaccessArray()
+    {
         var t = this.J7.__offset(this.z7, 52);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    obtainedshow() {
+    obtainedshow()
+    {
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    obtainedshowdescription(t) {
-        var i = this.J7.__offset(this.z7, 56),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    obtainedshowdescription(t)
+    {
+        var i = this.J7.__offset(this.z7, 56);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    numlimit() {
+    numlimit()
+    {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showinbag() {
+    showinbag()
+    {
         var t = this.J7.__offset(this.z7, 60);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    sortindex() {
+    sortindex()
+    {
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillicon(t) {
-        var i = this.J7.__offset(this.z7, 64),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    skillicon(t)
+    {
+        var i = this.J7.__offset(this.z7, 64);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    destructible() {
+    destructible()
+    {
         var t = this.J7.__offset(this.z7, 66);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    reddotdisablerule() {
+    reddotdisablerule()
+    {
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFettergroupAt(t) {
+    GetFettergroupAt(t)
+    {
         return this.fettergroup(t)
     }
-    fettergroup(t) {
+    fettergroup(t)
+    {
         var i = this.J7.__offset(this.z7, 70);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    fettergroupLength() {
+    fettergroupLength()
+    {
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    fettergroupArray() {
+    fettergroupArray()
+    {
         var t = this.J7.__offset(this.z7, 70);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    phantomtype() {
+    phantomtype()
+    {
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }

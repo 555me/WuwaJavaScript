@@ -1,39 +1,43 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LguiEventSystemManager = void 0;
-const LguiUtil_1 = require("../../../Game/Module/Util/LguiUtil"),
-    EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    GlobalData_1 = require("../../GlobalData"),
-    InputMappingsDefine_1 = require("../InputDistribute/InputMappingsDefine");
-class LguiEventSystemManager {
-    static get LguiEventSystem() {
+});
+exports.LguiEventSystemManager = void 0;
+const LguiUtil_1 = require("../../../Game/Module/Util/LguiUtil");
+EventCSharpBridge_1 = require("../../Common/Event/EventCSharpBridge");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+GlobalData_1 = require("../../GlobalData");
+InputMappingsDefine_1 = require("../InputDistribute/InputMappingsDefine");
+class LguiEventSystemManager
+{
+    static get LguiEventSystem()
+    {
         return LguiEventSystemManager.Odr?.EventSystem
     }
-    static async Initialize() {
+    static async Initialize()
+    {
         var e;
-        LguiEventSystemManager.ZCe || (LguiEventSystemManager.ZCe = !0, e = await LguiUtil_1.LguiUtil
-                .LoadPrefabByResourceIdAsync("UiItem_LGUIEventSystem_Actor", void 0, GlobalData_1.GlobalData.World,
-                    100, "Ui"), LguiEventSystemManager.Odr = e, LguiUtil_1.LguiUtil.SetActorIsPermanent(
-                    LguiEventSystemManager.Odr, !0, !0)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
-                .LoadLguiEventSystemActor), LguiEventSystemManager.Odr.InitializeLguiEventSystemActor(),
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitializeLguiEventSystemActor), this.Eym()
+        LguiEventSystemManager.ZCe || (LguiEventSystemManager.ZCe = !0; e = await LguiUtil_1.LguiUtil.LoadPrefabByResourceIdAsync("UiItem_LGUIEventSystem_Actor", void 0, GlobalData_1.GlobalData.World, 100, "Ui"); LguiEventSystemManager.Odr = e, LguiUtil_1.LguiUtil.SetActorIsPermanent(LguiEventSystemManager.Odr, !0, !0)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.LoadLguiEventSystemActor), LguiEventSystemManager.Odr.InitializeLguiEventSystemActor(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.InitializeLguiEventSystemActor);
+        this.Eym()
     }
-    static Eym() {
-        EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsLguiEventSystemInit,
-            LguiEventSystemManager.Odr)
+    static Eym()
+    {
+        EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.OnTsLguiEventSystemInit, LguiEventSystemManager.Odr)
     }
-    static Clear() {
-        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DestroyLguiEventSystemActor), LguiEventSystemManager
-            .Odr.ResetLguiEventSystemActor()
+    static Clear()
+    {
+        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DestroyLguiEventSystemActor), LguiEventSystemManager.Odr.ResetLguiEventSystemActor()
     }
-    static ClickedMouse(e, t) {
+    static ClickedMouse(e, t)
+    {
         var n = LguiEventSystemManager.Odr;
-        if (n?.IsValid()) {
+        if (n?.IsValid())
+        {
             var a = 0 === t;
-            switch (e) {
+            switch (e)
+            {
                 case InputMappingsDefine_1.actionMappings.Ui左键点击:
                     n.InputTrigger(a, 0);
                     break;
@@ -42,11 +46,14 @@ class LguiEventSystemManager {
             }
         }
     }
-    static InputNavigation(e, t) {
+    static InputNavigation(e, t)
+    {
         var n = LguiEventSystemManager.Odr;
-        if (n?.IsValid()) {
+        if (n?.IsValid())
+        {
             var a = 0 === t;
-            switch (e) {
+            switch (e)
+            {
                 case InputMappingsDefine_1.actionMappings.Ui方向上:
                     n.InputNavigation(3, a);
                     break;
@@ -61,49 +68,61 @@ class LguiEventSystemManager {
             }
         }
     }
-    static RefreshCurrentInputModule() {
+    static RefreshCurrentInputModule()
+    {
         LguiEventSystemManager.Odr?.RefreshCurrentInputModule()
     }
-    static InputWheelAxis(e, t) {
+    static InputWheelAxis(e, t)
+    {
         LguiEventSystemManager.Odr?.InputScroll(t)
     }
-    static InputWheelAxisByGamepad(e) {
+    static InputWheelAxisByGamepad(e)
+    {
         LguiEventSystemManager.Odr?.InputScrollByGamepad(e)
     }
-    static InputTouchTrigger(e, t, n) {
+    static InputTouchTrigger(e, t, n)
+    {
         LguiEventSystemManager.Odr?.InputTouchTrigger(e, t, n)
     }
-    static InputLguiTouchMove(e, t) {
+    static InputLguiTouchMove(e, t)
+    {
         LguiEventSystemManager.Odr?.InputTouchMove(e, t)
     }
-    static SetEventDataPrevPosition(e, t) {
+    static SetEventDataPrevPosition(e, t)
+    {
         LguiEventSystemManager.Odr?.SetPrevMousePosition(e, t)
     }
-    static get LguiEventSystemActor() {
+    static get LguiEventSystemActor()
+    {
         return LguiEventSystemManager.Odr
     }
-    static GetNowHitComponent() {
+    static GetNowHitComponent()
+    {
         return LguiEventSystemManager.Odr.GetNowHitComponent()
     }
-    static GetNowHitComponentName() {
+    static GetNowHitComponentName()
+    {
         var e = LguiEventSystemManager.GetNowHitComponent();
         if (e) return e.GetDisplayName()
     }
-    static GetPointerEventData(e, t = !1) {
+    static GetPointerEventData(e; t = !1)
+    {
         return LguiEventSystemManager.Odr?.GetPointerEventData(e, t)
     }
-    static GetPointerEventDataPosition(e) {
+    static GetPointerEventDataPosition(e)
+    {
         e = LguiEventSystemManager.GetPointerEventData(e);
         if (e) return e.pointerPosition
     }
-    static IsPressComponentIsValid(e) {
+    static IsPressComponentIsValid(e)
+    {
         e = LguiEventSystemManager.GetPointerEventData(e);
         return !!e && void 0 !== e.enterComponent && void 0 !== e.pressComponent
     }
-    static IsNowTriggerPressed(e) {
+    static IsNowTriggerPressed(e)
+    {
         e = LguiEventSystemManager.GetPointerEventData(e);
         return !!e && e.nowIsTriggerPressed
     }
-}(exports.LguiEventSystemManager = LguiEventSystemManager)
-.ZCe = !1;
+}(exports.LguiEventSystemManager = LguiEventSystemManager).ZCe = !1;
 //# sourceMappingURL=LguiEventSystemManager.js.map

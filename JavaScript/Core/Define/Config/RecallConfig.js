@@ -1,131 +1,156 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RecallConfig = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class RecallConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RecallConfig = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class RecallConfig
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get RecallId() {
+    get RecallId()
+    {
         return this.recallid()
     }
-    get QuestIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.questidsLength(), this.questids, this)
+    get QuestIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.questidsLength(); this.questids, this)
     }
-    get DungeonEntranceId() {
+    get DungeonEntranceId()
+    {
         return this.dungeonentranceid()
     }
-    get DungeonIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.dungeonidsLength(), this.dungeonids, this)
+    get DungeonIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.dungeonidsLength(); this.dungeonids, this)
     }
-    get LevelPlayIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.levelplayidsLength(), this.levelplayids, this)
+    get LevelPlayIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.levelplayidsLength(); this.levelplayids, this)
     }
-    get RecallQuests() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.recallquestsLength(), this.recallquestsKey, this
-            .recallquestsValue, this)
+    get RecallQuests()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.recallquestsLength(); this.recallquestsKey; this.recallquestsValue, this)
     }
-    recallquestsKey(t) {
-        return this.recallquests(t)
-            ?.key()
+    recallquestsKey(t)
+    {
+        return this.recallquests(t)?.key()
     }
-    recallquestsValue(t) {
-        return this.recallquests(t)
-            ?.value()
+    recallquestsValue(t)
+    {
+        return this.recallquests(t)?.value()
     }
-    get EntryTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.entrytagsLength(), this.entrytags, this)
+    get EntryTags()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.entrytagsLength(); this.entrytags, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRecallConfig(t, s) {
-        return (s || new RecallConfig)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRecallConfig(t, s)
+    {
+        return (s || new RecallConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    recallid() {
+    recallid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetQuestidsAt(t) {
+    GetQuestidsAt(t)
+    {
         return this.questids(t)
     }
-    questids(t) {
+    questids(t)
+    {
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    questidsLength() {
+    questidsLength()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    questidsArray() {
+    questidsArray()
+    {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    dungeonentranceid() {
+    dungeonentranceid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDungeonidsAt(t) {
+    GetDungeonidsAt(t)
+    {
         return this.dungeonids(t)
     }
-    dungeonids(t) {
+    dungeonids(t)
+    {
         var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    dungeonidsLength() {
+    dungeonidsLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    dungeonidsArray() {
+    dungeonidsArray()
+    {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetLevelplayidsAt(t) {
+    GetLevelplayidsAt(t)
+    {
         return this.levelplayids(t)
     }
-    levelplayids(t) {
+    levelplayids(t)
+    {
         var s = this.J7.__offset(this.z7, 12);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    levelplayidsLength() {
+    levelplayidsLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    levelplayidsArray() {
+    levelplayidsArray()
+    {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRecallquestsAt(t, s) {
+    GetRecallquestsAt(t, s)
+    {
         return this.recallquests(t)
     }
-    recallquests(t, s) {
+    recallquests(t, s)
+    {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (s || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    recallquestsLength() {
+    recallquestsLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetEntrytagsAt(t) {
+    GetEntrytagsAt(t)
+    {
         return this.entrytags(t)
     }
-    entrytags(t, s) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    entrytags(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    entrytagsLength() {
+    entrytagsLength()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

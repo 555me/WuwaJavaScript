@@ -40,7 +40,7 @@ class WeeklyRogueScoreItem extends UiPanelBase_1.UiPanelBase {
         var e = ModelManager_1.ModelManager.WeeklyRogueModel.ActivityData,
             r = e.GetCycleConfig();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1382682910_Text", e.Score
-        .toString(), r.MaxScore)
+            .toString(), r.MaxScore)
     }
 }
 exports.WeeklyRogueScoreItem = WeeklyRogueScoreItem;

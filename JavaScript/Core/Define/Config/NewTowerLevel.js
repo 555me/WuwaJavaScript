@@ -1,117 +1,145 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.NewTowerLevel = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class NewTowerLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.NewTowerLevel = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class NewTowerLevel
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Param() {
+    get Param()
+    {
         return this.param()
     }
-    get InstId() {
+    get InstId()
+    {
         return this.instid()
     }
-    get Cond() {
+    get Cond()
+    {
         return this.cond()
     }
-    get MaxLoopCount() {
+    get MaxLoopCount()
+    {
         return this.maxloopcount()
     }
-    get TeamLimit() {
+    get TeamLimit()
+    {
         return this.teamlimit()
     }
-    get Diff() {
+    get Diff()
+    {
         return this.diff()
     }
-    get NewTowerBuffs() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.newtowerbuffsLength(), this.newtowerbuffs, this)
+    get NewTowerBuffs()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.newtowerbuffsLength(); this.newtowerbuffs, this)
     }
-    get NewTowerBuffCount() {
+    get NewTowerBuffCount()
+    {
         return this.newtowerbuffcount()
     }
-    get ScoreLevelRule() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.scorelevelruleLength(), this.scorelevelruleKey, this
-            .scorelevelruleValue, this)
+    get ScoreLevelRule()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.scorelevelruleLength(); this.scorelevelruleKey; this.scorelevelruleValue, this)
     }
-    scorelevelruleKey(t) {
-        return this.scorelevelrule(t)
-            ?.key()
+    scorelevelruleKey(t)
+    {
+        return this.scorelevelrule(t)?.key()
     }
-    scorelevelruleValue(t) {
-        return this.scorelevelrule(t)
-            ?.value()
+    scorelevelruleValue(t)
+    {
+        return this.scorelevelrule(t)?.value()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsNewTowerLevel(t, e) {
-        return (e || new NewTowerLevel)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsNewTowerLevel(t, e)
+    {
+        return (e || new NewTowerLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    param() {
+    param()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    cond() {
+    cond()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxloopcount() {
+    maxloopcount()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    teamlimit() {
+    teamlimit()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    diff() {
+    diff()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetNewtowerbuffsAt(t) {
+    GetNewtowerbuffsAt(t)
+    {
         return this.newtowerbuffs(t)
     }
-    newtowerbuffs(t) {
+    newtowerbuffs(t)
+    {
         var e = this.J7.__offset(this.z7, 18);
         return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    newtowerbuffsLength() {
+    newtowerbuffsLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    newtowerbuffsArray() {
+    newtowerbuffsArray()
+    {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    newtowerbuffcount() {
+    newtowerbuffcount()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetScorelevelruleAt(t, e) {
+    GetScorelevelruleAt(t, e)
+    {
         return this.scorelevelrule(t)
     }
-    scorelevelrule(t, e) {
+    scorelevelrule(t, e)
+    {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (e || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    scorelevelruleLength() {
+    scorelevelruleLength()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

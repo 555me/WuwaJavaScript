@@ -1,26 +1,30 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ManipulateSkillConfig = void 0;
+});
+exports.ManipulateSkillConfig = void 0;
 const defaultConfig = {
-        SkillId: 210003,
-        CastSkillId: 210005,
-        CancelSkillId: 210006,
-        HoldingSkillId: 210007
-    },
-    roleSkillConfigMap = new Map([
-        [5036001, {
-            SkillId: 5045006,
-            CastSkillId: 5045007,
-            CancelSkillId: 5045016,
-            HoldingSkillId: 5045017
-        }]
-    ]);
-class ManipulateSkillConfig {
-    static GetSkillConfig(l) {
+    SkillId: 210003,
+    CastSkillId: 210005,
+    CancelSkillId: 210006,
+    HoldingSkillId: 210007
+};
+roleSkillConfigMap = new Map([[5036001,
+{
+    SkillId: 5045006,
+    CastSkillId: 5045007,
+    CancelSkillId: 5045016,
+    HoldingSkillId: 5045017
+}]]);
+class ManipulateSkillConfig
+{
+    static GetSkillConfig(l)
+    {
         return roleSkillConfigMap.get(l) ?? defaultConfig
     }
-    static GetDefaultConfig() {
+    static GetDefaultConfig()
+    {
         return defaultConfig
     }
 }

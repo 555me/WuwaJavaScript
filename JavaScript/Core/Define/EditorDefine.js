@@ -1,15 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.getWorkspaceBranch = exports.setWorkspaceBranch = exports.RUNTIME = void 0, exports.RUNTIME = "aki";
+});
+exports.getWorkspaceBranch = exports.setWorkspaceBranch = exports.RUNTIME = void 0;
+exports.RUNTIME = "aki";
 let workspaceBranch = "branch_3.5";
 
-function setWorkspaceBranch(e) {
+function setWorkspaceBranch(e)
+{
     workspaceBranch = e
 }
 
-function getWorkspaceBranch() {
+function getWorkspaceBranch()
+{
     return workspaceBranch
 }
-exports.setWorkspaceBranch = setWorkspaceBranch, exports.getWorkspaceBranch = getWorkspaceBranch;
+exports.setWorkspaceBranch = setWorkspaceBranch;
+exports.getWorkspaceBranch = getWorkspaceBranch;
 //# sourceMappingURL=EditorDefine.js.map

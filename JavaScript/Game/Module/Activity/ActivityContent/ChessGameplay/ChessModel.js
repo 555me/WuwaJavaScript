@@ -1,65 +1,88 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ChessModel = void 0;
-const Log_1 = require("../../../../../Core/Common/Log"),
-    ModelBase_1 = require("../../../../../Core/Framework/ModelBase"),
-    ChessManagerCreator_1 = require("./ChessBase/ChessManagerCreator");
-class ChessModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.ldc = void 0, this.pcc = 0, this.vcc = new Map, this.ycc = new Map, this.tOc =
-            void 0, this.CacheRankingItemIdList = void 0
+});
+exports.ChessModel = void 0;
+const Log_1 = require("../../../../../Core/Common/Log");
+ModelBase_1 = require("../../../../../Core/Framework/ModelBase");
+ChessManagerCreator_1 = require("./ChessBase/ChessManagerCreator");
+class ChessModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.ldc = void 0;
+        this.pcc = 0;
+        this.vcc = new Map;
+        this.ycc = new Map;
+        this.tOc = void 0;
+        this.CacheRankingItemIdList = void 0
     }
-    OnLeaveLevel() {
+    OnLeaveLevel()
+    {
         return this.ClearAll(), !0
     }
-    OnClear() {
+    OnClear()
+    {
         return this.ClearAll(), !0
     }
-    ClearAll() {
-        this.ldc = void 0, this.vcc.clear();
+    ClearAll()
+    {
+        this.ldc = void 0;
+        this.vcc.clear();
         for (const s of this.ycc.values()) s.OnClear();
-        this.ycc.clear(), this.tOc = void 0, this.CacheRankingItemIdList = void 0
+        this.ycc.clear();
+        this.tOc = void 0;
+        this.CacheRankingItemIdList = void 0
     }
-    GetChessManager() {
+    GetChessManager()
+    {
         return this.ldc
     }
-    GetChessItem(s) {
+    GetChessItem(s)
+    {
         return this.ycc.get(s)
     }
-    GetChessItemIdList(s = void 0) {
+    GetChessItemIdList(s = void 0)
+    {
         var e = [];
-        if (s) {
+        if (s)
+        {
             var t = [];
             for (const o of this.ycc.values()) t.push(o);
             t.sort(s);
             for (const r of t) e.push(r.GetId())
-        } else
+        }
+        else
             for (const i of this.ycc.keys()) e.push(i);
         return e
     }
-    GetChessboardPoint(s) {
+    GetChessboardPoint(s)
+    {
         return this.vcc.get(s)
     }
-    GetTerminalPoint() {
+    GetTerminalPoint()
+    {
         return this.tOc
     }
-    UpdateChessMode(s, e = 0) {
-        this.pcc = e, this.ldc = (0, ChessManagerCreator_1.createChessManager)(s)
+    UpdateChessMode(s; e = 0)
+    {
+        this.pcc = e;
+        this.ldc = (0, ChessManagerCreator_1.createChessManager)(s)
     }
-    AddChessboardPoint(s, e, t, o, r) {
+    AddChessboardPoint(s, e, t, o, r)
+    {
         var i;
-        this.ldc ? ((i = this.ldc.CreateChessboardPoint())
-            .Init(s, e, t, o, r), this.vcc.set(s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess",
-            48, "请先设置正确的棋局模式")
+        this.ldc ? ((i = this.ldc.CreateChessboardPoint()).Init(s, e, t, o, r); this.vcc.set(s, i)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请先设置正确的棋局模式")
     }
-    AddChessItem(s, e, t) {
+    AddChessItem(s, e, t)
+    {
         var o;
-        this.ldc ? (e = this.ldc.GetChessAgent(this.pcc, e)) ? ((o = this.ldc.CreateChessItem())
-            .Init(s, e, t), this.ycc.set(s, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48,
-            "创建棋子代理失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请设置正确的棋局模式")
+        this.ldc ? (e = this.ldc.GetChessAgent(this.pcc, e)) ? ((o = this.ldc.CreateChessItem()).Init(s, e, t); this.ycc.set(s, o)) : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "创建棋子代理失败") : Log_1.Log.CheckError() && Log_1.Log.Error("Chess", 48, "请设置正确的棋局模式")
     }
-    UpdateTerminalPoint(s) {
+    UpdateTerminalPoint(s)
+    {
         this.tOc = this.vcc.get(s)
     }
 }

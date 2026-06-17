@@ -1,75 +1,93 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WeaponVisibleConfig = void 0;
+});
+exports.WeaponVisibleConfig = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class WeaponVisibleConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class WeaponVisibleConfig
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get BaseType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.basetypeLength(), this.basetype, this)
+    get BaseType()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.basetypeLength(); this.basetype, this)
     }
-    get VisibleTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.visibletagsLength(), this.visibletags, this)
+    get VisibleTags()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.visibletagsLength(); this.visibletags, this)
     }
-    get HiddenTags() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.hiddentagsLength(), this.hiddentags, this)
+    get HiddenTags()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.hiddentagsLength(); this.hiddentags, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsWeaponVisibleConfig(t, s) {
-        return (s || new WeaponVisibleConfig)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsWeaponVisibleConfig(t, s)
+    {
+        return (s || new WeaponVisibleConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetBasetypeAt(t) {
+    GetBasetypeAt(t)
+    {
         return this.basetype(t)
     }
-    basetype(t) {
+    basetype(t)
+    {
         var s = this.J7.__offset(this.z7, 6);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    basetypeLength() {
+    basetypeLength()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    basetypeArray() {
+    basetypeArray()
+    {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetVisibletagsAt(t) {
+    GetVisibletagsAt(t)
+    {
         return this.visibletags(t)
     }
-    visibletags(t, s) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    visibletags(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    visibletagsLength() {
+    visibletagsLength()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetHiddentagsAt(t) {
+    GetHiddentagsAt(t)
+    {
         return this.hiddentags(t)
     }
-    hiddentags(t, s) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    hiddentags(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    hiddentagsLength() {
+    hiddentagsLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

@@ -1,27 +1,34 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FloroRanchRandomEventItem = void 0;
-const UE = require("ue"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract"),
-    LguiUtil_1 = require("../../../Util/LguiUtil");
-class FloroRanchRandomEventItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.NTt = void 0, this.RDu = 0, this.kqe = () => {
-            this.NTt(this.GridIndex, this.RDu)
+});
+exports.FloroRanchRandomEventItem = void 0;
+const UE = require("ue");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+class FloroRanchRandomEventItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+    constructor()
+    {
+        super(...arguments);
+        this.NTt = void 0;
+        this.RDu = 0;
+        this.kqe = () =>
+        {
+            this.NTt(this.GridIndex; this.RDu)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIExtendToggle],
-            [1, UE.UIText]
-        ], this.BtnBindInfo = [
-            [0, this.kqe]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText]];
+        this.BtnBindInfo = [[0;
+this.kqe]]
     }
-    OnStart() {
+    OnStart()
+    {
         var e = {
             UiText: this.GetText(1),
             ViewType: 0,
@@ -30,26 +37,27 @@ class FloroRanchRandomEventItem extends GridProxyAbstract_1.GridProxyAbstract {
         };
         ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlinkByParam(e)
     }
-    Refresh(e, t, r) {
+    Refresh(e, t, r)
+    {
         this.RDu = e;
-        var i, e = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchWeeklyChoiceById(this.RDu);
-        e ? (i = e.Desc) && "" !== i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, ...e.NameParam) :
-            this.GetText(1)
-            ?.SetText(this.RDu.toString()) : this.GetText(1)
-            ?.ShowTextNew("Farm_Skip")
+        var i;
+        e = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchWeeklyChoiceById(this.RDu);
+        e ? (i = e.Desc) && "" !== i ? LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), i, ...e.NameParam) : this.GetText(1)?.SetText(this.RDu.toString()) : this.GetText(1)?.ShowTextNew("Farm_Skip")
     }
-    BindClickCallback(e) {
+    BindClickCallback(e)
+    {
         this.NTt = e
     }
-    OnSelected(e) {
-        this.GetExtendToggle(0)
-            .SetToggleStateForce(1)
+    OnSelected(e)
+    {
+        this.GetExtendToggle(0).SetToggleStateForce(1)
     }
-    OnDeselected(e) {
-        this.GetExtendToggle(0)
-            .SetToggleStateForce(0)
+    OnDeselected(e)
+    {
+        this.GetExtendToggle(0).SetToggleStateForce(0)
     }
-    OnBeforeDestroy() {
+    OnBeforeDestroy()
+    {
         ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(1))
     }
 }

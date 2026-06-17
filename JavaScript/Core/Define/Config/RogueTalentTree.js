@@ -1,105 +1,132 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RogueTalentTree = void 0;
+});
+exports.RogueTalentTree = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class RogueTalentTree {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class RogueTalentTree
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get SeasonId() {
+    get SeasonId()
+    {
         return this.seasonid()
     }
-    get TalentType() {
+    get TalentType()
+    {
         return this.talenttype()
     }
-    get Column() {
+    get Column()
+    {
         return this.column()
     }
-    get Row() {
+    get Row()
+    {
         return this.row()
     }
-    get PostId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.postidLength(), this.postid, this)
+    get PostId()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.postidLength(); this.postid, this)
     }
-    get Condition() {
+    get Condition()
+    {
         return this.condition()
     }
-    get Consule() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.consuleLength(), this.consule, this)
+    get Consule()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.consuleLength(); this.consule, this)
     }
-    get Describe() {
+    get Describe()
+    {
         return this.describe()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsRogueTalentTree(t, s) {
-        return (s || new RogueTalentTree)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRogueTalentTree(t, s)
+    {
+        return (s || new RogueTalentTree).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    seasonid() {
+    seasonid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    talenttype() {
+    talenttype()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    column() {
+    column()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    row() {
+    row()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPostidAt(t) {
+    GetPostidAt(t)
+    {
         return this.postid(t)
     }
-    postid(t) {
+    postid(t)
+    {
         var s = this.J7.__offset(this.z7, 14);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    postidLength() {
+    postidLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    postidArray() {
+    postidArray()
+    {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    condition() {
+    condition()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetConsuleAt(t) {
+    GetConsuleAt(t)
+    {
         return this.consule(t)
     }
-    consule(t) {
+    consule(t)
+    {
         var s = this.J7.__offset(this.z7, 18);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    consuleLength() {
+    consuleLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    consuleArray() {
+    consuleArray()
+    {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    describe() {
+    describe()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

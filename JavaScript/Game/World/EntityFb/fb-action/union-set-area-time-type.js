@@ -1,14 +1,17 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionSetAreaTimeType = exports.unionToUnionSetAreaTimeType = exports.UnionSetAreaTimeType =
-    void 0;
-const set_area_time_lock_js_1 = require("../fb-action/set-area-time-lock.js"),
-    set_area_time_un_lock_js_1 = require("../fb-action/set-area-time-un-lock.js");
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionSetAreaTimeType = exports.unionToUnionSetAreaTimeType = exports.UnionSetAreaTimeType = void 0;
+const set_area_time_lock_js_1 = require("../fb-action/set-area-time-lock.js");
+set_area_time_un_lock_js_1 = require("../fb-action/set-area-time-un-lock.js");
 var UnionSetAreaTimeType;
 
-function unionToUnionSetAreaTimeType(e, t) {
-    switch (UnionSetAreaTimeType[e]) {
+function unionToUnionSetAreaTimeType(e, t)
+{
+    switch (UnionSetAreaTimeType[e])
+    {
         case "NONE":
             return;
         case "SetAreaTimeLock":
@@ -20,8 +23,10 @@ function unionToUnionSetAreaTimeType(e, t) {
     }
 }
 
-function unionListToUnionSetAreaTimeType(e, t, n) {
-    switch (UnionSetAreaTimeType[e]) {
+function unionListToUnionSetAreaTimeType(e, t, n)
+{
+    switch (UnionSetAreaTimeType[e])
+    {
         case "NONE":
             return;
         case "SetAreaTimeLock":
@@ -31,10 +36,12 @@ function unionListToUnionSetAreaTimeType(e, t, n) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.SetAreaTimeLock = 1] = "SetAreaTimeLock", e[e.SetAreaTimeUnLock = 2] =
-        "SetAreaTimeUnLock"
-}(UnionSetAreaTimeType = exports.UnionSetAreaTimeType || (exports.UnionSetAreaTimeType = {})), exports
-    .unionToUnionSetAreaTimeType = unionToUnionSetAreaTimeType, exports.unionListToUnionSetAreaTimeType =
-    unionListToUnionSetAreaTimeType;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.SetAreaTimeLock = 1] = "SetAreaTimeLock";
+    e[e.SetAreaTimeUnLock = 2] = "SetAreaTimeUnLock"
+}(UnionSetAreaTimeType = exports.UnionSetAreaTimeType || (exports.UnionSetAreaTimeType = {}));
+exports.unionToUnionSetAreaTimeType = unionToUnionSetAreaTimeType;
+exports.unionListToUnionSetAreaTimeType = unionListToUnionSetAreaTimeType;
 //# sourceMappingURL=union-set-area-time-type.js.map

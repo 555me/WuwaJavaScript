@@ -1,13 +1,17 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionPostAkEvent = exports.unionToUnionPostAkEvent = exports.UnionPostAkEvent = void 0;
-const post_ak_event_global_js_1 = require("../fb-action/post-ak-event-global.js"),
-    post_ak_event_targeted_js_1 = require("../fb-action/post-ak-event-targeted.js");
+});
+exports.unionListToUnionPostAkEvent = exports.unionToUnionPostAkEvent = exports.UnionPostAkEvent = void 0;
+const post_ak_event_global_js_1 = require("../fb-action/post-ak-event-global.js");
+post_ak_event_targeted_js_1 = require("../fb-action/post-ak-event-targeted.js");
 var UnionPostAkEvent;
 
-function unionToUnionPostAkEvent(t, e) {
-    switch (UnionPostAkEvent[t]) {
+function unionToUnionPostAkEvent(t, e)
+{
+    switch (UnionPostAkEvent[t])
+    {
         case "NONE":
             return;
         case "PostAkEventGlobal":
@@ -19,8 +23,10 @@ function unionToUnionPostAkEvent(t, e) {
     }
 }
 
-function unionListToUnionPostAkEvent(t, e, n) {
-    switch (UnionPostAkEvent[t]) {
+function unionListToUnionPostAkEvent(t, e, n)
+{
+    switch (UnionPostAkEvent[t])
+    {
         case "NONE":
             return;
         case "PostAkEventGlobal":
@@ -30,9 +36,12 @@ function unionListToUnionPostAkEvent(t, e, n) {
         default:
             return
     }
-}! function (t) {
-    t[t.NONE = 0] = "NONE", t[t.PostAkEventGlobal = 1] = "PostAkEventGlobal", t[t.PostAkEventTargeted = 2] =
-        "PostAkEventTargeted"
-}(UnionPostAkEvent = exports.UnionPostAkEvent || (exports.UnionPostAkEvent = {})), exports.unionToUnionPostAkEvent =
-    unionToUnionPostAkEvent, exports.unionListToUnionPostAkEvent = unionListToUnionPostAkEvent;
+}! function (t)
+{
+    t[t.NONE = 0] = "NONE";
+    t[t.PostAkEventGlobal = 1] = "PostAkEventGlobal";
+    t[t.PostAkEventTargeted = 2] = "PostAkEventTargeted"
+}(UnionPostAkEvent = exports.UnionPostAkEvent || (exports.UnionPostAkEvent = {}));
+exports.unionToUnionPostAkEvent = unionToUnionPostAkEvent;
+exports.unionListToUnionPostAkEvent = unionListToUnionPostAkEvent;
 //# sourceMappingURL=union-post-ak-event.js.map

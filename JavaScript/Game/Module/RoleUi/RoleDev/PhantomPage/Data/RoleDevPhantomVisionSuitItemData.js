@@ -1,68 +1,106 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleDevPhantomVisionSuitItemData = void 0;
-class RoleDevPhantomVisionSuitItemData {
-    constructor() {
-        this.FFe = 0, this.FGi = "", this.Ivd = 0, this.Tvd = "", this.B7d = [], this.k7d = [], this.EMh = 0, this
-            .O7d = 0, this.JGi = 0, this.q7d = 0, this.uTm = ""
+});
+exports.RoleDevPhantomVisionSuitItemData = void 0;
+class RoleDevPhantomVisionSuitItemData
+{
+    constructor()
+    {
+        this.FFe = 0;
+        this.FGi = "";
+        this.Ivd = 0;
+        this.Tvd = "";
+        this.B7d = [];
+        this.k7d = [];
+        this.EMh = 0;
+        this.O7d = 0;
+        this.JGi = 0;
+        this.q7d = 0;
+        this.uTm = ""
     }
-    get Id() {
+    get Id()
+    {
         return this.FFe
     }
-    get Name() {
+    get Name()
+    {
         return this.FGi
     }
-    get Cost() {
+    get Cost()
+    {
         return this.Ivd
     }
-    get ButtonName() {
+    get ButtonName()
+    {
         return this.Tvd
     }
-    get MonsterDataList() {
+    get MonsterDataList()
+    {
         return this.B7d
     }
-    get RewardDataList() {
+    get RewardDataList()
+    {
         return this.k7d
     }
-    get DungeonId() {
+    get DungeonId()
+    {
         return this.EMh
     }
-    get FetterGroupId() {
+    get FetterGroupId()
+    {
         return this.O7d
     }
-    get RoleId() {
+    get RoleId()
+    {
         return this.JGi
     }
-    get ItemType() {
+    get ItemType()
+    {
         return this.q7d
     }
-    get TypeIcon() {
+    get TypeIcon()
+    {
         return this.uTm
     }
-    InitByBaseData(t, e, s, i, h, r) {
-        this.FFe = t, this.q7d = e, this.FGi = s, this.Ivd = i, this.Tvd = h, this.uTm = r
+    InitByBaseData(t, e, s, i, h, r)
+    {
+        this.FFe = t;
+        this.q7d = e;
+        this.FGi = s;
+        this.Ivd = i;
+        this.Tvd = h;
+        this.uTm = r
     }
-    SetItemType(t) {
+    SetItemType(t)
+    {
         this.q7d = t
     }
-    SetMonsterDataList(t) {
+    SetMonsterDataList(t)
+    {
         this.B7d = [...t]
     }
-    SetRewardDataList(t) {
+    SetRewardDataList(t)
+    {
         this.k7d = [...t]
     }
-    AddMonsterDataItem(t) {
+    AddMonsterDataItem(t)
+    {
         this.B7d.push(t)
     }
-    AddRewardDataItem(t) {
+    AddRewardDataItem(t)
+    {
         this.k7d.push(t)
     }
-    SetDungeonId(t) {
+    SetDungeonId(t)
+    {
         this.EMh = t
     }
-    SetFetterGroupInfo(t, e) {
-        this.O7d = t, this.JGi = e
+    SetFetterGroupInfo(t, e)
+    {
+        this.O7d = t;
+        this.JGi = e
     }
 }
 exports.RoleDevPhantomVisionSuitItemData = RoleDevPhantomVisionSuitItemData;

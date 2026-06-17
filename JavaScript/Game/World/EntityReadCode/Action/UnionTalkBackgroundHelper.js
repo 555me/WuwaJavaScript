@@ -1,16 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionTalkBackgroundHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbTalkBackgroundClean_1 = require("./FbTalkBackgroundClean"),
-    FbTalkBackgroundIcon_1 = require("./FbTalkBackgroundIcon"),
-    FbTalkBackgroundImage_1 = require("./FbTalkBackgroundImage"),
-    FbTalkBackgroundImageByMcGender_1 = require("./FbTalkBackgroundImageByMcGender"),
-    FbTalkBackgroundSpineImage_1 = require("./FbTalkBackgroundSpineImage");
-class UnionTalkBackgroundHelper {
-    static GetUnionTalkBackgroundObject(a) {
-        switch (a) {
+});
+exports.UnionTalkBackgroundHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbTalkBackgroundClean_1 = require("./FbTalkBackgroundClean");
+FbTalkBackgroundIcon_1 = require("./FbTalkBackgroundIcon");
+FbTalkBackgroundImage_1 = require("./FbTalkBackgroundImage");
+FbTalkBackgroundImageByMcGender_1 = require("./FbTalkBackgroundImageByMcGender");
+FbTalkBackgroundSpineImage_1 = require("./FbTalkBackgroundSpineImage");
+class UnionTalkBackgroundHelper
+{
+    static GetUnionTalkBackgroundObject(a)
+    {
+        switch (a)
+        {
             case fb_action_1.UnionTalkBackground.TalkBackgroundClean:
                 return new fb_action_1.TalkBackgroundClean;
             case fb_action_1.UnionTalkBackground.TalkBackgroundIcon:
@@ -25,8 +30,10 @@ class UnionTalkBackgroundHelper {
                 return
         }
     }
-    static ReadUnionTalkBackground(a, e) {
-        if (void 0 !== e) switch (a) {
+    static ReadUnionTalkBackground(a, e)
+    {
+        if (void 0 !== e) switch (a)
+        {
             case fb_action_1.UnionTalkBackground.TalkBackgroundClean:
                 return FbTalkBackgroundClean_1.FbTalkBackgroundClean.Create(e);
             case fb_action_1.UnionTalkBackground.TalkBackgroundIcon:

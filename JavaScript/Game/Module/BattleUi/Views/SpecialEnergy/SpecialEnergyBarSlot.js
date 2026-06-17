@@ -1,84 +1,109 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SpecialEnergyBarSlot = void 0;
-const UE = require("ue"),
-    Log_1 = require("../../../../../Core/Common/Log"),
-    SpecialEnergyBarBase_1 = require("./SpecialEnergyBarBase"),
-    SpecialEnergyBarSlotItem_1 = require("./SpecialEnergyBarSlotItem"),
-    effectBasePercents = [1, 20 / 41, 13 / 41, 9 / 41, 7 / 41, 6 / 41];
-class SpecialEnergyBarSlot extends SpecialEnergyBarBase_1.SpecialEnergyBarBase {
-    constructor() {
-        super(...arguments), this.SlotNum = 0, this.SlotItemList = [], this.IsMorph = !1, this
-            .ForceHideBottomLine = !1, this.ForceEffectBasePercent = -1, this.OverrideColor = !1
+});
+exports.SpecialEnergyBarSlot = void 0;
+const UE = require("ue");
+Log_1 = require("../../../../../Core/Common/Log");
+SpecialEnergyBarBase_1 = require("./SpecialEnergyBarBase");
+SpecialEnergyBarSlotItem_1 = require("./SpecialEnergyBarSlotItem");
+effectBasePercents = [1, 20 / 41, 13 / 41, 9 / 41, 7 / 41, 6 / 41];
+class SpecialEnergyBarSlot extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.SlotNum = 0;
+        this.SlotItemList = [];
+        this.IsMorph = !1;
+        this.ForceHideBottomLine = !1;
+        this.ForceEffectBasePercent = -1;
+        this.OverrideColor = !1
     }
-    OnRegisterComponent() {
-        this.SlotNum = this.Config.SlotNum, 0 === this.SlotNum && Log_1.Log.CheckError() && Log_1.Log.Error(
-            "Battle", 17, "槽型的能量条，分段数量不能为0", ["id", this.Config.Id]);
+    OnRegisterComponent()
+    {
+        this.SlotNum = this.Config.SlotNum;
+        0 === this.SlotNum && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 17, "槽型的能量条，分段数量不能为0", ["id";
+this.Config.Id]);
         for (let t = 0; t <= this.SlotNum + 1; t++) this.ComponentRegisterInfos.push([t, UE.UIItem])
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
         var e = [];
         for (let t = 0; t < this.SlotNum; t++) e.push(this.InitSlotItem(this.GetItem(t)));
         e.push(this.InitKeyItem(this.GetItem(this.SlotNum))), await Promise.all(e)
     }
-    async InitSlotItem(t) {
+    async InitSlotItem(t)
+    {
         var e = new SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem;
-        await e.CreateThenShowByActorAsync(t.GetOwner()), this.SlotItemList.push(e)
+        await e.CreateThenShowByActorAsync(t.GetOwner());
+        this.SlotItemList.push(e)
     }
-    OnStart() {
-        if (this.Config) {
-            var e = 0 < this.ForceEffectBasePercent ? this.ForceEffectBasePercent : effectBasePercents[this
-                .SlotNum - 1];
+    OnStart()
+    {
+        if (this.Config)
+        {
+            var e = 0 < this.ForceEffectBasePercent ? this.ForceEffectBasePercent : effectBasePercents[this.SlotNum - 1];
             for (const r of this.SlotItemList) r.SetEffectBasePercent(e);
-            if (!this.OverrideColor && this.Config.EffectColor) {
-                var s = UE.Color.FromHex(this.Config.EffectColor),
-                    i = new UE.LinearColor(s);
+            if (!this.OverrideColor && this.Config.EffectColor)
+            {
+                var s = UE.Color.FromHex(this.Config.EffectColor);
+                i = new UE.LinearColor(s);
                 let t = s;
                 this.Config.PointColor && (t = UE.Color.FromHex(this.Config.PointColor));
-                for (const h of this.SlotItemList) h.SetBarColor(s), h.SetPointColor(t), h.SetFullEffectColor(i,
-                    this.IsMorph)
+                for (const h of this.SlotItemList) h.SetBarColor(s);
+                h.SetPointColor(t);
+                h.SetFullEffectColor(i; this.IsMorph)
             }
             let t = !0;
-            (this.ForceHideBottomLine || this.IsMorph && this.Config?.IconPath) && (t = !1), this.GetItem(this
-                    .SlotNum + 1)
-                ?.SetUIActive(t), this.RefreshBarPercent(!0)
+            (this.ForceHideBottomLine || this.IsMorph && this.Config?.IconPath) && (t = !1);
+            this.GetItem(this.SlotNum + 1)?.SetUIActive(t);
+            this.RefreshBarPercent(!0)
         }
     }
-    RefreshBarPercent(t = !1) {
-        var e = this.PercentMachine.GetCurPercent(),
-            s = this.GetKeyEnable();
-        for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(e * this.SlotNum -
-            t, s);
+    RefreshBarPercent(t = !1)
+    {
+        var e = this.PercentMachine.GetCurPercent();
+        s = this.GetKeyEnable();
+        for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].UpdatePercent(e * this.SlotNum - t, s);
         this.KeyItem?.RefreshKeyEnable(s, t)
     }
-    OnBarPercentChanged() {
+    OnBarPercentChanged()
+    {
         this.RefreshBarPercent()
     }
-    OnKeyEnableChanged() {
+    OnKeyEnableChanged()
+    {
         this.RefreshBarPercent()
     }
-    Tick(t) {
+    Tick(t)
+    {
         super.Tick(t);
         for (const e of this.SlotItemList) e.Tick(t)
     }
-    ReplaceFullEffect(t) {
+    ReplaceFullEffect(t)
+    {
         for (const e of this.SlotItemList) e.ReplaceFullEffect(t)
     }
-    RevertFullEffect() {
+    RevertFullEffect()
+    {
         for (const t of this.SlotItemList) t.RevertFullEffect()
     }
-    UpdateFullEffectOffsetBySlotWidth() {
-        for (const t of this.SlotItemList) t.SetFullEffectOffsetX(t.GetRootItem()
-            .Width / 2)
+    UpdateFullEffectOffsetBySlotWidth()
+    {
+        for (const t of this.SlotItemList) t.SetFullEffectOffsetX(t.GetRootItem().Width / 2)
     }
-    SetCustomEffectBasePercent(t) {
+    SetCustomEffectBasePercent(t)
+    {
         for (const e of this.SlotItemList) e.SetEffectBasePercent(t)
     }
-    SetFullEffectVisible(t, e) {
+    SetFullEffectVisible(t, e)
+    {
         this.SlotItemList[t]?.SetFullEffectVisible(e)
     }
-    SetUseEffectMode(t) {
+    SetUseEffectMode(t)
+    {
         for (const e of this.SlotItemList) e.SetUseEffectMode(t)
     }
 }

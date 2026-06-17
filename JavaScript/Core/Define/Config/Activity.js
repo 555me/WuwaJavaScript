@@ -1,403 +1,488 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.Activity = void 0;
+});
+exports.Activity = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class Activity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class Activity
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get OpenType() {
+    get OpenType()
+    {
         return this.opentype()
     }
-    get Sort() {
+    get Sort()
+    {
         return this.sort()
     }
-    get PermanentSort() {
+    get PermanentSort()
+    {
         return this.permanentsort()
     }
-    get TimeIsDisplay() {
+    get TimeIsDisplay()
+    {
         return this.timeisdisplay()
     }
-    get ShowPermanentTips() {
+    get ShowPermanentTips()
+    {
         return this.showpermanenttips()
     }
-    get ShowTabTime() {
+    get ShowTabTime()
+    {
         return this.showtabtime()
     }
-    get ShowTabFinish() {
+    get ShowTabFinish()
+    {
         return this.showtabfinish()
     }
-    get SinkTabFinish() {
+    get SinkTabFinish()
+    {
         return this.sinktabfinish()
     }
-    get PreConditionGroupId() {
+    get PreConditionGroupId()
+    {
         return this.preconditiongroupid()
     }
-    get PreOpenCondition() {
+    get PreOpenCondition()
+    {
         return this.preopencondition()
     }
-    get PreOpenText() {
+    get PreOpenText()
+    {
         return this.preopentext()
     }
-    get ShowUnlockTip() {
+    get ShowUnlockTip()
+    {
         return this.showunlocktip()
     }
-    get PreShowGuideQuest() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.preshowguidequestLength(), this.preshowguidequest, this)
+    get PreShowGuideQuest()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.preshowguidequestLength(); this.preshowguidequest, this)
     }
-    get IfShowQuestLeftTime() {
+    get IfShowQuestLeftTime()
+    {
         return this.ifshowquestlefttime()
     }
-    get CloseGiveUpGuideQuest() {
+    get CloseGiveUpGuideQuest()
+    {
         return this.closegiveupguidequest()
     }
-    get TabResource() {
+    get TabResource()
+    {
         return this.tabresource()
     }
-    get TabResource2() {
+    get TabResource2()
+    {
         return this.tabresource2()
     }
-    get TabTexture() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.tabtextureLength(), this.tabtexture, this)
+    get TabTexture()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.tabtextureLength(); this.tabtexture, this)
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Title() {
+    get Title()
+    {
         return this.title()
     }
-    get DescTheme() {
+    get DescTheme()
+    {
         return this.desctheme()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get BgResource() {
+    get BgResource()
+    {
         return this.bgresource()
     }
-    get PreviewDrop() {
+    get PreviewDrop()
+    {
         return this.previewdrop()
     }
-    get PermanentPreviewDrop() {
+    get PermanentPreviewDrop()
+    {
         return this.permanentpreviewdrop()
     }
-    get HelpId() {
+    get HelpId()
+    {
         return this.helpid()
     }
-    get DescThemeIcon() {
+    get DescThemeIcon()
+    {
         return this.descthemeicon()
     }
-    get TabTagIcon() {
+    get TabTagIcon()
+    {
         return this.tabtagicon()
     }
-    get FilterTabType() {
+    get FilterTabType()
+    {
         return this.filtertabtype()
     }
-    get PermanentFilterType() {
+    get PermanentFilterType()
+    {
         return this.permanentfiltertype()
     }
-    get IsTabEffectNotice() {
+    get IsTabEffectNotice()
+    {
         return this.istabeffectnotice()
     }
-    get TypePicIcon() {
+    get TypePicIcon()
+    {
         return this.typepicicon()
     }
-    get ShowTabTypeId() {
+    get ShowTabTypeId()
+    {
         return this.showtabtypeid()
     }
-    get ShowActTypeIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showacttypeidsLength(), this.showacttypeids, this)
+    get ShowActTypeIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.showacttypeidsLength(); this.showacttypeids, this)
     }
-    get TimeShowId() {
+    get TimeShowId()
+    {
         return this.timeshowid()
     }
-    get AreaList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.arealistLength(), this.arealist, this)
+    get AreaList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.arealistLength(); this.arealist, this)
     }
-    get DownLoadSubPackageList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.downloadsubpackagelistLength(), this
-            .downloadsubpackagelist, this)
+    get DownLoadSubPackageList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.downloadsubpackagelistLength(); this.downloadsubpackagelist, this)
     }
-    get AreaTips() {
+    get AreaTips()
+    {
         return this.areatips()
     }
-    get HideTabSidebar() {
+    get HideTabSidebar()
+    {
         return this.hidetabsidebar()
     }
-    get CaptionDecoFunc() {
+    get CaptionDecoFunc()
+    {
         return this.captiondecofunc()
     }
-    get HideActivity() {
+    get HideActivity()
+    {
         return this.hideactivity()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsActivity(t, i) {
-        return (i || new Activity)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsActivity(t, i)
+    {
+        return (i || new Activity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    opentype() {
+    opentype()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sort() {
+    sort()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 10
     }
-    permanentsort() {
+    permanentsort()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    timeisdisplay() {
+    timeisdisplay()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showpermanenttips() {
+    showpermanenttips()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    showtabtime() {
+    showtabtime()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    showtabfinish() {
+    showtabfinish()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    sinktabfinish() {
+    sinktabfinish()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    preconditiongroupid() {
+    preconditiongroupid()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    preopencondition() {
+    preopencondition()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    preopentext(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    preopentext(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showunlocktip() {
+    showunlocktip()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    GetPreshowguidequestAt(t) {
+    GetPreshowguidequestAt(t)
+    {
         return this.preshowguidequest(t)
     }
-    preshowguidequest(t) {
+    preshowguidequest(t)
+    {
         var i = this.J7.__offset(this.z7, 32);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    preshowguidequestLength() {
+    preshowguidequestLength()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    preshowguidequestArray() {
+    preshowguidequestArray()
+    {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    ifshowquestlefttime() {
+    ifshowquestlefttime()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    closegiveupguidequest() {
+    closegiveupguidequest()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    tabresource(t) {
-        var i = this.J7.__offset(this.z7, 38),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    tabresource(t)
+    {
+        var i = this.J7.__offset(this.z7, 38);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tabresource2(t) {
-        var i = this.J7.__offset(this.z7, 40),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    tabresource2(t)
+    {
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetTabtextureAt(t) {
+    GetTabtextureAt(t)
+    {
         return this.tabtexture(t)
     }
-    tabtexture(t, i) {
-        var s = this.J7.__offset(this.z7, 42),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    tabtexture(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 42);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    tabtextureLength() {
+    tabtextureLength()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 44),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    name(t)
+    {
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    title(t) {
-        var i = this.J7.__offset(this.z7, 46),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    title(t)
+    {
+        var i = this.J7.__offset(this.z7, 46);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    desctheme(t) {
-        var i = this.J7.__offset(this.z7, 48),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    desctheme(t)
+    {
+        var i = this.J7.__offset(this.z7, 48);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    desc(t) {
-        var i = this.J7.__offset(this.z7, 50),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    desc(t)
+    {
+        var i = this.J7.__offset(this.z7, 50);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bgresource(t) {
-        var i = this.J7.__offset(this.z7, 52),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    bgresource(t)
+    {
+        var i = this.J7.__offset(this.z7, 52);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    previewdrop() {
+    previewdrop()
+    {
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    permanentpreviewdrop() {
+    permanentpreviewdrop()
+    {
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    helpid() {
+    helpid()
+    {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    descthemeicon(t) {
-        var i = this.J7.__offset(this.z7, 60),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    descthemeicon(t)
+    {
+        var i = this.J7.__offset(this.z7, 60);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tabtagicon(t) {
-        var i = this.J7.__offset(this.z7, 62),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    tabtagicon(t)
+    {
+        var i = this.J7.__offset(this.z7, 62);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    filtertabtype() {
+    filtertabtype()
+    {
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    permanentfiltertype() {
+    permanentfiltertype()
+    {
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    istabeffectnotice() {
+    istabeffectnotice()
+    {
         var t = this.J7.__offset(this.z7, 68);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    typepicicon(t) {
-        var i = this.J7.__offset(this.z7, 70),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    typepicicon(t)
+    {
+        var i = this.J7.__offset(this.z7, 70);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showtabtypeid() {
+    showtabtypeid()
+    {
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.readInt32(this.z7 + t) : 7
     }
-    GetShowacttypeidsAt(t) {
+    GetShowacttypeidsAt(t)
+    {
         return this.showacttypeids(t)
     }
-    showacttypeids(t) {
+    showacttypeids(t)
+    {
         var i = this.J7.__offset(this.z7, 74);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    showacttypeidsLength() {
+    showacttypeidsLength()
+    {
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    showacttypeidsArray() {
+    showacttypeidsArray()
+    {
         var t = this.J7.__offset(this.z7, 74);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    timeshowid() {
+    timeshowid()
+    {
         var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetArealistAt(t) {
+    GetArealistAt(t)
+    {
         return this.arealist(t)
     }
-    arealist(t) {
+    arealist(t)
+    {
         var i = this.J7.__offset(this.z7, 78);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    arealistLength() {
+    arealistLength()
+    {
         var t = this.J7.__offset(this.z7, 78);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    arealistArray() {
+    arealistArray()
+    {
         var t = this.J7.__offset(this.z7, 78);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDownloadsubpackagelistAt(t) {
+    GetDownloadsubpackagelistAt(t)
+    {
         return this.downloadsubpackagelist(t)
     }
-    downloadsubpackagelist(t) {
+    downloadsubpackagelist(t)
+    {
         var i = this.J7.__offset(this.z7, 80);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    downloadsubpackagelistLength() {
+    downloadsubpackagelistLength()
+    {
         var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    downloadsubpackagelistArray() {
+    downloadsubpackagelistArray()
+    {
         var t = this.J7.__offset(this.z7, 80);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    areatips(t) {
-        var i = this.J7.__offset(this.z7, 82),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    areatips(t)
+    {
+        var i = this.J7.__offset(this.z7, 82);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    hidetabsidebar() {
+    hidetabsidebar()
+    {
         var t = this.J7.__offset(this.z7, 84);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    captiondecofunc() {
+    captiondecofunc()
+    {
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    hideactivity() {
+    hideactivity()
+    {
         var t = this.J7.__offset(this.z7, 88);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

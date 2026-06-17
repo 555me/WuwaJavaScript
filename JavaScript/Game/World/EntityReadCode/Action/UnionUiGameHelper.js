@@ -1,22 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionUiGameHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbBrokenRock_1 = require("./FbBrokenRock"),
-    FbCipherGameplay_1 = require("./FbCipherGameplay"),
-    FbDaolingAuthentication_1 = require("./FbDaolingAuthentication"),
-    FbFishingRoulette_1 = require("./FbFishingRoulette"),
-    FbLifePoint_1 = require("./FbLifePoint"),
-    FbMorseCode_1 = require("./FbMorseCode"),
-    FbRenjuChess_1 = require("./FbRenjuChess"),
-    FbSignalBreakGameplay_1 = require("./FbSignalBreakGameplay"),
-    FbSignalDevice_1 = require("./FbSignalDevice"),
-    FbSignalDevice2_1 = require("./FbSignalDevice2"),
-    FbSundialPuzzleGameplay_1 = require("./FbSundialPuzzleGameplay");
-class UnionUiGameHelper {
-    static GetUnionUiGameObject(e) {
-        switch (e) {
+});
+exports.UnionUiGameHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbBrokenRock_1 = require("./FbBrokenRock");
+FbCipherGameplay_1 = require("./FbCipherGameplay");
+FbDaolingAuthentication_1 = require("./FbDaolingAuthentication");
+FbFishingRoulette_1 = require("./FbFishingRoulette");
+FbLifePoint_1 = require("./FbLifePoint");
+FbMorseCode_1 = require("./FbMorseCode");
+FbRenjuChess_1 = require("./FbRenjuChess");
+FbSignalBreakGameplay_1 = require("./FbSignalBreakGameplay");
+FbSignalDevice_1 = require("./FbSignalDevice");
+FbSignalDevice2_1 = require("./FbSignalDevice2");
+FbSundialPuzzleGameplay_1 = require("./FbSundialPuzzleGameplay");
+class UnionUiGameHelper
+{
+    static GetUnionUiGameObject(e)
+    {
+        switch (e)
+        {
             case fb_action_1.UnionUiGame.BrokenRock:
                 return new fb_action_1.BrokenRock;
             case fb_action_1.UnionUiGame.CipherGameplay:
@@ -43,8 +48,10 @@ class UnionUiGameHelper {
                 return
         }
     }
-    static ReadUnionUiGame(e, n) {
-        if (void 0 !== n) switch (e) {
+    static ReadUnionUiGame(e, n)
+    {
+        if (void 0 !== n) switch (e)
+        {
             case fb_action_1.UnionUiGame.BrokenRock:
                 return FbBrokenRock_1.FbBrokenRock.Create(n);
             case fb_action_1.UnionUiGame.CipherGameplay:

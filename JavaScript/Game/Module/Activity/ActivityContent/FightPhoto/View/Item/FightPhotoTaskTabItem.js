@@ -1,44 +1,53 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FightPhotoTaskTabItem = void 0;
-const UE = require("ue"),
-    GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract"),
-    LguiUtil_1 = require("../../../../../Util/LguiUtil");
-class FightPhotoTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract {
-    constructor() {
-        super(...arguments), this.Pe = void 0, this.activityData = void 0, this.OnToggleClickCallBack = t => {},
-            this.N8e = () => {
-                this.OnToggleClickCallBack(this.Pe.TabId)
-            }
+});
+exports.FightPhotoTaskTabItem = void 0;
+const UE = require("ue");
+GridProxyAbstract_1 = require("../../../../../Util/Grid/GridProxyAbstract");
+LguiUtil_1 = require("../../../../../Util/LguiUtil");
+class FightPhotoTaskTabItem extends GridProxyAbstract_1.GridProxyAbstract
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Pe = void 0;
+        this.activityData = void 0;
+        this.OnToggleClickCallBack = t =>
+        {};
+        this.N8e = () =>
+        {
+            this.OnToggleClickCallBack(this.Pe.TabId)
+        }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIExtendToggle],
-            [1, UE.UIText],
-            [2, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [0, this.N8e]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem]];
+        this.BtnBindInfo = [[0;
+this.N8e]]
     }
-    Refresh(t, e, i) {
+    Refresh(t, e, i)
+    {
         this.Pe = t, LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1), t.TabTitle);
         t = this.activityData.IsTaskHasRedDotByTab(t.TabId);
-        this.GetItem(2)
-            ?.SetUIActive(t)
+        this.GetItem(2)?.SetUIActive(t)
     }
-    GetKey(t, e) {
+    GetKey(t, e)
+    {
         return t.TabId
     }
-    SetToggleState(t) {
+    SetToggleState(t)
+    {
         t = t ? 1 : 0;
-        this.GetExtendToggle(0)
-            .SetToggleState(t)
+        this.GetExtendToggle(0).SetToggleState(t)
     }
-    OnSelected(t) {
+    OnSelected(t)
+    {
         this.SetToggleState(!0)
     }
-    OnDeselected(t) {
+    OnDeselected(t)
+    {
         this.SetToggleState(!1)
     }
 }

@@ -1,98 +1,123 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleDevItemJumpGroup = void 0;
+});
+exports.RoleDevItemJumpGroup = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class RoleDevItemJumpGroup {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class RoleDevItemJumpGroup
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ItemId() {
+    get ItemId()
+    {
         return this.itemid()
     }
-    get ItemType() {
+    get ItemType()
+    {
         return this.itemtype()
     }
-    get DetectionType() {
+    get DetectionType()
+    {
         return this.detectiontype()
     }
-    get DetectionID() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.detectionidLength(), this.detectionid, this)
+    get DetectionID()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.detectionidLength(); this.detectionid, this)
     }
-    get JumpGroup() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.jumpgroupLength(), this.jumpgroup, this)
+    get JumpGroup()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.jumpgroupLength(); this.jumpgroup, this)
     }
-    get SpecialJumpGroup() {
+    get SpecialJumpGroup()
+    {
         return this.specialjumpgroup()
     }
-    get SynthesisValue() {
+    get SynthesisValue()
+    {
         return this.synthesisvalue()
     }
-    get SubGroup() {
+    get SubGroup()
+    {
         return this.subgroup()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsRoleDevItemJumpGroup(t, i) {
-        return (i || new RoleDevItemJumpGroup)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRoleDevItemJumpGroup(t, i)
+    {
+        return (i || new RoleDevItemJumpGroup).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    itemid() {
+    itemid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemtype() {
+    itemtype()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    detectiontype() {
+    detectiontype()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDetectionidAt(t) {
+    GetDetectionidAt(t)
+    {
         return this.detectionid(t)
     }
-    detectionid(t) {
+    detectionid(t)
+    {
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    detectionidLength() {
+    detectionidLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    detectionidArray() {
+    detectionidArray()
+    {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetJumpgroupAt(t) {
+    GetJumpgroupAt(t)
+    {
         return this.jumpgroup(t)
     }
-    jumpgroup(t) {
+    jumpgroup(t)
+    {
         var i = this.J7.__offset(this.z7, 12);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    jumpgroupLength() {
+    jumpgroupLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    jumpgroupArray() {
+    jumpgroupArray()
+    {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    specialjumpgroup() {
+    specialjumpgroup()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    synthesisvalue() {
+    synthesisvalue()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    subgroup() {
+    subgroup()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

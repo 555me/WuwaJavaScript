@@ -1,160 +1,200 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PinballActivity = void 0;
+});
+exports.PinballActivity = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PinballActivity {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PinballActivity
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get ShopId() {
+    get ShopId()
+    {
         return this.shopid()
     }
-    get TitleTipId() {
+    get TitleTipId()
+    {
         return this.titletipid()
     }
-    get RecommendTaskId() {
+    get RecommendTaskId()
+    {
         return this.recommendtaskid()
     }
-    get DailyLevelFuncId() {
+    get DailyLevelFuncId()
+    {
         return this.dailylevelfuncid()
     }
-    get RoleFuncId() {
+    get RoleFuncId()
+    {
         return this.rolefuncid()
     }
-    get ShopFuncId() {
+    get ShopFuncId()
+    {
         return this.shopfuncid()
     }
-    get DefaultDailyRandomId() {
+    get DefaultDailyRandomId()
+    {
         return this.defaultdailyrandomid()
     }
-    get ExpItemId() {
+    get ExpItemId()
+    {
         return this.expitemid()
     }
-    get WeaponFragmentId() {
+    get WeaponFragmentId()
+    {
         return this.weaponfragmentid()
     }
-    get MainAttrShowList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.mainattrshowlistLength(), this.mainattrshowlist, this)
+    get MainAttrShowList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.mainattrshowlistLength(); this.mainattrshowlist, this)
     }
-    get AttrShowList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.attrshowlistLength(), this.attrshowlist, this)
+    get AttrShowList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.attrshowlistLength(); this.attrshowlist, this)
     }
-    get BattleAttrShowList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.battleattrshowlistLength(), this.battleattrshowlist, this)
+    get BattleAttrShowList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.battleattrshowlistLength(); this.battleattrshowlist, this)
     }
-    get ForceKickBallTime() {
+    get ForceKickBallTime()
+    {
         return this.forcekickballtime()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPinballActivity(t, i) {
-        return (i || new PinballActivity)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPinballActivity(t, i)
+    {
+        return (i || new PinballActivity).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopid() {
+    shopid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    titletipid() {
+    titletipid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    recommendtaskid() {
+    recommendtaskid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dailylevelfuncid() {
+    dailylevelfuncid()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rolefuncid() {
+    rolefuncid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shopfuncid() {
+    shopfuncid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    defaultdailyrandomid() {
+    defaultdailyrandomid()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    expitemid() {
+    expitemid()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    weaponfragmentid() {
+    weaponfragmentid()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetMainattrshowlistAt(t) {
+    GetMainattrshowlistAt(t)
+    {
         return this.mainattrshowlist(t)
     }
-    mainattrshowlist(t) {
+    mainattrshowlist(t)
+    {
         var i = this.J7.__offset(this.z7, 26);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    mainattrshowlistLength() {
+    mainattrshowlistLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    mainattrshowlistArray() {
+    mainattrshowlistArray()
+    {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetAttrshowlistAt(t) {
+    GetAttrshowlistAt(t)
+    {
         return this.attrshowlist(t)
     }
-    attrshowlist(t) {
+    attrshowlist(t)
+    {
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    attrshowlistLength() {
+    attrshowlistLength()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    attrshowlistArray() {
+    attrshowlistArray()
+    {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetBattleattrshowlistAt(t) {
+    GetBattleattrshowlistAt(t)
+    {
         return this.battleattrshowlist(t)
     }
-    battleattrshowlist(t) {
+    battleattrshowlist(t)
+    {
         var i = this.J7.__offset(this.z7, 30);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    battleattrshowlistLength() {
+    battleattrshowlistLength()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    battleattrshowlistArray() {
+    battleattrshowlistArray()
+    {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    forcekickballtime() {
+    forcekickballtime()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

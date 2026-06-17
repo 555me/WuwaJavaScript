@@ -1,39 +1,52 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
-const UE = require("ue"),
-    HideActorController_1 = require("./HideActorController");
-class TsHideActorBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary {
-    Constructor() {}
-    static HideMesh() {
+const UE = require("ue");
+HideActorController_1 = require("./HideActorController");
+class TsHideActorBlueprintFunctionLibrary extends UE.BlueprintFunctionLibrary
+{
+    Constructor()
+    {}
+    static HideMesh()
+    {
         HideActorController_1.HideActorController.HideMesh()
     }
-    static HideEffect() {
+    static HideEffect()
+    {
         HideActorController_1.HideActorController.HideEffect()
     }
-    static ShowMesh() {
+    static ShowMesh()
+    {
         HideActorController_1.HideActorController.ShowMesh()
     }
-    static ShowEffect() {
+    static ShowEffect()
+    {
         HideActorController_1.HideActorController.ShowEffect()
     }
-    static HideNpcMesh() {
+    static HideNpcMesh()
+    {
         HideActorController_1.HideActorController.HideNpcMesh()
     }
-    static HideNpcEffect() {
+    static HideNpcEffect()
+    {
         HideActorController_1.HideActorController.HideNpcEffect()
     }
-    static ShowNpcMesh() {
+    static ShowNpcMesh()
+    {
         HideActorController_1.HideActorController.ShowNpcMesh()
     }
-    static ShowNpcEffect() {
+    static ShowNpcEffect()
+    {
         HideActorController_1.HideActorController.ShowNpcEffect()
     }
-    static SetHideParameter(t, e) {
+    static SetHideParameter(t, e)
+    {
         HideActorController_1.HideActorController.SetHideParameter(t, e)
     }
-    static ResetHideParameter() {
+    static ResetHideParameter()
+    {
         HideActorController_1.HideActorController.ResetHideParameter()
     }
 }

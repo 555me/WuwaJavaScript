@@ -1,251 +1,333 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.InputCombinationActionBinding = void 0;
-const Info_1 = require("../../../Core/Common/Info"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    InputSettings_1 = require("../InputSettings"),
-    InputBindingDefine_1 = require("./InputBindingDefine");
-class InputCombinationActionBinding {
-    constructor() {
-        this.hEe = new Map, this.lEe = new Map, this.uEe = new Map, this.cEe = -0, this.ZMe = void 0, this.S_f =
-            new Map, this.M_f = new Map, this.P_f = new Map, this.A_f = new Map, this.D_f = new Map, this
-            .ConfigBindingType = 0, this.CurrentBindingType = 0
+});
+exports.InputCombinationActionBinding = void 0;
+const Info_1 = require("../../../Core/Common/Info");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+InputSettings_1 = require("../InputSettings");
+InputBindingDefine_1 = require("./InputBindingDefine");
+class InputCombinationActionBinding
+{
+    constructor()
+    {
+        this.hEe = new Map;
+        this.lEe = new Map;
+        this.uEe = new Map;
+        this.cEe = -0;
+        this.ZMe = void 0;
+        this.S_f = new Map;
+        this.M_f = new Map;
+        this.P_f = new Map;
+        this.A_f = new Map;
+        this.D_f = new Map;
+        this.ConfigBindingType = 0;
+        this.CurrentBindingType = 0
     }
-    M2g(t) {
+    M2g(t)
+    {
         var i = ConfigManager_1.ConfigManager.InputSettingsConfig.GetCombinationActionConfigByActionName(t);
-        if (this.ConfigBindingType = i.ExclusiveType, this.CurrentBindingType = i.ExclusiveType, 0 === this
-            .ConfigBindingType)
-            for (const m of InputBindingDefine_1.inputBindingTypesArray) {
-                var e, s, a, n, r = new Map,
-                    h = new Map,
-                    o = new Map;
+        if (this.ConfigBindingType = i.ExclusiveType; this.CurrentBindingType = i.ExclusiveType; 0 === this.ConfigBindingType)
+            for (const m of InputBindingDefine_1.inputBindingTypesArray)
+            {
+                var e, s, a, n;
+                r = new Map;
+                h = new Map;
+                o = new Map;
                 for ([e, s] of i.PcKeys) r.set(e, s), o.set(e, s);
                 this.A_f.set(m, r);
                 for ([a, n] of i.GamepadKeys) h.set(a, n), o.set(a, n);
-                this.D_f.set(m, h), this.P_f.set(m, o)
-            } else {
-                var p, f, y, M, u = new Map,
-                    d = new Map,
-                    v = new Map;
-                for ([p, f] of i.PcKeys) u.set(p, f), v.set(p, f);
-                this.A_f.set(this.ConfigBindingType, u);
-                for ([y, M] of i.GamepadKeys) d.set(y, M), v.set(y, M);
-                this.D_f.set(this.ConfigBindingType, d), this.P_f.set(this.ConfigBindingType, v)
+                this.D_f.set(m, h);
+                this.P_f.set(m, o)
             }
+        else
+        {
+            var p, f, y, M;
+            u = new Map;
+            d = new Map;
+            v = new Map;
+            for ([p, f] of i.PcKeys) u.set(p, f), v.set(p, f);
+            this.A_f.set(this.ConfigBindingType, u);
+            for ([y, M] of i.GamepadKeys) d.set(y, M), v.set(y, M);
+            this.D_f.set(this.ConfigBindingType, d);
+            this.P_f.set(this.ConfigBindingType, v)
+        }
     }
-    E2g(t) {
+    E2g(t)
+    {
         t = ConfigManager_1.ConfigManager.InputSettingsConfig.GetActionMappingConfigByActionName(t);
-        if (this.ConfigBindingType = t?.ExclusiveType ?? 0, this.CurrentBindingType = t?.ExclusiveType ?? 0, 0 ===
-            this.ConfigBindingType)
-            for (const i of InputBindingDefine_1.inputBindingTypesArray) this.A_f.set(i, new Map), this.D_f.set(i,
-                new Map), this.P_f.set(i, new Map);
-        else this.A_f.set(this.ConfigBindingType, new Map), this.D_f.set(this.ConfigBindingType, new Map), this.P_f
-            .set(this.ConfigBindingType, new Map)
+        if (this.ConfigBindingType = t?.ExclusiveType ?? 0; this.CurrentBindingType = t?.ExclusiveType ?? 0; 0 === this.ConfigBindingType)
+            for (const i of InputBindingDefine_1.inputBindingTypesArray) this.A_f.set(i, new Map);
+        this.D_f.set(i, new Map);
+        this.P_f.set(i, new Map);
+        else this.A_f.set(this.ConfigBindingType, new Map);
+        this.D_f.set(this.ConfigBindingType, new Map);
+        this.P_f.set(this.ConfigBindingType, new Map)
     }
-    Initialize(t, i, e) {
-        this.ZMe = t, this.cEe = i, e ? this.M2g(t) : this.E2g(t)
+    Initialize(t, i, e)
+    {
+        this.ZMe = t;
+        this.cEe = i, e ? this.M2g(t) : this.E2g(t)
     }
-    InitializeBindingType(t) {
+    InitializeBindingType(t)
+    {
         this.CurrentBindingType = t
     }
-    Clear() {
-        this.hEe.clear(), this.lEe.clear(), this.uEe.clear(), this.ZMe = void 0, this.P_f.clear(), this.A_f.clear(),
-            this.D_f.clear()
+    Clear()
+    {
+        this.hEe.clear();
+        this.lEe.clear();
+        this.uEe.clear();
+        this.ZMe = void 0;
+        this.P_f.clear();
+        this.A_f.clear();
+        this.D_f.clear()
     }
-    SwitchKeysByBindingType(t) {
-        var i = this.A_f.get(t) ?? this.A_f.get(0),
-            e = this.D_f.get(t) ?? this.D_f.get(0),
-            s = new Map;
+    SwitchKeysByBindingType(t)
+    {
+        var i = this.A_f.get(t) ?? this.A_f.get(0);
+        e = this.D_f.get(t) ?? this.D_f.get(0);
+        s = new Map;
         if (i)
             for (var [a, n] of i) s.set(a, n);
         if (e)
             for (var [r, h] of e) s.set(r, h);
-        if (s) {
-            this.CurrentBindingType = t, this.uEe.clear(), this.hEe.clear(), this.lEe.clear();
+        if (s)
+        {
+            this.CurrentBindingType = t;
+            this.uEe.clear();
+            this.hEe.clear();
+            this.lEe.clear();
             for (var [o, p] of s) this.AddKey(o, p, t)
         }
     }
-    AddKey(t, i, e) {
-        this.U_f(e)
-            .set(t, i), this.CurrentBindingType === e && this.uEe.set(t, i);
+    AddKey(t, i, e)
+    {
+        this.U_f(e).set(t, i);
+        this.CurrentBindingType === e && this.uEe.set(t, i);
         var s = InputSettings_1.InputSettings.GetKey(t);
-        s && ((s.IsKeyboardKey || s.IsMouseButton) && (this.x_f(e)
-            .set(t, i), this.CurrentBindingType === e) && this.hEe.set(t, i), s.IsGamepadKey) && (this.B_f(e)
-            .set(t, i), this.CurrentBindingType === e) && this.lEe.set(t, i)
+        s && ((s.IsKeyboardKey || s.IsMouseButton) && (this.x_f(e).set(t, i); this.CurrentBindingType === e) && this.hEe.set(t, i), s.IsGamepadKey) && (this.B_f(e).set(t, i); this.CurrentBindingType === e) && this.lEe.set(t, i)
     }
-    AddKeyEmptyData(t) {
-        this.U_f(t)
-            .clear(), this.CurrentBindingType === t && this.uEe.clear(), this.x_f(t)
-            .clear(), this.CurrentBindingType === t && this.hEe.clear(), this.B_f(t)
-            .clear(), this.CurrentBindingType === t && this.lEe.clear()
+    AddKeyEmptyData(t)
+    {
+        this.U_f(t).clear();
+        this.CurrentBindingType === t && this.uEe.clear();
+        this.x_f(t).clear();
+        this.CurrentBindingType === t && this.hEe.clear();
+        this.B_f(t).clear();
+        this.CurrentBindingType === t && this.lEe.clear()
     }
-    RemoveKey(t, i) {
-        return this.P_f.get(i)
-            ?.delete(t), this.A_f.get(i)
-            ?.delete(t), this.D_f.get(i)
-            ?.delete(t), this.CurrentBindingType === i && (this.uEe.delete(t), this.hEe.delete(t), this.lEe.delete(
-                t), !0)
+    RemoveKey(t, i)
+    {
+        return this.P_f.get(i)?.delete(t);
+        this.A_f.get(i)?.delete(t);
+        this.D_f.get(i)?.delete(t);
+        this.CurrentBindingType === i && (this.uEe.delete(t); this.hEe.delete(t); this.lEe.delete(t), !0)
     }
-    GetKeyMapByBindingType(t, i) {
+    GetKeyMapByBindingType(t, i)
+    {
         i = this.lng(i);
         if (i)
             for (var [e, s] of i) t.set(e, s)
     }
-    HasAnyKey() {
+    HasAnyKey()
+    {
         for (const e of this.P_f.values())
             for (var [t, i] of e)
                 if (t && i) return !0;
         return !1
     }
-    GetKeyMap(t) {
+    GetKeyMap(t)
+    {
         var i = this.lng(this.CurrentBindingType);
         if (i)
             for (var [e, s] of i) t.set(e, s)
     }
-    IsValid() {
+    IsValid()
+    {
         return !!this.uEe && 0 < this.uEe.size
     }
-    GetActionName() {
+    GetActionName()
+    {
         return this.ZMe
     }
-    SetKeyboardVersion(t, i) {
+    SetKeyboardVersion(t, i)
+    {
         this.S_f.set(i, t)
     }
-    SetKeyboardVersionMap(t) {
+    SetKeyboardVersionMap(t)
+    {
         for (var [i, e] of t) this.S_f.set(i, e)
     }
-    GetKeyboardVersion(t) {
+    GetKeyboardVersion(t)
+    {
         return this.S_f.get(t) ?? 0
     }
-    SetGamepadVersion(t, i) {
+    SetGamepadVersion(t, i)
+    {
         this.M_f.set(i, t)
     }
-    SetGamepadVersionMap(t) {
+    SetGamepadVersionMap(t)
+    {
         for (var [i, e] of t) this.M_f.set(i, e)
     }
-    GetGamepadVersion(t) {
+    GetGamepadVersion(t)
+    {
         return this.M_f.get(t) ?? 0
     }
-    HasKeyboardCombinationAction(t) {
+    HasKeyboardCombinationAction(t)
+    {
         t = this._ng(t);
         return !!t && 0 < t.size
     }
-    HasGamepadCombinationActionByBindingType(t) {
+    HasGamepadCombinationActionByBindingType(t)
+    {
         t = this.ung(t);
         return !!t && 0 < t.size
     }
-    HasGamepadCombinationAction() {
+    HasGamepadCombinationAction()
+    {
         var t = this.ung(this.CurrentBindingType);
         return !!t && 0 < t.size
     }
-    HasCombinationAction(t, i) {
-        return this.HasKey(t, i, this.CurrentBindingType)
+    HasCombinationAction(t, i)
+    {
+        return this.HasKey(t, i; this.CurrentBindingType)
     }
-    GetSecondaryKeyValidTime() {
+    GetSecondaryKeyValidTime()
+    {
         return this.cEe
     }
-    GetAllPcKeyNameMap(t) {
-        for (var [i, e] of this.A_f) {
-            var s, a, n = new Map;
+    GetAllPcKeyNameMap(t)
+    {
+        for (var [i, e] of this.A_f)
+        {
+            var s, a;
+            n = new Map;
             for ([s, a] of e) n.set(s, a);
             t.set(i, n)
         }
     }
-    GetPcKeyNameMap(t, i) {
+    GetPcKeyNameMap(t, i)
+    {
         i = this._ng(i);
         if (i)
             for (var [e, s] of i) t.set(e, s)
     }
-    GetPcKeyNameList(t, i) {
+    GetPcKeyNameList(t, i)
+    {
         i = this._ng(i);
         if (i)
             for (var [e, s] of i) t.push(e), t.push(s)
     }
-    GetAllGamepadKeyNameMap(t) {
-        for (var [i, e] of this.D_f) {
-            var s, a, n = new Map;
+    GetAllGamepadKeyNameMap(t)
+    {
+        for (var [i, e] of this.D_f)
+        {
+            var s, a;
+            n = new Map;
             for ([s, a] of e) n.set(s, a);
             t.set(i, n)
         }
     }
-    GetGamepadKeyNameMapByBindingType(t, i) {
+    GetGamepadKeyNameMapByBindingType(t, i)
+    {
         i = this.ung(i);
         if (i)
             for (var [e, s] of i) t.set(e, s)
     }
-    GetGamepadKeyNameMap(t) {
+    GetGamepadKeyNameMap(t)
+    {
         var i = this.ung(this.CurrentBindingType);
         if (i)
             for (var [e, s] of i) t.set(e, s)
     }
-    GetGamepadKeyNameList(t, i) {
+    GetGamepadKeyNameList(t, i)
+    {
         i = this.ung(i);
         if (i)
             for (var [e, s] of i) t.push(e), t.push(s)
     }
-    GetCurrentPlatformKeyNameMap(t) {
-        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameMap(t, this.CurrentBindingType) : Info_1.Info.IsInGamepad() &&
-            this.GetGamepadKeyNameMapByBindingType(t, this.CurrentBindingType)
+    GetCurrentPlatformKeyNameMap(t)
+    {
+        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameMap(t; this.CurrentBindingType) : Info_1.Info.IsInGamepad() && this.GetGamepadKeyNameMapByBindingType(t; this.CurrentBindingType)
     }
-    GetCurrentPlatformKeyNameList(t) {
-        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameList(t, this.CurrentBindingType) : Info_1.Info
-        .IsInGamepad() && this.GetGamepadKeyNameList(t, this.CurrentBindingType)
+    GetCurrentPlatformKeyNameList(t)
+    {
+        Info_1.Info.IsInKeyBoard() ? this.GetPcKeyNameList(t; this.CurrentBindingType) : Info_1.Info.IsInGamepad() && this.GetGamepadKeyNameList(t; this.CurrentBindingType)
     }
-    GetCurrentGamepadKeyNameList(t) {
-        this.GetGamepadKeyNameList(t, this.CurrentBindingType)
+    GetCurrentGamepadKeyNameList(t)
+    {
+        this.GetGamepadKeyNameList(t; this.CurrentBindingType)
     }
-    HasKey(t, i, e) {
+    HasKey(t, i, e)
+    {
         e = this.lng(e);
         return !!e && e.get(t) === i
     }
-    HasKeyByAll(t, i) {
+    HasKeyByAll(t, i)
+    {
         for (const e of this.P_f.values())
             if (e.get(t) === i) return !0;
         return !1
     }
-    GetSecondaryKeyNameByMainKey(t, i) {
+    GetSecondaryKeyNameByMainKey(t, i)
+    {
         i = this.lng(i);
         if (i) return i.get(t)
     }
-    GetKeyMapToBindingTypeMap() {
+    GetKeyMapToBindingTypeMap()
+    {
         return this.P_f
     }
-    GetCopyKeyMap() {
-        var t, i, e = new Map;
+    GetCopyKeyMap()
+    {
+        var t, i;
+        e = new Map;
         for ([t, i] of this.P_f.get(this.CurrentBindingType)) e.set(t, i);
         return e
     }
-    GetCopyKeyMapToBindingTypeMap() {
-        var t, i, e = new Map;
-        for ([t, i] of this.P_f) {
-            var s, a, n = new Map;
+    GetCopyKeyMapToBindingTypeMap()
+    {
+        var t, i;
+        e = new Map;
+        for ([t, i] of this.P_f)
+        {
+            var s, a;
+            n = new Map;
             for ([s, a] of i) n.set(s, a);
             e.set(t, n)
         }
         return e
     }
-    U_f(t) {
+    U_f(t)
+    {
         let i = this.P_f.get(t);
-        return i || (i = new Map, this.P_f.set(t, i)), i
+        return i || (i = new Map; this.P_f.set(t, i)), i
     }
-    x_f(t) {
+    x_f(t)
+    {
         let i = this.A_f.get(t);
-        return i || (i = new Map, this.A_f.set(t, i)), i
+        return i || (i = new Map; this.A_f.set(t, i)), i
     }
-    B_f(t) {
+    B_f(t)
+    {
         let i = this.D_f.get(t);
-        return i || (i = new Map, this.D_f.set(t, i)), i
+        return i || (i = new Map; this.D_f.set(t, i)), i
     }
-    lng(t) {
+    lng(t)
+    {
         let i = this.P_f.get(t);
         return i = i || 0 !== this.ConfigBindingType ? i : this.P_f.get(this.ConfigBindingType)
     }
-    _ng(t) {
+    _ng(t)
+    {
         let i = this.A_f.get(t);
         return i = i || 0 !== this.ConfigBindingType ? i : this.A_f.get(this.ConfigBindingType)
     }
-    ung(t) {
+    ung(t)
+    {
         let i = this.D_f.get(t);
         return i = i || 0 !== this.ConfigBindingType ? i : this.D_f.get(this.ConfigBindingType)
     }

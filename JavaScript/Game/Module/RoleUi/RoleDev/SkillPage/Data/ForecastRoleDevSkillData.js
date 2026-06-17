@@ -1,22 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ForecastRoleDevSkillData = void 0;
-const ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
-    RoleDevUtils_1 = require("../../RoleDevUtils"),
-    RoleDevSkillViewItemDataBase_1 = require("./RoleDevSkillViewItemDataBase");
-class ForecastRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSkillViewItemDataBase {
-    constructor() {
-        super(...arguments), this.Y1d = [], this.E1d = [], this.X1d = [], this.him = void 0
+});
+exports.ForecastRoleDevSkillData = void 0;
+const ConfigManager_1 = require("../../../../../Manager/ConfigManager");
+RoleDevUtils_1 = require("../../RoleDevUtils");
+RoleDevSkillViewItemDataBase_1 = require("./RoleDevSkillViewItemDataBase");
+class ForecastRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSkillViewItemDataBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Y1d = [];
+        this.E1d = [];
+        this.X1d = [];
+        this.him = void 0
     }
-    InitByRoleType(e, t) {
-        this.him = t, this.l9d(e)
+    InitByRoleType(e, t)
+    {
+        this.him = t;
+        this.l9d(e)
     }
-    l9d(t) {
+    l9d(t)
+    {
         var e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(t);
-        if (e) {
+        if (e)
+        {
             var r = [];
-            for (let e = 0; e < 5; e++) r.push({
+            for (let e = 0; e < 5; e++) r.push(
+            {
                 RoleId: t,
                 SkillNodeId: 0,
                 IconId: 0,
@@ -26,26 +39,32 @@ class ForecastRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSki
                 SkillType: e + 1,
                 NodeIndex: e
             });
-            var l = [],
-                e = e.SkillItemGroup;
+            var l = [];
+            e = e.SkillItemGroup;
             if (e && Array.isArray(e) && 0 < e.length)
-                for (const v of e) {
+                for (const v of e)
+                {
                     var a = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsRoleItemConfig(v);
-                    if (a && Array.isArray(a.ItemGroup)) {
+                    if (a && Array.isArray(a.ItemGroup))
+                    {
                         var i = [];
-                        for (const c of a.ItemGroup) {
-                            var s = c.Item1,
-                                o = c.Item2;
-                            i.push({
+                        for (const c of a.ItemGroup)
+                        {
+                            var s = c.Item1;
+                            o = c.Item2;
+                            i.push(
+                            {
                                 ItemId: s,
                                 RequiredCount: o
                             })
                         }
-                        if (0 < i.length) {
-                            var n = [],
-                                u = [];
+                        if (0 < i.length)
+                        {
+                            var n = [];
+                            u = [];
                             for (const h of i) u.push(h);
-                            n.push({
+                            n.push(
+                            {
                                 Type: a.ItemTypeId,
                                 Materials: u
                             });
@@ -54,60 +73,77 @@ class ForecastRoleDevSkillData extends RoleDevSkillViewItemDataBase_1.RoleDevSki
                         }
                     }
                 }
-            this.Y1d = r, this.E1d = l, this.X1d = l
+            this.Y1d = r;
+            this.E1d = l;
+            this.X1d = l
         }
     }
-    GetIsRoleOwned() {
+    GetIsRoleOwned()
+    {
         return !1
     }
-    GetIsPerfectPlan() {
+    GetIsPerfectPlan()
+    {
         return this.him?.GetRoleSkillPlanState(this.RoleId) ?? !0
     }
-    GetIsNormalPlanFinished() {
+    GetIsNormalPlanFinished()
+    {
         return !1
     }
-    GetIsPerfectPlanFinished() {
+    GetIsPerfectPlanFinished()
+    {
         return !1
     }
-    GetSkillSlots() {
+    GetSkillSlots()
+    {
         return this.Y1d
     }
-    GetSkillGoalUpgradeLevel() {
-        return new Array(5)
-            .fill(10)
+    GetSkillGoalUpgradeLevel()
+    {
+        return new Array(5).fill(10)
     }
-    GetNormalDetailItems() {
+    GetNormalDetailItems()
+    {
         return this.E1d
     }
-    GetIsNormalAllMaterialEnough() {
+    GetIsNormalAllMaterialEnough()
+    {
         return RoleDevUtils_1.RoleDevUtils.CheckAllItemsUp(this.E1d)
     }
-    GetIsUnlockedPerfect() {
+    GetIsUnlockedPerfect()
+    {
         return !0
     }
-    GetPerfectGoalUpgradeLevel() {
-        return new Array(5)
-            .fill(10)
+    GetPerfectGoalUpgradeLevel()
+    {
+        return new Array(5).fill(10)
     }
-    GetPerfectDetailItems() {
+    GetPerfectDetailItems()
+    {
         return this.X1d
     }
-    GetIsPerfectMaterialEnough() {
+    GetIsPerfectMaterialEnough()
+    {
         return RoleDevUtils_1.RoleDevUtils.CheckAllItemsUp(this.X1d)
     }
-    GetIsBreakthroughLevelLow() {
+    GetIsBreakthroughLevelLow()
+    {
         return !1
     }
-    GetIsHideMaterialList() {
+    GetIsHideMaterialList()
+    {
         return !1
     }
-    GetIsForecast() {
+    GetIsForecast()
+    {
         return !0
     }
-    GetShouldForcePerfectPlan() {
+    GetShouldForcePerfectPlan()
+    {
         return !0
     }
-    SwitchPlan() {}
+    SwitchPlan()
+    {}
 }
 exports.ForecastRoleDevSkillData = ForecastRoleDevSkillData;
 //# sourceMappingURL=ForecastRoleDevSkillData.js.map

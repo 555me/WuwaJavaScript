@@ -1,15 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ConfigCurveUtils = void 0;
-const UE = require("ue"),
-    CurveUtils_1 = require("../../Core/Utils/Curve/CurveUtils");
-class ConfigCurveUtils {
-    static CreateCurveByBaseCurve(e) {
+});
+exports.ConfigCurveUtils = void 0;
+const UE = require("ue");
+CurveUtils_1 = require("../../Core/Utils/Curve/CurveUtils");
+class ConfigCurveUtils
+{
+    static CreateCurveByBaseCurve(e)
+    {
         return CurveUtils_1.CurveUtils.CreateCurveByStruct(this.pgr(e))
     }
-    static pgr(e) {
-        switch (this.BaseCurve || (this.BaseCurve = new UE.SBaseCurve), e.Type) {
+    static pgr(e)
+    {
+        switch (this.BaseCurve || (this.BaseCurve = new UE.SBaseCurve), e.Type)
+        {
             case 1:
                 this.BaseCurve.CurveType = 1;
                 break;
@@ -31,8 +37,8 @@ class ConfigCurveUtils {
             default:
                 this.BaseCurve.CurveType = 0
         }
-        return this.BaseCurve.N = e.N, this.BaseCurve
+        return this.BaseCurve.N = e.N;
+        this.BaseCurve
     }
-}(exports.ConfigCurveUtils = ConfigCurveUtils)
-.BaseCurve = void 0;
+}(exports.ConfigCurveUtils = ConfigCurveUtils).BaseCurve = void 0;
 //# sourceMappingURL=ConfigCurveUtils.js.map

@@ -1,47 +1,61 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ScratchCardRewardRe = void 0;
+});
+exports.ScratchCardRewardRe = void 0;
 const IntPair_1 = require("./SubType/IntPair");
-class ScratchCardRewardRe {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class ScratchCardRewardRe
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get RoundId() {
+    get RoundId()
+    {
         return this.roundid()
     }
-    get IsSpecial() {
+    get IsSpecial()
+    {
         return this.isspecial()
     }
-    get RewardItem() {
+    get RewardItem()
+    {
         return this.rewarditem()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsScratchCardRewardRe(t, r) {
-        return (r || new ScratchCardRewardRe)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsScratchCardRewardRe(t, r)
+    {
+        return (r || new ScratchCardRewardRe).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roundid() {
+    roundid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    isspecial() {
+    isspecial()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    rewarditem(t) {
+    rewarditem(t)
+    {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (t || new IntPair_1.IntPair)
-            .__init(this.J7.__indirect(this.z7 + r), this.J7) : null
+        return r ? (t || new IntPair_1.IntPair).__init(this.J7.__indirect(this.z7 + r); this.J7) : null
     }
 }
 exports.ScratchCardRewardRe = ScratchCardRewardRe;

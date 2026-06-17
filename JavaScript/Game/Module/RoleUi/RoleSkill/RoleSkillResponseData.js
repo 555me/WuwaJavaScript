@@ -1,21 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleSkillResponseData = void 0;
-class RoleSkillResponseData {
-    constructor() {
-        this.Pmo = void 0, this.xmo = void 0, this.wmo = 0
+});
+exports.RoleSkillResponseData = void 0;
+class RoleSkillResponseData
+{
+    constructor()
+    {
+        this.Pmo = void 0;
+        this.xmo = void 0;
+        this.wmo = 0
     }
-    UpdateRoleSkillViewResponse(e, t, s) {
-        this.Pmo = e, this.xmo = t, this.wmo = s
+    UpdateRoleSkillViewResponse(e, t, s)
+    {
+        this.Pmo = e;
+        this.xmo = t;
+        this.wmo = s
     }
-    GetSkillId() {
+    GetSkillId()
+    {
         return this.wmo
     }
-    GetSkillEffect() {
+    GetSkillEffect()
+    {
         return this.Pmo
     }
-    GetNextLevelSkillEffect() {
+    GetNextLevelSkillEffect()
+    {
         return this.xmo
     }
 }

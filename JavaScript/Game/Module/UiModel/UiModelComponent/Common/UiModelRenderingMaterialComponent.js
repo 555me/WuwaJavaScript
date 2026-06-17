@@ -1,143 +1,164 @@
 "use strict";
-var __decorate = this && this.__decorate || function (e, t, i, s) {
-    var r, n = arguments.length,
-        o = n < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
+var __decorate = this && this.__decorate || function (e, t, i, s)
+{
+    var r;
+    n = arguments.length;
+    o = n < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(e, t, i, s);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (o = (n < 3 ? r(o) : 3 < n ? r(t, i, o) : r(t, i)) ||
-            o);
+        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (o = (n < 3 ? r(o) : 3 < n ? r(t, i, o) : r(t, i)) || o);
     return 3 < n && o && Object.defineProperty(t, i, o), o
 };
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UiModelRenderingMaterialComponent = void 0;
-const UE = require("ue"),
-    ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    EffectUtil_1 = require("../../../../Utils/EffectUtil"),
-    UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine"),
-    UiModelComponentBase_1 = require("../UiModelComponentBase");
-let UiModelRenderingMaterialComponent = class UiModelRenderingMaterialComponent extends UiModelComponentBase_1
-    .UiModelComponentBase {
-        constructor() {
-            super(...arguments), this.ActorComponent = void 0, this.UiModelDataComponent = void 0, this.tBr =
-                new Map, this.iBr = 0, this.oBr = new Set, this.OnModelLoadComplete = () => {
-                    this.m8()
-                }
+});
+exports.UiModelRenderingMaterialComponent = void 0;
+const UE = require("ue");
+ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+EffectUtil_1 = require("../../../../Utils/EffectUtil");
+UiModelComponentDefine_1 = require("../../Define/UiModelComponentDefine");
+UiModelComponentBase_1 = require("../UiModelComponentBase");
+let UiModelRenderingMaterialComponent = class UiModelRenderingMaterialComponent extends UiModelComponentBase_1.UiModelComponentBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.ActorComponent = void 0;
+        this.UiModelDataComponent = void 0;
+        this.tBr = new Map;
+        this.iBr = 0;
+        this.oBr = new Set;
+        this.OnModelLoadComplete = () =>
+        {
+            this.m8()
         }
-        get rKt() {
-            return ++this.iBr
+    }
+    get rKt()
+    {
+        return ++this.iBr
+    }
+    OnInit()
+    {
+        this.ActorComponent = this.Owner.CheckGetComponent(1);
+        this.UiModelDataComponent = this.Owner.CheckGetComponent(0)
+    }
+    OnStart()
+    {
+        EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnModelLoadComplete)
+    }
+    OnEnd()
+    {
+        EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete; this.OnModelLoadComplete);
+        for (const t of this.tBr.values())
+        {
+            var e = t.HandleId;
+            e && e !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(e)
         }
-        OnInit() {
-            this.ActorComponent = this.Owner.CheckGetComponent(1), this.UiModelDataComponent = this.Owner
-                .CheckGetComponent(0)
+        this.tBr.clear();
+        this.ActorComponent.CharRenderingComponent?.ResetAllRenderingState()
+    }
+    SetRenderingMaterial(e)
+    {
+        var t = this.rKt;
+        e = {
+            EffectId: e,
+            HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
+            RenderingId: ResourceSystem_1.ResourceSystem.InvalidId
+        };
+        return this.tBr.set(t, e);
+        this.oBr.add(t);
+        this.m8(), t
+    }
+    AddRenderingMaterialByPath(e)
+    {
+        var t = this.rKt;
+        e = {
+            EffectPath: e,
+            HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
+            RenderingId: ResourceSystem_1.ResourceSystem.InvalidId
+        };
+        return this.tBr.set(t, e);
+        this.oBr.add(t);
+        this.m8(), t
+    }
+    AddRenderingMaterialByData(e)
+    {
+        var t = this.rKt;
+        e = {
+            MaterialAssetData: e,
+            HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
+            RenderingId: ResourceSystem_1.ResourceSystem.InvalidId
+        };
+        return this.tBr.set(t, e);
+        this.oBr.add(t);
+        this.m8(), t
+    }
+    AddRenderingMaterialWithAnimObject(e, t)
+    {
+        var i = this.rKt;
+        e = {
+            MaterialAssetData: e,
+            HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
+            RenderingId: ResourceSystem_1.ResourceSystem.InvalidId,
+            WithAnimObject: !0,
+            AnimMeshComp: t
+        };
+        return this.tBr.set(i, e);
+        this.oBr.add(i);
+        this.m8(), i
+    }
+    AddRenderingMaterialGroup(e)
+    {
+        var t = this.rKt;
+        e = {
+            MaterialAssetData: e,
+            HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
+            RenderingId: ResourceSystem_1.ResourceSystem.InvalidId,
+            IsGroup: !0
+        };
+        return this.tBr.set(t, e);
+        this.oBr.add(t);
+        this.m8(), t
+    }
+    m8()
+    {
+        if (2 === this.UiModelDataComponent?.GetModelLoadState())
+        {
+            for (const e of this.oBr) this.rBr(e);
+            this.oBr.clear()
         }
-        OnStart() {
-            EventSystem_1.EventSystem.AddWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete, this
-                .OnModelLoadComplete)
+    }
+    rBr(t)
+    {
+        const i = this.tBr.get(t);
+        s = this.ActorComponent.CharRenderingComponent;
+        if (i.EffectId || i.EffectPath)
+        {
+            var e = i.EffectId ? EffectUtil_1.EffectUtil.GetEffectPath(i.EffectId) : i.EffectPath;
+            if (!e) return;
+            i.HandleId = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object; e =>
+            {
+                i.RenderingId = s.AddMaterialControllerData(e), e && this.Owner.OnRenderingMaterialAdd(t, e, !1, !1)
+            }, 100, "Ui.UiSceneModel")
         }
-        OnEnd() {
-            EventSystem_1.EventSystem.RemoveWithTarget(this.Owner, EventDefine_1.EEventName.OnUiModelLoadComplete,
-                this.OnModelLoadComplete);
-            for (const t of this.tBr.values()) {
-                var e = t.HandleId;
-                e && e !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem
-                    .CancelAsyncLoad(e)
-            }
-            this.tBr.clear(), this.ActorComponent.CharRenderingComponent?.ResetAllRenderingState()
-        }
-        SetRenderingMaterial(e) {
-            var t = this.rKt,
-                e = {
-                    EffectId: e,
-                    HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
-                    RenderingId: ResourceSystem_1.ResourceSystem.InvalidId
-                };
-            return this.tBr.set(t, e), this.oBr.add(t), this.m8(), t
-        }
-        AddRenderingMaterialByPath(e) {
-            var t = this.rKt,
-                e = {
-                    EffectPath: e,
-                    HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
-                    RenderingId: ResourceSystem_1.ResourceSystem.InvalidId
-                };
-            return this.tBr.set(t, e), this.oBr.add(t), this.m8(), t
-        }
-        AddRenderingMaterialByData(e) {
-            var t = this.rKt,
-                e = {
-                    MaterialAssetData: e,
-                    HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
-                    RenderingId: ResourceSystem_1.ResourceSystem.InvalidId
-                };
-            return this.tBr.set(t, e), this.oBr.add(t), this.m8(), t
-        }
-        AddRenderingMaterialWithAnimObject(e, t) {
-            var i = this.rKt,
-                e = {
-                    MaterialAssetData: e,
-                    HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
-                    RenderingId: ResourceSystem_1.ResourceSystem.InvalidId,
-                    WithAnimObject: !0,
-                    AnimMeshComp: t
-                };
-            return this.tBr.set(i, e), this.oBr.add(i), this.m8(), i
-        }
-        AddRenderingMaterialGroup(e) {
-            var t = this.rKt,
-                e = {
-                    MaterialAssetData: e,
-                    HandleId: ResourceSystem_1.ResourceSystem.InvalidId,
-                    RenderingId: ResourceSystem_1.ResourceSystem.InvalidId,
-                    IsGroup: !0
-                };
-            return this.tBr.set(t, e), this.oBr.add(t), this.m8(), t
-        }
-        m8() {
-            if (2 === this.UiModelDataComponent?.GetModelLoadState()) {
-                for (const e of this.oBr) this.rBr(e);
-                this.oBr.clear()
-            }
-        }
-        rBr(t) {
-            const i = this.tBr.get(t),
-                s = this.ActorComponent.CharRenderingComponent;
-            if (i.EffectId || i.EffectPath) {
-                var e = i.EffectId ? EffectUtil_1.EffectUtil.GetEffectPath(i.EffectId) : i.EffectPath;
-                if (!e) return;
-                i.HandleId = ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Object, e => {
-                    i.RenderingId = s.AddMaterialControllerData(e), e && this.Owner.OnRenderingMaterialAdd(
-                        t, e, !1, !1)
-                }, 100, "Ui.UiSceneModel")
-            }
-            i.MaterialAssetData && (i.WithAnimObject ? (i.RenderingId = s.AddMaterialControllerDataWithAnimObject(i
-                .MaterialAssetData, i.AnimMeshComp, void 0), this.Owner.OnRenderingMaterialAdd(t, i
-                .MaterialAssetData, !1, !0)) : i.IsGroup ? (i.RenderingId = s
-                .AddMaterialControllerDataGroup(i.MaterialAssetData), this.Owner.OnRenderingMaterialAdd(t, i
-                    .MaterialAssetData, !0, !1)) : (i.RenderingId = s.AddMaterialControllerData(i
-                .MaterialAssetData), this.Owner.OnRenderingMaterialAdd(t, i.MaterialAssetData, !1, !1)))
-        }
-        RemoveRenderingMaterial(e) {
-            var t, i, s = this.tBr.get(e);
-            s && (t = !!s.IsGroup, (i = s.HandleId) && i !== ResourceSystem_1.ResourceSystem.InvalidId &&
-                ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i), (i = s.RenderingId) && i !==
-                ResourceSystem_1.ResourceSystem.InvalidId ? (t ? this.ActorComponent.CharRenderingComponent
-                    .RemoveMaterialControllerDataGroup(i) : this.ActorComponent.CharRenderingComponent
-                    .RemoveMaterialControllerData(i), this.Owner.OnRenderingMaterialRemove(e, t, !1)) : this.oBr
-                .delete(e), this.tBr.delete(e))
-        }
-        RemoveRenderingMaterialWithEnding(e) {
-            var t, i, s = this.tBr.get(e);
-            s && (t = !!s.IsGroup, (i = s.HandleId) && i !== ResourceSystem_1.ResourceSystem.InvalidId &&
-                ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i), i = s.RenderingId, s = this.ActorComponent
-                .CharRenderingComponent, i && i !== ResourceSystem_1.ResourceSystem.InvalidId && (t ? s
-                    .RemoveMaterialControllerDataGroupWithEnding(i) : s.RemoveMaterialControllerDataWithEnding(
-                        i), this.Owner.OnRenderingMaterialRemove(e, t, !0)), this.tBr.delete(e))
-        }
-    };
-UiModelRenderingMaterialComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(5)],
-        UiModelRenderingMaterialComponent), exports.UiModelRenderingMaterialComponent =
-    UiModelRenderingMaterialComponent;
+        i.MaterialAssetData && (i.WithAnimObject ? (i.RenderingId = s.AddMaterialControllerDataWithAnimObject(i.MaterialAssetData, i.AnimMeshComp, void 0); this.Owner.OnRenderingMaterialAdd(t, i.MaterialAssetData, !1, !0)) : i.IsGroup ? (i.RenderingId = s.AddMaterialControllerDataGroup(i.MaterialAssetData); this.Owner.OnRenderingMaterialAdd(t, i.MaterialAssetData, !0, !1)) : (i.RenderingId = s.AddMaterialControllerData(i.MaterialAssetData); this.Owner.OnRenderingMaterialAdd(t, i.MaterialAssetData, !1, !1)))
+    }
+    RemoveRenderingMaterial(e)
+    {
+        var t, i;
+        s = this.tBr.get(e);
+        s && (t = !!s.IsGroup, (i = s.HandleId) && i !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i), (i = s.RenderingId) && i !== ResourceSystem_1.ResourceSystem.InvalidId ? (t ? this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerDataGroup(i) : this.ActorComponent.CharRenderingComponent.RemoveMaterialControllerData(i); this.Owner.OnRenderingMaterialRemove(e, t, !1)) : this.oBr.delete(e); this.tBr.delete(e))
+    }
+    RemoveRenderingMaterialWithEnding(e)
+    {
+        var t, i;
+        s = this.tBr.get(e);
+        s && (t = !!s.IsGroup, (i = s.HandleId) && i !== ResourceSystem_1.ResourceSystem.InvalidId && ResourceSystem_1.ResourceSystem.CancelAsyncLoad(i); i = s.RenderingId; s = this.ActorComponent.CharRenderingComponent, i && i !== ResourceSystem_1.ResourceSystem.InvalidId && (t ? s.RemoveMaterialControllerDataGroupWithEnding(i) : s.RemoveMaterialControllerDataWithEnding(i); this.Owner.OnRenderingMaterialRemove(e, t, !0)); this.tBr.delete(e))
+    }
+};
+UiModelRenderingMaterialComponent = __decorate([(0, UiModelComponentDefine_1.RegisterUiModelComponent)(5)], UiModelRenderingMaterialComponent);
+exports.UiModelRenderingMaterialComponent = UiModelRenderingMaterialComponent;
 //# sourceMappingURL=UiModelRenderingMaterialComponent.js.map

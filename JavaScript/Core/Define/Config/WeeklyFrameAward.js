@@ -1,36 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WeeklyFrameAward = void 0;
-class WeeklyFrameAward {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.WeeklyFrameAward = void 0;
+class WeeklyFrameAward
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Score() {
+    get Score()
+    {
         return this.score()
     }
-    get DropId() {
+    get DropId()
+    {
         return this.dropid()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsWeeklyFrameAward(t, r) {
-        return (r || new WeeklyFrameAward)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsWeeklyFrameAward(t, r)
+    {
+        return (r || new WeeklyFrameAward).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    score() {
+    score()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

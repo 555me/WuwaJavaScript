@@ -1,160 +1,195 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SurvivorsRogueConfig = void 0;
-const SkillGameplayButtonByGameplayType_1 = require(
-        "../../../Core/Define/ConfigQuery/SkillGameplayButtonByGameplayType"),
-    SurvivorsActivityConfigByActivityId_1 = require(
-        "../../../Core/Define/ConfigQuery/SurvivorsActivityConfigByActivityId"),
-    SurvivorsComboById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsComboById"),
-    SurvivorsItemByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsItemByActivityId"),
-    SurvivorsItemById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsItemById"),
-    SurvivorsLevelByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsLevelByActivityId"),
-    SurvivorsLevelById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsLevelById"),
-    SurvivorsMonsterTypeByTemplateId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsMonsterTypeByTemplateId"),
-    SurvivorsPropertyById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsPropertyById"),
-    SurvivorsQualityById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsQualityById"),
-    SurvivorsRoleByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleByActivityId"),
-    SurvivorsRoleById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleById"),
-    SurvivorsRoleEvolveById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleEvolveById"),
-    SurvivorsRoleLvById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleLvById"),
-    SurvivorsRoleLvByRoleId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleLvByRoleId"),
-    SurvivorsScoreRewardByActivity_1 = require("../../../Core/Define/ConfigQuery/SurvivorsScoreRewardByActivity"),
-    SurvivorsTalentEffectById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTalentEffectById"),
-    SurvivorsTalentTreeByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTalentTreeByActivityId"),
-    SurvivorsTalentTreeById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTalentTreeById"),
-    SurvivorsTaskByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTaskByActivityId"),
-    SurvivorsTaskById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTaskById"),
-    SurvivorsWaveByLevel_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWaveByLevel"),
-    SurvivorsWeaponByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponByActivityId"),
-    SurvivorsWeaponById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponById"),
-    SurvivorsWeaponEvolveById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponEvolveById"),
-    SurvivorsWeaponLvById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponLvById"),
-    SurvivorsWeaponLvByWeaponId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponLvByWeaponId"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
-    MathUtils_1 = require("../../../Core/Utils/MathUtils");
-class SurvivorsRogueConfig extends ConfigBase_1.ConfigBase {
-    GetSurvivorsActivityConfigByActivityId(e) {
+});
+exports.SurvivorsRogueConfig = void 0;
+const SkillGameplayButtonByGameplayType_1 = require("../../../Core/Define/ConfigQuery/SkillGameplayButtonByGameplayType");
+SurvivorsActivityConfigByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsActivityConfigByActivityId");
+SurvivorsComboById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsComboById");
+SurvivorsItemByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsItemByActivityId");
+SurvivorsItemById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsItemById");
+SurvivorsLevelByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsLevelByActivityId");
+SurvivorsLevelById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsLevelById");
+SurvivorsMonsterTypeByTemplateId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsMonsterTypeByTemplateId");
+SurvivorsPropertyById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsPropertyById");
+SurvivorsQualityById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsQualityById");
+SurvivorsRoleByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleByActivityId");
+SurvivorsRoleById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleById");
+SurvivorsRoleEvolveById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleEvolveById");
+SurvivorsRoleLvById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleLvById");
+SurvivorsRoleLvByRoleId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsRoleLvByRoleId");
+SurvivorsScoreRewardByActivity_1 = require("../../../Core/Define/ConfigQuery/SurvivorsScoreRewardByActivity");
+SurvivorsTalentEffectById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTalentEffectById");
+SurvivorsTalentTreeByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTalentTreeByActivityId");
+SurvivorsTalentTreeById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTalentTreeById");
+SurvivorsTaskByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTaskByActivityId");
+SurvivorsTaskById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsTaskById");
+SurvivorsWaveByLevel_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWaveByLevel");
+SurvivorsWeaponByActivityId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponByActivityId");
+SurvivorsWeaponById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponById");
+SurvivorsWeaponEvolveById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponEvolveById");
+SurvivorsWeaponLvById_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponLvById");
+SurvivorsWeaponLvByWeaponId_1 = require("../../../Core/Define/ConfigQuery/SurvivorsWeaponLvByWeaponId");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
+class SurvivorsRogueConfig extends ConfigBase_1.ConfigBase
+{
+    GetSurvivorsActivityConfigByActivityId(e)
+    {
         return SurvivorsActivityConfigByActivityId_1.configSurvivorsActivityConfigByActivityId.GetConfig(e)
     }
-    GetAllSurvivorsLevelByActId(e) {
+    GetAllSurvivorsLevelByActId(e)
+    {
         return SurvivorsLevelByActivityId_1.configSurvivorsLevelByActivityId.GetConfigList(e) ?? []
     }
-    GetSurvivorsLevel(e) {
+    GetSurvivorsLevel(e)
+    {
         return SurvivorsLevelById_1.configSurvivorsLevelById.GetConfig(e)
     }
-    GetMaxWaveNumByLevelId(e) {
+    GetMaxWaveNumByLevelId(e)
+    {
         e = SurvivorsWaveByLevel_1.configSurvivorsWaveByLevel.GetConfigList(e);
         return e ? e.length : 0
     }
-    GetWaveDuration(e, r) {
+    GetWaveDuration(e, r)
+    {
         e = SurvivorsWaveByLevel_1.configSurvivorsWaveByLevel.GetConfigList(e);
         if (e)
             for (const v of e)
                 if (v.Wave === r) return v.WaveTime;
         return 0
     }
-    GetWaveType(e, r) {
+    GetWaveType(e, r)
+    {
         e = SurvivorsWaveByLevel_1.configSurvivorsWaveByLevel.GetConfigList(e);
         if (e)
             for (const v of e)
                 if (v.Wave === r) return v.WaveType;
         return 0
     }
-    IsBonusWave(e, r) {
+    IsBonusWave(e, r)
+    {
         e = SurvivorsWaveByLevel_1.configSurvivorsWaveByLevel.GetConfigList(e);
         if (e)
             for (const v of e)
                 if (v.Wave === r) return 0 < v.TreasurePool.size;
         return !1
     }
-    IsBoss(e) {
+    IsBoss(e)
+    {
         e = SurvivorsMonsterTypeByTemplateId_1.configSurvivorsMonsterTypeByTemplateId.GetConfig(e);
         return !!e && 3 === e.RiskType
     }
-    GetAllSurvivorsRoleByActId(e) {
+    GetAllSurvivorsRoleByActId(e)
+    {
         return SurvivorsRoleByActivityId_1.configSurvivorsRoleByActivityId.GetConfigList(e) ?? []
     }
-    GetSurvivorsRole(e) {
+    GetSurvivorsRole(e)
+    {
         return SurvivorsRoleById_1.configSurvivorsRoleById.GetConfig(e)
     }
-    GetSurvivorsRoleLv(e) {
+    GetSurvivorsRoleLv(e)
+    {
         return SurvivorsRoleLvById_1.configSurvivorsRoleLvById.GetConfig(e)
     }
-    GetSurvivorsRoleLvListByRoleId(e) {
+    GetSurvivorsRoleLvListByRoleId(e)
+    {
         return SurvivorsRoleLvByRoleId_1.configSurvivorsRoleLvByRoleId.GetConfigList(e) ?? []
     }
-    GetSurvivorsRoleEvolve(e) {
+    GetSurvivorsRoleEvolve(e)
+    {
         return SurvivorsRoleEvolveById_1.configSurvivorsRoleEvolveById.GetConfig(e)
     }
-    GetSurvivorsRoleDefaultEvolve(v) {
+    GetSurvivorsRoleDefaultEvolve(v)
+    {
         v = this.GetSurvivorsRole(v);
-        if (v) {
-            let e = 0,
-                r = MathUtils_1.MathUtils.Int32Max;
-            for (var [i, o] of v.EvolveIds) r >= o && (r = o, e = i);
+        if (v)
+        {
+            let e = 0;
+            r = MathUtils_1.MathUtils.Int32Max;
+            for (var [i, o] of v.EvolveIds) r >= o && (r = o; e = i);
             if (e) return this.GetSurvivorsRoleEvolve(e)
         }
     }
-    GetAllSurvivorsWeaponByActId(e) {
+    GetAllSurvivorsWeaponByActId(e)
+    {
         return SurvivorsWeaponByActivityId_1.configSurvivorsWeaponByActivityId.GetConfigList(e) ?? []
     }
-    GetSurvivorsWeapon(e) {
+    GetSurvivorsWeapon(e)
+    {
         return SurvivorsWeaponById_1.configSurvivorsWeaponById.GetConfig(e)
     }
-    GetSurvivorsWeaponDefaultEvolve(v) {
+    GetSurvivorsWeaponDefaultEvolve(v)
+    {
         v = this.GetSurvivorsWeapon(v);
-        if (v) {
-            let e = 0,
-                r = MathUtils_1.MathUtils.Int32Max;
-            for (var [i, o] of v.EvolveIds) r >= o && (r = o, e = i);
+        if (v)
+        {
+            let e = 0;
+            r = MathUtils_1.MathUtils.Int32Max;
+            for (var [i, o] of v.EvolveIds) r >= o && (r = o; e = i);
             if (e) return this.GetSurvivorsWeaponEvolve(e)
         }
     }
-    GetSurvivorsWeaponLv(e) {
+    GetSurvivorsWeaponLv(e)
+    {
         return SurvivorsWeaponLvById_1.configSurvivorsWeaponLvById.GetConfig(e)
     }
-    GetSurvivorsWeaponLvListByWeaponId(e) {
+    GetSurvivorsWeaponLvListByWeaponId(e)
+    {
         return SurvivorsWeaponLvByWeaponId_1.configSurvivorsWeaponLvByWeaponId.GetConfigList(e) ?? []
     }
-    GetSurvivorsWeaponEvolve(e) {
+    GetSurvivorsWeaponEvolve(e)
+    {
         return SurvivorsWeaponEvolveById_1.configSurvivorsWeaponEvolveById.GetConfig(e)
     }
-    GetAllTalentTreeNodeByActId(e) {
+    GetAllTalentTreeNodeByActId(e)
+    {
         return SurvivorsTalentTreeByActivityId_1.configSurvivorsTalentTreeByActivityId.GetConfigList(e) ?? []
     }
-    GetTalentTreeNode(e) {
+    GetTalentTreeNode(e)
+    {
         return SurvivorsTalentTreeById_1.configSurvivorsTalentTreeById.GetConfig(e)
     }
-    GetTalentTreeEffect(e) {
+    GetTalentTreeEffect(e)
+    {
         return SurvivorsTalentEffectById_1.configSurvivorsTalentEffectById.GetConfig(e)
     }
-    GetAllSurvivorsItemByActId(e) {
+    GetAllSurvivorsItemByActId(e)
+    {
         return SurvivorsItemByActivityId_1.configSurvivorsItemByActivityId.GetConfigList(e) ?? []
     }
-    GetSurvivorsItem(e) {
+    GetSurvivorsItem(e)
+    {
         return SurvivorsItemById_1.configSurvivorsItemById.GetConfig(e)
     }
-    GetQualityConfig(e) {
+    GetQualityConfig(e)
+    {
         return SurvivorsQualityById_1.configSurvivorsQualityById.GetConfig(e)
     }
-    GetPropertyConfig(e) {
+    GetPropertyConfig(e)
+    {
         return SurvivorsPropertyById_1.configSurvivorsPropertyById.GetConfig(e)
     }
-    GetSkillButtonConfigByType(e) {
+    GetSkillButtonConfigByType(e)
+    {
         return SkillGameplayButtonByGameplayType_1.configSkillGameplayButtonByGameplayType.GetConfigList(e)
     }
-    GetComboConfig(e) {
+    GetComboConfig(e)
+    {
         e = this.GetSurvivorsLevel(e);
         if (e) return SurvivorsComboById_1.configSurvivorsComboById.GetConfig(e.ComboCfgId)
     }
-    GetSurvivorsTask(e) {
+    GetSurvivorsTask(e)
+    {
         return SurvivorsTaskById_1.configSurvivorsTaskById.GetConfig(e)
     }
-    GetSurvivorsTaskByActId(e) {
+    GetSurvivorsTaskByActId(e)
+    {
         return SurvivorsTaskByActivityId_1.configSurvivorsTaskByActivityId.GetConfigList(e) ?? []
     }
-    GetAllSurvivorsScoreRewardByActId(e) {
+    GetAllSurvivorsScoreRewardByActId(e)
+    {
         return SurvivorsScoreRewardByActivity_1.configSurvivorsScoreRewardByActivity.GetConfigList(e) ?? []
     }
 }

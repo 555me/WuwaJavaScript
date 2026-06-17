@@ -1,21 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionTriggerShape = exports.unionToUnionTriggerShape = exports.UnionTriggerShape = void 0;
-const actor_collision_trigger_shape_js_1 = require("../fb-shape/actor-collision-trigger-shape.js"),
-    actor_ref_volume_js_1 = require("../fb-shape/actor-ref-volume.js"),
-    box_trigger_shape_js_1 = require("../fb-shape/box-trigger-shape.js"),
-    combination_trigger_shape_js_1 = require("../fb-shape/combination-trigger-shape.js"),
-    cone_trigger_shape_js_1 = require("../fb-shape/cone-trigger-shape.js"),
-    cylinder_trigger_shape_js_1 = require("../fb-shape/cylinder-trigger-shape.js"),
-    hollow_cylinder_trigger_shape_js_1 = require("../fb-shape/hollow-cylinder-trigger-shape.js"),
-    hollow_sphere_trigger_shape_js_1 = require("../fb-shape/hollow-sphere-trigger-shape.js"),
-    sphere_trigger_shape_js_1 = require("../fb-shape/sphere-trigger-shape.js"),
-    volume_trigger_shape_js_1 = require("../fb-shape/volume-trigger-shape.js");
+});
+exports.unionListToUnionTriggerShape = exports.unionToUnionTriggerShape = exports.UnionTriggerShape = void 0;
+const actor_collision_trigger_shape_js_1 = require("../fb-shape/actor-collision-trigger-shape.js");
+actor_ref_volume_js_1 = require("../fb-shape/actor-ref-volume.js");
+box_trigger_shape_js_1 = require("../fb-shape/box-trigger-shape.js");
+combination_trigger_shape_js_1 = require("../fb-shape/combination-trigger-shape.js");
+cone_trigger_shape_js_1 = require("../fb-shape/cone-trigger-shape.js");
+cylinder_trigger_shape_js_1 = require("../fb-shape/cylinder-trigger-shape.js");
+hollow_cylinder_trigger_shape_js_1 = require("../fb-shape/hollow-cylinder-trigger-shape.js");
+hollow_sphere_trigger_shape_js_1 = require("../fb-shape/hollow-sphere-trigger-shape.js");
+sphere_trigger_shape_js_1 = require("../fb-shape/sphere-trigger-shape.js");
+volume_trigger_shape_js_1 = require("../fb-shape/volume-trigger-shape.js");
 var UnionTriggerShape;
 
-function unionToUnionTriggerShape(e, r) {
-    switch (UnionTriggerShape[e]) {
+function unionToUnionTriggerShape(e, r)
+{
+    switch (UnionTriggerShape[e])
+    {
         case "NONE":
             return;
         case "ActorCollisionTriggerShape":
@@ -43,8 +47,10 @@ function unionToUnionTriggerShape(e, r) {
     }
 }
 
-function unionListToUnionTriggerShape(e, r, i) {
-    switch (UnionTriggerShape[e]) {
+function unionListToUnionTriggerShape(e, r, i)
+{
+    switch (UnionTriggerShape[e])
+    {
         case "NONE":
             return;
         case "ActorCollisionTriggerShape":
@@ -70,13 +76,20 @@ function unionListToUnionTriggerShape(e, r, i) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.ActorCollisionTriggerShape = 1] = "ActorCollisionTriggerShape", e[e.ActorRefVolume =
-        2] = "ActorRefVolume", e[e.BoxTriggerShape = 3] = "BoxTriggerShape", e[e.CombinationTriggerShape = 4] =
-        "CombinationTriggerShape", e[e.ConeTriggerShape = 5] = "ConeTriggerShape", e[e.CylinderTriggerShape = 6] =
-        "CylinderTriggerShape", e[e.HollowCylinderTriggerShape = 7] = "HollowCylinderTriggerShape", e[e
-            .HollowSphereTriggerShape = 8] = "HollowSphereTriggerShape", e[e.SphereTriggerShape = 9] =
-        "SphereTriggerShape", e[e.VolumeTriggerShape = 10] = "VolumeTriggerShape"
-}(UnionTriggerShape = exports.UnionTriggerShape || (exports.UnionTriggerShape = {})), exports.unionToUnionTriggerShape =
-    unionToUnionTriggerShape, exports.unionListToUnionTriggerShape = unionListToUnionTriggerShape;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.ActorCollisionTriggerShape = 1] = "ActorCollisionTriggerShape";
+    e[e.ActorRefVolume = 2] = "ActorRefVolume";
+    e[e.BoxTriggerShape = 3] = "BoxTriggerShape";
+    e[e.CombinationTriggerShape = 4] = "CombinationTriggerShape";
+    e[e.ConeTriggerShape = 5] = "ConeTriggerShape";
+    e[e.CylinderTriggerShape = 6] = "CylinderTriggerShape";
+    e[e.HollowCylinderTriggerShape = 7] = "HollowCylinderTriggerShape";
+    e[e.HollowSphereTriggerShape = 8] = "HollowSphereTriggerShape";
+    e[e.SphereTriggerShape = 9] = "SphereTriggerShape";
+    e[e.VolumeTriggerShape = 10] = "VolumeTriggerShape"
+}(UnionTriggerShape = exports.UnionTriggerShape || (exports.UnionTriggerShape = {}));
+exports.unionToUnionTriggerShape = unionToUnionTriggerShape;
+exports.unionListToUnionTriggerShape = unionListToUnionTriggerShape;
 //# sourceMappingURL=union-trigger-shape.js.map

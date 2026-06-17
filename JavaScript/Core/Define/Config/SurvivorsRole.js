@@ -1,144 +1,177 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SurvivorsRole = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class SurvivorsRole {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.SurvivorsRole = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class SurvivorsRole
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get InitWeapon() {
+    get InitWeapon()
+    {
         return this.initweapon()
     }
-    get TrialRoleId() {
+    get TrialRoleId()
+    {
         return this.trialroleid()
     }
-    get UnlockConditionId() {
+    get UnlockConditionId()
+    {
         return this.unlockconditionid()
     }
-    get Maxlevel() {
+    get Maxlevel()
+    {
         return this.maxlevel()
     }
-    get EvolveIds() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.evolveidsLength(), this.evolveidsKey, this.evolveidsValue,
-            this)
+    get EvolveIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.evolveidsLength(); this.evolveidsKey; this.evolveidsValue, this)
     }
-    evolveidsKey(t) {
-        return this.evolveids(t)
-            ?.key()
+    evolveidsKey(t)
+    {
+        return this.evolveids(t)?.key()
     }
-    evolveidsValue(t) {
-        return this.evolveids(t)
-            ?.value()
+    evolveidsValue(t)
+    {
+        return this.evolveids(t)?.value()
     }
-    get SortId() {
+    get SortId()
+    {
         return this.sortid()
     }
-    get RecommendProperty() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.recommendpropertyLength(), this.recommendproperty, this)
+    get RecommendProperty()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.recommendpropertyLength(); this.recommendproperty, this)
     }
-    get PropertyList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.propertylistLength(), this.propertylist, this)
+    get PropertyList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.propertylistLength(); this.propertylist, this)
     }
-    get TemplateId() {
+    get TemplateId()
+    {
         return this.templateid()
     }
-    get PropId() {
+    get PropId()
+    {
         return this.propid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSurvivorsRole(t, i) {
-        return (i || new SurvivorsRole)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSurvivorsRole(t, i)
+    {
+        return (i || new SurvivorsRole).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    initweapon() {
+    initweapon()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    trialroleid() {
+    trialroleid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockconditionid() {
+    unlockconditionid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxlevel() {
+    maxlevel()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetEvolveidsAt(t, i) {
+    GetEvolveidsAt(t, i)
+    {
         return this.evolveids(t)
     }
-    evolveids(t, i) {
+    evolveids(t, i)
+    {
         var r = this.J7.__offset(this.z7, 16);
-        return r ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    evolveidsLength() {
+    evolveidsLength()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    sortid() {
+    sortid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetRecommendpropertyAt(t) {
+    GetRecommendpropertyAt(t)
+    {
         return this.recommendproperty(t)
     }
-    recommendproperty(t) {
+    recommendproperty(t)
+    {
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    recommendpropertyLength() {
+    recommendpropertyLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    recommendpropertyArray() {
+    recommendpropertyArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetPropertylistAt(t) {
+    GetPropertylistAt(t)
+    {
         return this.propertylist(t)
     }
-    propertylist(t) {
+    propertylist(t)
+    {
         var i = this.J7.__offset(this.z7, 22);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    propertylistLength() {
+    propertylistLength()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    propertylistArray() {
+    propertylistArray()
+    {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    templateid() {
+    templateid()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    propid() {
+    propid()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

@@ -1,188 +1,242 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.DeviceRenderFeature = void 0;
+});
+exports.DeviceRenderFeature = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class DeviceRenderFeature {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class DeviceRenderFeature
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get DeviceId() {
+    get DeviceId()
+    {
         return this.deviceid()
     }
-    get QualityType() {
+    get QualityType()
+    {
         return this.qualitytype()
     }
-    get DefaultQuality() {
+    get DefaultQuality()
+    {
         return this.defaultquality()
     }
-    get FPS() {
+    get FPS()
+    {
         return this.fps()
     }
-    get ShadowQuality() {
+    get ShadowQuality()
+    {
         return this.shadowquality()
     }
-    get FxQuality() {
+    get FxQuality()
+    {
         return this.fxquality()
     }
-    get ImageDetail() {
+    get ImageDetail()
+    {
         return this.imagedetail()
     }
-    get AntiAliasing() {
+    get AntiAliasing()
+    {
         return this.antialiasing()
     }
-    get AO() {
+    get AO()
+    {
         return this.ao()
     }
-    get VolumeFog() {
+    get VolumeFog()
+    {
         return this.volumefog()
     }
-    get VolumeLight() {
+    get VolumeLight()
+    {
         return this.volumelight()
     }
-    get MotionBlur() {
+    get MotionBlur()
+    {
         return this.motionblur()
     }
-    get StreamLevel() {
+    get StreamLevel()
+    {
         return this.streamlevel()
     }
-    get VSync() {
+    get VSync()
+    {
         return this.vsync()
     }
-    get ScreenPercentage() {
+    get ScreenPercentage()
+    {
         return this.screenpercentage()
     }
-    get VegetationDensity() {
+    get VegetationDensity()
+    {
         return this.vegetationdensity()
     }
-    get AnisoLevel() {
+    get AnisoLevel()
+    {
         return this.anisolevel()
     }
-    get SuperResolution() {
+    get SuperResolution()
+    {
         return this.superresolution()
     }
-    get NpcDensity() {
+    get NpcDensity()
+    {
         return this.npcdensity()
     }
-    get Bloom() {
+    get Bloom()
+    {
         return this.bloom()
     }
-    get Raytracing() {
+    get Raytracing()
+    {
         return this.raytracing()
     }
-    get LoadingRangeScale() {
+    get LoadingRangeScale()
+    {
         return this.loadingrangescale()
     }
-    get OtherCommand() {
+    get OtherCommand()
+    {
         return this.othercommand()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsDeviceRenderFeature(t, i) {
-        return (i || new DeviceRenderFeature)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsDeviceRenderFeature(t, i)
+    {
+        return (i || new DeviceRenderFeature).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    deviceid() {
+    deviceid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    qualitytype() {
+    qualitytype()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    defaultquality() {
+    defaultquality()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    fps() {
+    fps()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 30
     }
-    shadowquality() {
+    shadowquality()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    fxquality() {
+    fxquality()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    imagedetail() {
+    imagedetail()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    antialiasing() {
+    antialiasing()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    ao() {
+    ao()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    volumefog() {
+    volumefog()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    volumelight() {
+    volumelight()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    motionblur() {
+    motionblur()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    streamlevel() {
+    streamlevel()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    vsync() {
+    vsync()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    screenpercentage() {
+    screenpercentage()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 3
     }
-    vegetationdensity() {
+    vegetationdensity()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    anisolevel() {
+    anisolevel()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    superresolution() {
+    superresolution()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    npcdensity() {
+    npcdensity()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    bloom() {
+    bloom()
+    {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    raytracing() {
+    raytracing()
+    {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    loadingrangescale() {
+    loadingrangescale()
+    {
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 100
     }
-    othercommand(t) {
-        var i = this.J7.__offset(this.z7, 50),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    othercommand(t)
+    {
+        var i = this.J7.__offset(this.z7, 50);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.DeviceRenderFeature = DeviceRenderFeature;

@@ -1,12 +1,17 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FbFinishCondition = void 0;
-class FbFinishCondition {
-    constructor(i) {
+});
+exports.FbFinishCondition = void 0;
+class FbFinishCondition
+{
+    constructor(i)
+    {
         this.FbDataInternal = i
     }
-    static Create(i) {
+    static Create(i)
+    {
         if (i) return new FbFinishCondition(i)
     }
 }

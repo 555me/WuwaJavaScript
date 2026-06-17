@@ -1,57 +1,76 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FishingBait = void 0;
-class FishingBait {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.FishingBait = void 0;
+class FishingBait
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ExploreToolId() {
+    get ExploreToolId()
+    {
         return this.exploretoolid()
     }
-    get AreaId() {
+    get AreaId()
+    {
         return this.areaid()
     }
-    get GamePlayId() {
+    get GamePlayId()
+    {
         return this.gameplayid()
     }
-    get ItemId() {
+    get ItemId()
+    {
         return this.itemid()
     }
-    get CountLimit() {
+    get CountLimit()
+    {
         return this.countlimit()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsFishingBait(t, i) {
-        return (i || new FishingBait)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsFishingBait(t, i)
+    {
+        return (i || new FishingBait).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    exploretoolid() {
+    exploretoolid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    areaid() {
+    areaid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gameplayid() {
+    gameplayid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemid() {
+    itemid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    countlimit() {
+    countlimit()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

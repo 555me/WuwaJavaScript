@@ -1,20 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleDevTagItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LguiUtil_1 = require("../../../Util/LguiUtil");
-class RoleDevTagItem extends UiPanelBase_1.UiPanelBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture],
-            [1, UE.UIText]
-        ]
+});
+exports.RoleDevTagItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+class RoleDevTagItem extends UiPanelBase_1.UiPanelBase
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText]]
     }
-    SetData(e) {
+    SetData(e)
+    {
         let t = "";
-        switch (e) {
+        switch (e)
+        {
             case 0:
                 t = "RoleProject_Prospect";
                 break;

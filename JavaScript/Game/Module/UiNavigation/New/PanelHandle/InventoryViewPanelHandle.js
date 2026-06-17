@@ -1,30 +1,38 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.InventoryViewPanelHandle = void 0;
+});
+exports.InventoryViewPanelHandle = void 0;
 const SpecialPanelHandleBase_1 = require("./SpecialPanelHandleBase");
-class InventoryViewPanelHandle extends SpecialPanelHandleBase_1.SpecialPanelHandleBase {
-    constructor() {
-        super(...arguments), this.oBo = !1
+class InventoryViewPanelHandle extends SpecialPanelHandleBase_1.SpecialPanelHandleBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.oBo = !1
     }
-    get IsInDestroyMode() {
+    get IsInDestroyMode()
+    {
         return this.oBo
     }
-    rBo() {
+    rBo()
+    {
         let e = "";
         for (const t of this.DefaultNavigationListener)
-            if ("InventoryItemGridToggle" === t.GetNavigationComponent()
-                .GetType()) {
+            if ("InventoryItemGridToggle" === t.GetNavigationComponent().GetType())
+            {
                 e = t.GroupName;
                 break
             } return this.GetNavigationGroup(e)
     }
-    SetItemGridDestroyMode(r) {
+    SetItemGridDestroyMode(r)
+    {
         this.oBo = r;
         var n = this.rBo();
         if (n)
-            for (let e = 0, t = n.ListenerList.length; e < t; ++e) n.ListenerList[e].GetBehaviorComponent()
-                .bToggleOnSelect = !r
+            for (let e = 0; t = n.ListenerList.length; e < t;
+                ++e) n.ListenerList[e].GetBehaviorComponent().bToggleOnSelect = !r
     }
 }
 exports.InventoryViewPanelHandle = InventoryViewPanelHandle;

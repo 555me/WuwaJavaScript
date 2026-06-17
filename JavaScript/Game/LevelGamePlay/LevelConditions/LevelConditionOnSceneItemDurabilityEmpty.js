@@ -1,13 +1,15 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LevelConditionOnSceneItemDurabilityEmpty = void 0;
+});
+exports.LevelConditionOnSceneItemDurabilityEmpty = void 0;
 const LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionOnSceneItemDurabilityEmpty extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, t, ...n) {
-        return !(!e.LimitParams || (e = e.LimitParams.get("EntityTemplateId")) && (e = Number(e), isNaN(e) || n[
-                0]?.GetComponent(0)
-            ?.GetTemplateId() !== e))
+class LevelConditionOnSceneItemDurabilityEmpty extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, t, ...n)
+    {
+        return !(!e.LimitParams || (e = e.LimitParams.get("EntityTemplateId")) && (e = Number(e), isNaN(e) || n[0]?.GetComponent(0)?.GetTemplateId() !== e))
     }
 }
 exports.LevelConditionOnSceneItemDurabilityEmpty = LevelConditionOnSceneItemDurabilityEmpty;

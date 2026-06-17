@@ -1,33 +1,47 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.HonamiStoryItemCollectionData = void 0;
-class HonamiStoryItemCollectionData {
-    constructor(t) {
-        this.Lo = void 0, this.Cbo = 0, this.Lo = t
+});
+exports.HonamiStoryItemCollectionData = void 0;
+class HonamiStoryItemCollectionData
+{
+    constructor(t)
+    {
+        this.Lo = void 0;
+        this.Cbo = 0;
+        this.Lo = t
     }
-    UpdateData(t) {
+    UpdateData(t)
+    {
         this.Cbo = t.H6n
     }
-    UpdateState(t) {
+    UpdateState(t)
+    {
         this.Cbo = t
     }
-    get State() {
+    get State()
+    {
         return this.Cbo
     }
-    get Id() {
+    get Id()
+    {
         return this.Lo.ItemId
     }
-    get Name() {
+    get Name()
+    {
         return this.Lo.Name
     }
-    get Desc() {
+    get Desc()
+    {
         return this.Lo.Desc
     }
-    get DropId() {
+    get DropId()
+    {
         return this.Lo.DropId
     }
-    get GetConfig() {
+    get GetConfig()
+    {
         return this.Lo
     }
 }

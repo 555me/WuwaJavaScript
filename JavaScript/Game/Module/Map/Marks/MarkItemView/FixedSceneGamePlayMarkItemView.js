@@ -1,22 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FixedSceneGamePlayMarkItemView = void 0;
-const ModelManager_1 = require("../../../../Manager/ModelManager"),
-    ConfigMarkItemView_1 = require("./ConfigMarkItemView");
-class FixedSceneGamePlayMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView {
-    constructor(e) {
+});
+exports.FixedSceneGamePlayMarkItemView = void 0;
+const ModelManager_1 = require("../../../../Manager/ModelManager");
+ConfigMarkItemView_1 = require("./ConfigMarkItemView");
+class FixedSceneGamePlayMarkItemView extends ConfigMarkItemView_1.ConfigMarkItemView
+{
+    constructor(e)
+    {
         super(e)
     }
-    OnViewRefresh() {
+    OnViewRefresh()
+    {
         this.UpdateIcon()
     }
-    OnSafeUpdate(e, a, r) {
-        var t = this.Holder,
-            i = t.IconPath,
-            s = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(t.MarkConfig.RelativeId);
-        !s || s.IsClose ? t.IconPath = t.MarkConfig.LockMarkPic : t.IconPath = t.MarkConfig.UnlockMarkPic, i !==
-            t.IconPath && this.OnIconPathChanged(t.IconPath)
+    OnSafeUpdate(e, a, r)
+    {
+        var t = this.Holder;
+        i = t.IconPath;
+        s = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(t.MarkConfig.RelativeId);
+        !s || s.IsClose ? t.IconPath = t.MarkConfig.LockMarkPic : t.IconPath = t.MarkConfig.UnlockMarkPic, i !== t.IconPath && this.OnIconPathChanged(t.IconPath)
     }
 }
 exports.FixedSceneGamePlayMarkItemView = FixedSceneGamePlayMarkItemView;

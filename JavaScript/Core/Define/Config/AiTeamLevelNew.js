@@ -1,125 +1,149 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.AiTeamLevelNew = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    FloatRange_1 = require("./SubType/FloatRange");
-class AiTeamLevelNew {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.AiTeamLevelNew = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+FloatRange_1 = require("./SubType/FloatRange");
+class AiTeamLevelNew
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get PositionId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.positionidLength(), this.positionid, this)
+    get PositionId()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.positionidLength(); this.positionid, this)
     }
-    get AllocationPeriodic() {
+    get AllocationPeriodic()
+    {
         return this.allocationperiodic()
     }
-    get AttackerNum() {
+    get AttackerNum()
+    {
         return this.attackernum()
     }
-    get AttackCountDown() {
+    get AttackCountDown()
+    {
         return this.attackcountdown()
     }
-    get NoAttackCountDown() {
+    get NoAttackCountDown()
+    {
         return this.noattackcountdown()
     }
-    get BeAttackCountDown() {
+    get BeAttackCountDown()
+    {
         return this.beattackcountdown()
     }
-    get EliteRatio() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.eliteratioLength(), this.eliteratio, this)
+    get EliteRatio()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.eliteratioLength(); this.eliteratio, this)
     }
-    get RangeRatio() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.rangeratioLength(), this.rangeratio, this)
+    get RangeRatio()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.rangeratioLength(); this.rangeratio, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsAiTeamLevelNew(t, i) {
-        return (i || new AiTeamLevelNew)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsAiTeamLevelNew(t, i)
+    {
+        return (i || new AiTeamLevelNew).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetPositionidAt(t) {
+    GetPositionidAt(t)
+    {
         return this.positionid(t)
     }
-    positionid(t) {
+    positionid(t)
+    {
         var i = this.J7.__offset(this.z7, 6);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    positionidLength() {
+    positionidLength()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    positionidArray() {
+    positionidArray()
+    {
         var t = this.J7.__offset(this.z7, 6);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    allocationperiodic(t) {
+    allocationperiodic(t)
+    {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (t || new FloatRange_1.FloatRange)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    attackernum() {
+    attackernum()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 2
     }
-    attackcountdown(t) {
+    attackcountdown(t)
+    {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (t || new FloatRange_1.FloatRange)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    noattackcountdown(t) {
+    noattackcountdown(t)
+    {
         var i = this.J7.__offset(this.z7, 14);
-        return i ? (t || new FloatRange_1.FloatRange)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    beattackcountdown(t) {
+    beattackcountdown(t)
+    {
         var i = this.J7.__offset(this.z7, 16);
-        return i ? (t || new FloatRange_1.FloatRange)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new FloatRange_1.FloatRange).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    GetEliteratioAt(t) {
+    GetEliteratioAt(t)
+    {
         return this.eliteratio(t)
     }
-    eliteratio(t) {
+    eliteratio(t)
+    {
         var i = this.J7.__offset(this.z7, 18);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    eliteratioLength() {
+    eliteratioLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    eliteratioArray() {
+    eliteratioArray()
+    {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetRangeratioAt(t) {
+    GetRangeratioAt(t)
+    {
         return this.rangeratio(t)
     }
-    rangeratio(t) {
+    rangeratio(t)
+    {
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    rangeratioLength() {
+    rangeratioLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    rangeratioArray() {
+    rangeratioArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.AiTeamLevelNew = AiTeamLevelNew;

@@ -1,51 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.configFlagChallengeAreaById = void 0;
-const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
-    Stats_1 = require("../../Common/Stats"),
-    ConfigCommon_1 = require("../../Config/ConfigCommon"),
-    FlagChallengeArea_1 = require("../Config/FlagChallengeArea"),
-    DB = "db_flagchallenge.db",
-    FILE = "c.插旗活动局外.xlsx",
-    TABLE = "FlagChallengeArea",
-    COMMAND = "select BinData from `FlagChallengeArea` where Id=?",
-    KEY_PREFIX = "FlagChallengeAreaById",
-    logPair = [
-        ["数据库", DB],
-        ["文件", FILE],
-        ["表名", TABLE],
-        ["语句", COMMAND]
-    ];
+});
+exports.configFlagChallengeAreaById = void 0;
+const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer");
+Stats_1 = require("../../Common/Stats");
+ConfigCommon_1 = require("../../Config/ConfigCommon");
+FlagChallengeArea_1 = require("../Config/FlagChallengeArea");
+DB = "db_flagchallenge.db";
+FILE = "c.插旗活动局外.xlsx";
+TABLE = "FlagChallengeArea";
+COMMAND = "select BinData from `FlagChallengeArea` where Id=?";
+KEY_PREFIX = "FlagChallengeAreaById";
+logPair = [["数据库", DB], ["文件", FILE], ["表名", TABLE], ["语句", COMMAND]];
 let handleId = 0;
-const initStat = Stats_1.Stat.CreateNoFlameGraph("configFlagChallengeAreaById.Init"),
-    getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configFlagChallengeAreaById.GetConfig"),
-    CONFIG_STAT_PREFIX = "configFlagChallengeAreaById.GetConfig(";
+const initStat = Stats_1.Stat.CreateNoFlameGraph("configFlagChallengeAreaById.Init");
+getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configFlagChallengeAreaById.GetConfig");
+CONFIG_STAT_PREFIX = "configFlagChallengeAreaById.GetConfig(";
 exports.configFlagChallengeAreaById = {
-    Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
-            initStat?.Stop()
+    Init: () =>
+    {
+        initStat?.Start();
+        handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfig: (e, n = !0) => {
+    GetConfig: (e; n = !0) =>
+    {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var o = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${e})`),
-            a = (o?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
-        if (a) {
-            if (n) {
+        var o = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${e})`);
+        a = (o?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
+        if (a)
+        {
+            if (n)
+            {
                 var g = KEY_PREFIX + `#${e})`;
                 const i = ConfigCommon_1.ConfigCommon.GetConfig(g);
-                if (i) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
-                    .AllConfigStatementStat.Stop(), i
+                if (i) return o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
             }
-            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && 0 < ConfigCommon_1
-                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", e])) {
+            if (a = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, e, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", e]))
+            {
                 g = void 0;
-                if ([a, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", e]), a) {
-                    const i = FlagChallengeArea_1.FlagChallengeArea.getRootAsFlagChallengeArea(new byte_buffer_1
-                        .ByteBuffer(new Uint8Array(g.buffer)));
-                    return n && (a = KEY_PREFIX + `#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, i)),
-                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat
-                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+                if ([a, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", e]), a)
+                {
+                    const i = FlagChallengeArea_1.FlagChallengeArea.getRootAsFlagChallengeArea(new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
+                    return n && (a = KEY_PREFIX + `#${e})`, ConfigCommon_1.ConfigCommon.SaveConfig(a, i)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), o?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

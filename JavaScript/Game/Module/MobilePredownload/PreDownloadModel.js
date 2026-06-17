@@ -1,186 +1,204 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PreDownloadModel = exports.PreDownloadNoView = void 0;
-const puerts_1 = require("puerts"),
-    UE = require("ue"),
-    CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
-    Info_1 = require("../../../Core/Common/Info"),
-    ModelBase_1 = require("../../../Core/Framework/ModelBase"),
-    NetworkDefine_1 = require("../../../Launcher/NetworkDefine"),
-    PreDownloadManager_1 = require("../../../Launcher/PreDownload/PreDownloadManager"),
-    LauncherLog_1 = require("../../../Launcher/Util/LauncherLog"),
-    LauncherTextLib_1 = require("../../../Launcher/Util/LauncherTextLib"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    UiManager_1 = require("../../Ui/UiManager"),
-    ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine"),
-    LogReportDefine_1 = require("../LogReport/LogReportDefine"),
-    PreDownloadDefine_1 = require("./PreDownloadDefine");
-class PreDownloadNoView {
-    async UpdatePatchDownProgress(e, r, n, o, t, i) {
-        return ModelManager_1.ModelManager.PreDownloadModel?.OnUpdateDownData(e, r, n, o, t, i), new Promise(e => {
+});
+exports.PreDownloadModel = exports.PreDownloadNoView = void 0;
+const puerts_1 = require("puerts");
+UE = require("ue");
+CustomPromise_1 = require("../../../Core/Common/CustomPromise");
+Info_1 = require("../../../Core/Common/Info");
+ModelBase_1 = require("../../../Core/Framework/ModelBase");
+NetworkDefine_1 = require("../../../Launcher/NetworkDefine");
+PreDownloadManager_1 = require("../../../Launcher/PreDownload/PreDownloadManager");
+LauncherLog_1 = require("../../../Launcher/Util/LauncherLog");
+LauncherTextLib_1 = require("../../../Launcher/Util/LauncherTextLib");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
+ModelManager_1 = require("../../Manager/ModelManager");
+UiManager_1 = require("../../Ui/UiManager");
+ConfirmBoxDefine_1 = require("../ConfirmBox/ConfirmBoxDefine");
+LogReportDefine_1 = require("../LogReport/LogReportDefine");
+PreDownloadDefine_1 = require("./PreDownloadDefine");
+class PreDownloadNoView
+{
+    async UpdatePatchDownProgress(e, r, n, o, t, i)
+    {
+        return ModelManager_1.ModelManager.PreDownloadModel?.OnUpdateDownData(e, r, n, o, t, i), new Promise(e =>
+        {
             e()
         })
     }
-    async BinPatchProgress(e, r, n, ...o) {
-        return ModelManager_1.ModelManager.PreDownloadModel?.OnBinPatch(e, r, n, ...o), new Promise(e => {
+    async BinPatchProgress(e, r, n, ...o)
+    {
+        return ModelManager_1.ModelManager.PreDownloadModel?.OnBinPatch(e, r, n, ...o), new Promise(e =>
+        {
             e()
         })
     }
-    async ShowDialog(e, r, n, o, t, i, ...a) {
-        r = ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(r), n = ControllerHolder_1
-            .ControllerHolder.PreDownloadController.GetLocalText(n, ...a);
+    async ShowDialog(e, r, n, o, t, i, ...a)
+    {
+        r = ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(r);
+        n = ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(n, ...a);
         const s = new CustomPromise_1.CustomPromise;
-        return i ? ((a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(274))
-            .SetTitle(r), a.SetTextArgs(n), a.SetBtnText(1, ControllerHolder_1.ControllerHolder
-                .PreDownloadController.GetLocalText(i)), a.FunctionMap.set(1, () => {
-                s.SetResult(!0)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a)) : ((i =
-                new ConfirmBoxDefine_1.ConfirmBoxDataNew(275))
-            .SetTitle(r), i.SetTextArgs(n), i.SetBtnText(1, ControllerHolder_1.ControllerHolder
-                .PreDownloadController.GetLocalText(o)), i.SetBtnText(2, ControllerHolder_1.ControllerHolder
-                .PreDownloadController.GetLocalText(t)), i.FunctionMap.set(1, () => {
-                s.SetResult(!1)
-            }), i.FunctionMap.set(2, () => {
-                s.SetResult(!0)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)), s.Promise
+        return i ? ((a = new ConfirmBoxDefine_1.ConfirmBoxDataNew(274)).SetTitle(r); a.SetTextArgs(n); a.SetBtnText(1, ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(i)), a.FunctionMap.set(1, () =>
+        {
+            s.SetResult(!0)
+        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(a)) : ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(275)).SetTitle(r); i.SetTextArgs(n); i.SetBtnText(1, ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(o)); i.SetBtnText(2, ControllerHolder_1.ControllerHolder.PreDownloadController.GetLocalText(t)), i.FunctionMap.set(1, () =>
+        {
+            s.SetResult(!1)
+        }), i.FunctionMap.set(2, () =>
+        {
+            s.SetResult(!0)
+        }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)), s.Promise
     }
 }
 exports.PreDownloadNoView = PreDownloadNoView;
-class PreDownloadModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.PCc = !1, this.xCc = 0, this.HCc = !1, this.BinPatch = void 0, this
-            .UpdateData = void 0, this.Cbc = void 0, this.cso = e => {
-                var r = PreDownloadManager_1.PreDownloadManager.Get();
-                this.IsPreDownloadAvailable() && r.IsDownloading() && e === NetworkDefine_1.ENetworkType.Cell &&
-                    (this.PausePreDownload(3), ControllerHolder_1.ControllerHolder.PreDownloadController
-                        .OnCellNetTypeChanged())
-            }, this.DCc = () => {
-                var e = PreDownloadManager_1.PreDownloadManager.Get();
-                this.IsPreDownloadAvailable() && e.IsDownloading() && this.PausePreDownload(2)
-            }, this.UCc = () => {
-                var e = new LogReportDefine_1.PreDownloadDownloadModeSuccessRecord(1 === this.xCc ? 1 : 2);
-                ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), ControllerHolder_1
-                    .ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PreDownload_Complete"),
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate),
-                    PreDownloadManager_1.PreDownloadManager.Get()
-                    .RemoveCompleteEvent(this.UCc)
-            }, this.Heu = () => {
-                PreDownloadManager_1.PreDownloadManager.Get()
-                    .TryRemoveTick(), LauncherLog_1.LauncherLog.Info("OnPreDownloadEnable And RemoveTick"),
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate),
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)
-            }
+class PreDownloadModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.PCc = !1;
+        this.xCc = 0;
+        this.HCc = !1;
+        this.BinPatch = void 0;
+        this.UpdateData = void 0;
+        this.Cbc = void 0;
+        this.cso = e =>
+        {
+            var r = PreDownloadManager_1.PreDownloadManager.Get();
+            this.IsPreDownloadAvailable() && r.IsDownloading() && e === NetworkDefine_1.ENetworkType.Cell && (this.PausePreDownload(3), ControllerHolder_1.ControllerHolder.PreDownloadController.OnCellNetTypeChanged())
+        };
+        this.DCc = () =>
+        {
+            var e = PreDownloadManager_1.PreDownloadManager.Get();
+            this.IsPreDownloadAvailable() && e.IsDownloading() && this.PausePreDownload(2)
+        };
+        this.UCc = () =>
+        {
+            var e = new LogReportDefine_1.PreDownloadDownloadModeSuccessRecord(1 === this.xCc ? 1 : 2);
+            ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PreDownload_Complete"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate), PreDownloadManager_1.PreDownloadManager.Get().RemoveCompleteEvent(this.UCc)
+        };
+        this.Heu = () =>
+        {
+            PreDownloadManager_1.PreDownloadManager.Get().TryRemoveTick(), LauncherLog_1.LauncherLog.Info("OnPreDownloadEnable And RemoveTick"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreDownloadAvailableUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)
+        }
     }
-    GetHasStartDownload() {
+    GetHasStartDownload()
+    {
         return this.PCc
     }
-    SetDownloadMode(e) {
+    SetDownloadMode(e)
+    {
         this.xCc = e
     }
-    GetDownloadMode() {
+    GetDownloadMode()
+    {
         return this.xCc
     }
-    OnInit() {
-        return this.AddEvents(), this.Cbc = new PreDownloadNoView, !0
+    OnInit()
+    {
+        return this.AddEvents();
+        this.Cbc = new PreDownloadNoView, !0
     }
-    OnClear() {
+    OnClear()
+    {
         this.RemoveEvents();
         var e = PreDownloadManager_1.PreDownloadManager.Get();
         return e.RemoveCompleteEvent(this.UCc), e.Stop(), !(this.Cbc = void 0)
     }
-    AddEvents() {
-        ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Add(this.cso),
-            EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectSuccess, this.DCc), EventSystem_1
-            .EventSystem.Add(EventDefine_1.EEventName.ReConnectFail, this.DCc)
+    AddEvents()
+    {
+        ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Add(this.cso), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectSuccess; this.DCc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ReConnectFail; this.DCc)
     }
-    RemoveEvents() {
-        ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Remove(this.cso),
-            EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectSuccess, this.DCc), EventSystem_1
-            .EventSystem.Remove(EventDefine_1.EEventName.ReConnectFail, this.DCc)
+    RemoveEvents()
+    {
+        ModelManager_1.ModelManager.ReConnectModel.NetworkListener.NetworkChangeDelegate.Remove(this.cso), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectSuccess; this.DCc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ReConnectFail; this.DCc)
     }
-    IsPreDownloadAvailable() {
+    IsPreDownloadAvailable()
+    {
         var e = PreDownloadManager_1.PreDownloadManager.Get();
         return (Info_1.Info.IsMobilePlatform() || Info_1.Info.IsPlayInEditor) && e.IsPreDownloadEnabled()
     }
-    IsComplete() {
-        return PreDownloadManager_1.PreDownloadManager.Get()
-            .IsComplete()
+    IsComplete()
+    {
+        return PreDownloadManager_1.PreDownloadManager.Get().IsComplete()
     }
-    HasClickBtnCheck() {
+    HasClickBtnCheck()
+    {
         return this.IsPreDownloadAvailable() && !this.PCc
     }
-    StartPreDownload() {
-        var e = PreDownloadManager_1.PreDownloadManager.Get(),
-            r = (this.PCc || e.AddCompleteEvent(this.UCc), this.PCc = !0, this.BCc());
-        r ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate), e.Start(0)) : (r =
-            e.GetDownloadSize() / BigInt(LauncherTextLib_1.NUMBER_MB), e = e.GetNeedSpace() / BigInt(
-                LauncherTextLib_1.NUMBER_MB), e = new LogReportDefine_1
-            .PreDownloadDownloadNoSpaceBeforeStartRecord(e + r), ControllerHolder_1.ControllerHolder
-            .LogReportController.LogReport(e), this.kCc(), EventSystem_1.EventSystem.Emit(EventDefine_1
-                .EEventName.PreDownloadStateUpdate))
-    }
-    ResumePreDownload() {
+    StartPreDownload()
+    {
         var e = PreDownloadManager_1.PreDownloadManager.Get();
-        this.PCc ? (this.PCc = !0, e.Resume(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
-            .PreDownloadStateUpdate)) : this.StartPreDownload()
+        r = (this.PCc || e.AddCompleteEvent(this.UCc); this.PCc = !0; this.BCc());
+        r ? (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate), e.Start(0)) : (r = e.GetDownloadSize() / BigInt(LauncherTextLib_1.NUMBER_MB); e = e.GetNeedSpace() / BigInt(LauncherTextLib_1.NUMBER_MB); e = new LogReportDefine_1.PreDownloadDownloadNoSpaceBeforeStartRecord(e + r), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e); this.kCc(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate))
     }
-    PausePreDownload(e) {
-        0 < e && (e = new LogReportDefine_1.PreDownloadPauseRecord(e), ControllerHolder_1.ControllerHolder
-                .LogReportController.LogReport(e)), PreDownloadManager_1.PreDownloadManager.Get()
-            .Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)
+    ResumePreDownload()
+    {
+        var e = PreDownloadManager_1.PreDownloadManager.Get();
+        this.PCc ? (this.PCc = !0, e.Resume(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)) : this.StartPreDownload()
     }
-    SwitchResumeOrPause() {
-        PreDownloadManager_1.PreDownloadManager.Get()
-            .IsDownloading() ? this.PausePreDownload(1) : this.BCc() ? this.ResumePreDownload() : (this.kCc(),
-                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate))
+    PausePreDownload(e)
+    {
+        0 < e && (e = new LogReportDefine_1.PreDownloadPauseRecord(e), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e)), PreDownloadManager_1.PreDownloadManager.Get().Stop(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate)
     }
-    SwitchDownloadMode() {
+    SwitchResumeOrPause()
+    {
+        PreDownloadManager_1.PreDownloadManager.Get().IsDownloading() ? this.PausePreDownload(1) : this.BCc() ? this.ResumePreDownload() : (this.kCc(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate))
+    }
+    SwitchDownloadMode()
+    {
         var e;
-        0 === this.xCc ? UiManager_1.UiManager.IsViewShow("PreDownloadView") && this.SetDownloadMode(1) : this
-            .SetDownloadMode(0), UiManager_1.UiManager.IsViewShow("PreDownloadView") && (e =
-                new LogReportDefine_1.PreDownloadDownloadModeSwitchRecord(1 === this.xCc ? 1 : 2),
-                ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), EventSystem_1.EventSystem
-                .Emit(EventDefine_1.EEventName.PreDownloadStateUpdate))
+        0 === this.xCc ? UiManager_1.UiManager.IsViewShow("PreDownloadView") && this.SetDownloadMode(1) : this.SetDownloadMode(0), UiManager_1.UiManager.IsViewShow("PreDownloadView") && (e = new LogReportDefine_1.PreDownloadDownloadModeSwitchRecord(1 === this.xCc ? 1 : 2), ControllerHolder_1.ControllerHolder.LogReportController.LogReport(e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PreDownloadStateUpdate))
     }
-    BCc() {
-        var e = PreDownloadManager_1.PreDownloadManager.Get(),
-            r = UE.KuroLauncherLibrary.GameSavedDir(),
-            n = (0, puerts_1.$ref)(0n),
-            r = (UE.KuroLauncherLibrary.GetTotalAndFreeSpace(r, n), (0, puerts_1.$unref)(n));
+    BCc()
+    {
+        var e = PreDownloadManager_1.PreDownloadManager.Get();
+        r = UE.KuroLauncherLibrary.GameSavedDir();
+        n = (0, puerts_1.$ref)(0n);
+        r = (UE.KuroLauncherLibrary.GetTotalAndFreeSpace(r, n), (0, puerts_1.$unref)(n));
         return e.GetDownloadSize() + 10n * 1024n * 1024n <= r
     }
-    kCc() {
-        var e, r, n = PreDownloadManager_1.PreDownloadManager.Get();
-        UiManager_1.UiManager.IsViewShow("PreDownloadView") ? (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(
-                268), r = (n.GetDownloadSize() / BigInt(1048576))
-                .toString() + "MB", n = (n.GetNeedSpace() / BigInt(1048576))
-                .toString() + "MB", e.SetTextArgs(r, n), ControllerHolder_1.ControllerHolder
-                .ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder
-            .ScrollingTipsController.ShowTipsByTextId("PreDownload_NoSpace")
+    kCc()
+    {
+        var e, r;
+        n = PreDownloadManager_1.PreDownloadManager.Get();
+        UiManager_1.UiManager.IsViewShow("PreDownloadView") ? (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(268); r = (n.GetDownloadSize() / BigInt(1048576)).toString() + "MB"; n = (n.GetNeedSpace() / BigInt(1048576)).toString() + "MB"; e.SetTextArgs(r, n), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("PreDownload_NoSpace")
     }
-    IsBinPatching() {
+    IsBinPatching()
+    {
         return this.HCc
     }
-    ClearView() {
-        PreDownloadManager_1.PreDownloadManager.Get()
-            .SetView(this.Cbc)
+    ClearView()
+    {
+        PreDownloadManager_1.PreDownloadManager.Get().SetView(this.Cbc)
     }
-    OnUpdateDownData(e, r, n, o, t, i) {
-        this.HCc = !1, this.UpdateData || (this.UpdateData = new PreDownloadDefine_1.UpdateDownData), this
-            .UpdateData.NeedWait = e, this.UpdateData.Rate = r, this.UpdateData.FileName = n, this.UpdateData
-            .SpeedText = o, this.UpdateData.SizeCurrent = t, this.UpdateData.SizeTotal = i
+    OnUpdateDownData(e, r, n, o, t, i)
+    {
+        this.HCc = !1;
+        this.UpdateData || (this.UpdateData = new PreDownloadDefine_1.UpdateDownData);
+        this.UpdateData.NeedWait = e;
+        this.UpdateData.Rate = r;
+        this.UpdateData.FileName = n;
+        this.UpdateData.SpeedText = o;
+        this.UpdateData.SizeCurrent = t;
+        this.UpdateData.SizeTotal = i
     }
-    OnBinPatch(e, r, n, ...o) {
-        this.BinPatch || (this.BinPatch = new PreDownloadDefine_1.BinPatchData), this.BinPatch.NeedWait = e,
-            this.BinPatch.Rate = r, this.BinPatch.TextId = n, this.BinPatch.Args = o, this.HCc = !0
+    OnBinPatch(e, r, n, ...o)
+    {
+        this.BinPatch || (this.BinPatch = new PreDownloadDefine_1.BinPatchData);
+        this.BinPatch.NeedWait = e;
+        this.BinPatch.Rate = r;
+        this.BinPatch.TextId = n;
+        this.BinPatch.Args = o;
+        this.HCc = !0
     }
-    AddEnableCheck() {
-        PreDownloadManager_1.PreDownloadManager.Get()
-            .AddEnabledEvent(this.Heu), LauncherLog_1.LauncherLog.Info("On PreDownload AddEnabledEvent")
+    AddEnableCheck()
+    {
+        PreDownloadManager_1.PreDownloadManager.Get().AddEnabledEvent(this.Heu), LauncherLog_1.LauncherLog.Info("On PreDownload AddEnabledEvent")
     }
 }
 exports.PreDownloadModel = PreDownloadModel;

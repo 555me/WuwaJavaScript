@@ -1,33 +1,43 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WeeklyRoguePreviewRoleData = void 0;
-const ConfigManager_1 = require("../../Manager/ConfigManager"),
-    RoleDataBase_1 = require("../RoleUi/RoleData/RoleDataBase");
-class WeeklyRoguePreviewRoleData extends RoleDataBase_1.RoleDataBase {
-    constructor(e) {
+});
+exports.WeeklyRoguePreviewRoleData = void 0;
+const ConfigManager_1 = require("../../Manager/ConfigManager");
+RoleDataBase_1 = require("../RoleUi/RoleData/RoleDataBase");
+class WeeklyRoguePreviewRoleData extends RoleDataBase_1.RoleDataBase
+{
+    constructor(e)
+    {
         super(e)
     }
-    IsTrialRole() {
+    IsTrialRole()
+    {
         return !0
     }
-    GetName(e) {
-        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(this.GetRoleConfig()
-            .Name)
+    GetName(e)
+    {
+        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleName(this.GetRoleConfig().Name)
     }
-    GetRoleId() {
+    GetRoleId()
+    {
         return this.Id
     }
-    IsOnlineRole() {
+    IsOnlineRole()
+    {
         return !1
     }
-    CanChangeName() {
+    CanChangeName()
+    {
         return !1
     }
-    GetRoleCreateTime() {
+    GetRoleCreateTime()
+    {
         return 0
     }
-    GetIsNew() {
+    GetIsNew()
+    {
         return !1
     }
 }

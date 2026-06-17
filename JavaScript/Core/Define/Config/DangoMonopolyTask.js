@@ -1,99 +1,126 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.DangoMonopolyTask = void 0;
+});
+exports.DangoMonopolyTask = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class DangoMonopolyTask {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class DangoMonopolyTask
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get TaskId() {
+    get TaskId()
+    {
         return this.taskid()
     }
-    get TaskGroupId() {
+    get TaskGroupId()
+    {
         return this.taskgroupid()
     }
-    get Sort() {
+    get Sort()
+    {
         return this.sort()
     }
-    get Source() {
+    get Source()
+    {
         return this.source()
     }
-    get TaskType() {
+    get TaskType()
+    {
         return this.tasktype()
     }
-    get ConditionGroupId() {
+    get ConditionGroupId()
+    {
         return this.conditiongroupid()
     }
-    get ProgressConditionId() {
+    get ProgressConditionId()
+    {
         return this.progressconditionid()
     }
-    get ItemId() {
+    get ItemId()
+    {
         return this.itemid()
     }
-    get ItemNum() {
+    get ItemNum()
+    {
         return this.itemnum()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get Title() {
+    get Title()
+    {
         return this.title()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsDangoMonopolyTask(t, s) {
-        return (s || new DangoMonopolyTask)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsDangoMonopolyTask(t, s)
+    {
+        return (s || new DangoMonopolyTask).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    taskid() {
+    taskid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    taskgroupid() {
+    taskgroupid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sort() {
+    sort()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    source() {
+    source()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    tasktype() {
+    tasktype()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    conditiongroupid() {
+    conditiongroupid()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    progressconditionid() {
+    progressconditionid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemid() {
+    itemid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    itemnum() {
+    itemnum()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    desc(t) {
-        var s = this.J7.__offset(this.z7, 22),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    desc(t)
+    {
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    title(t) {
-        var s = this.J7.__offset(this.z7, 24),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    title(t)
+    {
+        var s = this.J7.__offset(this.z7, 24);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.DangoMonopolyTask = DangoMonopolyTask;

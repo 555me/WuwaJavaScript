@@ -1,13 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ActivitySubViewTheme26 = void 0;
-const UiManager_1 = require("../../../../../Ui/UiManager"),
-    ActivitySubViewSevenHills_1 = require("../SevenHills/View/ActivitySubViewSevenHills");
-class ActivitySubViewTheme26 extends ActivitySubViewSevenHills_1.ActivitySubViewSevenHills {
-    constructor() {
-        super(...arguments), this.OnConfirmBtnClick = () => {
-            UiManager_1.UiManager.OpenView("Theme26MainView", this.ActivityBaseData)
+});
+exports.ActivitySubViewTheme26 = void 0;
+const UiManager_1 = require("../../../../../Ui/UiManager");
+ActivitySubViewSevenHills_1 = require("../SevenHills/View/ActivitySubViewSevenHills");
+class ActivitySubViewTheme26 extends ActivitySubViewSevenHills_1.ActivitySubViewSevenHills
+{
+    constructor()
+    {
+        super(...arguments);
+        this.OnConfirmBtnClick = () =>
+        {
+            UiManager_1.UiManager.OpenView("Theme26MainView"; this.ActivityBaseData)
         }
     }
 }

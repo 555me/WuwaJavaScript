@@ -1,92 +1,118 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MonsterBattleConf = void 0;
+});
+exports.MonsterBattleConf = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class MonsterBattleConf {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class MonsterBattleConf
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get RoleMappingId() {
+    get RoleMappingId()
+    {
         return this.rolemappingid()
     }
-    get ExecutionId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.executionidLength(), this.executionid, this)
+    get ExecutionId()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.executionidLength(); this.executionid, this)
     }
-    get ExecutionRadius() {
+    get ExecutionRadius()
+    {
         return this.executionradius()
     }
-    get ForceLockOnCoefficient() {
+    get ForceLockOnCoefficient()
+    {
         return this.forcelockoncoefficient()
     }
-    get MonsterSizeId() {
+    get MonsterSizeId()
+    {
         return this.monstersizeid()
     }
-    get MonsterPerformanceId() {
+    get MonsterPerformanceId()
+    {
         return this.monsterperformanceid()
     }
-    get FixedLocation() {
+    get FixedLocation()
+    {
         return this.fixedlocation()
     }
-    get WeaknessExploitWeapon() {
+    get WeaknessExploitWeapon()
+    {
         return this.weaknessexploitweapon()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsMonsterBattleConf(t, i) {
-        return (i || new MonsterBattleConf)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMonsterBattleConf(t, i)
+    {
+        return (i || new MonsterBattleConf).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rolemappingid() {
+    rolemappingid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetExecutionidAt(t) {
+    GetExecutionidAt(t)
+    {
         return this.executionid(t)
     }
-    executionid(t) {
+    executionid(t)
+    {
         var i = this.J7.__offset(this.z7, 8);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    executionidLength() {
+    executionidLength()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    executionidArray() {
+    executionidArray()
+    {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    executionradius() {
+    executionradius()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readFloat32(this.z7 + t) : 3
     }
-    forcelockoncoefficient() {
+    forcelockoncoefficient()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    monstersizeid() {
+    monstersizeid()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    monsterperformanceid() {
+    monsterperformanceid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    fixedlocation() {
+    fixedlocation()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    weaknessexploitweapon() {
+    weaknessexploitweapon()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

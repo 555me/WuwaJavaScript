@@ -1,16 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionSplineMovePattern = exports.unionToUnionSplineMovePattern = exports
-    .UnionSplineMovePattern = void 0;
-const air_passage_move_js_1 = require("../fb-action/air-passage-move.js"),
-    path_line_move_js_1 = require("../fb-action/path-line-move.js"),
-    racing_track_move_js_1 = require("../fb-action/racing-track-move.js"),
-    slide_track_move_js_1 = require("../fb-action/slide-track-move.js");
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionSplineMovePattern = exports.unionToUnionSplineMovePattern = exports.UnionSplineMovePattern = void 0;
+const air_passage_move_js_1 = require("../fb-action/air-passage-move.js");
+path_line_move_js_1 = require("../fb-action/path-line-move.js");
+racing_track_move_js_1 = require("../fb-action/racing-track-move.js");
+slide_track_move_js_1 = require("../fb-action/slide-track-move.js");
 var UnionSplineMovePattern;
 
-function unionToUnionSplineMovePattern(e, n) {
-    switch (UnionSplineMovePattern[e]) {
+function unionToUnionSplineMovePattern(e, n)
+{
+    switch (UnionSplineMovePattern[e])
+    {
         case "NONE":
             return;
         case "AirPassageMove":
@@ -26,8 +29,10 @@ function unionToUnionSplineMovePattern(e, n) {
     }
 }
 
-function unionListToUnionSplineMovePattern(e, n, r) {
-    switch (UnionSplineMovePattern[e]) {
+function unionListToUnionSplineMovePattern(e, n, r)
+{
+    switch (UnionSplineMovePattern[e])
+    {
         case "NONE":
             return;
         case "AirPassageMove":
@@ -41,10 +46,14 @@ function unionListToUnionSplineMovePattern(e, n, r) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.AirPassageMove = 1] = "AirPassageMove", e[e.PathLineMove = 2] = "PathLineMove", e[e
-        .RacingTrackMove = 3] = "RacingTrackMove", e[e.SlideTrackMove = 4] = "SlideTrackMove"
-}(UnionSplineMovePattern = exports.UnionSplineMovePattern || (exports.UnionSplineMovePattern = {})), exports
-    .unionToUnionSplineMovePattern = unionToUnionSplineMovePattern, exports.unionListToUnionSplineMovePattern =
-    unionListToUnionSplineMovePattern;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.AirPassageMove = 1] = "AirPassageMove";
+    e[e.PathLineMove = 2] = "PathLineMove";
+    e[e.RacingTrackMove = 3] = "RacingTrackMove";
+    e[e.SlideTrackMove = 4] = "SlideTrackMove"
+}(UnionSplineMovePattern = exports.UnionSplineMovePattern || (exports.UnionSplineMovePattern = {}));
+exports.unionToUnionSplineMovePattern = unionToUnionSplineMovePattern;
+exports.unionListToUnionSplineMovePattern = unionListToUnionSplineMovePattern;
 //# sourceMappingURL=union-spline-move-pattern.js.map

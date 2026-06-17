@@ -1,706 +1,825 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.Damage = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt"),
-    DicStringString_1 = require("./SubType/DicStringString");
-class Damage {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.Damage = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+DicStringString_1 = require("./SubType/DicStringString");
+class Damage
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Condition() {
+    get Condition()
+    {
         return this.condition()
     }
-    get ConstVariables() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.constvariablesLength(), this.constvariablesKey, this
-            .constvariablesValue, this)
+    get ConstVariables()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.constvariablesLength(); this.constvariablesKey; this.constvariablesValue, this)
     }
-    constvariablesKey(t) {
-        return this.constvariables(t)
-            ?.key()
+    constvariablesKey(t)
+    {
+        return this.constvariables(t)?.key()
     }
-    constvariablesValue(t) {
-        return this.constvariables(t)
-            ?.value()
+    constvariablesValue(t)
+    {
+        return this.constvariables(t)?.value()
     }
-    get CalculateType() {
+    get CalculateType()
+    {
         return this.calculatetype()
     }
-    get Element() {
+    get Element()
+    {
         return this.element()
     }
-    get DamageTextType() {
+    get DamageTextType()
+    {
         return this.damagetexttype()
     }
-    get DamageTextAreaId() {
+    get DamageTextAreaId()
+    {
         return this.damagetextareaid()
     }
-    get PayloadId() {
+    get PayloadId()
+    {
         return this.payloadid()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get SubType() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.subtypeLength(), this.subtype, this)
+    get SubType()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.subtypeLength(); this.subtype, this)
     }
-    get SmashType() {
+    get SmashType()
+    {
         return this.smashtype()
     }
-    get CureBaseValue() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.curebasevalueLength(), this.curebasevalue, this)
+    get CureBaseValue()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.curebasevalueLength(); this.curebasevalue, this)
     }
-    get RelatedProperty() {
+    get RelatedProperty()
+    {
         return this.relatedproperty()
     }
-    get RateLv() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.ratelvLength(), this.ratelv, this)
+    get RateLv()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.ratelvLength(); this.ratelv, this)
     }
-    get HardnessLv() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.hardnesslvLength(), this.hardnesslv, this)
+    get HardnessLv()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.hardnesslvLength(); this.hardnesslv, this)
     }
-    get ToughLv() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.toughlvLength(), this.toughlv, this)
+    get ToughLv()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.toughlvLength(); this.toughlv, this)
     }
-    get Energy() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.energyLength(), this.energy, this)
+    get Energy()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.energyLength(); this.energy, this)
     }
-    get SpecialEnergy1() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy1Length(), this.specialenergy1, this)
+    get SpecialEnergy1()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy1Length(); this.specialenergy1, this)
     }
-    get SpecialEnergy2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy2Length(), this.specialenergy2, this)
+    get SpecialEnergy2()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy2Length(); this.specialenergy2, this)
     }
-    get SpecialEnergy3() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy3Length(), this.specialenergy3, this)
+    get SpecialEnergy3()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy3Length(); this.specialenergy3, this)
     }
-    get SpecialEnergy4() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy4Length(), this.specialenergy4, this)
+    get SpecialEnergy4()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy4Length(); this.specialenergy4, this)
     }
-    get SpecialEnergy5() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy5Length(), this.specialenergy5, this)
+    get SpecialEnergy5()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.specialenergy5Length(); this.specialenergy5, this)
     }
-    get ElementPowerType() {
+    get ElementPowerType()
+    {
         return this.elementpowertype()
     }
-    get ElementPower() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.elementpowerLength(), this.elementpower, this)
+    get ElementPower()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.elementpowerLength(); this.elementpower, this)
     }
-    get FormulaType() {
+    get FormulaType()
+    {
         return this.formulatype()
     }
-    get FormulaParam1() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam1Length(), this.formulaparam1, this)
+    get FormulaParam1()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam1Length(); this.formulaparam1, this)
     }
-    get FormulaParam2() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam2Length(), this.formulaparam2, this)
+    get FormulaParam2()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam2Length(); this.formulaparam2, this)
     }
-    get FormulaParam3() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam3Length(), this.formulaparam3, this)
+    get FormulaParam3()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam3Length(); this.formulaparam3, this)
     }
-    get FormulaParam4() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam4Length(), this.formulaparam4, this)
+    get FormulaParam4()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam4Length(); this.formulaparam4, this)
     }
-    get FormulaParam5() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam5Length(), this.formulaparam5, this)
+    get FormulaParam5()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam5Length(); this.formulaparam5, this)
     }
-    get FormulaParam6() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam6Length(), this.formulaparam6, this)
+    get FormulaParam6()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam6Length(); this.formulaparam6, this)
     }
-    get FormulaParam7() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam7Length(), this.formulaparam7, this)
+    get FormulaParam7()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam7Length(); this.formulaparam7, this)
     }
-    get FormulaParam8() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam8Length(), this.formulaparam8, this)
+    get FormulaParam8()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam8Length(); this.formulaparam8, this)
     }
-    get FormulaParam9() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam9Length(), this.formulaparam9, this)
+    get FormulaParam9()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam9Length(); this.formulaparam9, this)
     }
-    get FormulaParam10() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam10Length(), this.formulaparam10, this)
+    get FormulaParam10()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.formulaparam10Length(); this.formulaparam10, this)
     }
-    get ImmuneType() {
+    get ImmuneType()
+    {
         return this.immunetype()
     }
-    get Percent0() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.percent0Length(), this.percent0, this)
+    get Percent0()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.percent0Length(); this.percent0, this)
     }
-    get Percent1() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.percent1Length(), this.percent1, this)
+    get Percent1()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.percent1Length(); this.percent1, this)
     }
-    get FluctuationLower() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.fluctuationlowerLength(), this.fluctuationlower, this)
+    get FluctuationLower()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.fluctuationlowerLength(); this.fluctuationlower, this)
     }
-    get FluctuationUpper() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.fluctuationupperLength(), this.fluctuationupper, this)
+    get FluctuationUpper()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.fluctuationupperLength(); this.fluctuationupper, this)
     }
-    get WeaknessLvl() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.weaknesslvlLength(), this.weaknesslvl, this)
+    get WeaknessLvl()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.weaknesslvlLength(); this.weaknesslvl, this)
     }
-    get WeaknessRatio() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.weaknessratioLength(), this.weaknessratioKey, this
-            .weaknessratioValue, this)
+    get WeaknessRatio()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.weaknessratioLength(); this.weaknessratioKey; this.weaknessratioValue, this)
     }
-    weaknessratioKey(t) {
-        return this.weaknessratio(t)
-            ?.key()
+    weaknessratioKey(t)
+    {
+        return this.weaknessratio(t)?.key()
     }
-    weaknessratioValue(t) {
-        return this.weaknessratio(t)
-            ?.value()
+    weaknessratioValue(t)
+    {
+        return this.weaknessratio(t)?.value()
     }
-    get SpecialWeaknessDamageRatio() {
+    get SpecialWeaknessDamageRatio()
+    {
         return this.specialweaknessdamageratio()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsDamage(t, s) {
-        return (s || new Damage)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsDamage(t, s)
+    {
+        return (s || new Damage).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readFloat64(this.z7 + t) : 0
     }
-    condition(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    condition(t)
+    {
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    GetConstvariablesAt(t, s) {
+    GetConstvariablesAt(t, s)
+    {
         return this.constvariables(t)
     }
-    constvariables(t, s) {
+    constvariables(t, s)
+    {
         var i = this.J7.__offset(this.z7, 8);
-        return i ? (s || new DicStringString_1.DicStringString)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicStringString_1.DicStringString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    constvariablesLength() {
+    constvariablesLength()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    calculatetype() {
+    calculatetype()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    element() {
+    element()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagetexttype() {
+    damagetexttype()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagetextareaid() {
+    damagetextareaid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    payloadid() {
+    payloadid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readFloat64(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSubtypeAt(t) {
+    GetSubtypeAt(t)
+    {
         return this.subtype(t)
     }
-    subtype(t) {
+    subtype(t)
+    {
         var s = this.J7.__offset(this.z7, 22);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    subtypeLength() {
+    subtypeLength()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    subtypeArray() {
+    subtypeArray()
+    {
         var t = this.J7.__offset(this.z7, 22);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    smashtype() {
+    smashtype()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetCurebasevalueAt(t) {
+    GetCurebasevalueAt(t)
+    {
         return this.curebasevalue(t)
     }
-    curebasevalue(t) {
+    curebasevalue(t)
+    {
         var s = this.J7.__offset(this.z7, 26);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    curebasevalueLength() {
+    curebasevalueLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    curebasevalueArray() {
+    curebasevalueArray()
+    {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    relatedproperty() {
+    relatedproperty()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 7
     }
-    GetRatelvAt(t) {
+    GetRatelvAt(t)
+    {
         return this.ratelv(t)
     }
-    ratelv(t) {
+    ratelv(t)
+    {
         var s = this.J7.__offset(this.z7, 30);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    ratelvLength() {
+    ratelvLength()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    ratelvArray() {
+    ratelvArray()
+    {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetHardnesslvAt(t) {
+    GetHardnesslvAt(t)
+    {
         return this.hardnesslv(t)
     }
-    hardnesslv(t) {
+    hardnesslv(t)
+    {
         var s = this.J7.__offset(this.z7, 32);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    hardnesslvLength() {
+    hardnesslvLength()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    hardnesslvArray() {
+    hardnesslvArray()
+    {
         var t = this.J7.__offset(this.z7, 32);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetToughlvAt(t) {
+    GetToughlvAt(t)
+    {
         return this.toughlv(t)
     }
-    toughlv(t) {
+    toughlv(t)
+    {
         var s = this.J7.__offset(this.z7, 34);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    toughlvLength() {
+    toughlvLength()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    toughlvArray() {
+    toughlvArray()
+    {
         var t = this.J7.__offset(this.z7, 34);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetEnergyAt(t) {
+    GetEnergyAt(t)
+    {
         return this.energy(t)
     }
-    energy(t) {
+    energy(t)
+    {
         var s = this.J7.__offset(this.z7, 36);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    energyLength() {
+    energyLength()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    energyArray() {
+    energyArray()
+    {
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSpecialenergy1At(t) {
+    GetSpecialenergy1At(t)
+    {
         return this.specialenergy1(t)
     }
-    specialenergy1(t) {
+    specialenergy1(t)
+    {
         var s = this.J7.__offset(this.z7, 38);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    specialenergy1Length() {
+    specialenergy1Length()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    specialenergy1Array() {
+    specialenergy1Array()
+    {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSpecialenergy2At(t) {
+    GetSpecialenergy2At(t)
+    {
         return this.specialenergy2(t)
     }
-    specialenergy2(t) {
+    specialenergy2(t)
+    {
         var s = this.J7.__offset(this.z7, 40);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    specialenergy2Length() {
+    specialenergy2Length()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    specialenergy2Array() {
+    specialenergy2Array()
+    {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSpecialenergy3At(t) {
+    GetSpecialenergy3At(t)
+    {
         return this.specialenergy3(t)
     }
-    specialenergy3(t) {
+    specialenergy3(t)
+    {
         var s = this.J7.__offset(this.z7, 42);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    specialenergy3Length() {
+    specialenergy3Length()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    specialenergy3Array() {
+    specialenergy3Array()
+    {
         var t = this.J7.__offset(this.z7, 42);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSpecialenergy4At(t) {
+    GetSpecialenergy4At(t)
+    {
         return this.specialenergy4(t)
     }
-    specialenergy4(t) {
+    specialenergy4(t)
+    {
         var s = this.J7.__offset(this.z7, 44);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    specialenergy4Length() {
+    specialenergy4Length()
+    {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    specialenergy4Array() {
+    specialenergy4Array()
+    {
         var t = this.J7.__offset(this.z7, 44);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSpecialenergy5At(t) {
+    GetSpecialenergy5At(t)
+    {
         return this.specialenergy5(t)
     }
-    specialenergy5(t) {
+    specialenergy5(t)
+    {
         var s = this.J7.__offset(this.z7, 46);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    specialenergy5Length() {
+    specialenergy5Length()
+    {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    specialenergy5Array() {
+    specialenergy5Array()
+    {
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    elementpowertype() {
+    elementpowertype()
+    {
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetElementpowerAt(t) {
+    GetElementpowerAt(t)
+    {
         return this.elementpower(t)
     }
-    elementpower(t) {
+    elementpower(t)
+    {
         var s = this.J7.__offset(this.z7, 50);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    elementpowerLength() {
+    elementpowerLength()
+    {
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    elementpowerArray() {
+    elementpowerArray()
+    {
         var t = this.J7.__offset(this.z7, 50);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    formulatype() {
+    formulatype()
+    {
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFormulaparam1At(t) {
+    GetFormulaparam1At(t)
+    {
         return this.formulaparam1(t)
     }
-    formulaparam1(t) {
+    formulaparam1(t)
+    {
         var s = this.J7.__offset(this.z7, 54);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam1Length() {
+    formulaparam1Length()
+    {
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam1Array() {
+    formulaparam1Array()
+    {
         var t = this.J7.__offset(this.z7, 54);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam2At(t) {
+    GetFormulaparam2At(t)
+    {
         return this.formulaparam2(t)
     }
-    formulaparam2(t) {
+    formulaparam2(t)
+    {
         var s = this.J7.__offset(this.z7, 56);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam2Length() {
+    formulaparam2Length()
+    {
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam2Array() {
+    formulaparam2Array()
+    {
         var t = this.J7.__offset(this.z7, 56);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam3At(t) {
+    GetFormulaparam3At(t)
+    {
         return this.formulaparam3(t)
     }
-    formulaparam3(t) {
+    formulaparam3(t)
+    {
         var s = this.J7.__offset(this.z7, 58);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam3Length() {
+    formulaparam3Length()
+    {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam3Array() {
+    formulaparam3Array()
+    {
         var t = this.J7.__offset(this.z7, 58);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam4At(t) {
+    GetFormulaparam4At(t)
+    {
         return this.formulaparam4(t)
     }
-    formulaparam4(t) {
+    formulaparam4(t)
+    {
         var s = this.J7.__offset(this.z7, 60);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam4Length() {
+    formulaparam4Length()
+    {
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam4Array() {
+    formulaparam4Array()
+    {
         var t = this.J7.__offset(this.z7, 60);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam5At(t) {
+    GetFormulaparam5At(t)
+    {
         return this.formulaparam5(t)
     }
-    formulaparam5(t) {
+    formulaparam5(t)
+    {
         var s = this.J7.__offset(this.z7, 62);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam5Length() {
+    formulaparam5Length()
+    {
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam5Array() {
+    formulaparam5Array()
+    {
         var t = this.J7.__offset(this.z7, 62);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam6At(t) {
+    GetFormulaparam6At(t)
+    {
         return this.formulaparam6(t)
     }
-    formulaparam6(t) {
+    formulaparam6(t)
+    {
         var s = this.J7.__offset(this.z7, 64);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam6Length() {
+    formulaparam6Length()
+    {
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam6Array() {
+    formulaparam6Array()
+    {
         var t = this.J7.__offset(this.z7, 64);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam7At(t) {
+    GetFormulaparam7At(t)
+    {
         return this.formulaparam7(t)
     }
-    formulaparam7(t) {
+    formulaparam7(t)
+    {
         var s = this.J7.__offset(this.z7, 66);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam7Length() {
+    formulaparam7Length()
+    {
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam7Array() {
+    formulaparam7Array()
+    {
         var t = this.J7.__offset(this.z7, 66);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam8At(t) {
+    GetFormulaparam8At(t)
+    {
         return this.formulaparam8(t)
     }
-    formulaparam8(t) {
+    formulaparam8(t)
+    {
         var s = this.J7.__offset(this.z7, 68);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam8Length() {
+    formulaparam8Length()
+    {
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam8Array() {
+    formulaparam8Array()
+    {
         var t = this.J7.__offset(this.z7, 68);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam9At(t) {
+    GetFormulaparam9At(t)
+    {
         return this.formulaparam9(t)
     }
-    formulaparam9(t) {
+    formulaparam9(t)
+    {
         var s = this.J7.__offset(this.z7, 70);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam9Length() {
+    formulaparam9Length()
+    {
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam9Array() {
+    formulaparam9Array()
+    {
         var t = this.J7.__offset(this.z7, 70);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFormulaparam10At(t) {
+    GetFormulaparam10At(t)
+    {
         return this.formulaparam10(t)
     }
-    formulaparam10(t) {
+    formulaparam10(t)
+    {
         var s = this.J7.__offset(this.z7, 72);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    formulaparam10Length() {
+    formulaparam10Length()
+    {
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    formulaparam10Array() {
+    formulaparam10Array()
+    {
         var t = this.J7.__offset(this.z7, 72);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    immunetype() {
+    immunetype()
+    {
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPercent0At(t) {
+    GetPercent0At(t)
+    {
         return this.percent0(t)
     }
-    percent0(t) {
+    percent0(t)
+    {
         var s = this.J7.__offset(this.z7, 76);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    percent0Length() {
+    percent0Length()
+    {
         var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    percent0Array() {
+    percent0Array()
+    {
         var t = this.J7.__offset(this.z7, 76);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetPercent1At(t) {
+    GetPercent1At(t)
+    {
         return this.percent1(t)
     }
-    percent1(t) {
+    percent1(t)
+    {
         var s = this.J7.__offset(this.z7, 78);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    percent1Length() {
+    percent1Length()
+    {
         var t = this.J7.__offset(this.z7, 78);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    percent1Array() {
+    percent1Array()
+    {
         var t = this.J7.__offset(this.z7, 78);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFluctuationlowerAt(t) {
+    GetFluctuationlowerAt(t)
+    {
         return this.fluctuationlower(t)
     }
-    fluctuationlower(t) {
+    fluctuationlower(t)
+    {
         var s = this.J7.__offset(this.z7, 80);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    fluctuationlowerLength() {
+    fluctuationlowerLength()
+    {
         var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    fluctuationlowerArray() {
+    fluctuationlowerArray()
+    {
         var t = this.J7.__offset(this.z7, 80);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetFluctuationupperAt(t) {
+    GetFluctuationupperAt(t)
+    {
         return this.fluctuationupper(t)
     }
-    fluctuationupper(t) {
+    fluctuationupper(t)
+    {
         var s = this.J7.__offset(this.z7, 82);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    fluctuationupperLength() {
+    fluctuationupperLength()
+    {
         var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    fluctuationupperArray() {
+    fluctuationupperArray()
+    {
         var t = this.J7.__offset(this.z7, 82);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetWeaknesslvlAt(t) {
+    GetWeaknesslvlAt(t)
+    {
         return this.weaknesslvl(t)
     }
-    weaknesslvl(t) {
+    weaknesslvl(t)
+    {
         var s = this.J7.__offset(this.z7, 84);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    weaknesslvlLength() {
+    weaknesslvlLength()
+    {
         var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    weaknesslvlArray() {
+    weaknesslvlArray()
+    {
         var t = this.J7.__offset(this.z7, 84);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetWeaknessratioAt(t, s) {
+    GetWeaknessratioAt(t, s)
+    {
         return this.weaknessratio(t)
     }
-    weaknessratio(t, s) {
+    weaknessratio(t, s)
+    {
         var i = this.J7.__offset(this.z7, 86);
-        return i ? (s || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    weaknessratioLength() {
+    weaknessratioLength()
+    {
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    specialweaknessdamageratio() {
+    specialweaknessdamageratio()
+    {
         var t = this.J7.__offset(this.z7, 88);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

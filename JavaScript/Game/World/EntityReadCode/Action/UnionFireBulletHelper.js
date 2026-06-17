@@ -1,14 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionFireBulletHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbFireBulletForwardFront_1 = require("./FbFireBulletForwardFront"),
-    FbFireBulletTrackPosition_1 = require("./FbFireBulletTrackPosition"),
-    FbFireBulletTrackTarget_1 = require("./FbFireBulletTrackTarget");
-class UnionFireBulletHelper {
-    static GetUnionFireBulletObject(e) {
-        switch (e) {
+});
+exports.UnionFireBulletHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbFireBulletForwardFront_1 = require("./FbFireBulletForwardFront");
+FbFireBulletTrackPosition_1 = require("./FbFireBulletTrackPosition");
+FbFireBulletTrackTarget_1 = require("./FbFireBulletTrackTarget");
+class UnionFireBulletHelper
+{
+    static GetUnionFireBulletObject(e)
+    {
+        switch (e)
+        {
             case fb_action_1.UnionFireBullet.FireBulletForwardFront:
                 return new fb_action_1.FireBulletForwardFront;
             case fb_action_1.UnionFireBullet.FireBulletTrackPosition:
@@ -19,8 +24,10 @@ class UnionFireBulletHelper {
                 return
         }
     }
-    static ReadUnionFireBullet(e, r) {
-        if (void 0 !== r) switch (e) {
+    static ReadUnionFireBullet(e, r)
+    {
+        if (void 0 !== r) switch (e)
+        {
             case fb_action_1.UnionFireBullet.FireBulletForwardFront:
                 return FbFireBulletForwardFront_1.FbFireBulletForwardFront.Create(r);
             case fb_action_1.UnionFireBullet.FireBulletTrackPosition:

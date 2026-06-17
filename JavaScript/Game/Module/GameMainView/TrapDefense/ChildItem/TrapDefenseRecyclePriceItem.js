@@ -1,19 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.TrapDefenseRecyclePriceItem = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
-class TrapDefenseRecyclePriceItem extends UiPanelBase_1.UiPanelBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture],
-            [1, UE.UIText]
-        ]
+});
+exports.TrapDefenseRecyclePriceItem = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+class TrapDefenseRecyclePriceItem extends UiPanelBase_1.UiPanelBase
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText]]
     }
-    UpdatePrice(e) {
-        this.GetText(1)
-            ?.SetText("+" + e)
+    UpdatePrice(e)
+    {
+        this.GetText(1)?.SetText("+" + e)
     }
 }
 exports.TrapDefenseRecyclePriceItem = TrapDefenseRecyclePriceItem;

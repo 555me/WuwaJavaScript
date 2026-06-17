@@ -1,51 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.configPhotoFightActivityById = void 0;
-const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
-    Stats_1 = require("../../Common/Stats"),
-    ConfigCommon_1 = require("../../Config/ConfigCommon"),
-    PhotoFightActivity_1 = require("../Config/PhotoFightActivity"),
-    DB = "db_fightphotograph.db",
-    FILE = "p.拍照战斗活动.xlsx",
-    TABLE = "PhotoFightActivity",
-    COMMAND = "select BinData from `PhotoFightActivity` where Id=?",
-    KEY_PREFIX = "PhotoFightActivityById",
-    logPair = [
-        ["数据库", DB],
-        ["文件", FILE],
-        ["表名", TABLE],
-        ["语句", COMMAND]
-    ];
+});
+exports.configPhotoFightActivityById = void 0;
+const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer");
+Stats_1 = require("../../Common/Stats");
+ConfigCommon_1 = require("../../Config/ConfigCommon");
+PhotoFightActivity_1 = require("../Config/PhotoFightActivity");
+DB = "db_fightphotograph.db";
+FILE = "p.拍照战斗活动.xlsx";
+TABLE = "PhotoFightActivity";
+COMMAND = "select BinData from `PhotoFightActivity` where Id=?";
+KEY_PREFIX = "PhotoFightActivityById";
+logPair = [["数据库", DB], ["文件", FILE], ["表名", TABLE], ["语句", COMMAND]];
 let handleId = 0;
-const initStat = Stats_1.Stat.CreateNoFlameGraph("configPhotoFightActivityById.Init"),
-    getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configPhotoFightActivityById.GetConfig"),
-    CONFIG_STAT_PREFIX = "configPhotoFightActivityById.GetConfig(";
+const initStat = Stats_1.Stat.CreateNoFlameGraph("configPhotoFightActivityById.Init");
+getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configPhotoFightActivityById.GetConfig");
+CONFIG_STAT_PREFIX = "configPhotoFightActivityById.GetConfig(";
 exports.configPhotoFightActivityById = {
-    Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
-            initStat?.Stop()
+    Init: () =>
+    {
+        initStat?.Start();
+        handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfig: (o, t = !0) => {
+    GetConfig: (o; t = !0) =>
+    {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var i = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`),
-            n = (i?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
-        if (n) {
-            if (t) {
+        var i = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`);
+        n = (i?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
+        if (n)
+        {
+            if (t)
+            {
                 var g = KEY_PREFIX + `#${o})`;
                 const e = ConfigCommon_1.ConfigCommon.GetConfig(g);
-                if (e) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
-                    .AllConfigStatementStat.Stop(), e
+                if (e) return i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
             }
-            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
-                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
+            if (n = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o]))
+            {
                 g = void 0;
-                if ([n, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), n) {
-                    const e = PhotoFightActivity_1.PhotoFightActivity.getRootAsPhotoFightActivity(
-                        new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
-                    return t && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, e)),
-                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat
-                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+                if ([n, g] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), n)
+                {
+                    const e = PhotoFightActivity_1.PhotoFightActivity.getRootAsPhotoFightActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(g.buffer)));
+                    return t && (n = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(n, e)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), i?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

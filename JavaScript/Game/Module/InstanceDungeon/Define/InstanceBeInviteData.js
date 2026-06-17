@@ -1,38 +1,54 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.InstanceBeInviteData = void 0;
-const InstanceDungeonById_1 = require("../../../../Core/Define/ConfigQuery/InstanceDungeonById"),
-    MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
-class InstanceBeInviteData {
-    constructor() {
-        this.j8 = 0, this.NUe = 0, this.he = "", this.Eai = 0
+});
+exports.InstanceBeInviteData = void 0;
+const InstanceDungeonById_1 = require("../../../../Core/Define/ConfigQuery/InstanceDungeonById");
+MultiTextLang_1 = require("../../../../Core/Define/ConfigQuery/MultiTextLang");
+class InstanceBeInviteData
+{
+    constructor()
+    {
+        this.j8 = 0;
+        this.NUe = 0;
+        this.he = "";
+        this.Eai = 0
     }
-    SetPlayerId(e) {
+    SetPlayerId(e)
+    {
         this.j8 = e
     }
-    GetPlayerId() {
+    GetPlayerId()
+    {
         return this.j8
     }
-    SetInstanceId(e) {
+    SetInstanceId(e)
+    {
         this.NUe = e
     }
-    GetInstanceId() {
+    GetInstanceId()
+    {
         return this.NUe
     }
-    SetName(e) {
+    SetName(e)
+    {
         this.he = e
     }
-    GetName() {
+    GetName()
+    {
         return this.he
     }
-    SetLimitTimestamp(e) {
+    SetLimitTimestamp(e)
+    {
         this.Eai = e
     }
-    GetLimitTimestamp() {
+    GetLimitTimestamp()
+    {
         return this.Eai
     }
-    GetInstanceName() {
+    GetInstanceName()
+    {
         var e = InstanceDungeonById_1.configInstanceDungeonById.GetConfig(this.NUe);
         if (e) return MultiTextLang_1.configMultiTextLang.GetLocalTextNew(e.MapName)
     }

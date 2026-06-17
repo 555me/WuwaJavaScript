@@ -1,27 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LoadingConfig = void 0;
-const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
-    BroadcastImageById_1 = require("../../../Core/Define/ConfigQuery/BroadcastImageById"),
-    LoadingLevelAreaAll_1 = require("../../../Core/Define/ConfigQuery/LoadingLevelAreaAll"),
-    LoadingLevelAreaById_1 = require("../../../Core/Define/ConfigQuery/LoadingLevelAreaById"),
-    LoadingTipsTextByLevelAreaId_1 = require("../../../Core/Define/ConfigQuery/LoadingTipsTextByLevelAreaId"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
-class LoadingConfig extends ConfigBase_1.ConfigBase {
-    GetLoadingTipsTextList(e) {
+});
+exports.LoadingConfig = void 0;
+const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+BroadcastImageById_1 = require("../../../Core/Define/ConfigQuery/BroadcastImageById");
+LoadingLevelAreaAll_1 = require("../../../Core/Define/ConfigQuery/LoadingLevelAreaAll");
+LoadingLevelAreaById_1 = require("../../../Core/Define/ConfigQuery/LoadingLevelAreaById");
+LoadingTipsTextByLevelAreaId_1 = require("../../../Core/Define/ConfigQuery/LoadingTipsTextByLevelAreaId");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+class LoadingConfig extends ConfigBase_1.ConfigBase
+{
+    GetLoadingTipsTextList(e)
+    {
         return LoadingTipsTextByLevelAreaId_1.configLoadingTipsTextByLevelAreaId.GetConfigList(e)
     }
-    GetBroadcastImageConfig(e) {
+    GetBroadcastImageConfig(e)
+    {
         return BroadcastImageById_1.configBroadcastImageById.GetConfig(e)
     }
-    GetLevelArea() {
+    GetLevelArea()
+    {
         return LoadingLevelAreaAll_1.configLoadingLevelAreaAll.GetConfigList()
     }
-    GetLevelAreaById(e) {
+    GetLevelAreaById(e)
+    {
         return LoadingLevelAreaById_1.configLoadingLevelAreaById.GetConfig(e)
     }
-    GetLoadingTipsTime() {
+    GetLoadingTipsTime()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("loadingtips_time") ?? 1
     }
 }

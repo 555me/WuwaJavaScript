@@ -1,44 +1,44 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
-const UE = require("ue"),
-    TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
-    Quat_1 = require("../../Core/Utils/Math/Quat"),
-    Vector_1 = require("../../Core/Utils/Math/Vector"),
-    TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
-    ControllerHolder_1 = require("../Manager/ControllerHolder"),
-    GravityUtils_1 = require("../Utils/GravityUtils");
-class TsAnimNotifyTeleport extends TsAnimNotifyBase_1.default {
-    constructor() {
-        super(...arguments), this.传送基于角色坐标系 = !0, this.传送偏移 = new UE.VectorDouble(0, 0, 0), this.镜头瞬移 = !0
+const UE = require("ue");
+TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
+Quat_1 = require("../../Core/Utils/Math/Quat");
+Vector_1 = require("../../Core/Utils/Math/Vector");
+TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+ControllerHolder_1 = require("../Manager/ControllerHolder");
+GravityUtils_1 = require("../Utils/GravityUtils");
+class TsAnimNotifyTeleport extends TsAnimNotifyBase_1.default
+{
+    constructor()
+    {
+        super(...arguments);
+        this.传送基于角色坐标系 = !0;
+        this.传送偏移 = new UE.VectorDouble(0, 0, 0);
+        this.镜头瞬移 = !0
     }
-    Constructor() {
+    Constructor()
+    {
         super.Constructor()
     }
-    K2_Notify(t, e) {
+    K2_Notify(t, e)
+    {
         var t = t.GetOwner();
-        return t instanceof TsBaseCharacter_1.default && !(!(t = t.CharacterActorComponent)
-            ?.Valid || !t?.IsAutonomousProxy || (TsAnimNotifyTeleport.Initialize(), this.传送基于角色坐标系 ? t
-                .AddActorLocalOffset(this.传送偏移, "传送并设置镜头位置") : (TsAnimNotifyTeleport.TempVector.DeepCopy(
-                        this.传送偏移), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(t,
-                        TsAnimNotifyTeleport.GravityQuat), TsAnimNotifyTeleport.GravityQuat.Inverse(
-                        TsAnimNotifyTeleport.InverseGravityQuat), GravityUtils_1.GravityUtils
-                    .GetVectorInNormal(TsAnimNotifyTeleport.TempVector, TsAnimNotifyTeleport
-                        .InverseGravityQuat, TsAnimNotifyTeleport.TempVector), t.AddActorWorldOffset(
-                        TsAnimNotifyTeleport.TempVector.ToUeVector(), "传送并设置镜头位置")), this.镜头瞬移 &&
-                ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent
-                ?.ResetFightCameraLogic(!1, !0), 0))
+        return t instanceof TsBaseCharacter_1.default && !(!(t = t.CharacterActorComponent)?.Valid || !t?.IsAutonomousProxy || (TsAnimNotifyTeleport.Initialize(); this.传送基于角色坐标系 ? t.AddActorLocalOffset(this.传送偏移, "传送并设置镜头位置") : (TsAnimNotifyTeleport.TempVector.DeepCopy(this.传送偏移), GravityUtils_1.GravityUtils.GetBaseQuatInGravityForActor(t, TsAnimNotifyTeleport.GravityQuat), TsAnimNotifyTeleport.GravityQuat.Inverse(TsAnimNotifyTeleport.InverseGravityQuat), GravityUtils_1.GravityUtils.GetVectorInNormal(TsAnimNotifyTeleport.TempVector, TsAnimNotifyTeleport.InverseGravityQuat, TsAnimNotifyTeleport.TempVector), t.AddActorWorldOffset(TsAnimNotifyTeleport.TempVector.ToUeVector(), "传送并设置镜头位置")); this.镜头瞬移 && ControllerHolder_1.ControllerHolder.CameraController.MainModel.FightCamera?.LogicComponent?.ResetFightCameraLogic(!1, !0), 0))
     }
-    static Initialize() {
-        TsAnimNotifyTeleport.GravityQuat || (TsAnimNotifyTeleport.GravityQuat = Quat_1.Quat.Create(),
-            TsAnimNotifyTeleport.InverseGravityQuat = Quat_1.Quat.Create(), TsAnimNotifyTeleport
-            .TempVector = Vector_1.Vector.Create())
+    static Initialize()
+    {
+        TsAnimNotifyTeleport.GravityQuat || (TsAnimNotifyTeleport.GravityQuat = Quat_1.Quat.Create(); TsAnimNotifyTeleport.InverseGravityQuat = Quat_1.Quat.Create(); TsAnimNotifyTeleport.TempVector = Vector_1.Vector.Create())
     }
-    GetNotifyName() {
+    GetNotifyName()
+    {
         return "传送并设置镜头位置"
     }
 }
-TsAnimNotifyTeleport.GravityQuat = Quat_1.Quat.Create(), TsAnimNotifyTeleport.InverseGravityQuat = Quat_1.Quat.Create(),
-    TsAnimNotifyTeleport.TempVector = Vector_1.Vector.Create(), exports.default = TsAnimNotifyTeleport;
+TsAnimNotifyTeleport.GravityQuat = Quat_1.Quat.Create();
+TsAnimNotifyTeleport.InverseGravityQuat = Quat_1.Quat.Create();
+TsAnimNotifyTeleport.TempVector = Vector_1.Vector.Create();
+exports.default = TsAnimNotifyTeleport;
 //# sourceMappingURL=TsANimNotifyTeleport.js.map

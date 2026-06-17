@@ -1,162 +1,188 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.gmCommandConfigs = exports.gmSubTypeConfig = exports.gmTypeConfig = void 0, exports.gmTypeConfig = {
+});
+exports.gmCommandConfigs = exports.gmSubTypeConfig = exports.gmTypeConfig = void 0;
+exports.gmTypeConfig = {
     Quest: "任务",
     Dungeon: "副本",
     LevelPlay: "玩法",
     Entity: "实体",
     System: "系统",
     Other: "其它"
-}, exports.gmSubTypeConfig = {
+};
+exports.gmSubTypeConfig = {
     Process: "进程",
     Attributes: "属性",
     System: "系统",
     Ability: "养成",
     Action: "行为",
     Flow: "剧情"
-}, exports.gmCommandConfigs = {
-    SkipToLevelPlayNode: {
+};
+exports.gmCommandConfigs = {
+    SkipToLevelPlayNode:
+    {
         CnName: "一键推进",
         GmType: "LevelPlay",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "SkipToLevelPlayNode"
     },
-    FinishCurrentLevelPlayNode: {
+    FinishCurrentLevelPlayNode:
+    {
         CnName: "完成当前节点",
         GmType: "LevelPlay",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "FinishCurLevelPlayNode"
     },
-    TeleportToCurLevelPlayTrackPosition: {
+    TeleportToCurLevelPlayTrackPosition:
+    {
         CnName: "传送到追踪位置",
         GmType: "LevelPlay",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "TeleportToCurLevelPlayTrackPosition"
     },
-    GmSetLevelPlaySwitchForce: {
+    GmSetLevelPlaySwitchForce:
+    {
         CnName: "开关玩法",
         GmType: "LevelPlay",
         GmSubType: "System",
         ParseType: "Server",
         Code: "gmsetlevelplayswitchforce"
     },
-    GmSetLevelPlayUpdateForce: {
+    GmSetLevelPlayUpdateForce:
+    {
         CnName: "刷新玩法",
         GmType: "LevelPlay",
         GmSubType: "System",
         ParseType: "Server",
         Code: "GmSetLevelPlayUpdateForce"
     },
-    TeleportToLevelPlayCenter: {
+    TeleportToLevelPlayCenter:
+    {
         CnName: "传送到玩法中心",
         GmType: "LevelPlay",
         GmSubType: "System",
         ParseType: "Server",
         Code: "gmtransferlevelplay"
     },
-    SkipToQuestNode: {
+    SkipToQuestNode:
+    {
         CnName: "一键推进",
         GmType: "Quest",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "SkipToQuestNode"
     },
-    FinishCurrentTrackQuestNode: {
+    FinishCurrentTrackQuestNode:
+    {
         CnName: "完成当前节点",
         GmType: "Quest",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "FinishCurQuestNode"
     },
-    TeleportToCurQuestTrackPosition: {
+    TeleportToCurQuestTrackPosition:
+    {
         CnName: "传送到追踪位置",
         GmType: "Quest",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "TeleportToCurQuestTrackPosition"
     },
-    AcceptQuest: {
+    AcceptQuest:
+    {
         CnName: "接任务",
         GmType: "Quest",
         GmSubType: "System",
         ParseType: "Server",
         Code: "accept_quest"
     },
-    UnlockQuest: {
+    UnlockQuest:
+    {
         CnName: "解锁任务",
         GmType: "Quest",
         GmSubType: "System",
         ParseType: "Server",
         Code: "release_quest"
     },
-    PlayFlowForGm: {
+    PlayFlowForGm:
+    {
         CnName: "播剧情",
         GmType: "Quest",
         GmSubType: "Flow",
         ParseType: "Server",
         Code: "playflow"
     },
-    SkipToInstanceDungeonNode: {
+    SkipToInstanceDungeonNode:
+    {
         CnName: "一键推进",
         GmType: "Dungeon",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "SkipToInstanceDungeonNode"
     },
-    FinishCurTrackDungeonNode: {
+    FinishCurTrackDungeonNode:
+    {
         CnName: "完成当前节点",
         GmType: "Dungeon",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "FinishCurDungeonNode"
     },
-    TeleportToCurDungeonTrackPosition: {
+    TeleportToCurDungeonTrackPosition:
+    {
         CnName: "传送到追踪位置",
         GmType: "Dungeon",
         GmSubType: "Process",
         ParseType: "Client",
         Code: "TeleportToCurDungeonTrackPosition"
     },
-    ResetCurrentDungeon: {
+    ResetCurrentDungeon:
+    {
         CnName: "重置副本",
         GmType: "Dungeon",
         GmSubType: "Process",
         ParseType: "Server",
         Code: "resetcurrentinst"
     },
-    ExitDungeon: {
+    ExitDungeon:
+    {
         CnName: "退出副本",
         GmType: "Dungeon",
         GmSubType: "Process",
         ParseType: "Server",
         Code: "gmleaveinst"
     },
-    GmRoguelikeStart: {
+    GmRoguelikeStart:
+    {
         CnName: "进入肉鸽副本",
         GmType: "Dungeon",
         GmSubType: "System",
         ParseType: "Server",
         Code: "GmRoguelikeStart"
     },
-    GmGotoRogueRoom: {
+    GmGotoRogueRoom:
+    {
         CnName: "进入肉鸽房间",
         GmType: "Dungeon",
         GmSubType: "System",
         ParseType: "Server",
         Code: "GmGotoRogueRoom"
     },
-    UnlockEntityForGm: {
+    UnlockEntityForGm:
+    {
         CnName: "解锁实体",
         GmType: "Entity",
         GmSubType: "Attributes",
         ParseType: "Server",
         Code: "gmunlockentity"
     },
-    TeleportToEntity: {
+    TeleportToEntity:
+    {
         CnName: "传送到实体",
         GmType: "Entity",
         GmSubType: "System",
@@ -164,175 +190,200 @@ Object.defineProperty(exports, "__esModule", {
         Code: "TeleportToEntity",
         Hide: !0
     },
-    GmTeleportToEntity: {
+    GmTeleportToEntity:
+    {
         CnName: "传送到实体",
         GmType: "Entity",
         GmSubType: "System",
         ParseType: "Server",
         Code: "gmteleporttoentity"
     },
-    OpenDungeonEntrance: {
+    OpenDungeonEntrance:
+    {
         CnName: "打开副本入口",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Client",
         Code: "OpenFbEntrance"
     },
-    ShowTipsView: {
+    ShowTipsView:
+    {
         CnName: "屏蔽弹窗",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Client",
         Code: "ShowTipsView"
     },
-    ShieldGuide: {
+    ShieldGuide:
+    {
         CnName: "屏蔽引导",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Client",
         Code: "LockGuide"
     },
-    OpenFunc: {
+    OpenFunc:
+    {
         CnName: "开启系统",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Server",
         Code: "funcopengm"
     },
-    SetTime: {
+    SetTime:
+    {
         CnName: "设置时间",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Client",
         Code: "SetTime"
     },
-    UnlockAllExploreSkill: {
+    UnlockAllExploreSkill:
+    {
         CnName: "解锁所有探索技能",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Server",
         Code: "gmunlockexploreskillall"
     },
-    ActivateTeleport: {
+    ActivateTeleport:
+    {
         CnName: "解锁传送点",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Server",
         Code: "activateteleport"
     },
-    SetUnopenedAreaPullback: {
+    SetUnopenedAreaPullback:
+    {
         CnName: "控制地图边界",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Client",
         Code: "SetUnopenedAreaPullback"
     },
-    TeleportToPos: {
+    TeleportToPos:
+    {
         CnName: "传送到坐标点",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Server",
         Code: "gmteleporttopositiona"
     },
-    TeleportToPosInWorld: {
+    TeleportToPosInWorld:
+    {
         CnName: "传送到世界坐标点",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Client",
         Code: "TeleportToPos"
     },
-    UnfreezeInstanceLimit: {
+    UnfreezeInstanceLimit:
+    {
         CnName: "解除编队限制",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Client",
         Code: "UnfreezeInstanceLimit"
     },
-    UpdateSceneRoles: {
+    UpdateSceneRoles:
+    {
         CnName: "推送场景编队",
         GmType: "System",
         GmSubType: "System",
         ParseType: "Server",
         Code: "GmUpdateSceneRoles"
     },
-    AddAllRole: {
+    AddAllRole:
+    {
         CnName: "添加所有角色",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "add_all_role"
     },
-    AddNewRole: {
+    AddNewRole:
+    {
         CnName: "添加角色",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "add_new_role_config"
     },
-    SetAllRoleToGraduate: {
+    SetAllRoleToGraduate:
+    {
         CnName: "角色毕业",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "set_all_role_to_graduate"
     },
-    AddAllItem: {
+    AddAllItem:
+    {
         CnName: "添加所有道具",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "add_item_all"
     },
-    AddItem: {
+    AddItem:
+    {
         CnName: "添加道具",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Client",
         Code: "AddItem"
     },
-    AddAllPhantom: {
+    AddAllPhantom:
+    {
         CnName: "添加所有幻象",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "addallphantom"
     },
-    GetAllGraduatedPhantom: {
+    GetAllGraduatedPhantom:
+    {
         CnName: "添加毕业幻象",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "phantomgraduate"
     },
-    GetAllGraduatedWeapon: {
+    GetAllGraduatedWeapon:
+    {
         CnName: "添加毕业武器",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "weaponallboost"
     },
-    SetEquippedWeaponToGraduate: {
+    SetEquippedWeaponToGraduate:
+    {
         CnName: "装备武器毕业",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "weaponboost"
     },
-    EquipGraduatedWeaponToTeam: {
+    EquipGraduatedWeaponToTeam:
+    {
         CnName: "队伍换满级武器",
         GmType: "System",
         GmSubType: "Ability",
         ParseType: "Server",
         Code: "gmformationaddweapon"
     },
-    ExecuteActionList: {
+    ExecuteActionList:
+    {
         CnName: "执行行为列表",
         GmType: "Other",
         GmSubType: "Action",
         ParseType: "Client",
         Code: "RunActionList"
     },
-    OpenBackLoginView: {
+    OpenBackLoginView:
+    {
         CnName: "返回登录界面",
         GmType: "System",
         GmSubType: "System",
@@ -340,7 +391,8 @@ Object.defineProperty(exports, "__esModule", {
         Code: "OpenBackLoginView",
         Hide: !0
     },
-    SavePlayerData: {
+    SavePlayerData:
+    {
         CnName: "保存玩家数据",
         GmType: "System",
         GmSubType: "System",
@@ -348,7 +400,8 @@ Object.defineProperty(exports, "__esModule", {
         Code: "GmSavePlayerData",
         Hide: !0
     },
-    BrokenRockHotFix: {
+    BrokenRockHotFix:
+    {
         CnName: "热更破碎岩石玩法",
         GmType: "Other",
         GmSubType: "System",
@@ -356,7 +409,8 @@ Object.defineProperty(exports, "__esModule", {
         Code: "BrokenRockConfigHotFix",
         Hide: !0
     },
-    SetVar: {
+    SetVar:
+    {
         CnName: "设置变量",
         GmType: "Other",
         GmSubType: "System",
@@ -364,42 +418,48 @@ Object.defineProperty(exports, "__esModule", {
         Code: "GmEditorSetVar",
         Hide: !0
     },
-    GoToNode: {
+    GoToNode:
+    {
         CnName: "从指定节点启动行为树",
         GmType: "Other",
         GmSubType: "Process",
         ParseType: "Server",
         Code: "GmGotoBtNode"
     },
-    CustomText: {
+    CustomText:
+    {
         CnName: "自定义指令",
         GmType: "Other",
         GmSubType: "System",
         ParseType: "Server",
         Code: ""
     },
-    StartCombatOperationCapture: {
+    StartCombatOperationCapture:
+    {
         CnName: "开始战斗操作录制",
         GmType: "Other",
         GmSubType: "System",
         ParseType: "Client",
         Code: "StartCombatOperationCapture"
     },
-    StopCombatOperationCapture: {
+    StopCombatOperationCapture:
+    {
         CnName: "停止战斗操作录制",
         GmType: "Other",
         GmSubType: "System",
         ParseType: "Client",
         Code: "StopCombatOperationCapture"
     },
-    StartCombatOperationReplay: {
+    StartCombatOperationReplay:
+    {
         CnName: "开始战斗录制回放",
         GmType: "Other",
         GmSubType: "System",
         ParseType: "Client",
         Code: "StartCombatOperationReplay"
     },
-    StopCombatOperationReplay: {
+    StopCombatOperationReplay:
+    {
         CnName: "停止战斗录制回放",
         GmType: "Other",
         GmSubType: "System",

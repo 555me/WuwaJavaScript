@@ -1,31 +1,41 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SurvivorsRogueInputLayer = void 0;
-const InputEnums_1 = require("../../../Input/InputEnums"),
-    InputLayer_1 = require("../../../Input/InputLayer"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder");
-class SurvivorsRogueInputLayer extends InputLayer_1.InputLayer {
-    GetLayerType() {
+});
+exports.SurvivorsRogueInputLayer = void 0;
+const InputEnums_1 = require("../../../Input/InputEnums");
+InputLayer_1 = require("../../../Input/InputLayer");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+class SurvivorsRogueInputLayer extends InputLayer_1.InputLayer
+{
+    GetLayerType()
+    {
         return 8
     }
-    HandlePress(e, r) {
-        switch (e) {
+    HandlePress(e, r)
+    {
+        switch (e)
+        {
             case InputEnums_1.EInputAction.闪避:
             case InputEnums_1.EInputAction.走跑切换:
                 return;
             case InputEnums_1.EInputAction.技能1:
-                return this.mAd(), SurvivorsRogueInputLayer.GetSwallowCommand()
+                return this.mAd();
+                SurvivorsRogueInputLayer.GetSwallowCommand()
         }
         return SurvivorsRogueInputLayer.GetSwallowCommand()
     }
-    HandleRelease(e, r) {
+    HandleRelease(e, r)
+    {
         return SurvivorsRogueInputLayer.GetSwallowCommand()
     }
-    HandleHold(e, r) {
+    HandleHold(e, r)
+    {
         return SurvivorsRogueInputLayer.GetSwallowCommand()
     }
-    mAd() {
+    mAd()
+    {
         var e = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubController;
         e && e.ExecSkillAction()
     }

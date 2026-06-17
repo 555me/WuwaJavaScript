@@ -1,80 +1,99 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.HeadIconEnergyBarRuibeika = void 0;
-const UE = require("ue"),
-    LguiUtil_1 = require("../../../Util/LguiUtil"),
-    SpecialEnergyBarRuibeika_1 = require("../SpecialEnergy/Role/SpecialEnergyBarRuibeika"),
-    HeadIconEnergyBarBase_1 = require("./HeadIconEnergyBarBase");
-class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBarBase {
-    constructor() {
-        super(...arguments), this._ii = 0, this.DP_ = !1, this.bF0 = []
+});
+exports.HeadIconEnergyBarRuibeika = void 0;
+const UE = require("ue");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+SpecialEnergyBarRuibeika_1 = require("../SpecialEnergy/Role/SpecialEnergyBarRuibeika");
+HeadIconEnergyBarBase_1 = require("./HeadIconEnergyBarBase");
+class HeadIconEnergyBarRuibeika extends HeadIconEnergyBarBase_1.HeadIconEnergyBarBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this._ii = 0;
+        this.DP_ = !1;
+        this.bF0 = []
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [4, UE.UIItem],
-            [5, UE.UIItem],
-            [6, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem]]
     }
-    async OnBeforeStartAsync() {
+    async OnBeforeStartAsync()
+    {
         this.lL0(this.bF0, 1, 0), await super.OnBeforeStartAsync()
     }
-    lL0(t, e, i) {
-        var r = this.GetItem(e),
-            s = this.GetItem(i),
-            e = this.Config.GetParamsAt(0),
-            a = null !== e ? e : 9;
-        for (let e = 0; e < a; e++) {
-            var n = 0 === e ? r.GetOwner() : LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), s),
-                h = new SpecialEnergyBarRuibeika_1.SpecialEnergyBarRuibeikaDot;
-            h.SkipDestroyActor = !0, h.Index = e, h.CreateByActorAsync(n), t.push(h)
+    lL0(t, e, i)
+    {
+        var r = this.GetItem(e);
+        s = this.GetItem(i);
+        e = this.Config.GetParamsAt(0);
+        a = null !== e ? e : 9;
+        for (let e = 0; e < a; e++)
+        {
+            var n = 0 === e ? r.GetOwner() : LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), s);
+            h = new SpecialEnergyBarRuibeika_1.SpecialEnergyBarRuibeikaDot;
+            h.SkipDestroyActor = !0;
+            h.Index = e, h.CreateByActorAsync(n), t.push(h)
         }
     }
-    OnStart() {
+    OnStart()
+    {
         super.OnStart();
-        for (let e = 3; e <= 6; ++e) this.InitTweenAnim(e);
-        var e = i => (e, t) => {
+        for (let e = 3; e <= 6;
+            ++e) this.InitTweenAnim(e);
+        var e = i => (e, t) =>
+        {
             t && this.Owt(i)
         };
-        this.ListenForTagAddOrRemoveChanged(-729811300, e(0)), this.ListenForTagAddOrRemoveChanged(-1803752494,
-            e(1)), this.Owt(this.gZ0(), !0)
+        this.ListenForTagAddOrRemoveChanged(-729811300, e(0));
+        this.ListenForTagAddOrRemoveChanged(-1803752494, e(1));
+        this.Owt(this.gZ0(), !0)
     }
-    OnBeforeShow() {
-        this._ii = this.gZ0(), super.OnBeforeShow(), this.Gdl(!0, !0)
+    OnBeforeShow()
+    {
+        this._ii = this.gZ0(), super.OnBeforeShow();
+        this.Gdl(!0, !0)
     }
-    gZ0() {
+    gZ0()
+    {
         return this.TagComponent?.HasTag(-1803752494) ? 1 : 0
     }
-    fZ0() {
+    fZ0()
+    {
         return 0 === this._ii ? 4 : 3
     }
-    CZ0() {
+    CZ0()
+    {
         var e = this.fZ0();
-        this.StopTweenAnim(4 === e ? 3 : 4), this.PlayTweenAnim(e)
+        this.StopTweenAnim(4 === e ? 3 : 4);
+        this.PlayTweenAnim(e)
     }
-    Owt(e, t = !1) {
-        this._ii === e && !t || (this._ii = e, this.Gdl(!0, !0))
+    Owt(e; t = !1)
+    {
+        this._ii === e && !t || (this._ii = e; this.Gdl(!0, !0))
     }
-    OnBarPercentChanged() {
+    OnBarPercentChanged()
+    {
         this.Gdl()
     }
-    Gdl(t = !1, e = !1) {
-        var i = this.PercentMachine.GetCurPercent(),
-            r = 1 <= i,
-            s = this.bF0,
-            a = .5 / s.length,
-            n = r ? s.length : Math.floor(i * s.length);
-        for (let e = 0; e < s.length; ++e) {
+    Gdl(t = !1; e = !1)
+    {
+        var i = this.PercentMachine.GetCurPercent();
+        r = 1 <= i;
+        s = this.bF0;
+        a = .5 / s.length;
+        n = r ? s.length : Math.floor(i * s.length);
+        for (let e = 0; e < s.length;
+            ++e)
+        {
             var h = 0 === e ? a < i : e < n;
-            s[e].SetVisible(h, 0 === this._ii, t)
+            s[e].SetVisible(h; 0 === this._ii, t)
         }
-        this.GetItem(2)
-            ?.SetUIActive(r), (e || r && !this.DP_) && this.CZ0(), this.DP_ = r
+        this.GetItem(2)?.SetUIActive(r), (e || r && !this.DP_) && this.CZ0();
+        this.DP_ = r
     }
 }
 exports.HeadIconEnergyBarRuibeika = HeadIconEnergyBarRuibeika;

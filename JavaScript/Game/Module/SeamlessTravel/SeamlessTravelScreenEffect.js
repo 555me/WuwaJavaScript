@@ -1,79 +1,85 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SeamlessTravelScreenEffect = void 0;
-const puerts_1 = require("puerts"),
-    UE = require("ue"),
-    Log_1 = require("../../../Core/Common/Log"),
-    ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
-    TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
-    MathUtils_1 = require("../../../Core/Utils/MathUtils"),
-    Global_1 = require("../../Global"),
-    GlobalData_1 = require("../../GlobalData"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    ScreenEffectSystem_1 = require("../../Render/Effect/ScreenEffectSystem/ScreenEffectSystem");
-class SeamlessTravelScreenEffect {
-    constructor() {
-        this.nx = void 0, this.tat = void 0, this.eat = void 0, this.Ipu = void 0, this.cl1 = !1, this.Spu = 0, this
-            .Mpu = 0
+});
+exports.SeamlessTravelScreenEffect = void 0;
+const puerts_1 = require("puerts");
+UE = require("ue");
+Log_1 = require("../../../Core/Common/Log");
+ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem");
+TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
+Global_1 = require("../../Global");
+GlobalData_1 = require("../../GlobalData");
+ModelManager_1 = require("../../Manager/ModelManager");
+ScreenEffectSystem_1 = require("../../Render/Effect/ScreenEffectSystem/ScreenEffectSystem");
+class SeamlessTravelScreenEffect
+{
+    constructor()
+    {
+        this.nx = void 0;
+        this.tat = void 0;
+        this.eat = void 0;
+        this.Ipu = void 0;
+        this.cl1 = !1;
+        this.Spu = 0;
+        this.Mpu = 0
     }
-    get IsInit() {
+    get IsInit()
+    {
         return this.cl1
     }
-    Init(e, t) {
-        this.nx = e, this.IsInit ? t(!0) : (this.tat = this.nx.EffectPath, this.Epu(e => {
+    Init(e, t)
+    {
+        this.nx = e;
+        this.IsInit ? t(!0) : (this.tat = this.nx.EffectPath; this.Epu(e =>
+        {
             this.cl1 = !0, t(e)
         }))
     }
-    Epu(r) {
-        this.tat?.length ? ResourceSystem_1.ResourceSystem.LoadAsync(this.tat, UE.EffectScreenPlayData_C, (e,
-        t) => {
+    Epu(r)
+    {
+        this.tat?.length ? ResourceSystem_1.ResourceSystem.LoadAsync(this.tat, UE.EffectScreenPlayData_C, (e, t) =>
+        {
             var s;
-            e ? (this.eat = e, this.Ipu = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance(), e = Math
-                    .max(this.nx.EffectExpandTime, this.eat.Start), s = this.nx?.FinishParams
-                    ?.NotStopScreenEffect ? this.nx.EffectCollapseTime : Math.max(this.nx
-                        .EffectCollapseTime, this.eat.End), this.Spu = e * MathUtils_1.MathUtils
-                    .SecondToMillisecond, this.Mpu = s * MathUtils_1.MathUtils.SecondToMillisecond, r(!0)) :
-                (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 39,
-                    "[SeamlessTravelScreenEffect] 加载DA失败", ["path", t], ["ActorName", Global_1.Global
-                        .BaseCharacter?.GetName()
-                    ]), r(!1))
+            e ? (this.eat = e; this.Ipu = ScreenEffectSystem_1.ScreenEffectSystem.GetInstance(); e = Math.max(this.nx.EffectExpandTime; this.eat.Start); s = this.nx?.FinishParams?.NotStopScreenEffect ? this.nx.EffectCollapseTime : Math.max(this.nx.EffectCollapseTime; this.eat.End); this.Spu = e * MathUtils_1.MathUtils.SecondToMillisecond; this.Mpu = s * MathUtils_1.MathUtils.SecondToMillisecond, r(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("SeamlessTravel", 39, "[SeamlessTravelScreenEffect] 加载DA失败", ["path", t], ["ActorName", Global_1.Global.BaseCharacter?.GetName()]), r(!1))
         }, 102, "SeamlessTravel.ScreenEffect") : r(!0)
     }
-    Tick(e) {}
-    Destroy() {
-        this.nx?.FinishParams?.NotStopScreenEffect || this.Ipu?.IsValid() && this.eat?.IsValid() && this.Ipu
-            .DestroyScreenEffect(this.eat), this.Ipu = void 0, this.eat = void 0
+    Tick(e)
+    {}
+    Destroy()
+    {
+        this.nx?.FinishParams?.NotStopScreenEffect || this.Ipu?.IsValid() && this.eat?.IsValid() && this.Ipu.DestroyScreenEffect(this.eat);
+        this.Ipu = void 0;
+        this.eat = void 0
     }
-    AppearEffect(e) {
-        this.IsInit && this.Ipu?.IsValid() && this.eat?.IsValid() ? (SeamlessTravelScreenEffect
-            .SetNeedRenderKuroToonDepth(), ModelManager_1.ModelManager.ScreenEffectModel?.PlayScreenEffect(this
-                .tat), this.Spu < TimerSystem_1.MIN_TIME ? e?.(!0) : TimerSystem_1.TimerSystem.Delay(() => {
-                e?.(!0)
-            }, this.Spu)) : e(!1)
+    AppearEffect(e)
+    {
+        this.IsInit && this.Ipu?.IsValid() && this.eat?.IsValid() ? (SeamlessTravelScreenEffect.SetNeedRenderKuroToonDepth(), ModelManager_1.ModelManager.ScreenEffectModel?.PlayScreenEffect(this.tat); this.Spu < TimerSystem_1.MIN_TIME ? e?.(!0) : TimerSystem_1.TimerSystem.Delay(() =>
+        {
+            e?.(!0)
+        }; this.Spu)) : e(!1)
     }
-    DisappearEffect(e) {
-        this.IsInit && this.Ipu?.IsValid() && this.eat?.IsValid() ? (this.nx?.FinishParams?.NotStopScreenEffect ?
-            this.Ipu.SetEffectExtraState(this.eat, this.nx.FinishParams.ScreenEffectExtraState) : ModelManager_1
-            .ModelManager.ScreenEffectModel?.EndScreenEffectByPath(this.tat), this.Mpu < TimerSystem_1
-            .MIN_TIME ? (SeamlessTravelScreenEffect.UnsetNeedRenderKuroToonDepth(), e?.(!0)) : TimerSystem_1
-            .TimerSystem.Delay(() => {
-                SeamlessTravelScreenEffect.UnsetNeedRenderKuroToonDepth(), e?.(!0)
-            }, this.Mpu)) : e(!1)
+    DisappearEffect(e)
+    {
+        this.IsInit && this.Ipu?.IsValid() && this.eat?.IsValid() ? (this.nx?.FinishParams?.NotStopScreenEffect ? this.Ipu.SetEffectExtraState(this.eat; this.nx.FinishParams.ScreenEffectExtraState) : ModelManager_1.ModelManager.ScreenEffectModel?.EndScreenEffectByPath(this.tat); this.Mpu < TimerSystem_1.MIN_TIME ? (SeamlessTravelScreenEffect.UnsetNeedRenderKuroToonDepth(), e?.(!0)) : TimerSystem_1.TimerSystem.Delay(() =>
+        {
+            SeamlessTravelScreenEffect.UnsetNeedRenderKuroToonDepth(), e?.(!0)
+        }; this.Mpu)) : e(!1)
     }
-    GetSeamlessTravelActors(e) {
+    GetSeamlessTravelActors(e)
+    {
         var t;
-        return this.Ipu?.IsValid() && (e.push(this.Ipu), t = (0, puerts_1.$ref)(void 0), this.Ipu
-            ?.GetScreenEffectGeneralRoot(t), (t = (0, puerts_1.$unref)(t))
-            .IsValid()) && e.push(t), e
+        return this.Ipu?.IsValid() && (e.push(this.Ipu); t = (0, puerts_1.$ref)(void 0); this.Ipu?.GetScreenEffectGeneralRoot(t), (t = (0, puerts_1.$unref)(t)).IsValid()) && e.push(t), e
     }
-    static SetNeedRenderKuroToonDepth() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
-            "r.kuro.NeedRenderKuroToonDepth 1")
+    static SetNeedRenderKuroToonDepth()
+    {
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.NeedRenderKuroToonDepth 1")
     }
-    static UnsetNeedRenderKuroToonDepth() {
-        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World,
-            "r.kuro.NeedRenderKuroToonDepth 0")
+    static UnsetNeedRenderKuroToonDepth()
+    {
+        UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.kuro.NeedRenderKuroToonDepth 0")
     }
 }
 exports.SeamlessTravelScreenEffect = SeamlessTravelScreenEffect;

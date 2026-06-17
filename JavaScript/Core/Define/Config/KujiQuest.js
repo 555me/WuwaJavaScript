@@ -1,48 +1,62 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.KujiQuest = void 0;
+});
+exports.KujiQuest = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class KujiQuest {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class KujiQuest
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get KujiId() {
+    get KujiId()
+    {
         return this.kujiid()
     }
-    get CoinQuestId() {
+    get CoinQuestId()
+    {
         return this.coinquestid()
     }
-    get QuestDesc() {
+    get QuestDesc()
+    {
         return this.questdesc()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsKujiQuest(t, s) {
-        return (s || new KujiQuest)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsKujiQuest(t, s)
+    {
+        return (s || new KujiQuest).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    kujiid() {
+    kujiid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    coinquestid() {
+    coinquestid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    questdesc(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    questdesc(t)
+    {
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.KujiQuest = KujiQuest;

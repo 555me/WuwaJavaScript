@@ -1,36 +1,54 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ExecutableUnitBase = void 0;
-class ExecutableUnitBase {
-    constructor() {
+});
+exports.ExecutableUnitBase = void 0;
+class ExecutableUnitBase
+{
+    constructor()
+    {
         this.Np0 = !1
     }
-    get IsExecute() {
+    get IsExecute()
+    {
         return this.Np0
     }
-    Create() {
+    Create()
+    {
         return this.OnCreate()
     }
-    Destroy() {
+    Destroy()
+    {
         this.OnDestroy()
     }
-    async ExecuteAction() {
-        this.Np0 = !0, this.OnBeforeExecuteAction();
-        try {
+    async ExecuteAction()
+    {
+        this.Np0 = !0;
+        this.OnBeforeExecuteAction();
+        try
+        {
             await this.OnExecuteAction()
-        } finally {
-            this.Np0 = !1, this.OnAfterExecuteAction()
+        }
+        finally
+        {
+            this.Np0 = !1;
+            this.OnAfterExecuteAction()
         }
     }
-    OnTick(t) {}
-    OnCreate() {
+    OnTick(t)
+    {}
+    OnCreate()
+    {
         return !0
     }
-    OnDestroy() {}
-    OnBeforeExecuteAction() {}
-    OnAfterExecuteAction() {}
-    OnRollbackRestore() {}
-}(exports.ExecutableUnitBase = ExecutableUnitBase)
-.EnableTick = !1;
+    OnDestroy()
+    {}
+    OnBeforeExecuteAction()
+    {}
+    OnAfterExecuteAction()
+    {}
+    OnRollbackRestore()
+    {}
+}(exports.ExecutableUnitBase = ExecutableUnitBase).EnableTick = !1;
 //# sourceMappingURL=ExecutableUnitBase.js.map

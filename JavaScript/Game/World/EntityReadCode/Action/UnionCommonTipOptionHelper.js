@@ -1,29 +1,34 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionCommonTipOptionHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbBadBuKingChallengeTip_1 = require("./FbBadBuKingChallengeTip"),
-    FbBlackCatWarning_1 = require("./FbBlackCatWarning"),
-    FbCommonTipChallengeCondition_1 = require("./FbCommonTipChallengeCondition"),
-    FbCommonTipChallengeFail_1 = require("./FbCommonTipChallengeFail"),
-    FbCommonTipChallengeSuccess_1 = require("./FbCommonTipChallengeSuccess"),
-    FbCommonTipEnterInRange_1 = require("./FbCommonTipEnterInRange"),
-    FbCommonTipFirstComplete_1 = require("./FbCommonTipFirstComplete"),
-    FbCommonTipGeneralFloatingTip_1 = require("./FbCommonTipGeneralFloatingTip"),
-    FbCommonTipId_1 = require("./FbCommonTipId"),
-    FbCommonTipMissionComplete_1 = require("./FbCommonTipMissionComplete"),
-    FbCommonTipPrepareCountdown_1 = require("./FbCommonTipPrepareCountdown"),
-    FbCommonTipReachChallenge_1 = require("./FbCommonTipReachChallenge"),
-    FbCommonTipTriggerDelegation_1 = require("./FbCommonTipTriggerDelegation"),
-    FbDreamlessWarning_1 = require("./FbDreamlessWarning"),
-    FbPunishReport_1 = require("./FbPunishReport"),
-    FbRemainStarWarning_1 = require("./FbRemainStarWarning"),
-    FbSlashAndTowerTip_1 = require("./FbSlashAndTowerTip"),
-    FbWhiteCatWarning_1 = require("./FbWhiteCatWarning");
-class UnionCommonTipOptionHelper {
-    static GetUnionCommonTipOptionObject(n) {
-        switch (n) {
+});
+exports.UnionCommonTipOptionHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbBadBuKingChallengeTip_1 = require("./FbBadBuKingChallengeTip");
+FbBlackCatWarning_1 = require("./FbBlackCatWarning");
+FbCommonTipChallengeCondition_1 = require("./FbCommonTipChallengeCondition");
+FbCommonTipChallengeFail_1 = require("./FbCommonTipChallengeFail");
+FbCommonTipChallengeSuccess_1 = require("./FbCommonTipChallengeSuccess");
+FbCommonTipEnterInRange_1 = require("./FbCommonTipEnterInRange");
+FbCommonTipFirstComplete_1 = require("./FbCommonTipFirstComplete");
+FbCommonTipGeneralFloatingTip_1 = require("./FbCommonTipGeneralFloatingTip");
+FbCommonTipId_1 = require("./FbCommonTipId");
+FbCommonTipMissionComplete_1 = require("./FbCommonTipMissionComplete");
+FbCommonTipPrepareCountdown_1 = require("./FbCommonTipPrepareCountdown");
+FbCommonTipReachChallenge_1 = require("./FbCommonTipReachChallenge");
+FbCommonTipTriggerDelegation_1 = require("./FbCommonTipTriggerDelegation");
+FbDreamlessWarning_1 = require("./FbDreamlessWarning");
+FbPunishReport_1 = require("./FbPunishReport");
+FbRemainStarWarning_1 = require("./FbRemainStarWarning");
+FbSlashAndTowerTip_1 = require("./FbSlashAndTowerTip");
+FbWhiteCatWarning_1 = require("./FbWhiteCatWarning");
+class UnionCommonTipOptionHelper
+{
+    static GetUnionCommonTipOptionObject(n)
+    {
+        switch (n)
+        {
             case fb_action_1.UnionCommonTipOption.BadBuKingChallengeTip:
                 return new fb_action_1.BadBuKingChallengeTip;
             case fb_action_1.UnionCommonTipOption.BlackCatWarning:
@@ -64,8 +69,10 @@ class UnionCommonTipOptionHelper {
                 return
         }
     }
-    static ReadUnionCommonTipOption(n, e) {
-        if (void 0 !== e) switch (n) {
+    static ReadUnionCommonTipOption(n, e)
+    {
+        if (void 0 !== e) switch (n)
+        {
             case fb_action_1.UnionCommonTipOption.BadBuKingChallengeTip:
                 return FbBadBuKingChallengeTip_1.FbBadBuKingChallengeTip.Create(e);
             case fb_action_1.UnionCommonTipOption.BlackCatWarning:

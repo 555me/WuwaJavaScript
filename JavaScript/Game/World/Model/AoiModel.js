@@ -1,32 +1,46 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.AoiModel = void 0;
-const UE = require("ue"),
-    ModelBase_1 = require("../../../Core/Framework/ModelBase");
-class AoiModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.nMr = void 0, this.sMr = void 0
+});
+exports.AoiModel = void 0;
+const UE = require("ue");
+ModelBase_1 = require("../../../Core/Framework/ModelBase");
+class AoiModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.nMr = void 0;
+        this.sMr = void 0
     }
-    get MinCoordinate() {
+    get MinCoordinate()
+    {
         return this.nMr
     }
-    set MinCoordinate(e) {
+    set MinCoordinate(e)
+    {
         this.nMr = e
     }
-    get MaxCoordinate() {
+    get MaxCoordinate()
+    {
         return this.sMr
     }
-    set MaxCoordinate(e) {
+    set MaxCoordinate(e)
+    {
         this.sMr = e
     }
-    OnInit() {
-        return this.nMr = new UE.Vector, this.sMr = new UE.Vector, !0
+    OnInit()
+    {
+        return this.nMr = new UE.Vector;
+        this.sMr = new UE.Vector, !0
     }
-    OnClear() {
+    OnClear()
+    {
         return this.nMr = void 0, !(this.sMr = void 0)
     }
-    OnLeaveLevel() {
+    OnLeaveLevel()
+    {
         return !0
     }
 }

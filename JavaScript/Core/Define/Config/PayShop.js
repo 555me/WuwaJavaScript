@@ -1,105 +1,130 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PayShop = void 0;
+});
+exports.PayShop = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PayShop {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PayShop
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ShopTabViewType() {
+    get ShopTabViewType()
+    {
         return this.shoptabviewtype()
     }
-    get DynamicTabId() {
+    get DynamicTabId()
+    {
         return this.dynamictabid()
     }
-    get Sort() {
+    get Sort()
+    {
         return this.sort()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Money() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.moneyLength(), this.money, this)
+    get Money()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.moneyLength(); this.money, this)
     }
-    get Notice() {
+    get Notice()
+    {
         return this.notice()
     }
-    get Enable() {
+    get Enable()
+    {
         return this.enable()
     }
-    get Icon() {
+    get Icon()
+    {
         return this.icon()
     }
-    get SortRule() {
+    get SortRule()
+    {
         return this.sortrule()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPayShop(t, i) {
-        return (i || new PayShop)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPayShop(t, i)
+    {
+        return (i || new PayShop).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shoptabviewtype() {
+    shoptabviewtype()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dynamictabid() {
+    dynamictabid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sort() {
+    sort()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    name(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetMoneyAt(t) {
+    GetMoneyAt(t)
+    {
         return this.money(t)
     }
-    money(t) {
+    money(t)
+    {
         var i = this.J7.__offset(this.z7, 14);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    moneyLength() {
+    moneyLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    moneyArray() {
+    moneyArray()
+    {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    notice(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    notice(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    enable() {
+    enable()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    icon(t)
+    {
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    sortrule() {
+    sortrule()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

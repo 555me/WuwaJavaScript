@@ -1,35 +1,46 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.DailyTaskModel = void 0;
-const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem");
-class DailyTaskModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.Wro = void 0
+});
+exports.DailyTaskModel = void 0;
+const ModelBase_1 = require("../../../../Core/Framework/ModelBase");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+class DailyTaskModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Wro = void 0
     }
-    OnInit() {
+    OnInit()
+    {
         return this.Wro = new Map, !0
     }
-    OnClear() {
+    OnClear()
+    {
         return this.Wro?.clear(), !(this.Wro = void 0)
     }
-    GetAllDailyQuest() {
+    GetAllDailyQuest()
+    {
         return this.Wro
     }
-    GetDailyTaskCorrelativeEntities() {
+    GetDailyTaskCorrelativeEntities()
+    {
         const t = new Array;
-        for (var [, e] of this.Wro) e.GetCurrentCorrelativeEntities()
-            ?.forEach(e => {
-                t.push(e)
-            });
+        for (var [, e] of this.Wro) e.GetCurrentCorrelativeEntities()?.forEach(e =>
+        {
+            t.push(e)
+        });
         return t
     }
-    AddDailyQuest(e) {
+    AddDailyQuest(e)
+    {
         e && (this.Wro.set(e.Id, e), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DailyTaskChange))
     }
-    RemoveDailyQuest(e) {
+    RemoveDailyQuest(e)
+    {
         this.Wro.delete(e)
     }
 }

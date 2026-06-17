@@ -1,112 +1,138 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.TravelPhantomQuest = void 0;
+});
+exports.TravelPhantomQuest = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class TravelPhantomQuest {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class TravelPhantomQuest
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get MapMarkId() {
+    get MapMarkId()
+    {
         return this.mapmarkid()
     }
-    get Sort() {
+    get Sort()
+    {
         return this.sort()
     }
-    get AreaId() {
+    get AreaId()
+    {
         return this.areaid()
     }
-    get QuestId() {
+    get QuestId()
+    {
         return this.questid()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get LockName() {
+    get LockName()
+    {
         return this.lockname()
     }
-    get QuestReward() {
+    get QuestReward()
+    {
         return this.questreward()
     }
-    get Texture() {
+    get Texture()
+    {
         return this.texture()
     }
-    get UnlockTips() {
+    get UnlockTips()
+    {
         return this.unlocktips()
     }
-    get MapDesc() {
+    get MapDesc()
+    {
         return this.mapdesc()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsTravelPhantomQuest(t, s) {
-        return (s || new TravelPhantomQuest)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsTravelPhantomQuest(t, s)
+    {
+        return (s || new TravelPhantomQuest).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapmarkid() {
+    mapmarkid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sort() {
+    sort()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    areaid() {
+    areaid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    questid() {
+    questid()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    name(t)
+    {
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    lockname(t) {
-        var s = this.J7.__offset(this.z7, 18),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    lockname(t)
+    {
+        var s = this.J7.__offset(this.z7, 18);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    questreward() {
+    questreward()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    texture(t) {
-        var s = this.J7.__offset(this.z7, 22),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    texture(t)
+    {
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    unlocktips(t) {
-        var s = this.J7.__offset(this.z7, 24),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    unlocktips(t)
+    {
+        var s = this.J7.__offset(this.z7, 24);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    mapdesc(t) {
-        var s = this.J7.__offset(this.z7, 26),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    mapdesc(t)
+    {
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.TravelPhantomQuest = TravelPhantomQuest;

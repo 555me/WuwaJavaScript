@@ -1,29 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FlowActionSetNpcGroupPerform = void 0;
-const UE = require("ue"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    FlowActionBase_1 = require("./FlowActionBase");
-class FlowActionSetNpcGroupPerform extends FlowActionBase_1.FlowActionBase {
-    OnExecute() {
-        var e = this.ActionInfo.Params,
-            o = (e && e.PerformType || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45,
-                "FlowActionSetNpcGroupPerform"), e.PerformType.Key),
-            r = new UE.FName(o);
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "FlowActionSetNpcGroupPerform", ["key", o], [
-            "keyName", r
-        ]);
+});
+exports.FlowActionSetNpcGroupPerform = void 0;
+const UE = require("ue");
+Log_1 = require("../../../../Core/Common/Log");
+ModelManager_1 = require("../../../Manager/ModelManager");
+FlowActionBase_1 = require("./FlowActionBase");
+class FlowActionSetNpcGroupPerform extends FlowActionBase_1.FlowActionBase
+{
+    OnExecute()
+    {
+        var e = this.ActionInfo.Params;
+        o = (e && e.PerformType || Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 45, "FlowActionSetNpcGroupPerform"), e.PerformType.Key);
+        r = new UE.FName(o);
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 45, "FlowActionSetNpcGroupPerform", ["key", o], ["keyName", r]);
         let t = void 0;
-        (t = 0 === e.PerformType.Type ? ModelManager_1.ModelManager.HoldingHandsModel.GetRelation(o) : t) && (
-            ModelManager_1.ModelManager.SequenceModel.NpcGroupPerform.push(r), ModelManager_1.ModelManager
-            .SequenceModel.NpcRelationMap.set(r, t)), this.FinishExecute(!0)
+        (t = 0 === e.PerformType.Type ? ModelManager_1.ModelManager.HoldingHandsModel.GetRelation(o) : t) && (ModelManager_1.ModelManager.SequenceModel.NpcGroupPerform.push(r), ModelManager_1.ModelManager.SequenceModel.NpcRelationMap.set(r, t));
+        this.FinishExecute(!0)
     }
-    OnInterruptExecute() {
+    OnInterruptExecute()
+    {
         this.OnExecute()
     }
-    OnBackgroundExecute() {
+    OnBackgroundExecute()
+    {
         this.OnExecute()
     }
 }

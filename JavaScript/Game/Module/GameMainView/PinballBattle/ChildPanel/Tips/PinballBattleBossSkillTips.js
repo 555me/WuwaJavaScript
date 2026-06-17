@@ -1,20 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PinballBattleBossSkillTips = void 0;
-const UE = require("ue"),
-    PinballBattleTipsBase_1 = require("./PinballBattleTipsBase");
-class PinballBattleBossSkillTips extends PinballBattleTipsBase_1.PinballBattleTipsBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIText]
-        ]
+});
+exports.PinballBattleBossSkillTips = void 0;
+const UE = require("ue");
+PinballBattleTipsBase_1 = require("./PinballBattleTipsBase");
+class PinballBattleBossSkillTips extends PinballBattleTipsBase_1.PinballBattleTipsBase
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIText]]
     }
-    OnStart() {
+    OnStart()
+    {
         super.OnStart();
         var e = this.OpenParam;
-        this.GetText(0)
-            ?.ShowTextNew(e.TextId)
+        this.GetText(0)?.ShowTextNew(e.TextId)
     }
 }
 exports.PinballBattleBossSkillTips = PinballBattleBossSkillTips;

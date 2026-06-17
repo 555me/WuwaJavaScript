@@ -1,14 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionEntityMatch = exports.unionToUnionEntityMatch = exports.UnionEntityMatch = void 0;
-const entity_match_all_character_js_1 = require("../fb-component/entity-match-all-character.js"),
-    entity_match_dynamic_js_1 = require("../fb-component/entity-match-dynamic.js"),
-    entity_match_player_js_1 = require("../fb-component/entity-match-player.js");
+});
+exports.unionListToUnionEntityMatch = exports.unionToUnionEntityMatch = exports.UnionEntityMatch = void 0;
+const entity_match_all_character_js_1 = require("../fb-component/entity-match-all-character.js");
+entity_match_dynamic_js_1 = require("../fb-component/entity-match-dynamic.js");
+entity_match_player_js_1 = require("../fb-component/entity-match-player.js");
 var UnionEntityMatch;
 
-function unionToUnionEntityMatch(t, n) {
-    switch (UnionEntityMatch[t]) {
+function unionToUnionEntityMatch(t, n)
+{
+    switch (UnionEntityMatch[t])
+    {
         case "NONE":
             return;
         case "EntityMatchAllCharacter":
@@ -22,8 +26,10 @@ function unionToUnionEntityMatch(t, n) {
     }
 }
 
-function unionListToUnionEntityMatch(t, n, e) {
-    switch (UnionEntityMatch[t]) {
+function unionListToUnionEntityMatch(t, n, e)
+{
+    switch (UnionEntityMatch[t])
+    {
         case "NONE":
             return;
         case "EntityMatchAllCharacter":
@@ -35,9 +41,13 @@ function unionListToUnionEntityMatch(t, n, e) {
         default:
             return
     }
-}! function (t) {
-    t[t.NONE = 0] = "NONE", t[t.EntityMatchAllCharacter = 1] = "EntityMatchAllCharacter", t[t.EntityMatchDynamic = 2] =
-        "EntityMatchDynamic", t[t.EntityMatchPlayer = 3] = "EntityMatchPlayer"
-}(UnionEntityMatch = exports.UnionEntityMatch || (exports.UnionEntityMatch = {})), exports.unionToUnionEntityMatch =
-    unionToUnionEntityMatch, exports.unionListToUnionEntityMatch = unionListToUnionEntityMatch;
+}! function (t)
+{
+    t[t.NONE = 0] = "NONE";
+    t[t.EntityMatchAllCharacter = 1] = "EntityMatchAllCharacter";
+    t[t.EntityMatchDynamic = 2] = "EntityMatchDynamic";
+    t[t.EntityMatchPlayer = 3] = "EntityMatchPlayer"
+}(UnionEntityMatch = exports.UnionEntityMatch || (exports.UnionEntityMatch = {}));
+exports.unionToUnionEntityMatch = unionToUnionEntityMatch;
+exports.unionListToUnionEntityMatch = unionListToUnionEntityMatch;
 //# sourceMappingURL=union-entity-match.js.map

@@ -1,14 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MediumItemGridRoleDevelopTagMarkComponent = void 0;
+});
+exports.MediumItemGridRoleDevelopTagMarkComponent = void 0;
 const MediumItemGridVisibleComponent_1 = require("./MediumItemGridVisibleComponent");
-class MediumItemGridRoleDevelopTagMarkComponent extends MediumItemGridVisibleComponent_1
-.MediumItemGridVisibleComponent {
-    GetResourceId() {
+class MediumItemGridRoleDevelopTagMarkComponent extends MediumItemGridVisibleComponent_1.MediumItemGridVisibleComponent
+{
+    GetResourceId()
+    {
         return "UiItem_RoleDevelopTagMark"
     }
-    GetLayoutLevel() {
+    GetLayoutLevel()
+    {
         return 1
     }
 }

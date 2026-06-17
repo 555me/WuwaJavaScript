@@ -1,94 +1,118 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SoarChallenge = void 0;
+});
+exports.SoarChallenge = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class SoarChallenge {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class SoarChallenge
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get LevelPlayId() {
+    get LevelPlayId()
+    {
         return this.levelplayid()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get NeedScore() {
+    get NeedScore()
+    {
         return this.needscore()
     }
-    get Reward() {
+    get Reward()
+    {
         return this.reward()
     }
-    get ScoreText() {
+    get ScoreText()
+    {
         return this.scoretext()
     }
-    get JumpId() {
+    get JumpId()
+    {
         return this.jumpid()
     }
-    get UnlockTravelLevel() {
+    get UnlockTravelLevel()
+    {
         return this.unlocktravellevel()
     }
-    get UnlockQuestId() {
+    get UnlockQuestId()
+    {
         return this.unlockquestid()
     }
-    get LockTips() {
+    get LockTips()
+    {
         return this.locktips()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsSoarChallenge(t, e) {
-        return (e || new SoarChallenge)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSoarChallenge(t, e)
+    {
+        return (e || new SoarChallenge).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levelplayid() {
+    levelplayid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var e = this.J7.__offset(this.z7, 8),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    name(t)
+    {
+        var e = this.J7.__offset(this.z7, 8);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    needscore() {
+    needscore()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    reward() {
+    reward()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    scoretext(t) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    scoretext(t)
+    {
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    jumpid() {
+    jumpid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlocktravellevel() {
+    unlocktravellevel()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockquestid() {
+    unlockquestid()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    locktips(t) {
-        var e = this.J7.__offset(this.z7, 22),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    locktips(t)
+    {
+        var e = this.J7.__offset(this.z7, 22);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }
 exports.SoarChallenge = SoarChallenge;

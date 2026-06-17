@@ -1,83 +1,123 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RouletteMainViewProxyBase = void 0;
-class RouletteMainViewProxyBase {
-    constructor() {
-        this.RouletteType = 0, this.CanSwitchType = !1, this.ActionType = 1, this.TouchId = void 0, this.View =
-            void 0
+});
+exports.RouletteMainViewProxyBase = void 0;
+class RouletteMainViewProxyBase
+{
+    constructor()
+    {
+        this.RouletteType = 0;
+        this.CanSwitchType = !1;
+        this.ActionType = 1;
+        this.TouchId = void 0;
+        this.View = void 0
     }
-    RegisterView(t) {
+    RegisterView(t)
+    {
         this.View = t
     }
-    async BeforeStartAsync() {
+    async BeforeStartAsync()
+    {
         await this.OnBeforeStartAsync()
     }
-    Start() {
-        this.RouletteType = this.GetRouletteType(), this.CanSwitchType = this.GetCanSwitchType(), this.OnStart()
+    Start()
+    {
+        this.RouletteType = this.GetRouletteType();
+        this.CanSwitchType = this.GetCanSwitchType();
+        this.OnStart()
     }
-    BeforeShow() {
+    BeforeShow()
+    {
         this.OnBeforeShow()
     }
-    AddEventListenerByStart() {
+    AddEventListenerByStart()
+    {
         this.OnAddEventListenerByStart()
     }
-    RemoveEventListenerByStart() {
+    RemoveEventListenerByStart()
+    {
         this.OnRemoveEventListenerByStart()
     }
-    AddEventListener() {
+    AddEventListener()
+    {
         this.OnAddEventListener()
     }
-    RemoveEventListener() {
+    RemoveEventListener()
+    {
         this.OnRemoveEventListener()
     }
-    CanOpenView() {
+    CanOpenView()
+    {
         return this.OnCanOpenView()
     }
-    GetRouletteComponent() {
+    GetRouletteComponent()
+    {
         return this.OnGetRouletteComponent()
     }
-    GetRouletteType() {
+    GetRouletteType()
+    {
         return this.OnGetRouletteType()
     }
-    GetCanSwitchType() {
+    GetCanSwitchType()
+    {
         return this.OnGetCanSwitchType()
     }
-    GetPanelSwitchOpen() {
+    GetPanelSwitchOpen()
+    {
         return this.OnGetPanelSwitchOpen()
     }
-    RouletteTypeSwitch() {
+    RouletteTypeSwitch()
+    {
         this.OnRouletteTypeSwitch()
     }
-    GetToggle1State() {}
-    GetToggle2State() {}
-    GetCanOpenAssembly(t) {
+    GetToggle1State()
+    {}
+    GetToggle2State()
+    {}
+    GetCanOpenAssembly(t)
+    {
         return this.OnGetCanOpenAssembly(t)
     }
-    GetExploreRouletteDataMap() {
+    GetExploreRouletteDataMap()
+    {
         return this.OnGetExploreRouletteDataMap()
     }
-    GetRouletteGridId(t, e) {
+    GetRouletteGridId(t, e)
+    {
         return this.OnGetRouletteGridId(t, e)
     }
-    GetActionName() {
+    GetActionName()
+    {
         return this.OnGetActionName()
     }
-    RefreshTips() {
+    RefreshTips()
+    {
         this.OnRefreshTips()
     }
-    Destroy() {
+    Destroy()
+    {
         this.OnDestroy()
     }
-    async OnBeforeStartAsync() {}
-    OnStart() {}
-    OnBeforeShow() {}
-    OnAddEventListenerByStart() {}
-    OnRemoveEventListenerByStart() {}
-    OnAddEventListener() {}
-    OnRemoveEventListener() {}
-    OnRouletteTypeSwitch() {}
-    OnRefreshTips() {}
+    async OnBeforeStartAsync()
+    {}
+    OnStart()
+    {}
+    OnBeforeShow()
+    {}
+    OnAddEventListenerByStart()
+    {}
+    OnRemoveEventListenerByStart()
+    {}
+    OnAddEventListener()
+    {}
+    OnRemoveEventListener()
+    {}
+    OnRouletteTypeSwitch()
+    {}
+    OnRefreshTips()
+    {}
 }
 exports.RouletteMainViewProxyBase = RouletteMainViewProxyBase;
 //# sourceMappingURL=RouletteMainViewProxyBase.js.map

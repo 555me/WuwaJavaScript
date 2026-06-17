@@ -1,40 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.HonamiStoryScoreRewardData = void 0;
+});
+exports.HonamiStoryScoreRewardData = void 0;
 const ConfigManager_1 = require("../../../Manager/ConfigManager");
-class HonamiStoryScoreRewardData {
-    constructor(t) {
-        this.ConfigId = 0, this.Cbo = 0, this.ConfigId = t
+class HonamiStoryScoreRewardData
+{
+    constructor(t)
+    {
+        this.ConfigId = 0;
+        this.Cbo = 0;
+        this.ConfigId = t
     }
-    rTo() {
+    rTo()
+    {
         return ConfigManager_1.ConfigManager.HonamiStoryConfig.GetHonamiStoryScoreRewardConfig(this.ConfigId)
     }
-    UpdateState(t) {
+    UpdateState(t)
+    {
         this.Cbo = t
     }
-    get State() {
+    get State()
+    {
         return this.Cbo
     }
-    get Id() {
-        return this.rTo()
-            .Id
+    get Id()
+    {
+        return this.rTo().Id
     }
-    get Name() {
-        return this.rTo()
-            .Name
+    get Name()
+    {
+        return this.rTo().Name
     }
-    get LockTip() {
-        return this.rTo()
-            .LockTip
+    get LockTip()
+    {
+        return this.rTo().LockTip
     }
-    get Score() {
-        return this.rTo()
-            .Score
+    get Score()
+    {
+        return this.rTo().Score
     }
-    get DropId() {
-        return this.rTo()
-            .DropId
+    get DropId()
+    {
+        return this.rTo().DropId
     }
 }
 exports.HonamiStoryScoreRewardData = HonamiStoryScoreRewardData;

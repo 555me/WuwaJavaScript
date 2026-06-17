@@ -1,54 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.configQuestTimePointConfigAll = void 0;
-const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
-    Stats_1 = require("../../Common/Stats"),
-    ConfigCommon_1 = require("../../Config/ConfigCommon"),
-    QuestTimePointConfig_1 = require("../Config/QuestTimePointConfig"),
-    DB = "db_questmultiline.db",
-    FILE = "r.任务分线.xlsx",
-    TABLE = "QuestTimePointConfig",
-    COMMAND = "select BinData from `QuestTimePointConfig`",
-    KEY_PREFIX = "QuestTimePointConfigAll",
-    logPair = [
-        ["数据库", DB],
-        ["文件", FILE],
-        ["表名", TABLE],
-        ["语句", COMMAND]
-    ];
+});
+exports.configQuestTimePointConfigAll = void 0;
+const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer");
+Stats_1 = require("../../Common/Stats");
+ConfigCommon_1 = require("../../Config/ConfigCommon");
+QuestTimePointConfig_1 = require("../Config/QuestTimePointConfig");
+DB = "db_questmultiline.db";
+FILE = "r.任务分线.xlsx";
+TABLE = "QuestTimePointConfig";
+COMMAND = "select BinData from `QuestTimePointConfig`";
+KEY_PREFIX = "QuestTimePointConfigAll";
+logPair = [["数据库", DB], ["文件", FILE], ["表名", TABLE], ["语句", COMMAND]];
 let handleId = 0;
-const initStat = Stats_1.Stat.CreateNoFlameGraph("configQuestTimePointConfigAll.Init"),
-    getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configQuestTimePointConfigAll.GetConfigList");
+const initStat = Stats_1.Stat.CreateNoFlameGraph("configQuestTimePointConfigAll.Init");
+getConfigListStat = Stats_1.Stat.CreateNoFlameGraph("configQuestTimePointConfigAll.GetConfigList");
 exports.configQuestTimePointConfigAll = {
-    Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
-            initStat?.Stop()
+    Init: () =>
+    {
+        initStat?.Start();
+        handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfigList: (o = !0) => {
+    GetConfigList: (o = !0) =>
+    {
         var i;
-        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(), i =
-            ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair)) {
-            if (o) {
+        if (ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigListStat?.Start(); i = ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair))
+        {
+            if (o)
+            {
                 var n = KEY_PREFIX + ")";
                 const e = ConfigCommon_1.ConfigCommon.GetConfig(n);
-                if (e) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat
-                    .Stop(), e
+                if (e) return getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
             }
             const e = new Array;
-            for (;;) {
+            for (;;)
+            {
                 if (1 !== ConfigCommon_1.ConfigCommon.Step(handleId, !1, ...logPair)) break;
                 var t = void 0;
-                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !i)
-                return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
-                    void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
-                t = QuestTimePointConfig_1.QuestTimePointConfig.getRootAsQuestTimePointConfig(new byte_buffer_1
-                    .ByteBuffer(new Uint8Array(t.buffer)));
+                if ([i, t] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair), !i) return ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), void ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop();
+                t = QuestTimePointConfig_1.QuestTimePointConfig.getRootAsQuestTimePointConfig(new byte_buffer_1.ByteBuffer(new Uint8Array(t.buffer)));
                 e.push(t)
             }
-            return o && (n = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(n, e, e.length)),
-                ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(),
-                ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
+            return o && (n = KEY_PREFIX + ")", ConfigCommon_1.ConfigCommon.SaveConfig(n, e, e.length)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), e
         }
         getConfigListStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop()
     }

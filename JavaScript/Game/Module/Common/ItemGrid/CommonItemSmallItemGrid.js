@@ -1,23 +1,32 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.CommonItemSmallItemGrid = void 0;
-const ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    LoopScrollSmallItemGrid_1 = require("../SmallItemGrid/LoopScrollSmallItemGrid");
-class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
-    constructor() {
-        super(...arguments), this.ConfigId = 0, this.thl = !0, this.ShowReceivedCallBack = void 0
+});
+exports.CommonItemSmallItemGrid = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+LoopScrollSmallItemGrid_1 = require("../SmallItemGrid/LoopScrollSmallItemGrid");
+class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
+{
+    constructor()
+    {
+        super(...arguments);
+        this.ConfigId = 0;
+        this.thl = !0;
+        this.ShowReceivedCallBack = void 0
     }
-    OnRefresh(e, t, i) {
+    OnRefresh(e, t, i)
+    {
         this.Refresh(e)
     }
-    Refresh(e) {
-        var t = e[0],
-            i = e[1],
-            t = (this.ConfigId = t.ItemId, ConfigManager_1.ConfigManager.InventoryConfig
-                .GetItemDataTypeByConfigId(this.ConfigId));
-        if (1 === t) {
+    Refresh(e)
+    {
+        var t = e[0];
+        i = e[1];
+        t = (this.ConfigId = t.ItemId, ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.ConfigId));
+        if (1 === t)
+        {
             var s = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ConfigId);
             const o = {
                 Data: e,
@@ -29,7 +38,9 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e)
             };
             void this.Apply(o)
-        } else if (3 === t) {
+        }
+        else if (3 === t)
+        {
             const o = {
                 Data: e,
                 Type: 3,
@@ -38,7 +49,9 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e)
             };
             void this.Apply(o)
-        } else if (28 === t) {
+        }
+        else if (28 === t)
+        {
             const o = {
                 Data: e,
                 Type: 5,
@@ -47,7 +60,9 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 IsReceivedVisible: this.ShowReceivedCallBack?.(e)
             };
             void this.Apply(o)
-        } else {
+        }
+        else
+        {
             const o = {
                 Data: e,
                 Type: 4,
@@ -58,10 +73,12 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
             this.Apply(o)
         }
     }
-    RefreshByConfigId(e, t, i, s = !1, o = !1) {
+    RefreshByConfigId(e, t, i; s = !1; o = !1)
+    {
         this.ConfigId = e;
         e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(this.ConfigId);
-        if (1 === e) {
+        if (1 === e)
+        {
             var l = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.ConfigId);
             const a = {
                 Data: i,
@@ -72,7 +89,9 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 IsReceivedVisible: s
             };
             void this.Apply(a)
-        } else if (3 === e) {
+        }
+        else if (3 === e)
+        {
             const a = {
                 Data: i,
                 Type: 3,
@@ -81,7 +100,9 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 IsReceivedVisible: s
             };
             void this.Apply(a)
-        } else if (28 === e) {
+        }
+        else if (28 === e)
+        {
             const a = {
                 Data: i,
                 Type: 5,
@@ -90,7 +111,9 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
                 IsReceivedVisible: s
             };
             void this.Apply(a)
-        } else {
+        }
+        else
+        {
             const a = {
                 Data: i,
                 Type: 4,
@@ -102,13 +125,16 @@ class CommonItemSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallI
             this.Apply(a)
         }
     }
-    OnCanExecuteChange() {
+    OnCanExecuteChange()
+    {
         return !1
     }
-    SetAllowClickBack(e) {
+    SetAllowClickBack(e)
+    {
         this.thl = e
     }
-    OnExtendToggleClicked() {
+    OnExtendToggleClicked()
+    {
         this.thl && ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(this.ConfigId)
     }
 }

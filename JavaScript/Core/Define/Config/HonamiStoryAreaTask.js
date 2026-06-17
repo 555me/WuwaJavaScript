@@ -1,108 +1,135 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.HonamiStoryAreaTask = void 0;
+});
+exports.HonamiStoryAreaTask = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class HonamiStoryAreaTask {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class HonamiStoryAreaTask
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get AreaId() {
+    get AreaId()
+    {
         return this.areaid()
     }
-    get DropId() {
+    get DropId()
+    {
         return this.dropid()
     }
-    get Weight() {
+    get Weight()
+    {
         return this.weight()
     }
-    get TaskType() {
+    get TaskType()
+    {
         return this.tasktype()
     }
-    get MainTargetDesText() {
+    get MainTargetDesText()
+    {
         return this.maintargetdestext()
     }
-    get TargetDesText() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.targetdestextLength(), this.targetdestext, this)
+    get TargetDesText()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.targetdestextLength(); this.targetdestext, this)
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get BTId() {
+    get BTId()
+    {
         return this.btid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsHonamiStoryAreaTask(t, s) {
-        return (s || new HonamiStoryAreaTask)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsHonamiStoryAreaTask(t, s)
+    {
+        return (s || new HonamiStoryAreaTask).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    areaid() {
+    areaid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    weight() {
+    weight()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    tasktype() {
+    tasktype()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 3
     }
-    maintargetdestext(t) {
-        var s = this.J7.__offset(this.z7, 16),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    maintargetdestext(t)
+    {
+        var s = this.J7.__offset(this.z7, 16);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    GetTargetdestextAt(t) {
+    GetTargetdestextAt(t)
+    {
         return this.targetdestext(t)
     }
-    targetdestext(t, s) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    targetdestext(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    targetdestextLength() {
+    targetdestextLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 20),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    name(t)
+    {
+        var s = this.J7.__offset(this.z7, 20);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    desc(t) {
-        var s = this.J7.__offset(this.z7, 22),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    desc(t)
+    {
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    btid() {
+    btid()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

@@ -1,28 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionLeisureInteractOptionHelper = void 0;
-const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action"),
-    FbBounce_1 = require("./FbBounce"),
-    FbCatapult_1 = require("./FbCatapult"),
-    FbFailurePoseInteract_1 = require("./FbFailurePoseInteract"),
-    FbGameplayPose1Interact_1 = require("./FbGameplayPose1Interact"),
-    FbGameplayPose2Interact_1 = require("./FbGameplayPose2Interact"),
-    FbGameplayPose3Interact_1 = require("./FbGameplayPose3Interact"),
-    FbGetUp_1 = require("./FbGetUp"),
-    FbGlide_1 = require("./FbGlide"),
-    FbHookLockInteract_1 = require("./FbHookLockInteract"),
-    FbKiteHookInteract_1 = require("./FbKiteHookInteract"),
-    FbManipulate_1 = require("./FbManipulate"),
-    FbSitDown_1 = require("./FbSitDown"),
-    FbSitOnGround_1 = require("./FbSitOnGround"),
-    FbSoar_1 = require("./FbSoar"),
-    FbStandControl_1 = require("./FbStandControl"),
-    FbStandControl2_1 = require("./FbStandControl2"),
-    FbSuperCatapult_1 = require("./FbSuperCatapult");
-class UnionLeisureInteractOptionHelper {
-    static GetUnionLeisureInteractOptionObject(e) {
-        switch (e) {
+});
+exports.UnionLeisureInteractOptionHelper = void 0;
+const fb_action_1 = require("../../../../Game/World/EntityFb/fb-action");
+FbBounce_1 = require("./FbBounce");
+FbCatapult_1 = require("./FbCatapult");
+FbFailurePoseInteract_1 = require("./FbFailurePoseInteract");
+FbGameplayPose1Interact_1 = require("./FbGameplayPose1Interact");
+FbGameplayPose2Interact_1 = require("./FbGameplayPose2Interact");
+FbGameplayPose3Interact_1 = require("./FbGameplayPose3Interact");
+FbGetUp_1 = require("./FbGetUp");
+FbGlide_1 = require("./FbGlide");
+FbHookLockInteract_1 = require("./FbHookLockInteract");
+FbKiteHookInteract_1 = require("./FbKiteHookInteract");
+FbManipulate_1 = require("./FbManipulate");
+FbSitDown_1 = require("./FbSitDown");
+FbSitOnGround_1 = require("./FbSitOnGround");
+FbSoar_1 = require("./FbSoar");
+FbStandControl_1 = require("./FbStandControl");
+FbStandControl2_1 = require("./FbStandControl2");
+FbSuperCatapult_1 = require("./FbSuperCatapult");
+class UnionLeisureInteractOptionHelper
+{
+    static GetUnionLeisureInteractOptionObject(e)
+    {
+        switch (e)
+        {
             case fb_action_1.UnionLeisureInteractOption.Bounce:
                 return new fb_action_1.Bounce;
             case fb_action_1.UnionLeisureInteractOption.Catapult:
@@ -61,8 +66,10 @@ class UnionLeisureInteractOptionHelper {
                 return
         }
     }
-    static ReadUnionLeisureInteractOption(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionLeisureInteractOption(e, t)
+    {
+        if (void 0 !== t) switch (e)
+        {
             case fb_action_1.UnionLeisureInteractOption.Bounce:
                 return FbBounce_1.FbBounce.Create(t);
             case fb_action_1.UnionLeisureInteractOption.Catapult:

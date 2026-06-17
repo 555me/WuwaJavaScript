@@ -1,170 +1,194 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WuWaGoUtil = void 0;
-const UE = require("ue"),
-    CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
-    Log_1 = require("../../../Core/Common/Log"),
-    TimerSystem_1 = require("../../../Core/Timer/TimerSystem"),
-    Quat_1 = require("../../../Core/Utils/Math/Quat"),
-    Rotator_1 = require("../../../Core/Utils/Math/Rotator"),
-    Vector_1 = require("../../../Core/Utils/Math/Vector"),
-    EffectContext_1 = require("../../Effect/EffectContext/EffectContext"),
-    EffectSystem_1 = require("../../Effect/EffectSystem"),
-    GlobalData_1 = require("../../GlobalData"),
-    WuWaGoGlobal_1 = require("./WuWaGoGlobal"),
-    ONE_SHOT_TIMEOUT_BUFFER_MS = 1e4,
-    FRAC_EPSILON = .05;
-class WuWaGoUtil {
-    static GetCoordinateKey(t, o, a) {
+});
+exports.WuWaGoUtil = void 0;
+const UE = require("ue");
+CustomPromise_1 = require("../../../Core/Common/CustomPromise");
+Log_1 = require("../../../Core/Common/Log");
+TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
+Quat_1 = require("../../../Core/Utils/Math/Quat");
+Rotator_1 = require("../../../Core/Utils/Math/Rotator");
+Vector_1 = require("../../../Core/Utils/Math/Vector");
+EffectContext_1 = require("../../Effect/EffectContext/EffectContext");
+EffectSystem_1 = require("../../Effect/EffectSystem");
+GlobalData_1 = require("../../GlobalData");
+WuWaGoGlobal_1 = require("./WuWaGoGlobal");
+ONE_SHOT_TIMEOUT_BUFFER_MS = 1e4;
+FRAC_EPSILON = .05;
+class WuWaGoUtil
+{
+    static GetCoordinateKey(t, o, a)
+    {
         return t + `,${o},` + a
     }
-    static GetCoordinateKeyByVector(t) {
+    static GetCoordinateKeyByVector(t)
+    {
         return `${t.X},${t.Y},` + t.Z
     }
-    static SnapToHalf(t) {
+    static SnapToHalf(t)
+    {
         return Math.round(2 * t) / 2
     }
-    static SnapVectorToHalf(t) {
-        var o = WuWaGoUtil.SnapToHalf(t.X),
-            a = WuWaGoUtil.SnapToHalf(t.Y),
-            e = WuWaGoUtil.SnapToHalf(t.Z),
-            i = t.X !== o || t.Y !== a || t.Z !== e;
+    static SnapVectorToHalf(t)
+    {
+        var o = WuWaGoUtil.SnapToHalf(t.X);
+        a = WuWaGoUtil.SnapToHalf(t.Y);
+        e = WuWaGoUtil.SnapToHalf(t.Z);
+        i = t.X !== o || t.Y !== a || t.Z !== e;
         return i && t.Set(o, a, e), i
     }
-    static GetWorldPositionByCoordinate(t, o, a) {
-        var e = WuWaGoGlobal_1.WuWaGoGlobal.Setting.SingleGridSize,
-            a = a ?? Vector_1.Vector.Create();
+    static GetWorldPositionByCoordinate(t, o, a)
+    {
+        var e = WuWaGoGlobal_1.WuWaGoGlobal.Setting.SingleGridSize;
+        a = a ?? Vector_1.Vector.Create();
         return a.Set(o.X * e, o.Y * e, o.Z * e), t.TransformPosition(a, a), a
     }
-    static GetWorldRotator(t, o, a) {
+    static GetWorldRotator(t, o, a)
+    {
         a = a ?? Rotator_1.Rotator.Create();
         return t.TransformRotation(o, a), a
     }
-    static ConvertLocalPositionToCoordinate(t, o) {
-        var a = WuWaGoGlobal_1.WuWaGoGlobal.Setting.SingleGridSize,
-            o = o ?? Vector_1.Vector.Create();
+    static ConvertLocalPositionToCoordinate(t, o)
+    {
+        var a = WuWaGoGlobal_1.WuWaGoGlobal.Setting.SingleGridSize;
+        o = o ?? Vector_1.Vector.Create();
         return o.Set((t.X ?? 0) / a, (t.Y ?? 0) / a, (t.Z ?? 0) / a), o
     }
-    static AlignCoordinateByGridShape(t, o) {
+    static AlignCoordinateByGridShape(t, o)
+    {
         return "Vertical" === o ? WuWaGoUtil.SnapVectorToHalf(t) : WuWaGoUtil.RoundIfNotInteger(t)
     }
-    static ConvertLocalPositionToGridCoordinate(t, o) {
-        t = WuWaGoUtil.ConvertLocalPositionToCoordinate(t, o), o = WuWaGoUtil.InferGridShapeFromCoordinate(t);
+    static ConvertLocalPositionToGridCoordinate(t, o)
+    {
+        t = WuWaGoUtil.ConvertLocalPositionToCoordinate(t, o);
+        o = WuWaGoUtil.InferGridShapeFromCoordinate(t);
         return void 0 !== o && WuWaGoUtil.AlignCoordinateByGridShape(t, o), o
     }
-    static ConvertWorldPositionToCoordinate(t, o, a) {
-        return t.InverseTransformPosition(o, WuWaGoUtil.uw0), WuWaGoUtil.ConvertLocalPositionToCoordinate(WuWaGoUtil
-            .uw0, a)
+    static ConvertWorldPositionToCoordinate(t, o, a)
+    {
+        return t.InverseTransformPosition(o, WuWaGoUtil.uw0), WuWaGoUtil.ConvertLocalPositionToCoordinate(WuWaGoUtil.uw0, a)
     }
-    static ConvertWorldPositionToGridCoordinate(t, o, a) {
-        return t.InverseTransformPosition(o, WuWaGoUtil.uw0), WuWaGoUtil.ConvertLocalPositionToGridCoordinate(
-            WuWaGoUtil.uw0, a)
+    static ConvertWorldPositionToGridCoordinate(t, o, a)
+    {
+        return t.InverseTransformPosition(o, WuWaGoUtil.uw0), WuWaGoUtil.ConvertLocalPositionToGridCoordinate(WuWaGoUtil.uw0, a)
     }
-    static RoundIfNotInteger(t) {
+    static RoundIfNotInteger(t)
+    {
         if ("number" == typeof t) return Number.isInteger(t) ? t : Math.round(t);
         let o = !1;
         var a, e, i;
-        return t instanceof Rotator_1.Rotator ? (a = Number.isInteger(t.Pitch) ? t.Pitch : Math.round(t.Pitch), e =
-            Number.isInteger(t.Yaw) ? t.Yaw : Math.round(t.Yaw), i = Number.isInteger(t.Roll) ? t.Roll : Math
-            .round(t.Roll), (o = a !== t.Pitch || e !== t.Yaw || i !== t.Roll) && t.Set(a, e, i)) : (void 0 ===
-            t.X || Number.isInteger(t.X) || (t.X = Math.round(t.X), o = !0), void 0 === t.Y || Number.isInteger(
-                t.Y) || (t.Y = Math.round(t.Y), o = !0), void 0 === t.Z || Number.isInteger(t.Z) || (t.Z = Math
-                .round(t.Z), o = !0)), o
+        return t instanceof Rotator_1.Rotator ? (a = Number.isInteger(t.Pitch) ? t.Pitch : Math.round(t.Pitch); e = Number.isInteger(t.Yaw) ? t.Yaw : Math.round(t.Yaw); i = Number.isInteger(t.Roll) ? t.Roll : Math.round(t.Roll), (o = a !== t.Pitch || e !== t.Yaw || i !== t.Roll) && t.Set(a, e, i)) : (void 0 === t.X || Number.isInteger(t.X) || (t.X = Math.round(t.X); o = !0), void 0 === t.Y || Number.isInteger(t.Y) || (t.Y = Math.round(t.Y); o = !0), void 0 === t.Z || Number.isInteger(t.Z) || (t.Z = Math.round(t.Z); o = !0)), o
     }
-    static InferGridShapeFromCoordinate(t) {
-        var o = Math.abs(t.X - Math.round(t.X)),
-            t = Math.abs(t.Y - Math.round(t.Y)),
-            a = o < FRAC_EPSILON,
-            e = t < FRAC_EPSILON,
-            o = Math.abs(o - .5) < FRAC_EPSILON,
-            t = Math.abs(t - .5) < FRAC_EPSILON;
+    static InferGridShapeFromCoordinate(t)
+    {
+        var o = Math.abs(t.X - Math.round(t.X));
+        t = Math.abs(t.Y - Math.round(t.Y));
+        a = o < FRAC_EPSILON;
+        e = t < FRAC_EPSILON;
+        o = Math.abs(o - .5) < FRAC_EPSILON;
+        t = Math.abs(t - .5) < FRAC_EPSILON;
         return o && e || t && a ? "Vertical" : a && e ? "Horizontal" : void 0
     }
-    static ConvertRotatorConfigToLocal(t, o, a) {
+    static ConvertRotatorConfigToLocal(t, o, a)
+    {
         a = a ?? Rotator_1.Rotator.Create();
-        return o && (a.Set(o.Y ?? 0, o.Z ?? 0, o.X ?? 0), o = Quat_1.Quat.Create(), t.InverseTransformRotation(a
-            .Quaternion(), o), a.DeepCopy(o.Rotator())), a
+        return o && (a.Set(o.Y ?? 0, o.Z ?? 0, o.X ?? 0); o = Quat_1.Quat.Create(), t.InverseTransformRotation(a.Quaternion(), o), a.DeepCopy(o.Rotator())), a
     }
-    static async PlayEffectAtCoordinate(t, o, a, e, i, r = 0) {
+    static async PlayEffectAtCoordinate(t, o, a, e, i; r = 0)
+    {
         const n = new CustomPromise_1.CustomPromise;
-        a = WuWaGoUtil.GetWorldPositionByCoordinate(o, a), a.Z += r, r = Quat_1.Quat.Create(), o.GetRotation()
-            .Multiply(e.Quaternion(), r), o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World,
-                new UE.TransformDouble(r.ToUeQuat(), a.ToUeVector(), Vector_1.Vector.OneVectorDouble), t,
-                "SlidingBlocksController.PlayAreaLoopEffect", new EffectContext_1.EffectContext(void 0, i), 3,
-                void 0, () => {
-                    n.SetResult()
-                });
+        a = WuWaGoUtil.GetWorldPositionByCoordinate(o, a), a.Z += r;
+        r = Quat_1.Quat.Create();
+        o.GetRotation().Multiply(e.Quaternion(), r);
+        o = EffectSystem_1.EffectSystem.SpawnEffect(GlobalData_1.GlobalData.World, new UE.TransformDouble(r.ToUeQuat(), a.ToUeVector(), Vector_1.Vector.OneVectorDouble), t, "SlidingBlocksController.PlayAreaLoopEffect", new EffectContext_1.EffectContext(void 0, i), 3, void 0, () =>
+        {
+            n.SetResult()
+        });
         return await n.Promise, o
     }
-    static PickRandomMontage(t) {
+    static PickRandomMontage(t)
+    {
         if (0 !== t.length) return 1 === t.length ? t[0] : t[Math.floor(Math.random() * t.length)]
     }
-    static async PlayMontageOnActor(t, o) {
+    static async PlayMontageOnActor(t, o)
+    {
         t = WuWaGoUtil.GetActorAnimInstance(t, "PlayMontageOnActor");
-        t && await new WuWaGoMontagePlayer(t, o, 1)
-            .Play()
+        t && await new WuWaGoMontagePlayer(t, o, 1).Play()
     }
-    static async PlayMontageOnActorUntilEnded(t, o) {
+    static async PlayMontageOnActorUntilEnded(t, o)
+    {
         t = WuWaGoUtil.GetActorAnimInstance(t, "PlayMontageOnActorUntilEnded");
-        t && await new WuWaGoMontagePlayer(t, o, 0)
-            .Play()
+        t && await new WuWaGoMontagePlayer(t, o, 0).Play()
     }
-    static async PlayMontageWithRootMotion(t, o) {
+    static async PlayMontageWithRootMotion(t, o)
+    {
         var a = t?.CharacterMovement;
-        a?.IsValid() && (t = WuWaGoUtil.GetActorAnimInstance(t, "PlayMontageWithRootMotion")) && (a.SetMovementMode(
-                5, 0), a.Velocity = Vector_1.Vector.ZeroVector, await new WuWaGoMontagePlayer(t, o, 1)
-            .Play(), a.Velocity = Vector_1.Vector.ZeroVector)
+        a?.IsValid() && (t = WuWaGoUtil.GetActorAnimInstance(t, "PlayMontageWithRootMotion")) && (a.SetMovementMode(5, 0); a.Velocity = Vector_1.Vector.ZeroVector, await new WuWaGoMontagePlayer(t, o, 1).Play(); a.Velocity = Vector_1.Vector.ZeroVector)
     }
-    static ComputeFaceTowardsRotations(t, o, a, e, i) {
+    static ComputeFaceTowardsRotations(t, o, a, e, i)
+    {
         t = t.GetWorldLocation();
-        t && (WuWaGoUtil.Fx0.Set(o.X, o.Y, t.Z), o = UE.KismetMathLibrary.D_FindLookAtRotation(t, WuWaGoUtil.Fx0
-            .ToUeVector()), e.Set(o.Pitch, o.Yaw, o.Roll), WuWaGoUtil.ConvertRotatorConfigToLocal(a, {
+        t && (WuWaGoUtil.Fx0.Set(o.X, o.Y, t.Z); o = UE.KismetMathLibrary.D_FindLookAtRotation(t, WuWaGoUtil.Fx0.ToUeVector()); e.Set(o.Pitch, o.Yaw, o.Roll), WuWaGoUtil.ConvertRotatorConfigToLocal(a,
+        {
             X: o.Roll,
             Y: o.Pitch,
             Z: o.Yaw
         }, i), WuWaGoUtil.RoundIfNotInteger(i))
     }
-    static GetActorAnimInstance(t, o) {
-        if (t) {
+    static GetActorAnimInstance(t, o)
+    {
+        if (t)
+        {
             var a = t.GetAnimInstance();
             if (a) return a;
-            Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, o + ": AnimInstance 为空", ["actor", t
-                .GetActorName()
-            ])
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, o + ": role 为空")
+            Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, o + ": AnimInstance 为空", ["actor";
+t.GetActorName()])
+        }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, o + ": role 为空")
     }
-}(exports.WuWaGoUtil = WuWaGoUtil)
-.Fx0 = Vector_1.Vector.Create(), WuWaGoUtil.uw0 = Vector_1.Vector.Create();
-class WuWaGoMontagePlayer {
-    constructor(t, o, a) {
-        this.rRe = t, this.H4f = o, this.Qd0 = a, this.mCa = new CustomPromise_1.CustomPromise, this.TDe = void 0,
-            this.od0 = !1, this.Xd0 = (t, o) => {
-                t === this.H4f && this.$ne()
-            }, this.Kue = (t, o) => {
-                t === this.H4f && this.$ne()
-            }, this.ad0 = () => {
-                Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "Montage 超时兜底触发", ["montage", this.H4f
-                    .GetName()
-                ]), this.$ne()
-            }
+}(exports.WuWaGoUtil = WuWaGoUtil).Fx0 = Vector_1.Vector.Create();
+WuWaGoUtil.uw0 = Vector_1.Vector.Create();
+class WuWaGoMontagePlayer
+{
+    constructor(t, o, a)
+    {
+        this.rRe = t;
+        this.H4f = o;
+        this.Qd0 = a;
+        this.mCa = new CustomPromise_1.CustomPromise;
+        this.TDe = void 0;
+        this.od0 = !1;
+        this.Xd0 = (t, o) =>
+        {
+            t === this.H4f && this.$ne()
+        };
+        this.Kue = (t, o) =>
+        {
+            t === this.H4f && this.$ne()
+        };
+        this.ad0 = () =>
+        {
+            Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "Montage 超时兜底触发", ["montage";
+this.H4f.GetName()]);
+            this.$ne()
+        }
     }
-    async Play() {
-        var t = this.rRe.Montage_Play(this.H4f, this.vJ0());
-        t <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "Montage_Play 返回长度<=0，未播放", ["montage",
-            this.H4f.GetName()
-        ]) : (1 === this.Qd0 && this.rRe.OnMontageBlendingOut.Add(this.Xd0), this.rRe.OnMontageEnded.Add(this
-                .Kue), t = Math.max(0, 1e3 * t + ONE_SHOT_TIMEOUT_BUFFER_MS), this.TDe = TimerSystem_1
-            .TimerSystem.Delay(this.ad0, t), await this.mCa.Promise)
+    async Play()
+    {
+        var t = this.rRe.Montage_Play(this.H4f; this.vJ0());
+        t <= 0 ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "Montage_Play 返回长度<=0，未播放", ["montage";
+this.H4f.GetName()]) : (1 === this.Qd0 && this.rRe.OnMontageBlendingOut.Add(this.Xd0); this.rRe.OnMontageEnded.Add(this.Kue); t = Math.max(0, 1e3 * t + ONE_SHOT_TIMEOUT_BUFFER_MS); this.TDe = TimerSystem_1.TimerSystem.Delay(this.ad0, t), await this.mCa.Promise)
     }
-    vJ0() {
+    vJ0()
+    {
         var t = WuWaGoGlobal_1.WuWaGoGlobal.Setting?.MontagePlayRate;
         return void 0 !== t && 0 < t ? t : 1
     }
-    $ne() {
-        this.od0 || (this.od0 = !0, this.rRe.OnMontageBlendingOut.Remove(this.Xd0), this.rRe.OnMontageEnded.Remove(
-                this.Kue), this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe), this.mCa
-        .SetResult())
+    $ne()
+    {
+        this.od0 || (this.od0 = !0; this.rRe.OnMontageBlendingOut.Remove(this.Xd0); this.rRe.OnMontageEnded.Remove(this.Kue); this.TDe?.Valid() && TimerSystem_1.TimerSystem.Remove(this.TDe); this.mCa.SetResult())
     }
 }
 //# sourceMappingURL=WuWaGoUtil.js.map

@@ -1,125 +1,150 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.GachaConfig = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
-    ElementInfoById_1 = require("../../../Core/Define/ConfigQuery/ElementInfoById"),
-    GachaAll_1 = require("../../../Core/Define/ConfigQuery/GachaAll"),
-    GachaById_1 = require("../../../Core/Define/ConfigQuery/GachaById"),
-    GachaEffectConfigByTimesAndQuality_1 = require(
-        "../../../Core/Define/ConfigQuery/GachaEffectConfigByTimesAndQuality"),
-    GachaPoolById_1 = require("../../../Core/Define/ConfigQuery/GachaPoolById"),
-    GachaSequenceConfigById_1 = require("../../../Core/Define/ConfigQuery/GachaSequenceConfigById"),
-    GachaTextureInfoById_1 = require("../../../Core/Define/ConfigQuery/GachaTextureInfoById"),
-    GachaViewInfoById_1 = require("../../../Core/Define/ConfigQuery/GachaViewInfoById"),
-    GachaViewTypeInfoByType_1 = require("../../../Core/Define/ConfigQuery/GachaViewTypeInfoByType"),
-    GachaWeaponSeqConfigById_1 = require("../../../Core/Define/ConfigQuery/GachaWeaponSeqConfigById"),
-    GachaWeaponTransformById_1 = require("../../../Core/Define/ConfigQuery/GachaWeaponTransformById"),
-    RoleQualityInfoById_1 = require("../../../Core/Define/ConfigQuery/RoleQualityInfoById"),
-    TextById_1 = require("../../../Core/Define/ConfigQuery/TextById"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    GachaDefine_1 = require("./GachaDefine");
-class GachaConfig extends ConfigBase_1.ConfigBase {
-    PrimaryCurrency() {
+});
+exports.GachaConfig = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+ElementInfoById_1 = require("../../../Core/Define/ConfigQuery/ElementInfoById");
+GachaAll_1 = require("../../../Core/Define/ConfigQuery/GachaAll");
+GachaById_1 = require("../../../Core/Define/ConfigQuery/GachaById");
+GachaEffectConfigByTimesAndQuality_1 = require("../../../Core/Define/ConfigQuery/GachaEffectConfigByTimesAndQuality");
+GachaPoolById_1 = require("../../../Core/Define/ConfigQuery/GachaPoolById");
+GachaSequenceConfigById_1 = require("../../../Core/Define/ConfigQuery/GachaSequenceConfigById");
+GachaTextureInfoById_1 = require("../../../Core/Define/ConfigQuery/GachaTextureInfoById");
+GachaViewInfoById_1 = require("../../../Core/Define/ConfigQuery/GachaViewInfoById");
+GachaViewTypeInfoByType_1 = require("../../../Core/Define/ConfigQuery/GachaViewTypeInfoByType");
+GachaWeaponSeqConfigById_1 = require("../../../Core/Define/ConfigQuery/GachaWeaponSeqConfigById");
+GachaWeaponTransformById_1 = require("../../../Core/Define/ConfigQuery/GachaWeaponTransformById");
+RoleQualityInfoById_1 = require("../../../Core/Define/ConfigQuery/RoleQualityInfoById");
+TextById_1 = require("../../../Core/Define/ConfigQuery/TextById");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+GachaDefine_1 = require("./GachaDefine");
+class GachaConfig extends ConfigBase_1.ConfigBase
+{
+    PrimaryCurrency()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("PrimaryCurrency")
     }
-    SecondCurrency() {
+    SecondCurrency()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("SecondCurrency")
     }
-    GachaRecordActiveAlpha() {
+    GachaRecordActiveAlpha()
+    {
         return CommonParamById_1.configCommonParamById.GetFloatConfig("GachaRecordActiveAlpha")
     }
-    GachaRecordNoActiveAlpha() {
+    GachaRecordNoActiveAlpha()
+    {
         return CommonParamById_1.configCommonParamById.GetFloatConfig("GachaRecordNoActiveAlpha")
     }
-    GetGachaResultDelay() {
+    GetGachaResultDelay()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("GachaResultDelay")
     }
-    GetGachaConfig(e) {
+    GetGachaConfig(e)
+    {
         return GachaById_1.configGachaById.GetConfig(e)
     }
-    GetGachaList() {
+    GetGachaList()
+    {
         return GachaAll_1.configGachaAll.GetConfigList()
     }
-    GetGachaPoolConfig(e) {
+    GetGachaPoolConfig(e)
+    {
         return GachaPoolById_1.configGachaPoolById.GetConfig(e)
     }
-    GetItemIdType(e) {
+    GetItemIdType(e)
+    {
         return ConfigManager_1.ConfigManager.InventoryConfig.GetItemDataTypeByConfigId(e)
     }
-    GetGachaEffectConfigByTimesAndQuality(e, a) {
+    GetGachaEffectConfigByTimesAndQuality(e, a)
+    {
         return GachaEffectConfigByTimesAndQuality_1.configGachaEffectConfigByTimesAndQuality.GetConfig(e, a)
     }
-    GetTextIdByType(e) {
+    GetTextIdByType(e)
+    {
         var a = GachaDefine_1.textKeyMap[e];
-        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "无法找到此奖品的文本Id", ["awardType", e]),
-            TextById_1.configTextById.GetConfig(a)
-            .TextContent
+        return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 8, "无法找到此奖品的文本Id", ["awardType", e]), TextById_1.configTextById.GetConfig(a).TextContent
     }
-    GetRoleQualityConfig(e) {
+    GetRoleQualityConfig(e)
+    {
         return RoleQualityInfoById_1.configRoleQualityInfoById.GetConfig(e)
     }
-    GetRoleInfoById(e) {
+    GetRoleInfoById(e)
+    {
         var a = ConfigManager_1.ConfigManager.InventoryConfig;
-        if (1 === a.GetItemDataTypeByConfigId(e)) return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(
-            e);
+        if (1 === a.GetItemDataTypeByConfigId(e)) return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         a = a.GetItemConfigData(e);
-        if (a) {
+        if (a)
+        {
             e = a.Parameters?.get(GachaDefine_1.ROLE_FUNCTION_ITEM);
             if (e) return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)
         }
     }
-    GetGachaPoolNameId(e) {
-        return this.GetGachaViewInfo(e)
-            ?.SummaryTitle
+    GetGachaPoolNameId(e)
+    {
+        return this.GetGachaViewInfo(e)?.SummaryTitle
     }
-    GetGachaViewType(e) {
+    GetGachaViewType(e)
+    {
         var a = this.GetGachaViewInfo(e);
         if (a) return a.Type;
         Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "奖池界面信息配置为空", ["gachaPoolId", e])
     }
-    GetGachaViewInfo(e) {
+    GetGachaViewInfo(e)
+    {
         var a = GachaViewInfoById_1.configGachaViewInfoById.GetConfig(e);
         return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "奖池界面信息配置为空", ["gachaPoolId", e]), a
     }
-    GetGachaTextureInfo(e) {
+    GetGachaTextureInfo(e)
+    {
         var a = GachaTextureInfoById_1.configGachaTextureInfoById.GetConfig(e);
         return a || Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "抽卡贴图信息表没有配置", ["itemId", e]), a
     }
-    GetGachaElementTexturePath(e) {
-        return ElementInfoById_1.configElementInfoById.GetConfig(e)
-            .Icon2
+    GetGachaElementTexturePath(e)
+    {
+        return ElementInfoById_1.configElementInfoById.GetConfig(e).Icon2
     }
-    GetGachaElementSpritePath(e) {
-        return ElementInfoById_1.configElementInfoById.GetConfig(e)
-            .GachaSpritePath
+    GetGachaElementSpritePath(e)
+    {
+        return ElementInfoById_1.configElementInfoById.GetConfig(e).GachaSpritePath
     }
-    GetGachaSequenceConfigById(e) {
+    GetGachaSequenceConfigById(e)
+    {
         return GachaSequenceConfigById_1.configGachaSequenceConfigById.GetConfig(e)
     }
-    GetGachaWeaponSeqConfigById(e) {
+    GetGachaWeaponSeqConfigById(e)
+    {
         return GachaWeaponSeqConfigById_1.configGachaWeaponSeqConfigById.GetConfig(e)
     }
-    GetGachaWeaponTransformConfig(e) {
+    GetGachaWeaponTransformConfig(e)
+    {
         return GachaWeaponTransformById_1.configGachaWeaponTransformById.GetConfig(e)
     }
-    GetGachaViewTypeConfig(e) {
+    GetGachaViewTypeConfig(e)
+    {
         return GachaViewTypeInfoByType_1.configGachaViewTypeInfoByType.GetConfig(e)
     }
-    GetShopIdByGachaItemId(a) {
+    GetShopIdByGachaItemId(a)
+    {
         var r = CommonParamById_1.configCommonParamById.GetIntArrayConfig("GachaItemIdToShopId");
-        if (r && 0 !== r.length) {
+        if (r && 0 !== r.length)
+        {
             for (let e = 0; e < r.length; e += 2)
                 if (r[e] === a) return r[e + 1] ?? 0
-        } else Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "GachaItemIdToShopId配置为空");
+        }
+        else Log_1.Log.CheckError() && Log_1.Log.Error("Gacha", 43, "GachaItemIdToShopId配置为空");
         return 0
     }
-    GetGachaRolePreviewTypeList() {
+    GetGachaRolePreviewTypeList()
+    {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("GachaRolePreviewTypeList") ?? []
     }
-    GetGachaWeaponPreviewTypeList() {
+    GetGachaWeaponPreviewTypeList()
+    {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("GachaWeaponPreviewTypeList") ?? []
     }
 }

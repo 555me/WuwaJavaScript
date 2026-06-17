@@ -1,13 +1,16 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionCheckDangoCultivationProgressConfig = exports
-    .unionToUnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig = void 0;
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionCheckDangoCultivationProgressConfig = exports.unionToUnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig = void 0;
 const count_dango_over_target_level_js_1 = require("../fb-condition/count-dango-over-target-level.js");
 var UnionCheckDangoCultivationProgressConfig;
 
-function unionToUnionCheckDangoCultivationProgressConfig(o, n) {
-    switch (UnionCheckDangoCultivationProgressConfig[o]) {
+function unionToUnionCheckDangoCultivationProgressConfig(o, n)
+{
+    switch (UnionCheckDangoCultivationProgressConfig[o])
+    {
         case "NONE":
             return;
         case "CountDangoOverTargetLevel":
@@ -17,8 +20,10 @@ function unionToUnionCheckDangoCultivationProgressConfig(o, n) {
     }
 }
 
-function unionListToUnionCheckDangoCultivationProgressConfig(o, n, e) {
-    switch (UnionCheckDangoCultivationProgressConfig[o]) {
+function unionListToUnionCheckDangoCultivationProgressConfig(o, n, e)
+{
+    switch (UnionCheckDangoCultivationProgressConfig[o])
+    {
         case "NONE":
             return;
         case "CountDangoOverTargetLevel":
@@ -26,10 +31,11 @@ function unionListToUnionCheckDangoCultivationProgressConfig(o, n, e) {
         default:
             return
     }
-}! function (o) {
-    o[o.NONE = 0] = "NONE", o[o.CountDangoOverTargetLevel = 1] = "CountDangoOverTargetLevel"
-}(UnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig || (exports
-    .UnionCheckDangoCultivationProgressConfig = {})), exports.unionToUnionCheckDangoCultivationProgressConfig =
-    unionToUnionCheckDangoCultivationProgressConfig, exports.unionListToUnionCheckDangoCultivationProgressConfig =
-    unionListToUnionCheckDangoCultivationProgressConfig;
+}! function (o)
+{
+    o[o.NONE = 0] = "NONE";
+    o[o.CountDangoOverTargetLevel = 1] = "CountDangoOverTargetLevel"
+}(UnionCheckDangoCultivationProgressConfig = exports.UnionCheckDangoCultivationProgressConfig || (exports.UnionCheckDangoCultivationProgressConfig = {}));
+exports.unionToUnionCheckDangoCultivationProgressConfig = unionToUnionCheckDangoCultivationProgressConfig;
+exports.unionListToUnionCheckDangoCultivationProgressConfig = unionListToUnionCheckDangoCultivationProgressConfig;
 //# sourceMappingURL=union-check-dango-cultivation-progress-config.js.map

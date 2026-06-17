@@ -1,64 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MoraleConfig = void 0;
-const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
-    FlagAreaByAreaId_1 = require("../../../Core/Define/ConfigQuery/FlagAreaByAreaId"),
-    MoraleAreaAll_1 = require("../../../Core/Define/ConfigQuery/MoraleAreaAll"),
-    MoraleFlagTypeByType_1 = require("../../../Core/Define/ConfigQuery/MoraleFlagTypeByType"),
-    MoraleLvPowerAll_1 = require("../../../Core/Define/ConfigQuery/MoraleLvPowerAll"),
-    MoraleRoleGrowthByLevel_1 = require("../../../Core/Define/ConfigQuery/MoraleRoleGrowthByLevel"),
-    OccupyScoreAll_1 = require("../../../Core/Define/ConfigQuery/OccupyScoreAll"),
-    ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
-class MoraleConfig extends ConfigBase_1.ConfigBase {
-    OnInit() {
+});
+exports.MoraleConfig = void 0;
+const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+FlagAreaByAreaId_1 = require("../../../Core/Define/ConfigQuery/FlagAreaByAreaId");
+MoraleAreaAll_1 = require("../../../Core/Define/ConfigQuery/MoraleAreaAll");
+MoraleFlagTypeByType_1 = require("../../../Core/Define/ConfigQuery/MoraleFlagTypeByType");
+MoraleLvPowerAll_1 = require("../../../Core/Define/ConfigQuery/MoraleLvPowerAll");
+MoraleRoleGrowthByLevel_1 = require("../../../Core/Define/ConfigQuery/MoraleRoleGrowthByLevel");
+OccupyScoreAll_1 = require("../../../Core/Define/ConfigQuery/OccupyScoreAll");
+ConfigBase_1 = require("../../../Core/Framework/ConfigBase");
+class MoraleConfig extends ConfigBase_1.ConfigBase
+{
+    OnInit()
+    {
         return !0
     }
-    OnClear() {
+    OnClear()
+    {
         return !0
     }
-    GetAllScoreConfigList() {
+    GetAllScoreConfigList()
+    {
         return OccupyScoreAll_1.configOccupyScoreAll.GetConfigList() ?? []
     }
-    GetFlagConfigListByAreaId(e) {
+    GetFlagConfigListByAreaId(e)
+    {
         return FlagAreaByAreaId_1.configFlagAreaByAreaId.GetConfigList(e) ?? []
     }
-    GetFlagTypeConfig(e) {
+    GetFlagTypeConfig(e)
+    {
         return MoraleFlagTypeByType_1.configMoraleFlagTypeByType.GetConfig(e)
     }
-    GetAllMoraleLvPowerConfigList() {
+    GetAllMoraleLvPowerConfigList()
+    {
         return MoraleLvPowerAll_1.configMoraleLvPowerAll.GetConfigList() ?? []
     }
-    GetAllAreaConfigList() {
+    GetAllAreaConfigList()
+    {
         return MoraleAreaAll_1.configMoraleAreaAll.GetConfigList() ?? []
     }
-    GetAllAttrAddIdList() {
+    GetAllAttrAddIdList()
+    {
         return CommonParamById_1.configCommonParamById.GetIntArrayConfig("MoraleRoleAttrAddIdList") ?? []
     }
-    GetRoleAttrAddConfigByLv(e) {
+    GetRoleAttrAddConfigByLv(e)
+    {
         return MoraleRoleGrowthByLevel_1.configMoraleRoleGrowthByLevel.GetConfig(e)
     }
-    GetScoreProgressRichValue() {
+    GetScoreProgressRichValue()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("MoraleScoreProgressRichValue") ?? 0
     }
-    GetMoraleGameOverQuestId() {
+    GetMoraleGameOverQuestId()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("MoraleGameOver") ?? 0
     }
-    GetMoraleMarkIsAutoTrack() {
+    GetMoraleMarkIsAutoTrack()
+    {
         return !!CommonParamById_1.configCommonParamById.GetBoolConfig("MoraleMarkIsAutoTrack")
     }
-    GetMoraleBuffShowTime() {
+    GetMoraleBuffShowTime()
+    {
         return CommonParamById_1.configCommonParamById.GetIntConfig("MoraleBuffShowTime") ?? 1
     }
-    GetMoraleSelectHighLevelFlag() {
+    GetMoraleSelectHighLevelFlag()
+    {
         return !!CommonParamById_1.configCommonParamById.GetBoolConfig("MoraleSelectHighLevelFlag")
     }
-    GetMoraleIsShowSmallFlagProgress() {
+    GetMoraleIsShowSmallFlagProgress()
+    {
         return !!CommonParamById_1.configCommonParamById.GetBoolConfig("MoraleIsShowSmallFlagProgress")
     }
-    GetMoraleHighFlagUnFinishIsShowExploreBoxProgress() {
-        return !!CommonParamById_1.configCommonParamById.GetBoolConfig(
-            "MoraleHighFlagUnFinishIsShowExploreBoxProgress")
+    GetMoraleHighFlagUnFinishIsShowExploreBoxProgress()
+    {
+        return !!CommonParamById_1.configCommonParamById.GetBoolConfig("MoraleHighFlagUnFinishIsShowExploreBoxProgress")
     }
 }
 exports.MoraleConfig = MoraleConfig;

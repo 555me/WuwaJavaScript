@@ -1,148 +1,180 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.NewPlayerSupportActivityV2 = void 0;
+});
+exports.NewPlayerSupportActivityV2 = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class NewPlayerSupportActivityV2 {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class NewPlayerSupportActivityV2
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ContinueDays() {
+    get ContinueDays()
+    {
         return this.continuedays()
     }
-    get LivenessContinueDays() {
+    get LivenessContinueDays()
+    {
         return this.livenesscontinuedays()
     }
-    get LivenessBonusItemId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.livenessbonusitemidLength(), this.livenessbonusitemid,
-            this)
+    get LivenessBonusItemId()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.livenessbonusitemidLength(); this.livenessbonusitemid, this)
     }
-    get LivenessTimes() {
+    get LivenessTimes()
+    {
         return this.livenesstimes()
     }
-    get PayGifts() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.paygiftsLength(), this.paygifts, this)
+    get PayGifts()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.paygiftsLength(); this.paygifts, this)
     }
-    get PayGiftsContinueDays() {
+    get PayGiftsContinueDays()
+    {
         return this.paygiftscontinuedays()
     }
-    get GachaIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.gachaidsLength(), this.gachaids, this)
+    get GachaIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.gachaidsLength(); this.gachaids, this)
     }
-    get GachaContinueDays() {
+    get GachaContinueDays()
+    {
         return this.gachacontinuedays()
     }
-    get WeekCardContinueDays() {
+    get WeekCardContinueDays()
+    {
         return this.weekcardcontinuedays()
     }
-    get WeekCardIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.weekcardidsLength(), this.weekcardids, this)
+    get WeekCardIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.weekcardidsLength(); this.weekcardids, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsNewPlayerSupportActivityV2(t, s) {
-        return (s || new NewPlayerSupportActivityV2)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsNewPlayerSupportActivityV2(t, s)
+    {
+        return (s || new NewPlayerSupportActivityV2).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    continuedays() {
+    continuedays()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    livenesscontinuedays() {
+    livenesscontinuedays()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetLivenessbonusitemidAt(t) {
+    GetLivenessbonusitemidAt(t)
+    {
         return this.livenessbonusitemid(t)
     }
-    livenessbonusitemid(t) {
+    livenessbonusitemid(t)
+    {
         var s = this.J7.__offset(this.z7, 10);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    livenessbonusitemidLength() {
+    livenessbonusitemidLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    livenessbonusitemidArray() {
+    livenessbonusitemidArray()
+    {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    livenesstimes() {
+    livenesstimes()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPaygiftsAt(t) {
+    GetPaygiftsAt(t)
+    {
         return this.paygifts(t)
     }
-    paygifts(t) {
+    paygifts(t)
+    {
         var s = this.J7.__offset(this.z7, 14);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    paygiftsLength() {
+    paygiftsLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    paygiftsArray() {
+    paygiftsArray()
+    {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    paygiftscontinuedays() {
+    paygiftscontinuedays()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetGachaidsAt(t) {
+    GetGachaidsAt(t)
+    {
         return this.gachaids(t)
     }
-    gachaids(t) {
+    gachaids(t)
+    {
         var s = this.J7.__offset(this.z7, 18);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    gachaidsLength() {
+    gachaidsLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    gachaidsArray() {
+    gachaidsArray()
+    {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    gachacontinuedays() {
+    gachacontinuedays()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    weekcardcontinuedays() {
+    weekcardcontinuedays()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetWeekcardidsAt(t) {
+    GetWeekcardidsAt(t)
+    {
         return this.weekcardids(t)
     }
-    weekcardids(t) {
+    weekcardids(t)
+    {
         var s = this.J7.__offset(this.z7, 24);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    weekcardidsLength() {
+    weekcardidsLength()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    weekcardidsArray() {
+    weekcardidsArray()
+    {
         var t = this.J7.__offset(this.z7, 24);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.NewPlayerSupportActivityV2 = NewPlayerSupportActivityV2;

@@ -1,15 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ActivityBubbleComponent = void 0;
-const TimeUtil_1 = require("../../../../Common/TimeUtil"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager");
-class ActivityBubbleComponent {
-    constructor(e, t, i, r) {
-        this.frg = e, this.grg = t, this.Crg = i, this.prg = r, this.Pe = void 0, this.vrg = !1
+});
+exports.ActivityBubbleComponent = void 0;
+const TimeUtil_1 = require("../../../../Common/TimeUtil");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+class ActivityBubbleComponent
+{
+    constructor(e, t, i, r)
+    {
+        this.frg = e;
+        this.grg = t;
+        this.Crg = i;
+        this.prg = r;
+        this.Pe = void 0;
+        this.vrg = !1
     }
-    RefreshBubble(e) {
+    RefreshBubble(e)
+    {
         this.Pe = e;
         var t = ModelManager_1.ModelManager.ActivityModel;
         if (e.RedPointShowState) return this.HideBubble(), !1;
@@ -19,35 +29,34 @@ class ActivityBubbleComponent {
         if (!t) return this.HideBubble(), !1;
         t = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t);
         if (!t) return this.HideBubble(), !1;
-        this.ShowBubble(), this.prg(t, this.grg, !1);
-        t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.L2e(e.BubbleEndShowTime))
-            .CountDownText;
+        this.ShowBubble();
+        this.prg(t; this.grg, !1);
+        t = TimeUtil_1.TimeUtil.GetRemainTimeDataFormat7(this.L2e(e.BubbleEndShowTime)).CountDownText;
         return t && this.Crg.SetText(t), !0
     }
-    ShowBubble() {
-        this.vrg = !0, this.frg.SetUIActive(!0)
+    ShowBubble()
+    {
+        this.vrg = !0;
+        this.frg.SetUIActive(!0)
     }
-    HideBubble() {
-        this.vrg = !1, this.frg.SetUIActive(!1)
+    HideBubble()
+    {
+        this.vrg = !1;
+        this.frg.SetUIActive(!1)
     }
-    CheckToUpdateBubbleClickState() {
+    CheckToUpdateBubbleClickState()
+    {
         var e;
-        return !(!this.vrg || 0 === this.Pe.BubbleType) && (e = ModelManager_1.ModelManager.ActivityModel
-            .CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), ModelManager_1.ModelManager.ActivityModel
-            .SetBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType), e !== ModelManager_1.ModelManager
-            .ActivityModel.CheckBubbleHasClicked(this.Pe.Id, this.Pe.BubbleType))
+        return !(!this.vrg || 0 === this.Pe.BubbleType) && (e = ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id; this.Pe.BubbleType), ModelManager_1.ModelManager.ActivityModel.SetBubbleHasClicked(this.Pe.Id; this.Pe.BubbleType), e !== ModelManager_1.ModelManager.ActivityModel.CheckBubbleHasClicked(this.Pe.Id; this.Pe.BubbleType))
     }
-    GetIsShowBubble() {
+    GetIsShowBubble()
+    {
         return this.vrg
     }
-    L2e(e) {
+    L2e(e)
+    {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         return Math.max(e - t, 1)
     }
-}(exports.ActivityBubbleComponent = ActivityBubbleComponent)
-.yrg = new Map([
-    [1, "WhiteTimeIcon"],
-    [2, "YellowTimeIcon"],
-    [3, "RedTimeIcon"]
-]);
+}(exports.ActivityBubbleComponent = ActivityBubbleComponent).yrg = new Map([[1, "WhiteTimeIcon"], [2, "YellowTimeIcon"], [3, "RedTimeIcon"]]);
 //# sourceMappingURL=ActivityBubbleComponent.js.map

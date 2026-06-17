@@ -1,32 +1,48 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ForecastRoleDevWeaponViewItemData = void 0;
-const RoleDevWeaponDevItemDataFactory_1 = require("./RoleDevWeaponDevItemDataFactory"),
-    RoleDevWeaponViewItemDataBase_1 = require("./RoleDevWeaponViewItemDataBase");
-class ForecastRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase_1.RoleDevWeaponViewItemDataBase {
-    constructor() {
-        super(...arguments), this.tSd = void 0, this.iSd = void 0, this.jPd = !1
+});
+exports.ForecastRoleDevWeaponViewItemData = void 0;
+const RoleDevWeaponDevItemDataFactory_1 = require("./RoleDevWeaponDevItemDataFactory");
+RoleDevWeaponViewItemDataBase_1 = require("./RoleDevWeaponViewItemDataBase");
+class ForecastRoleDevWeaponViewItemData extends RoleDevWeaponViewItemDataBase_1.RoleDevWeaponViewItemDataBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.tSd = void 0;
+        this.iSd = void 0;
+        this.jPd = !1
     }
-    InitByRoleType(e) {
-        this.pie(e), this.lSd(e), this.RoleDevViewModelInternal?.SetRoleWeaponTabType(e, 1)
+    InitByRoleType(e)
+    {
+        this.pie(e);
+        this.lSd(e);
+        this.RoleDevViewModelInternal?.SetRoleWeaponTabType(e, 1)
     }
-    pie(e) {
+    pie(e)
+    {
         this.jPd = !0
     }
-    lSd(e) {
+    lSd(e)
+    {
         this.tSd = RoleDevWeaponDevItemDataFactory_1.RoleDevWeaponDevItemDataFactory.Create(e)
     }
-    GetIsRoleObtained() {
+    GetIsRoleObtained()
+    {
         return !1
     }
-    GetDevItemData() {
+    GetDevItemData()
+    {
         return this.tSd
     }
-    GetRecommendItemData() {
+    GetRecommendItemData()
+    {
         return this.iSd
     }
-    GetIsWeaponHighQuality() {
+    GetIsWeaponHighQuality()
+    {
         return this.jPd
     }
 }

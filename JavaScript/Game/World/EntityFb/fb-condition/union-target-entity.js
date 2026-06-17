@@ -1,15 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionTargetEntity = exports.unionToUnionTargetEntity = exports.UnionTargetEntity = void 0;
-const player_entity_js_1 = require("../fb-condition/player-entity.js"),
-    self_entity_js_1 = require("../fb-condition/self-entity.js"),
-    target_entity_js_1 = require("../fb-condition/target-entity.js"),
-    triggered_entity_js_1 = require("../fb-condition/triggered-entity.js");
+});
+exports.unionListToUnionTargetEntity = exports.unionToUnionTargetEntity = exports.UnionTargetEntity = void 0;
+const player_entity_js_1 = require("../fb-condition/player-entity.js");
+self_entity_js_1 = require("../fb-condition/self-entity.js");
+target_entity_js_1 = require("../fb-condition/target-entity.js");
+triggered_entity_js_1 = require("../fb-condition/triggered-entity.js");
 var UnionTargetEntity;
 
-function unionToUnionTargetEntity(t, e) {
-    switch (UnionTargetEntity[t]) {
+function unionToUnionTargetEntity(t, e)
+{
+    switch (UnionTargetEntity[t])
+    {
         case "NONE":
             return;
         case "PlayerEntity":
@@ -25,8 +29,10 @@ function unionToUnionTargetEntity(t, e) {
     }
 }
 
-function unionListToUnionTargetEntity(t, e, n) {
-    switch (UnionTargetEntity[t]) {
+function unionListToUnionTargetEntity(t, e, n)
+{
+    switch (UnionTargetEntity[t])
+    {
         case "NONE":
             return;
         case "PlayerEntity":
@@ -40,9 +46,14 @@ function unionListToUnionTargetEntity(t, e, n) {
         default:
             return
     }
-}! function (t) {
-    t[t.NONE = 0] = "NONE", t[t.PlayerEntity = 1] = "PlayerEntity", t[t.SelfEntity = 2] = "SelfEntity", t[t
-        .TargetEntity = 3] = "TargetEntity", t[t.TriggeredEntity = 4] = "TriggeredEntity"
-}(UnionTargetEntity = exports.UnionTargetEntity || (exports.UnionTargetEntity = {})), exports.unionToUnionTargetEntity =
-    unionToUnionTargetEntity, exports.unionListToUnionTargetEntity = unionListToUnionTargetEntity;
+}! function (t)
+{
+    t[t.NONE = 0] = "NONE";
+    t[t.PlayerEntity = 1] = "PlayerEntity";
+    t[t.SelfEntity = 2] = "SelfEntity";
+    t[t.TargetEntity = 3] = "TargetEntity";
+    t[t.TriggeredEntity = 4] = "TriggeredEntity"
+}(UnionTargetEntity = exports.UnionTargetEntity || (exports.UnionTargetEntity = {}));
+exports.unionToUnionTargetEntity = unionToUnionTargetEntity;
+exports.unionListToUnionTargetEntity = unionListToUnionTargetEntity;
 //# sourceMappingURL=union-target-entity.js.map

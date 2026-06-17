@@ -1,24 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.CommonBaseCardItem = void 0;
-const UE = require("ue"),
-    CardItemBase_1 = require("../CardItemBase");
-class CommonBaseCardItem extends CardItemBase_1.CardItemBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [2, UE.UIItem],
-            [13, UE.UIItem]
-        ]
+});
+exports.CommonBaseCardItem = void 0;
+const UE = require("ue");
+CardItemBase_1 = require("../CardItemBase");
+class CommonBaseCardItem extends CardItemBase_1.CardItemBase
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [2, UE.UIItem], [13, UE.UIItem]]
     }
-    GetCardRootItem() {
+    GetCardRootItem()
+    {
         return this.GetItem(0)
     }
-    GetContentRootItem() {
+    GetContentRootItem()
+    {
         return this.GetItem(2)
     }
-    GetSpineRootItem() {
+    GetSpineRootItem()
+    {
         return this.GetItem(13)
     }
 }

@@ -1,93 +1,112 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BattlePassReward = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class BattlePassReward {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.BattlePassReward = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class BattlePassReward
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get BattlePassId() {
+    get BattlePassId()
+    {
         return this.battlepassid()
     }
-    get Level() {
+    get Level()
+    {
         return this.level()
     }
-    get FreeReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.freerewardLength(), this.freerewardKey, this.freerewardValue,
-            this)
+    get FreeReward()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.freerewardLength(); this.freerewardKey; this.freerewardValue, this)
     }
-    freerewardKey(t) {
-        return this.freereward(t)
-            ?.key()
+    freerewardKey(t)
+    {
+        return this.freereward(t)?.key()
     }
-    freerewardValue(t) {
-        return this.freereward(t)
-            ?.value()
+    freerewardValue(t)
+    {
+        return this.freereward(t)?.value()
     }
-    get PayReward() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.payrewardLength(), this.payrewardKey, this.payrewardValue,
-            this)
+    get PayReward()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.payrewardLength(); this.payrewardKey; this.payrewardValue, this)
     }
-    payrewardKey(t) {
-        return this.payreward(t)
-            ?.key()
+    payrewardKey(t)
+    {
+        return this.payreward(t)?.key()
     }
-    payrewardValue(t) {
-        return this.payreward(t)
-            ?.value()
+    payrewardValue(t)
+    {
+        return this.payreward(t)?.value()
     }
-    get IsMilestone() {
+    get IsMilestone()
+    {
         return this.ismilestone()
     }
-    get IsRemind() {
+    get IsRemind()
+    {
         return this.isremind()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsBattlePassReward(t, e) {
-        return (e || new BattlePassReward)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsBattlePassReward(t, e)
+    {
+        return (e || new BattlePassReward).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    battlepassid() {
+    battlepassid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFreerewardAt(t, e) {
+    GetFreerewardAt(t, e)
+    {
         return this.freereward(t)
     }
-    freereward(t, e) {
+    freereward(t, e)
+    {
         var r = this.J7.__offset(this.z7, 8);
-        return r ? (e || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    freerewardLength() {
+    freerewardLength()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetPayrewardAt(t, e) {
+    GetPayrewardAt(t, e)
+    {
         return this.payreward(t)
     }
-    payreward(t, e) {
+    payreward(t, e)
+    {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (e || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (e || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    payrewardLength() {
+    payrewardLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    ismilestone() {
+    ismilestone()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isremind() {
+    isremind()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

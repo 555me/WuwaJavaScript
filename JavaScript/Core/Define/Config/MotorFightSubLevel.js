@@ -1,128 +1,161 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MotorFightSubLevel = void 0;
+});
+exports.MotorFightSubLevel = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class MotorFightSubLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class MotorFightSubLevel
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get SubLevelId() {
+    get SubLevelId()
+    {
         return this.sublevelid()
     }
-    get SubLevelType() {
+    get SubLevelType()
+    {
         return this.subleveltype()
     }
-    get WaveGroupIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.wavegroupidsLength(), this.wavegroupids, this)
+    get WaveGroupIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.wavegroupidsLength(); this.wavegroupids, this)
     }
-    get PreSegmentId() {
+    get PreSegmentId()
+    {
         return this.presegmentid()
     }
-    get MobilePreSegmentId() {
+    get MobilePreSegmentId()
+    {
         return this.mobilepresegmentid()
     }
-    get PreSegmentLength() {
+    get PreSegmentLength()
+    {
         return this.presegmentlength()
     }
-    get SegmentId() {
+    get SegmentId()
+    {
         return this.segmentid()
     }
-    get MobileSegmentId() {
+    get MobileSegmentId()
+    {
         return this.mobilesegmentid()
     }
-    get WorldSpeedMultiply() {
+    get WorldSpeedMultiply()
+    {
         return this.worldspeedmultiply()
     }
-    get BornDistance() {
+    get BornDistance()
+    {
         return this.borndistance()
     }
-    get DistanceToNext() {
+    get DistanceToNext()
+    {
         return this.distancetonext()
     }
-    get LevelAttrRate() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.levelattrrateLength(), this.levelattrrate, this)
+    get LevelAttrRate()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.levelattrrateLength(); this.levelattrrate, this)
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsMotorFightSubLevel(t, e) {
-        return (e || new MotorFightSubLevel)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMotorFightSubLevel(t, e)
+    {
+        return (e || new MotorFightSubLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    sublevelid() {
+    sublevelid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    subleveltype() {
+    subleveltype()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetWavegroupidsAt(t) {
+    GetWavegroupidsAt(t)
+    {
         return this.wavegroupids(t)
     }
-    wavegroupids(t) {
+    wavegroupids(t)
+    {
         var e = this.J7.__offset(this.z7, 8);
         return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    wavegroupidsLength() {
+    wavegroupidsLength()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    wavegroupidsArray() {
+    wavegroupidsArray()
+    {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    presegmentid() {
+    presegmentid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mobilepresegmentid() {
+    mobilepresegmentid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    presegmentlength() {
+    presegmentlength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    segmentid() {
+    segmentid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mobilesegmentid() {
+    mobilesegmentid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    worldspeedmultiply() {
+    worldspeedmultiply()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readFloat32(this.z7 + t) : 1e4
     }
-    borndistance() {
+    borndistance()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readFloat32(this.z7 + t) : 1e4
     }
-    distancetonext() {
+    distancetonext()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readFloat32(this.z7 + t) : 1e4
     }
-    GetLevelattrrateAt(t) {
+    GetLevelattrrateAt(t)
+    {
         return this.levelattrrate(t)
     }
-    levelattrrate(t) {
+    levelattrrate(t)
+    {
         var e = this.J7.__offset(this.z7, 26);
         return e ? this.J7.readInt32(this.J7.__vector(this.z7 + e) + 4 * t) : 0
     }
-    levelattrrateLength() {
+    levelattrrateLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    levelattrrateArray() {
+    levelattrrateArray()
+    {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.MotorFightSubLevel = MotorFightSubLevel;

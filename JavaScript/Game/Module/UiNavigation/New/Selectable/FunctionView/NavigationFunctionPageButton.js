@@ -1,16 +1,20 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.NavigationFunctionPageButton = void 0;
+});
+exports.NavigationFunctionPageButton = void 0;
 const NavigationButton_1 = require("../NavigationButton");
-class NavigationFunctionPageButton extends NavigationButton_1.NavigationButton {
-    OnStart() {
+class NavigationFunctionPageButton extends NavigationButton_1.NavigationButton
+{
+    OnStart()
+    {
         "MainMenu" === this.PanelHandle?.GetType() && this.PanelHandle.AddNavigationListener(this.Listener)
     }
-    OnCheckFindOpposite() {
+    OnCheckFindOpposite()
+    {
         var t = this.Selectable?.GetRootComponent();
-        return !!(t?.GetRenderCanvas())
-            ?.IsUIVisible(t)
+        return !!(t?.GetRenderCanvas())?.IsUIVisible(t)
     }
 }
 exports.NavigationFunctionPageButton = NavigationFunctionPageButton;

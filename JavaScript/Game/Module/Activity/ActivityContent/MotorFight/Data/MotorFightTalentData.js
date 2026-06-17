@@ -1,51 +1,72 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MotorFightTalentData = void 0;
-class MotorFightTalentData {
-    constructor(t) {
-        this.Lo = void 0, this.dcg = !1, this.P4e = !1, this.Lo = t
+});
+exports.MotorFightTalentData = void 0;
+class MotorFightTalentData
+{
+    constructor(t)
+    {
+        this.Lo = void 0;
+        this.dcg = !1;
+        this.P4e = !1;
+        this.Lo = t
     }
-    set IsUnLock(t) {
+    set IsUnLock(t)
+    {
         this.P4e = t
     }
-    get IsUnLock() {
+    get IsUnLock()
+    {
         return this.P4e
     }
-    set IsFinishPreCondition(t) {
+    set IsFinishPreCondition(t)
+    {
         this.dcg = t
     }
-    get IsFinishPreCondition() {
+    get IsFinishPreCondition()
+    {
         return this.dcg
     }
-    get Id() {
+    get Id()
+    {
         return this.Lo.Id
     }
-    get Name() {
+    get Name()
+    {
         return this.Lo.Name
     }
-    get Column() {
+    get Column()
+    {
         return this.Lo.Column
     }
-    get Row() {
+    get Row()
+    {
         return this.Lo.Row
     }
-    get Cost() {
+    get Cost()
+    {
         return this.Lo.Consume
     }
-    get Desc() {
+    get Desc()
+    {
         return this.Lo.Desc
     }
-    get DescParams() {
+    get DescParams()
+    {
         return this.Lo.DescParam
     }
-    get PreNode() {
+    get PreNode()
+    {
         return this.Lo.PreNode
     }
-    get Icon() {
+    get Icon()
+    {
         return this.Lo.Icon
     }
-    get ConditionId() {
+    get ConditionId()
+    {
         return this.Lo.UnlockCondition
     }
 }

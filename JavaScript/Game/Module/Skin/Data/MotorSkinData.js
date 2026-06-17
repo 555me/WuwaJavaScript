@@ -1,36 +1,48 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MotorSkinData = void 0;
-const LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager");
-class MotorSkinData {
-    constructor(e) {
-        this.ItemId = void 0, this.q7f = void 0, this.ItemId = e, this.q7f = ConfigManager_1.ConfigManager
-            .SkinConfig.GetMotorSkinShowConfig(this.ItemId)
+});
+exports.MotorSkinData = void 0;
+const LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+class MotorSkinData
+{
+    constructor(e)
+    {
+        this.ItemId = void 0;
+        this.q7f = void 0;
+        this.ItemId = e;
+        this.q7f = ConfigManager_1.ConfigManager.SkinConfig.GetMotorSkinShowConfig(this.ItemId)
     }
-    GetName() {
+    GetName()
+    {
         return this.q7f?.Name ?? ""
     }
-    GetItemId() {
+    GetItemId()
+    {
         return this.ItemId
     }
-    GetQualityA() {
+    GetQualityA()
+    {
         return 1
     }
-    GetQualityB() {
+    GetQualityB()
+    {
         return 1
     }
-    GetMotorSkinShow() {
+    GetMotorSkinShow()
+    {
         return this.q7f
     }
-    GetPreviewTextureInPayShop() {
+    GetPreviewTextureInPayShop()
+    {
         return this.q7f?.Icon ?? ""
     }
-    GetHasNewFlag() {
-        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
-            .RoleSkinRedDot, this.GetItemId())
+    GetHasNewFlag()
+    {
+        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot; this.GetItemId())
     }
 }
 exports.MotorSkinData = MotorSkinData;

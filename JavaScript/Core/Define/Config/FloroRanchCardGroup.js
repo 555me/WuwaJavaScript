@@ -1,97 +1,118 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FloroRanchCardGroup = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class FloroRanchCardGroup {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.FloroRanchCardGroup = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class FloroRanchCardGroup
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Race() {
+    get Race()
+    {
         return this.race()
     }
-    get RarityId() {
+    get RarityId()
+    {
         return this.rarityid()
     }
-    get Minimum() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.minimumLength(), this.minimumKey, this.minimumValue, this)
+    get Minimum()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.minimumLength(); this.minimumKey; this.minimumValue, this)
     }
-    minimumKey(t) {
-        return this.minimum(t)
-            ?.key()
+    minimumKey(t)
+    {
+        return this.minimum(t)?.key()
     }
-    minimumValue(t) {
-        return this.minimum(t)
-            ?.value()
+    minimumValue(t)
+    {
+        return this.minimum(t)?.value()
     }
-    get Price() {
+    get Price()
+    {
         return this.price()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get Icon() {
+    get Icon()
+    {
         return this.icon()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsFloroRanchCardGroup(t, i) {
-        return (i || new FloroRanchCardGroup)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsFloroRanchCardGroup(t, i)
+    {
+        return (i || new FloroRanchCardGroup).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    race() {
+    race()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rarityid() {
+    rarityid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetMinimumAt(t, i) {
+    GetMinimumAt(t, i)
+    {
         return this.minimum(t)
     }
-    minimum(t, i) {
+    minimum(t, i)
+    {
         var r = this.J7.__offset(this.z7, 10);
-        return r ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t), this.J7) : null
+        return r ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + r) + 4 * t); this.J7) : null
     }
-    minimumLength() {
+    minimumLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    price() {
+    price()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    name(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    desc(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    desc(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    icon(t)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.FloroRanchCardGroup = FloroRanchCardGroup;

@@ -1,99 +1,127 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PreOpenDetection = void 0;
+});
+exports.PreOpenDetection = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PreOpenDetection {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PreOpenDetection
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get SoundAreaType() {
+    get SoundAreaType()
+    {
         return this.soundareatype()
     }
-    get PlayType() {
+    get PlayType()
+    {
         return this.playtype()
     }
-    get PlayTypeArray() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.playtypearrayLength(), this.playtypearray, this)
+    get PlayTypeArray()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.playtypearrayLength(); this.playtypearray, this)
     }
-    get DetectionId() {
+    get DetectionId()
+    {
         return this.detectionid()
     }
-    get ConditionGroup() {
+    get ConditionGroup()
+    {
         return this.conditiongroup()
     }
-    get TeleportEntityId() {
+    get TeleportEntityId()
+    {
         return this.teleportentityid()
     }
-    get DungeonEntranceId() {
+    get DungeonEntranceId()
+    {
         return this.dungeonentranceid()
     }
-    get InstanceID() {
+    get InstanceID()
+    {
         return this.instanceid()
     }
-    get Spoiler() {
+    get Spoiler()
+    {
         return this.spoiler()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPreOpenDetection(t, i) {
-        return (i || new PreOpenDetection)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPreOpenDetection(t, i)
+    {
+        return (i || new PreOpenDetection).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    soundareatype() {
+    soundareatype()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    playtype() {
+    playtype()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPlaytypearrayAt(t) {
+    GetPlaytypearrayAt(t)
+    {
         return this.playtypearray(t)
     }
-    playtypearray(t) {
+    playtypearray(t)
+    {
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    playtypearrayLength() {
+    playtypearrayLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    playtypearrayArray() {
+    playtypearrayArray()
+    {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    detectionid() {
+    detectionid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    conditiongroup() {
+    conditiongroup()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    teleportentityid() {
+    teleportentityid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dungeonentranceid() {
+    dungeonentranceid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instanceid() {
+    instanceid()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    spoiler() {
+    spoiler()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

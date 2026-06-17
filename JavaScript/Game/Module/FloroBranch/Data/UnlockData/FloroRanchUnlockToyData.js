@@ -1,16 +1,23 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FloroRanchUnlockToyData = void 0;
+});
+exports.FloroRanchUnlockToyData = void 0;
 const FloroRanchUnlockDataBase_1 = require("./FloroRanchUnlockDataBase");
-class FloroRanchUnlockToyData extends FloroRanchUnlockDataBase_1.FloroRanchUnlockDataBase {
-    constructor(o, a, t) {
-        super(o, a, t, 1), this.ZUp = void 0
+class FloroRanchUnlockToyData extends FloroRanchUnlockDataBase_1.FloroRanchUnlockDataBase
+{
+    constructor(o, a, t)
+    {
+        super(o, a, t, 1);
+        this.ZUp = void 0
     }
-    SetToyData(o) {
+    SetToyData(o)
+    {
         this.ZUp = o
     }
-    GetToyData() {
+    GetToyData()
+    {
         return this.ZUp
     }
 }

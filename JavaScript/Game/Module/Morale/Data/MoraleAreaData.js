@@ -1,154 +1,191 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MoraleAreaData = void 0;
-const Macro_1 = require("../../../../Core/Preprocessor/Macro"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    MoraleAreaFlagData_1 = require("./MoraleAreaFlagData");
-class MoraleAreaData {
-    constructor(t) {
-        this.Id = 0, this.P$1 = [], this.x$1 = [], this.U$1 = new Map, this.D$1 = new Map, this.Config = void 0,
-            this.ExploreBoxReceivedCount = 0, this.ExploreBoxTotalCount = 0, this.IsNewActiveAreaBuff = !1, this
-            .Config = t, this.Id = t.Id, this.ExploreBoxTotalCount = t.exploreboxLength()
+});
+exports.MoraleAreaData = void 0;
+const Macro_1 = require("../../../../Core/Preprocessor/Macro");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
+MoraleAreaFlagData_1 = require("./MoraleAreaFlagData");
+class MoraleAreaData
+{
+    constructor(t)
+    {
+        this.Id = 0;
+        this.P$1 = [];
+        this.x$1 = [];
+        this.U$1 = new Map;
+        this.D$1 = new Map;
+        this.Config = void 0;
+        this.ExploreBoxReceivedCount = 0;
+        this.ExploreBoxTotalCount = 0;
+        this.IsNewActiveAreaBuff = !1;
+        this.Config = t;
+        this.Id = t.Id;
+        this.ExploreBoxTotalCount = t.exploreboxLength()
     }
-    static Create(t) {
+    static Create(t)
+    {
         t = new MoraleAreaData(t);
         return t.AU(), t
     }
-    AU() {
-        ConfigManager_1.ConfigManager.MoraleConfig.GetFlagConfigListByAreaId(this.Id)
-            .forEach(t => {
-                t = MoraleAreaFlagData_1.MoraleAreaFlagData.Create(t);
-                this.P$1.push(t), this.U$1.set(t.Id, t), t.TypeConfig.ShowUiMap && (this.x$1.push(t), t
-                    .AreaPlotDataList.forEach(t => {
-                        this.D$1.set(t.Id, t)
-                    }))
-            }), this.x$1.sort((t, e) => t.Id - e.Id)
+    AU()
+    {
+        ConfigManager_1.ConfigManager.MoraleConfig.GetFlagConfigListByAreaId(this.Id).forEach(t =>
+        {
+            t = MoraleAreaFlagData_1.MoraleAreaFlagData.Create(t);
+            this.P$1.push(t);
+            this.U$1.set(t.Id, t), t.TypeConfig.ShowUiMap && (this.x$1.push(t), t.AreaPlotDataList.forEach(t =>
+            {
+                this.D$1.set(t.Id, t)
+            }))
+        });
+        this.x$1.sort((t, e) => t.Id - e.Id)
     }
-    GetFlag(t) {
+    GetFlag(t)
+    {
         return this.U$1.get(t)
     }
-    GetFlagList() {
+    GetFlagList()
+    {
         return this.P$1
     }
-    GetAllPlotIdList() {
+    GetAllPlotIdList()
+    {
         return this.Config.PlotIdList
     }
-    GetPlotData(t) {
+    GetPlotData(t)
+    {
         return this.D$1.get(t)
     }
-    GetActiveFlagNum() {
-        return this.P$1.filter(t => t.IsActive)
-            .length
+    GetActiveFlagNum()
+    {
+        return this.P$1.filter(t => t.IsActive).length
     }
-    GetTotalFlagNum() {
+    GetTotalFlagNum()
+    {
         return this.P$1.length
     }
-    IsAllFlagActive() {
+    IsAllFlagActive()
+    {
         return this.GetActiveFlagNum() === this.GetTotalFlagNum()
     }
-    GetUiFlagList() {
+    GetUiFlagList()
+    {
         return this.x$1
     }
-    GetUiActiveFlagNum() {
-        return this.x$1.filter(t => t.IsActive)
-            .length
+    GetUiActiveFlagNum()
+    {
+        return this.x$1.filter(t => t.IsActive).length
     }
-    GetUiTotalFlagNum() {
+    GetUiTotalFlagNum()
+    {
         return this.x$1.length
     }
-    IsAllUiFlagActive() {
+    IsAllUiFlagActive()
+    {
         return this.x$1.every(t => t.IsActive)
     }
-    GetAreaFlagActiveNum(e) {
-        return this.P$1.filter(t => t.IsFlagType(e) && t.IsActive)
-            .length
+    GetAreaFlagActiveNum(e)
+    {
+        return this.P$1.filter(t => t.IsFlagType(e) && t.IsActive).length
     }
-    GetAreaFlagTotalNum(e) {
-        return this.P$1.filter(t => t.IsFlagType(e))
-            .length
+    GetAreaFlagTotalNum(e)
+    {
+        return this.P$1.filter(t => t.IsFlagType(e)).length
     }
-    IsExistFlagRewardCanGet() {
+    IsExistFlagRewardCanGet()
+    {
         return this.x$1.some(t => t.HasBoxCanGet())
     }
-    IsAllFlagRewardReceived() {
-        return this.x$1.filter(t => t.HasBox)
-            .every(t => t.IsGetBox)
+    IsAllFlagRewardReceived()
+    {
+        return this.x$1.filter(t => t.HasBox).every(t => t.IsGetBox)
     }
-    GetUnlockPlotList() {
-        return this.x$1.filter(t => t.IsActive && !t.IsNewUnlock)
-            .flatMap(t => t.AreaPlotDataList)
+    GetUnlockPlotList()
+    {
+        return this.x$1.filter(t => t.IsActive && !t.IsNewUnlock).flatMap(t => t.AreaPlotDataList)
     }
-    GetNewUnlockPlotList() {
-        return this.x$1.filter(t => t.IsNewUnlock)
-            .flatMap(t => t.AreaPlotDataList)
+    GetNewUnlockPlotList()
+    {
+        return this.x$1.filter(t => t.IsNewUnlock).flatMap(t => t.AreaPlotDataList)
     }
-    UpdateExploreBoxReceived(t) {
+    UpdateExploreBoxReceived(t)
+    {
         this.ExploreBoxReceivedCount = t
     }
-    IsExistBox() {
+    IsExistBox()
+    {
         return 0 < this.ExploreBoxTotalCount || this.x$1.some(t => t.HasBox)
     }
-    GetAllFlagBoxReceivedCount() {
+    GetAllFlagBoxReceivedCount()
+    {
         return this.x$1.reduce((t, e) => t + e.BoxReceivedCount, 0)
     }
-    GetAllFlagBoxTotalCount() {
+    GetAllFlagBoxTotalCount()
+    {
         return this.x$1.reduce((t, e) => t + e.BoxTotalCount, 0)
     }
-    GetAllBoxReceivedCount() {
+    GetAllBoxReceivedCount()
+    {
         return this.GetAllFlagBoxReceivedCount() + this.ExploreBoxReceivedCount
     }
-    GetAllBoxTotalCount() {
+    GetAllBoxTotalCount()
+    {
         return this.GetAllFlagBoxTotalCount() + this.ExploreBoxTotalCount
     }
-    IsPlayerInArea() {
+    IsPlayerInArea()
+    {
         var t = ModelManager_1.ModelManager.MoraleModel?.PlayerMoraleAreaId;
         return this.Id === t
     }
-    GetDefaultSelectFlagId() {
-        if (ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleSelectHighLevelFlag()) {
+    GetDefaultSelectFlagId()
+    {
+        if (ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleSelectHighLevelFlag())
+        {
             const t = this.x$1.find(t => t.IsHighDifficultyChallenge());
             if (t) return t.Id
         }
         const t = this.x$1.find(t => !t.IsActive);
-        return (t || this.x$1[this.x$1.length - 1])
-            .Id
+        return (t || this.x$1[this.x$1.length - 1]).Id
     }
-    IsAreaBuffActive() {
-        return !!(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(226))
-            ?.HasBuff(this.Config.BuffId) || !!(ControllerHolder_1.ControllerHolder.FormationDataController
-                .GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())
-                ?.GetComponent(215))
-            ?.HasBuff(this.Config.BuffId)
+    IsAreaBuffActive()
+    {
+        return !!(ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity?.Entity?.GetComponent(226))?.HasBuff(this.Config.BuffId) || !!(ControllerHolder_1.ControllerHolder.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(215))?.HasBuff(this.Config.BuffId)
     }
-    SetNewActiveAreaBuff(t) {
+    SetNewActiveAreaBuff(t)
+    {
         this.IsNewActiveAreaBuff = t
     }
-    HighDifficultyFlagSomeActive() {
+    HighDifficultyFlagSomeActive()
+    {
         return this.x$1.some(t => t.IsActive && t.IsHighDifficultyChallenge())
     }
-    HighDifficultyFlagSomeUnActive() {
+    HighDifficultyFlagSomeUnActive()
+    {
         return this.x$1.some(t => !t.IsActive && t.IsHighDifficultyChallenge())
     }
-    HighDifficultyFlagSomeNewActive() {
+    HighDifficultyFlagSomeNewActive()
+    {
         return this.x$1.some(t => t.IsNewUnlock && t.IsHighDifficultyChallenge())
     }
-    ExploreBoxIsAllGet() {
+    ExploreBoxIsAllGet()
+    {
         return this.ExploreBoxReceivedCount >= this.ExploreBoxTotalCount
     }
-    GetHighMonsterProgress() {
-        return this.x$1.filter(t => t.IsActive && t.IsHighDifficultyChallenge())
-            .length
+    GetHighMonsterProgress()
+    {
+        return this.x$1.filter(t => t.IsActive && t.IsHighDifficultyChallenge()).length
     }
-    GetHighMonsterProgressExcludeNew() {
-        return this.x$1.filter(t => t.IsActive && !t.IsNewUnlock && t.IsHighDifficultyChallenge())
-            .length
+    GetHighMonsterProgressExcludeNew()
+    {
+        return this.x$1.filter(t => t.IsActive && !t.IsNewUnlock && t.IsHighDifficultyChallenge()).length
     }
-    GetHighMonsterTotal() {
-        return this.x$1.filter(t => t.IsHighDifficultyChallenge())
-            .length
+    GetHighMonsterTotal()
+    {
+        return this.x$1.filter(t => t.IsHighDifficultyChallenge()).length
     }
 }
 exports.MoraleAreaData = MoraleAreaData;

@@ -77,18 +77,19 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
                 }, this.wun = t => {
                     var i, e, s;
                     this.IsMovingOrTeleporting() && (i = this.V$p(), s = void 0, e = Global_1.Global
-                        .BaseCharacter) && (s = e.CharacterActorComponent.Entity.GetComponent(187)) && (t ? (t = e
-                            .D_K2_GetActorLocation()
-                            .Z, this.Hte.ActorLocationProxy.Z < t && (s.AddBuff(i, {
-                                InstigatorId: s.CreatureDataId,
-                                Duration: this.Bun(),
-                                Reason: "电梯添加buff"
-                            }), EventSystem_1.EventSystem.EmitWithTarget(s.Entity, EventDefine_1.EEventName
-                                .ElevatorMove))) : s.RemoveBuff(i, -1, "电梯移除buff"))
+                        .BaseCharacter) && (s = e.CharacterActorComponent.Entity.GetComponent(187)) && (t ? (t =
+                        e
+                        .D_K2_GetActorLocation()
+                        .Z, this.Hte.ActorLocationProxy.Z < t && (s.AddBuff(i, {
+                            InstigatorId: s.CreatureDataId,
+                            Duration: this.Bun(),
+                            Reason: "电梯添加buff"
+                        }), EventSystem_1.EventSystem.EmitWithTarget(s.Entity, EventDefine_1.EEventName
+                            .ElevatorMove))) : s.RemoveBuff(i, -1, "电梯移除buff"))
                 }, this.bun = (t, i) => {
                     var e = ActorUtils_1.ActorUtils.GetEntityByActor(i);
                     e && e.Entity.GetComponent(169) && -1 === this.Sun.indexOf(i) && (this
-                    .IsMovingOrTeleporting() && -1 !== this.yun.indexOf(i) && this.qun(i), this.Sun.push(i))
+                        .IsMovingOrTeleporting() && -1 !== this.yun.indexOf(i) && this.qun(i), this.Sun.push(i))
                 }, this.OnSceneInteractionLoadCompleted = () => {
                     var t = this.Entity.GetComponent(217),
                         t = SceneInteractionManager_1.SceneInteractionManager.Get()
@@ -144,7 +145,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
             return this.vtn && (this.vtn.RemoveOnPlayerOverlapCallback(this.wun), this.vtn
                     .RemoveOnEntityOverlapCallback(this.xun)), EventSystem_1.EventSystem.HasWithTarget(this.Entity,
                     EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, this.OnSceneInteractionLoadCompleted
-                    ) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
+                ) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName
                     .OnSceneInteractionLoadCompleted, this.OnSceneInteractionLoadCompleted), this.ro0(), void 0 !==
                 this.xOi && TimerSystem_1.TimerSystem.Remove(this.xOi), this.$$p(), !0
         }
@@ -364,8 +365,8 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
         }
         MoveToTargetFloorByTeleport(t, i, e, s = !1, h = 0) {
             Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "MoveToTargetFloorByTeleport", [
-                    "EntityConfigId", this.HYo
-                ], ["TargetFloor", t]), this.Hid(t) && (this.$id(t, "Teleport", s, i, e, h), this.uuu(), this
+                "EntityConfigId", this.HYo
+            ], ["TargetFloor", t]), this.Hid(t) && (this.$id(t, "Teleport", s, i, e, h), this.uuu(), this
                 .vun) && this.jJp(t, !0)
         }
         MoveToTargetFloorByCurve(t, i, e) {
@@ -476,7 +477,7 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
                         if (r && !n.bStartPenetrating) {
                             var a, r = ModelManager_1.ModelManager.TraceElementModel.CommonHitLocation,
                                 n = (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(n, 0, r), _
-                            .GetRadius()),
+                                    .GetRadius()),
                                 n = (r.Z += n, i.GetComponent(3));
                             n ? (a = _.DisableCollision("[GamePlayElevatorComponent.SetEntitySafePos]"), n
                                 .TeleportAndFindStandLocation(r), _.EnableCollision(a)) : ((n = i.GetComponent(
@@ -576,9 +577,9 @@ let GamePlayElevatorComponent = GamePlayElevatorComponent_1 = class GamePlayElev
             if (!this.U$p) {
                 if (this.$$p(), this.D$p = t, this.U$p = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor
                         .StaticClass(), new UE.TransformDouble, void 0, !1), !this.U$p) return Log_1.Log
-                .CheckError() && Log_1.Log.Error("SceneItem", 79, "获取LevelSequenceActor失败", [
-                    "EntityConfigId", this.HYo
-                ]), !1;
+                    .CheckError() && Log_1.Log.Error("SceneItem", 79, "获取LevelSequenceActor失败", [
+                        "EntityConfigId", this.HYo
+                    ]), !1;
                 if (this.U$p.SetSequence(t), this.z$p(), !this.k$p) return Log_1.Log.CheckError() && Log_1.Log
                     .Error("SceneItem", 79, "InitElevatorSequenceActor SeqBindingActors未初始化", ["EntityConfigId",
                         this.HYo

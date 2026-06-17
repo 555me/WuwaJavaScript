@@ -1,274 +1,355 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PinballAttr = void 0;
-class PinballAttr {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PinballAttr = void 0;
+class PinballAttr
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Life() {
+    get Life()
+    {
         return this.life()
     }
-    get BaseLife() {
+    get BaseLife()
+    {
         return this.baselife()
     }
-    get LifeMax() {
+    get LifeMax()
+    {
         return this.lifemax()
     }
-    get Atk() {
+    get Atk()
+    {
         return this.atk()
     }
-    get Def() {
+    get Def()
+    {
         return this.def()
     }
-    get Crit() {
+    get Crit()
+    {
         return this.crit()
     }
-    get CritDamage() {
+    get CritDamage()
+    {
         return this.critdamage()
     }
-    get Energy() {
+    get Energy()
+    {
         return this.energy()
     }
-    get EnergyMax() {
+    get EnergyMax()
+    {
         return this.energymax()
     }
-    get EnergyRecoverSpeed() {
+    get EnergyRecoverSpeed()
+    {
         return this.energyrecoverspeed()
     }
-    get EnergyEfficiency() {
+    get EnergyEfficiency()
+    {
         return this.energyefficiency()
     }
-    get SprintEnergy() {
+    get SprintEnergy()
+    {
         return this.sprintenergy()
     }
-    get SprintEnergyMax() {
+    get SprintEnergyMax()
+    {
         return this.sprintenergymax()
     }
-    get SprintEnergyRecoverSpeed() {
+    get SprintEnergyRecoverSpeed()
+    {
         return this.sprintenergyrecoverspeed()
     }
-    get SprintEnergyEfficiency() {
+    get SprintEnergyEfficiency()
+    {
         return this.sprintenergyefficiency()
     }
-    get FeverEnergy() {
+    get FeverEnergy()
+    {
         return this.feverenergy()
     }
-    get FeverEnergyMax() {
+    get FeverEnergyMax()
+    {
         return this.feverenergymax()
     }
-    get FeverEnergyRecoverSpeed() {
+    get FeverEnergyRecoverSpeed()
+    {
         return this.feverenergyrecoverspeed()
     }
-    get FeverEnergyCostSpeed() {
+    get FeverEnergyCostSpeed()
+    {
         return this.feverenergycostspeed()
     }
-    get FeverEnergyEfficiency() {
+    get FeverEnergyEfficiency()
+    {
         return this.feverenergyefficiency()
     }
-    get DamageChangeAuto() {
+    get DamageChangeAuto()
+    {
         return this.damagechangeauto()
     }
-    get DamageChangeStrong() {
+    get DamageChangeStrong()
+    {
         return this.damagechangestrong()
     }
-    get DamageChangeSkill() {
+    get DamageChangeSkill()
+    {
         return this.damagechangeskill()
     }
-    get DamageChangeSprint() {
+    get DamageChangeSprint()
+    {
         return this.damagechangesprint()
     }
-    get DamageChangeSummon() {
+    get DamageChangeSummon()
+    {
         return this.damagechangesummon()
     }
-    get DamageChange() {
+    get DamageChange()
+    {
         return this.damagechange()
     }
-    get DamageAmplify1() {
+    get DamageAmplify1()
+    {
         return this.damageamplify1()
     }
-    get DamageReduce() {
+    get DamageReduce()
+    {
         return this.damagereduce()
     }
-    get DamageReduceAuto() {
+    get DamageReduceAuto()
+    {
         return this.damagereduceauto()
     }
-    get DamageReduceStrong() {
+    get DamageReduceStrong()
+    {
         return this.damagereducestrong()
     }
-    get DamageReduceSkill() {
+    get DamageReduceSkill()
+    {
         return this.damagereduceskill()
     }
-    get DamageReduceSprint() {
+    get DamageReduceSprint()
+    {
         return this.damagereducesprint()
     }
-    get DamageReduceSummon() {
+    get DamageReduceSummon()
+    {
         return this.damagereducesummon()
     }
-    get HealEfficiency() {
+    get HealEfficiency()
+    {
         return this.healefficiency()
     }
-    get ProtectEfficiency() {
+    get ProtectEfficiency()
+    {
         return this.protectefficiency()
     }
-    get ProtectMax() {
+    get ProtectMax()
+    {
         return this.protectmax()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsPinballAttr(t, e) {
-        return (e || new PinballAttr)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPinballAttr(t, e)
+    {
+        return (e || new PinballAttr).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    life() {
+    life()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    baselife() {
+    baselife()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    lifemax() {
+    lifemax()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    atk() {
+    atk()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    def() {
+    def()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    crit() {
+    crit()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    critdamage() {
+    critdamage()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    energy() {
+    energy()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    energymax() {
+    energymax()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    energyrecoverspeed() {
+    energyrecoverspeed()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    energyefficiency() {
+    energyefficiency()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sprintenergy() {
+    sprintenergy()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sprintenergymax() {
+    sprintenergymax()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sprintenergyrecoverspeed() {
+    sprintenergyrecoverspeed()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sprintenergyefficiency() {
+    sprintenergyefficiency()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    feverenergy() {
+    feverenergy()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    feverenergymax() {
+    feverenergymax()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    feverenergyrecoverspeed() {
+    feverenergyrecoverspeed()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    feverenergycostspeed() {
+    feverenergycostspeed()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    feverenergyefficiency() {
+    feverenergyefficiency()
+    {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagechangeauto() {
+    damagechangeauto()
+    {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagechangestrong() {
+    damagechangestrong()
+    {
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagechangeskill() {
+    damagechangeskill()
+    {
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagechangesprint() {
+    damagechangesprint()
+    {
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagechangesummon() {
+    damagechangesummon()
+    {
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagechange() {
+    damagechange()
+    {
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damageamplify1() {
+    damageamplify1()
+    {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereduce() {
+    damagereduce()
+    {
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereduceauto() {
+    damagereduceauto()
+    {
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereducestrong() {
+    damagereducestrong()
+    {
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereduceskill() {
+    damagereduceskill()
+    {
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereducesprint() {
+    damagereducesprint()
+    {
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereducesummon() {
+    damagereducesummon()
+    {
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    healefficiency() {
+    healefficiency()
+    {
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    protectefficiency() {
+    protectefficiency()
+    {
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    protectmax() {
+    protectmax()
+    {
         var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

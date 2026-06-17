@@ -1,25 +1,39 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BulletLogicController = void 0;
-class BulletLogicController {
-    constructor(t, e) {
-        this.LogicController = t, this.Bullet = e, this.oW = !1
+});
+exports.BulletLogicController = void 0;
+class BulletLogicController
+{
+    constructor(t, e)
+    {
+        this.LogicController = t;
+        this.Bullet = e;
+        this.oW = !1
     }
-    get NeedTick() {
+    get NeedTick()
+    {
         return this.oW
     }
-    set NeedTick(t) {
+    set NeedTick(t)
+    {
         this.oW = t
     }
-    OnInit() {}
-    BulletLogicAction(t = 0) {}
-    BulletLogicActionOnHitObstacles(t = 0) {}
-    Update(t) {}
-    Tick(t) {
+    OnInit()
+    {}
+    BulletLogicAction(t = 0)
+    {}
+    BulletLogicActionOnHitObstacles(t = 0)
+    {}
+    Update(t)
+    {}
+    Tick(t)
+    {
         this.Update(t)
     }
-    OnBulletDestroy() {}
+    OnBulletDestroy()
+    {}
 }
 exports.BulletLogicController = BulletLogicController;
 //# sourceMappingURL=BulletLogicController.js.map

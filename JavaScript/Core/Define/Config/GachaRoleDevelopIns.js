@@ -1,64 +1,85 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.GachaRoleDevelopIns = void 0;
-class GachaRoleDevelopIns {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.GachaRoleDevelopIns = void 0;
+class GachaRoleDevelopIns
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get RoleId() {
+    get RoleId()
+    {
         return this.roleid()
     }
-    get AdventureGuide() {
+    get AdventureGuide()
+    {
         return this.adventureguide()
     }
-    get DungeonDetection() {
+    get DungeonDetection()
+    {
         return this.dungeondetection()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get DungeonEntranceId() {
+    get DungeonEntranceId()
+    {
         return this.dungeonentranceid()
     }
-    get LevelPlayParam() {
+    get LevelPlayParam()
+    {
         return this.levelplayparam()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsGachaRoleDevelopIns(t, e) {
-        return (e || new GachaRoleDevelopIns)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsGachaRoleDevelopIns(t, e)
+    {
+        return (e || new GachaRoleDevelopIns).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    roleid() {
+    roleid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    adventureguide() {
+    adventureguide()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dungeondetection() {
+    dungeondetection()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dungeonentranceid() {
+    dungeonentranceid()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levelplayparam() {
+    levelplayparam()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 36
     }

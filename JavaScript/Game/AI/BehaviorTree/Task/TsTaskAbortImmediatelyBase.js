@@ -1,18 +1,28 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
 const UE = require("ue");
-class TsTaskAbortImmediatelyBase extends UE.BTTask_BlueprintBase {
-    Constructor() {}
-    ReceiveAbortAI(e, s) {
-        this.FinishAbort(), this.OnAbort(), this.OnClear()
+class TsTaskAbortImmediatelyBase extends UE.BTTask_BlueprintBase
+{
+    Constructor()
+    {}
+    ReceiveAbortAI(e, s)
+    {
+        this.FinishAbort();
+        this.OnAbort();
+        this.OnClear()
     }
-    Finish(e) {
-        this.FinishExecute(e), this.OnClear()
+    Finish(e)
+    {
+        this.FinishExecute(e);
+        this.OnClear()
     }
-    OnAbort() {}
-    OnClear() {}
+    OnAbort()
+    {}
+    OnClear()
+    {}
 }
 exports.default = TsTaskAbortImmediatelyBase;
 //# sourceMappingURL=TsTaskAbortImmediatelyBase.js.map

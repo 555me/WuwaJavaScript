@@ -1,52 +1,69 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomSelectResultView = void 0;
-const ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    UiActorPool_1 = require("../../../Ui/UiActorPool"),
-    GenericLayout_1 = require("../../Util/Layout/GenericLayout"),
-    RoguelikeDefine_1 = require("../Define/RoguelikeDefine"),
-    PhantomSelectItem_1 = require("./PhantomSelectItem"),
-    RogueSelectResultBaseView_1 = require("./RogueSelectResultBaseView");
-class PhantomSelectResultView extends RogueSelectResultBaseView_1.RogueSelectResultBaseView {
-    constructor() {
-        super(...arguments), this.jao = void 0, this.yho = void 0, this.Iho = void 0, this.Tho = () => {
+});
+exports.PhantomSelectResultView = void 0;
+const ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+UiActorPool_1 = require("../../../Ui/UiActorPool");
+GenericLayout_1 = require("../../Util/Layout/GenericLayout");
+RoguelikeDefine_1 = require("../Define/RoguelikeDefine");
+PhantomSelectItem_1 = require("./PhantomSelectItem");
+RogueSelectResultBaseView_1 = require("./RogueSelectResultBaseView");
+class PhantomSelectResultView extends RogueSelectResultBaseView_1.RogueSelectResultBaseView
+{
+    constructor()
+    {
+        super(...arguments);
+        this.jao = void 0;
+        this.yho = void 0;
+        this.Iho = void 0;
+        this.Tho = () =>
+        {
             return new PhantomSelectItem_1.PhantomSelectItem(!1)
-        }, this.OnDescModelChange = () => {
+        };
+        this.OnDescModelChange = () =>
+        {
             this.Refresh()
         }
     }
-    async OnCreateAsync() {
-        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoguelikeDefine_1
-            .PHANTOM_SELECT_ITEM);
+    async OnCreateAsync()
+    {
+        var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(RoguelikeDefine_1.PHANTOM_SELECT_ITEM);
         this.Iho = await UiActorPool_1.UiActorPool.GetAsync(e)
     }
-    OnStart() {
-        super.OnStart(), this.jao = this.OpenParam, this.Iho.UiItem.SetUIParent(this.GetHorizontalLayout(3)
-            .GetRootComponent()), this.yho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3),
-            this.Tho)
+    OnStart()
+    {
+        super.OnStart();
+        this.jao = this.OpenParam;
+        this.Iho.UiItem.SetUIParent(this.GetHorizontalLayout(3).GetRootComponent());
+        this.yho = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(3); this.Tho)
     }
-    OnBeforeDestroy() {
+    OnBeforeDestroy()
+    {
         this.Iho && UiActorPool_1.UiActorPool.RecycleAsync(this.Iho, RoguelikeDefine_1.PHANTOM_SELECT_ITEM)
     }
-    OnBeforeShow() {
+    OnBeforeShow()
+    {
         this.Refresh()
     }
-    Refresh() {
-        this.Lho(), this.RefreshTitleText()
+    Refresh()
+    {
+        this.Lho();
+        this.RefreshTitleText()
     }
-    Lho() {
+    Lho()
+    {
         var e = {
             RogueGainEntry: this.jao.NewRogueGainEntry,
             RoguelikeInfo: ModelManager_1.ModelManager.RoguelikeModel.RogueInfo
         };
         this.yho.RefreshByData([e])
     }
-    RefreshTitleText() {
-        void 0 === this.jao.OldRogueGainEntry ? this.GetText(4)
-            .ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_25_TEXT) : this.GetText(4)
-            .ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_19_TEXT)
+    RefreshTitleText()
+    {
+        void 0 === this.jao.OldRogueGainEntry ? this.GetText(4).ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_25_TEXT) : this.GetText(4).ShowTextNew(RoguelikeDefine_1.ROGUELIKEVIEW_19_TEXT)
     }
 }
 exports.PhantomSelectResultView = PhantomSelectResultView;

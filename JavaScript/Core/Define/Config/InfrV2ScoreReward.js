@@ -1,50 +1,67 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.InfrV2ScoreReward = void 0;
-class InfrV2ScoreReward {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.InfrV2ScoreReward = void 0;
+class InfrV2ScoreReward
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Activity() {
+    get Activity()
+    {
         return this.activity()
     }
-    get Index() {
+    get Index()
+    {
         return this.index()
     }
-    get Score() {
+    get Score()
+    {
         return this.score()
     }
-    get DropId() {
+    get DropId()
+    {
         return this.dropid()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsInfrV2ScoreReward(t, r) {
-        return (r || new InfrV2ScoreReward)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsInfrV2ScoreReward(t, r)
+    {
+        return (r || new InfrV2ScoreReward).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activity() {
+    activity()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    index() {
+    index()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    score() {
+    score()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

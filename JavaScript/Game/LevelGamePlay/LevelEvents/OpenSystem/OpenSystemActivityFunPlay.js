@@ -1,15 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.OpenSystemActivityFunPlay = void 0;
-const ActivityControllerHolder_1 = require("../../../Module/Activity/ActivityControllerHolder"),
-    OpenSystemBase_1 = require("./OpenSystemBase");
-class OpenSystemActivityFunPlay extends OpenSystemBase_1.OpenSystemBase {
-    async ExecuteOpenView(e, t) {
-        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityFunPlayController
-            .OpenActivityFunPlayView()
+});
+exports.OpenSystemActivityFunPlay = void 0;
+const ActivityControllerHolder_1 = require("../../../Module/Activity/ActivityControllerHolder");
+OpenSystemBase_1 = require("./OpenSystemBase");
+class OpenSystemActivityFunPlay extends OpenSystemBase_1.OpenSystemBase
+{
+    async ExecuteOpenView(e, t)
+    {
+        return ActivityControllerHolder_1.ActivityControllerHolder.ActivityFunPlayController.OpenActivityFunPlayView()
     }
-    GetViewName(e, t) {
+    GetViewName(e, t)
+    {
         return "ActivityFunPlayView"
     }
 }

@@ -1,35 +1,48 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LevelAiTaskMoveAlong = void 0;
+});
+exports.LevelAiTaskMoveAlong = void 0;
 const LevelAiTask_1 = require("../LevelAiTask");
-class LevelAiTaskMoveAlong extends LevelAiTask_1.LevelAiTask {
-    constructor() {
-        super(...arguments), this.PathPoint = void 0, this.Navigation = !0, this.ResetAllPoints = !1, this.Gce =
-            void 0
+class LevelAiTaskMoveAlong extends LevelAiTask_1.LevelAiTask
+{
+    constructor()
+    {
+        super(...arguments);
+        this.PathPoint = void 0;
+        this.Navigation = !0;
+        this.ResetAllPoints = !1;
+        this.Gce = void 0
     }
-    ExecuteTask() {
+    ExecuteTask()
+    {
         var e;
-        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(50), this.Gce ? (e = {
+        return this.Gce = this.CreatureDataComponent.Entity.GetComponent(50);
+        this.Gce ? (e = {
             Points: this.PathPoint,
             Navigation: this.Navigation,
             IsFly: !1,
             DebugMode: !0,
             Loop: !1,
-            Callback: e => {
+            Callback: e =>
+            {
                 this.wTe(e)
             },
             UsePreviousIndex: !0,
             UseNearestPoint: !0,
             ReturnFalseWhenNavigationFailed: !1,
             ResetAllPoints: this.ResetAllPoints
-        }, this.Gce.MoveAlongPath(e, "LevelAiTaskMoveAlong.ExecuteTask"), 3) : 1
+        }; this.Gce.MoveAlongPath(e, "LevelAiTaskMoveAlong.ExecuteTask"), 3) : 1
     }
-    AbortTask() {
+    AbortTask()
+    {
         return this.Gce.StopMoveNew("LevelAiTaskMoveAlong.AbortTask"), 2
     }
-    wTe(e) {
-        switch (this.Gce.StopMoveNew("LevelAiTaskMoveAlong.TaskFinishCallBack"), e) {
+    wTe(e)
+    {
+        switch (this.Gce.StopMoveNew("LevelAiTaskMoveAlong.TaskFinishCallBack"), e)
+        {
             case 1:
                 this.FinishLatentTask(0);
                 break;

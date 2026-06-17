@@ -1,167 +1,204 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhotoSetup = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntIntArray_1 = require("./SubType/DicIntIntArray");
-class PhotoSetup {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhotoSetup = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntIntArray_1 = require("./SubType/DicIntIntArray");
+class PhotoSetup
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ValueType() {
+    get ValueType()
+    {
         return this.valuetype()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get Options() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.optionsLength(), this.options, this)
+    get Options()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.optionsLength(); this.options, this)
     }
-    get DefaultOptionIndex() {
+    get DefaultOptionIndex()
+    {
         return this.defaultoptionindex()
     }
-    get DefaultDropDownIndex() {
+    get DefaultDropDownIndex()
+    {
         return this.defaultdropdownindex()
     }
-    get SubOptions() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.suboptionsLength(), this.suboptionsKey, this.suboptionsValue,
-            this)
+    get SubOptions()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.suboptionsLength(); this.suboptionsKey; this.suboptionsValue, this)
     }
-    suboptionsKey(t) {
-        return this.suboptions(t)
-            ?.key()
+    suboptionsKey(t)
+    {
+        return this.suboptions(t)?.key()
     }
-    suboptionsValue(t) {
-        return this.suboptions(t)
-            ?.value()
+    suboptionsValue(t)
+    {
+        return this.suboptions(t)?.value()
     }
-    get ValueRange() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.valuerangeLength(), this.valuerange, this)
+    get ValueRange()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.valuerangeLength(); this.valuerange, this)
     }
-    get IsReverseSet() {
+    get IsReverseSet()
+    {
         return this.isreverseset()
     }
-    get ChangeValue() {
+    get ChangeValue()
+    {
         return this.changevalue()
     }
-    get IsShowRedDot() {
+    get IsShowRedDot()
+    {
         return this.isshowreddot()
     }
-    get IsLocalStorage() {
+    get IsLocalStorage()
+    {
         return this.islocalstorage()
     }
-    get Digits() {
+    get Digits()
+    {
         return this.digits()
     }
-    get Unit() {
+    get Unit()
+    {
         return this.unit()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsPhotoSetup(t, s) {
-        return (s || new PhotoSetup)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPhotoSetup(t, s)
+    {
+        return (s || new PhotoSetup).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    valuetype() {
+    valuetype()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    name(t)
+    {
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetOptionsAt(t) {
+    GetOptionsAt(t)
+    {
         return this.options(t)
     }
-    options(t, s) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    options(t, s)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.J7.__vector(this.z7 + i) + 4 * t, s) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    optionsLength() {
+    optionsLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    defaultoptionindex() {
+    defaultoptionindex()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    defaultdropdownindex() {
+    defaultdropdownindex()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSuboptionsAt(t, s) {
+    GetSuboptionsAt(t, s)
+    {
         return this.suboptions(t)
     }
-    suboptions(t, s) {
+    suboptions(t, s)
+    {
         var i = this.J7.__offset(this.z7, 18);
-        return i ? (s || new DicIntIntArray_1.DicIntIntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntIntArray_1.DicIntIntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    suboptionsLength() {
+    suboptionsLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetValuerangeAt(t) {
+    GetValuerangeAt(t)
+    {
         return this.valuerange(t)
     }
-    valuerange(t) {
+    valuerange(t)
+    {
         var s = this.J7.__offset(this.z7, 20);
         return s ? this.J7.readFloat32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    valuerangeLength() {
+    valuerangeLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    valuerangeArray() {
+    valuerangeArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    isreverseset() {
+    isreverseset()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    changevalue() {
+    changevalue()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readFloat32(this.z7 + t) : .1
     }
-    isshowreddot() {
+    isshowreddot()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    islocalstorage() {
+    islocalstorage()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    digits() {
+    digits()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unit(t) {
-        var s = this.J7.__offset(this.z7, 32),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    unit(t)
+    {
+        var s = this.J7.__offset(this.z7, 32);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.PhotoSetup = PhotoSetup;

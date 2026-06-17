@@ -1,56 +1,76 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.InfoDisplayModel = void 0;
-const ModelBase_1 = require("../../../../Core/Framework/ModelBase"),
-    TimeOfDayDefine_1 = require("../../TimeOfDay/TimeOfDayDefine");
-class InfoDisplayModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.Fsi = 0, this.CurrentShowAttachmentType = "Image", this.Vsi = "", this
-            .AnimName = "", this.CurrentSpineAtlasPath = "", this.CurrentSpineDataPath = ""
+});
+exports.InfoDisplayModel = void 0;
+const ModelBase_1 = require("../../../../Core/Framework/ModelBase");
+TimeOfDayDefine_1 = require("../../TimeOfDay/TimeOfDayDefine");
+class InfoDisplayModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Fsi = 0;
+        this.CurrentShowAttachmentType = "Image";
+        this.Vsi = "";
+        this.AnimName = "";
+        this.CurrentSpineAtlasPath = "";
+        this.CurrentSpineDataPath = ""
     }
-    GetCurrentShowAttachmentType() {
+    GetCurrentShowAttachmentType()
+    {
         return this.CurrentShowAttachmentType
     }
-    SetCurrentShowAttachmentType(e) {
+    SetCurrentShowAttachmentType(e)
+    {
         this.CurrentShowAttachmentType = e
     }
-    CurrentInformationId() {
+    CurrentInformationId()
+    {
         return this.Fsi
     }
-    SetCurrentOpenInformationId(e) {
+    SetCurrentOpenInformationId(e)
+    {
         this.Fsi = e
     }
-    CurrentCurrentInformationTexture() {
+    CurrentCurrentInformationTexture()
+    {
         return this.Vsi
     }
-    SetCurrentOpenInformationTexture(e) {
+    SetCurrentOpenInformationTexture(e)
+    {
         this.Vsi = e
     }
-    SetAnimName(e) {
+    SetAnimName(e)
+    {
         this.AnimName = e
     }
-    GetAnimName() {
+    GetAnimName()
+    {
         return this.AnimName
     }
-    GetCurrentShowSpineAtlasPath() {
+    GetCurrentShowSpineAtlasPath()
+    {
         return this.CurrentSpineAtlasPath
     }
-    SetCurrentShowSpineAtlasPath(e) {
+    SetCurrentShowSpineAtlasPath(e)
+    {
         this.CurrentSpineAtlasPath = e
     }
-    GetCurrentShowSpineDataPath() {
+    GetCurrentShowSpineDataPath()
+    {
         return this.CurrentSpineDataPath
     }
-    SetCurrentShowSpineDataPath(e) {
+    SetCurrentShowSpineDataPath(e)
+    {
         this.CurrentSpineDataPath = e
     }
-    static ConvertToHourMinuteString(e) {
-        var t = Math.floor(e / TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE),
-            e = Math.floor(e - t * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
-        return ("0" + t)
-            .slice(-2) + ":" + ("0" + e)
-            .slice(-2)
+    static ConvertToHourMinuteString(e)
+    {
+        var t = Math.floor(e / TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
+        e = Math.floor(e - t * TimeOfDayDefine_1.TOD_SECOND_PER_MINUTE);
+        return ("0" + t).slice(-2) + ":" + ("0" + e).slice(-2)
     }
 }
 exports.InfoDisplayModel = InfoDisplayModel;

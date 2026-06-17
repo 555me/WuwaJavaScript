@@ -1,127 +1,126 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.QuestMultiLineComponentItem = void 0;
-const UE = require("ue"),
-    CustomPromise_1 = require("../../../../../Core/Common/CustomPromise"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
-    QuestMultiLineConfig_1 = require("../../QuestMultiLineConfig"),
-    QuestMultiLineUtils_1 = require("../../QuestMultiLineUtils"),
-    QuestMultiLineDialogueItem_1 = require("./QuestMultiLineDialogueItem"),
-    QuestMultiLineFightStateItem_1 = require("./QuestMultiLineFightStateItem");
-class QuestMultiLineComponentItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.Gbp = void 0, this.Si_ = void 0, this.Gh0 = void 0, this.Oh0 = void 0, this
-            .$pt = void 0, this.ntv = void 0, this.stv = "", this.vov = "", this.Obp = () => {
-                1 !== this.Si_.Type && 3 !== this.Si_.Type || this.Gbp?.(this.Si_)
-            }
+});
+exports.QuestMultiLineComponentItem = void 0;
+const UE = require("ue");
+CustomPromise_1 = require("../../../../../Core/Common/CustomPromise");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
+QuestMultiLineConfig_1 = require("../../QuestMultiLineConfig");
+QuestMultiLineUtils_1 = require("../../QuestMultiLineUtils");
+QuestMultiLineDialogueItem_1 = require("./QuestMultiLineDialogueItem");
+QuestMultiLineFightStateItem_1 = require("./QuestMultiLineFightStateItem");
+class QuestMultiLineComponentItem extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Gbp = void 0;
+        this.Si_ = void 0;
+        this.Gh0 = void 0;
+        this.Oh0 = void 0;
+        this.$pt = void 0;
+        this.ntv = void 0;
+        this.stv = "";
+        this.vov = "";
+        this.Obp = () =>
+        {
+            1 !== this.Si_.Type && 3 !== this.Si_.Type || this.Gbp?.(this.Si_)
+        }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture],
-            [1, UE.UIItem],
-            [2, UE.UISprite],
-            [3, UE.UIItem],
-            [4, UE.UIItem],
-            [5, UE.UIExtendToggle],
-            [6, UE.UIExtendToggleSpriteTransition],
-            [7, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [5, this.Obp]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIExtendToggle], [6, UE.UIExtendToggleSpriteTransition], [7, UE.UIItem]];
+        this.BtnBindInfo = [[5;
+this.Obp]]
     }
-    RefreshComponent(t) {
+    RefreshComponent(t)
+    {
         this.Si_ = t;
-        var i, e = new UE.Vector2D(this.Si_.Location.X, this.Si_.Location.Y),
-            e = (this.RootItem.SetAnchorOffset(e), this.SetTextureByPath(QuestMultiLineUtils_1
-                    .QuestMultiLineUtils.GetComponentIconTexture(t), this.GetTexture(0)), this
-                .GetUiExtendToggleSpriteTransition(6)),
-            s = e.GetOwner()
-            ?.K2_GetRootComponent();
-        t.ComponentQualityFrame ? (s?.SetUIActive(!0), i = t.ComponentQualityFrame, t = t
-                .ComponentQualityFrameHold || i, this.SetExtendToggleSpriteTransitionByStateList(i, e, [0, 2, 3,
-                    5
-                ]), this.SetExtendToggleSpriteTransitionByStateList(t, e, [1, 4])) : s?.SetUIActive(!1), this
-            .RefreshSelected(!1), this.RefreshRoleState(this.Si_.StatusType), this.Fbp(this.Si_), this.ZBe(this
-                .Si_), this.yov(this.Si_)
+        var i;
+        e = new UE.Vector2D(this.Si_.Location.X; this.Si_.Location.Y);
+        e = (this.RootItem.SetAnchorOffset(e); this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetComponentIconTexture(t); this.GetTexture(0)); this.GetUiExtendToggleSpriteTransition(6));
+        s = e.GetOwner()?.K2_GetRootComponent();
+        t.ComponentQualityFrame ? (s?.SetUIActive(!0); i = t.ComponentQualityFrame; t = t.ComponentQualityFrameHold || i; this.SetExtendToggleSpriteTransitionByStateList(i, e, [0, 2, 3, 5]); this.SetExtendToggleSpriteTransitionByStateList(t, e, [1, 4])) : s?.SetUIActive(!1);
+        this.RefreshSelected(!1);
+        this.RefreshRoleState(this.Si_.StatusType);
+        this.Fbp(this.Si_);
+        this.ZBe(this.Si_);
+        this.yov(this.Si_)
     }
-    async OnBeforeStartAsync() {
-        this.Gh0 = new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem, this.Oh0 =
-            new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem, await Promise.all([this.Gh0
-                .CreateByActorAsync(this.GetItem(4)
-                    .GetOwner()), this.Oh0.CreateByActorAsync(this.GetItem(3)
-                    .GetOwner())
-            ])
+    async OnBeforeStartAsync()
+    {
+        this.Gh0 = new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem;
+        this.Oh0 = new QuestMultiLineDialogueItem_1.QuestMultiLineDialogueItem, await Promise.all([this.Gh0.CreateByActorAsync(this.GetItem(4).GetOwner());
+this.Oh0.CreateByActorAsync(this.GetItem(3).GetOwner())])
     }
-    OnStart() {
+    OnStart()
+    {
         this.$pt = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem())
     }
-    OnBeforeDestroy() {
-        this.$pt?.Clear(), this.$pt = void 0, this.ntv && (this.ntv.DestroyAsync(), this.ntv = void 0)
+    OnBeforeDestroy()
+    {
+        this.$pt?.Clear();
+        this.$pt = void 0;
+        this.ntv && (this.ntv.DestroyAsync(); this.ntv = void 0)
     }
-    RefreshSelected(t) {
-        this.GetItem(1)
-            .SetUIActive(t);
+    RefreshSelected(t)
+    {
+        this.GetItem(1).SetUIActive(t);
         var i = this.GetExtendToggle(5);
         i && i.SetToggleStateForce(t ? 1 : 0, !1)
     }
-    RefreshRoleState(t) {
-        0 !== t && (this.GetSprite(2)
-                .SetUIActive(!0), t = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(
-                    t)
-                .StatusIcon) ? (this.GetSprite(2)
-                .SetUIActive(!0), this.SetSpriteByPath(t, this.GetSprite(2), !1)) : this.GetSprite(2)
-            .SetUIActive(!1)
+    RefreshRoleState(t)
+    {
+        0 !== t && (this.GetSprite(2).SetUIActive(!0); t = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(t).StatusIcon) ? (this.GetSprite(2).SetUIActive(!0); this.SetSpriteByPath(t; this.GetSprite(2), !1)) : this.GetSprite(2).SetUIActive(!1)
     }
-    SetComponentFunction(t) {
+    SetComponentFunction(t)
+    {
         this.Gbp = t
     }
-    SetClickable(t) {
-        this.GetExtendToggle(5)
-            ?.SetSelfInteractive(t)
+    SetClickable(t)
+    {
+        this.GetExtendToggle(5)?.SetSelfInteractive(t)
     }
-    async ZBe(t) {
-        var i, e, t = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(t.StatusType)
-            ?.StatusPrefab ?? "";
-        t ? this.ntv && t === this.stv ? (this.ntv.SetUiActive(!0), this.ntv.PlayStartAsync()) : (this.ntv && (
-                await this.ntv.DestroyAsync(), this.ntv = void 0), (i = this.GetItem(7)) && (await (e =
-                    new QuestMultiLineFightStateItem_1.QuestMultiLineFightStateItem)
-                .CreateByPathAsync(t, i), this.ntv = e, this.stv = t, e.SetUiActive(!0), e.PlayStartAsync()
-                )) : this.ntv?.SetUiActive(!1)
+    async ZBe(t)
+    {
+        var i, e;
+        t = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(t.StatusType)?.StatusPrefab ?? "";
+        t ? this.ntv && t === this.stv ? (this.ntv.SetUiActive(!0); this.ntv.PlayStartAsync()) : (this.ntv && (await this.ntv.DestroyAsync(); this.ntv = void 0), (i = this.GetItem(7)) && (await (e = new QuestMultiLineFightStateItem_1.QuestMultiLineFightStateItem).CreateByPathAsync(t, i); this.ntv = e; this.stv = t; e.SetUiActive(!0), e.PlayStartAsync())) : this.ntv?.SetUiActive(!1)
     }
-    yov(t) {
-        this.$pt && ((t = t.HeadLoopEffect ?? "") === this.vov ? t && !this.$pt.IsPlayingSequence(t) && this.$pt
-            .PlayLevelSequenceByName(t) : (this.vov && this.$pt.StopSequenceByKey(this.vov), (this.vov =
-                t) && this.$pt.PlayLevelSequenceByName(t)))
+    yov(t)
+    {
+        this.$pt && ((t = t.HeadLoopEffect ?? "") === this.vov ? t && !this.$pt.IsPlayingSequence(t) && this.$pt.PlayLevelSequenceByName(t) : (this.vov && this.$pt.StopSequenceByKey(this.vov), (this.vov = t) && this.$pt.PlayLevelSequenceByName(t)))
     }
-    RefreshDialogueSide() {
+    RefreshDialogueSide()
+    {
         this.Si_ && this.Fbp(this.Si_)
     }
-    Fbp(t) {
+    Fbp(t)
+    {
         var i;
-        QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentFinish(t) ? (this.Gh0?.SetDialogueActive(!1), this
-            .Oh0?.SetDialogueActive(!1)) : (i = this.Fh0(), this.Gh0?.SetDialogueActive(i), this.Oh0
-            ?.SetDialogueActive(!i), (i ? this.Gh0 : this.Oh0)
-            ?.RefreshDialogue(t))
+        QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentFinish(t) ? (this.Gh0?.SetDialogueActive(!1); this.Oh0?.SetDialogueActive(!1)) : (i = this.Fh0(); this.Gh0?.SetDialogueActive(i); this.Oh0?.SetDialogueActive(!i), (i ? this.Gh0 : this.Oh0)?.RefreshDialogue(t))
     }
-    Fh0() {
-        var t = this.GetItem(3),
-            i = this.GetItem(4);
+    Fh0()
+    {
+        var t = this.GetItem(3);
+        i = this.GetItem(4);
         if (!t || !i) return !1;
         UE.LGUIBPLibrary.GetUIWorldPosForceUpdate(t), UE.LGUIBPLibrary.GetUIWorldPosForceUpdate(i);
         var e = UE.WidgetLayoutLibrary.GetViewportSize(t.GetOwner());
-        return !(t.GetPositionInViewportWithPivot(!0, new UE.Vector2D(1, .5))
-                .X <= e.X) && 0 <= i.GetPositionInViewportWithPivot(!0, new UE.Vector2D(0, .5))
-            .X
+        return !(t.GetPositionInViewportWithPivot(!0, new UE.Vector2D(1, .5)).X <= e.X) && 0 <= i.GetPositionInViewportWithPivot(!0, new UE.Vector2D(0, .5)).X
     }
-    SetVisibleForAnim(t) {
+    SetVisibleForAnim(t)
+    {
         this.RootItem?.SetUIActive(t)
     }
-    async PlayAppearAsync() {
+    async PlayAppearAsync()
+    {
         var t;
-        this.RootItem?.SetUIActive(!0), this.$pt && (t = new CustomPromise_1.CustomPromise, await this.$pt
-            .PlaySequenceAsync("Start", t))
+        this.RootItem?.SetUIActive(!0);
+        this.$pt && (t = new CustomPromise_1.CustomPromise, await this.$pt.PlaySequenceAsync("Start", t))
     }
 }
 exports.QuestMultiLineComponentItem = QuestMultiLineComponentItem;

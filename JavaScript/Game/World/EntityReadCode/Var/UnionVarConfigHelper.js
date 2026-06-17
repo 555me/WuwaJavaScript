@@ -1,12 +1,17 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionVarConfigHelper = void 0;
-const fb_var_1 = require("../../../../Game/World/EntityFb/fb-var"),
-    FbPosAndRot_1 = require("./FbPosAndRot");
-class UnionVarConfigHelper {
-    static GetUnionVarConfigObject(r) {
-        switch (r) {
+});
+exports.UnionVarConfigHelper = void 0;
+const fb_var_1 = require("../../../../Game/World/EntityFb/fb-var");
+FbPosAndRot_1 = require("./FbPosAndRot");
+class UnionVarConfigHelper
+{
+    static GetUnionVarConfigObject(r)
+    {
+        switch (r)
+        {
             case fb_var_1.UnionVarConfig.BooleanValue:
                 return new fb_var_1.BooleanValue;
             case fb_var_1.UnionVarConfig.IntValue:
@@ -29,8 +34,10 @@ class UnionVarConfigHelper {
                 return
         }
     }
-    static ReadUnionVarConfig(r, e) {
-        if (void 0 !== e) switch (r) {
+    static ReadUnionVarConfig(r, e)
+    {
+        if (void 0 !== e) switch (r)
+        {
             case fb_var_1.UnionVarConfig.BooleanValue:
             case fb_var_1.UnionVarConfig.IntValue:
             case fb_var_1.UnionVarConfig.StringValue:

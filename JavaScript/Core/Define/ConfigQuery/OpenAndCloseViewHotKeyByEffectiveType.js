@@ -55,7 +55,8 @@ exports.configOpenAndCloseViewHotKeyByEffectiveType = {
                     }
                     var f = undefined;
                     [i, f] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["EffectiveType",
-                    e]);
+                        e
+                    ]);
                     if (!i) {
                         ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair);
                         n?.Stop();

@@ -1,180 +1,199 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.VisionArenaScoreItem = void 0;
-const UE = require("ue"),
-    CustomPromise_1 = require("../../../../../Core/Common/CustomPromise"),
-    Log_1 = require("../../../../../Core/Common/Log"),
-    CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById"),
-    ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer"),
-    BaseScoreItem_1 = require("./BaseScoreItem"),
-    WAVE_NIAGARA_PATH = "/Game/Aki/Effect/UI/Niagaras/Shengyuan/NI_Fx_LGUI_SoundRing.NI_Fx_LGUI_SoundRing";
-class VisionArenaScoreItem extends BaseScoreItem_1.BaseScoreItem {
-    constructor() {
-        super(...arguments), this.SPe = void 0, this.bCt = void 0, this.AI1 = void 0, this.SX1 = void 0, this
-            .oeu = void 0, this.wf = !1, this.Wft = 0, this.GVu = e => {}
+});
+exports.VisionArenaScoreItem = void 0;
+const UE = require("ue");
+CustomPromise_1 = require("../../../../../Core/Common/CustomPromise");
+Log_1 = require("../../../../../Core/Common/Log");
+CommonParamById_1 = require("../../../../../Core/Define/ConfigCommon/CommonParamById");
+ResourceSystem_1 = require("../../../../../Core/Resource/ResourceSystem");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
+BaseScoreItem_1 = require("./BaseScoreItem");
+WAVE_NIAGARA_PATH = "/Game/Aki/Effect/UI/Niagaras/Shengyuan/NI_Fx_LGUI_SoundRing.NI_Fx_LGUI_SoundRing";
+class VisionArenaScoreItem extends BaseScoreItem_1.BaseScoreItem
+{
+    constructor()
+    {
+        super(...arguments);
+        this.SPe = void 0;
+        this.bCt = void 0;
+        this.AI1 = void 0;
+        this.SX1 = void 0;
+        this.oeu = void 0;
+        this.wf = !1;
+        this.Wft = 0;
+        this.GVu = e =>
+        {}
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UINiagara],
-            [1, UE.UISprite],
-            [2, UE.UITexture],
-            [3, UE.UINiagara],
-            [4, UE.UINiagara],
-            [5, UE.UIItem],
-            [6, UE.UISprite]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UINiagara], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UINiagara], [4, UE.UINiagara], [5, UE.UIItem], [6, UE.UISprite]]
     }
-    async OnCreateAsync() {
+    async OnCreateAsync()
+    {
         await this.YIn(WAVE_NIAGARA_PATH)
     }
-    OnBeforeShow() {
-        super.OnBeforeShow(), this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), this.SPe
-            .BindSequenceCloseEvent(this.GVu), this.AI1 = this.GetUiNiagara(0), this.bCt && this.AI1
-            ?.SetNiagaraSystem(this.bCt);
+    OnBeforeShow()
+    {
+        super.OnBeforeShow();
+        this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
+        this.SPe.BindSequenceCloseEvent(this.GVu);
+        this.AI1 = this.GetUiNiagara(0);
+        this.bCt && this.AI1?.SetNiagaraSystem(this.bCt);
         let e = !1;
-        for (var [i, t] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap()) 0 <= t && this
-            .IsValidScore(i) && (this.OnBattleScoreChanged(i, t), e = !0);
+        for (var [i, t] of ModelManager_1.ModelManager.BattleScoreModel.GetScoreMap()) 0 <= t && this.IsValidScore(i) && (this.OnBattleScoreChanged(i, t); e = !0);
         var s;
-        e || (s = this.OpenParam, this.OnBattleScoreChanged(s, 0))
+        e || (s = this.OpenParam; this.OnBattleScoreChanged(s, 0))
     }
-    OnBeforeDestroy() {
-        this.SPe?.Clear(), this.SPe = void 0, super.OnBeforeDestroy()
+    OnBeforeDestroy()
+    {
+        this.SPe?.Clear();
+        this.SPe = void 0, super.OnBeforeDestroy()
     }
-    async YIn(i) {
+    async YIn(i)
+    {
         const t = new CustomPromise_1.CustomPromise;
-        return ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem, e => {
-            i === WAVE_NIAGARA_PATH && (this.bCt = e), t.SetResult()
+        return ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.NiagaraSystem; e =>
+        {
+            i === WAVE_NIAGARA_PATH && (this.bCt = e);
+            t.SetResult()
         }, 103), t.Promise
     }
-    OnBattleScoreChanged(e, i) {
-        if (this.IsHideOrHiding && this.ShowScore(), !this.SX1) {
+    OnBattleScoreChanged(e, i)
+    {
+        if (this.IsHideOrHiding && this.ShowScore(), !this.SX1)
+        {
             var t = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(e, !0);
-            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 34,
-                "VisionArenaScoreItem 没有找到分数配置", ["scoreId", e]));
-            this.SX1 = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(t
-                .LevelGroupId)
+            if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 34, "VisionArenaScoreItem 没有找到分数配置", ["scoreId", e]));
+            this.SX1 = ConfigManager_1.ConfigManager.BattleScoreConfig.GetBattleScoreActionConfigByGroupId(t.LevelGroupId)
         }
-        this.MX1(i), this.oeu && 0 < this.oeu.LowerUpperLimits[1] && this.GetUiNiagara(3)
-            ?.SetNiagaraVarFloat("Dissolve", (i - this.oeu.LowerUpperLimits[0]) / (this.oeu.LowerUpperLimits[
-                1] - this.oeu.LowerUpperLimits[0])), this.wf && (this.neu(), this.seu(), this.wf = !1)
+        this.MX1(i);
+        this.oeu && 0 < this.oeu.LowerUpperLimits[1] && this.GetUiNiagara(3)?.SetNiagaraVarFloat("Dissolve", (i - this.oeu.LowerUpperLimits[0]) / (this.oeu.LowerUpperLimits[1] - this.oeu.LowerUpperLimits[0]));
+        this.wf && (this.neu(); this.seu(); this.wf = !1)
     }
-    IsValidScore(e) {
+    IsValidScore(e)
+    {
         e = ModelManager_1.ModelManager.BattleScoreModel?.GetScoreConfig(e, !0);
         return !(!e || 8 !== e.Type)
     }
-    ShowScore() {
-        super.ShowScore(), this.Show(), this.AI1?.SetUIActive(!0), this.AI1?.ActivateSystem(!0), this.SPe
-            ?.StopCurrentSequence(), this.SPe?.PlaySequencePurely("Start")
+    ShowScore()
+    {
+        super.ShowScore();
+        this.Show();
+        this.AI1?.SetUIActive(!0);
+        this.AI1?.ActivateSystem(!0);
+        this.SPe?.StopCurrentSequence();
+        this.SPe?.PlaySequencePurely("Start")
     }
-    HideScore() {
-        super.HideScore(), this.AI1?.SetUIActive(!1), this.SPe?.StopCurrentSequence(), this.SPe
-            ?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise)
-            .then(() => {
-                this.IsScoreEnable || this.Hide()
-            })
-    }
-    MX1(i) {
-        this.SX1 && this.SX1.forEach(e => {
-            i >= e.LowerUpperLimits[0] && i < e.LowerUpperLimits[1] && this.Wft !== e.Level && (this
-                .Wft = e.Level, this.oeu = e, this.wf = !0)
+    HideScore()
+    {
+        super.HideScore();
+        this.AI1?.SetUIActive(!1);
+        this.SPe?.StopCurrentSequence();
+        this.SPe?.PlaySequenceAsync("Close", new CustomPromise_1.CustomPromise).then(() =>
+        {
+            this.IsScoreEnable || this.Hide()
         })
     }
-    neu() {
-        switch (this.SPe?.StopCurrentSequence(), this.Wft) {
+    MX1(i)
+    {
+        this.SX1 && this.SX1.forEach(e =>
+        {
+            i >= e.LowerUpperLimits[0] && i < e.LowerUpperLimits[1] && this.Wft !== e.Level && (this.Wft = e.Level; this.oeu = e; this.wf = !0)
+        })
+    }
+    neu()
+    {
+        switch (this.SPe?.StopCurrentSequence(); this.Wft)
+        {
             case 1:
-                var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(
-                    "VisionArenaScoreIte_Idle");
-                this.SetSpriteByPath(e, this.GetSprite(1), !1, void 0, () => {
-                    this.GetSprite(1)
-                        .GetOwner()
-                        ?.GetComponentByClass(UE.UISpriteAnimator.StaticClass())
-                        .ResetSpriteImporter(), this.SPe?.PlayLevelSequenceByName("Switch2to1"), this
-                        .SPe?.PlayLevelSequenceByName("Loop1")
+                var e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("VisionArenaScoreIte_Idle");
+                this.SetSpriteByPath(e; this.GetSprite(1), !1, void 0, () =>
+                {
+                    this.GetSprite(1).GetOwner()?.GetComponentByClass(UE.UISpriteAnimator.StaticClass()).ResetSpriteImporter();
+                    this.SPe?.PlayLevelSequenceByName("Switch2to1");
+                    this.SPe?.PlayLevelSequenceByName("Loop1")
                 });
                 break;
             case 2:
                 e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("VisionArenaScoreIte_B");
-                this.SetSpriteByPath(e, this.GetSprite(6), !1, void 0, () => {
-                    this.GetSprite(6)
-                        .GetOwner()
-                        ?.GetComponentByClass(UE.UISpriteAnimator.StaticClass())
-                        .ResetSpriteImporter(), this.SPe?.PlayLevelSequenceByName("Switch1to2"), this
-                        .SPe?.PlayLevelSequenceByName("Loop2")
+                this.SetSpriteByPath(e; this.GetSprite(6), !1, void 0, () =>
+                {
+                    this.GetSprite(6).GetOwner()?.GetComponentByClass(UE.UISpriteAnimator.StaticClass()).ResetSpriteImporter();
+                    this.SPe?.PlayLevelSequenceByName("Switch1to2");
+                    this.SPe?.PlayLevelSequenceByName("Loop2")
                 });
                 break;
             case 3:
                 e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("VisionArenaScoreIte_A");
-                this.SetSpriteByPath(e, this.GetSprite(1), !1, void 0, () => {
-                    this.GetSprite(1)
-                        .GetOwner()
-                        ?.GetComponentByClass(UE.UISpriteAnimator.StaticClass())
-                        .ResetSpriteImporter(), this.SPe?.PlayLevelSequenceByName("Switch2to1"), this
-                        .SPe?.PlayLevelSequenceByName("Loop1")
+                this.SetSpriteByPath(e; this.GetSprite(1), !1, void 0, () =>
+                {
+                    this.GetSprite(1).GetOwner()?.GetComponentByClass(UE.UISpriteAnimator.StaticClass()).ResetSpriteImporter();
+                    this.SPe?.PlayLevelSequenceByName("Switch2to1");
+                    this.SPe?.PlayLevelSequenceByName("Loop1")
                 });
                 break;
             case 4:
                 e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("VisionArenaScoreIte_S");
-                this.SetSpriteByPath(e, this.GetSprite(6), !1, void 0, () => {
-                    this.GetSprite(6)
-                        .GetOwner()
-                        ?.GetComponentByClass(UE.UISpriteAnimator.StaticClass())
-                        .ResetSpriteImporter(), this.SPe?.PlayLevelSequenceByName("Switch1to2"), this
-                        .SPe?.PlayLevelSequenceByName("Loop2")
+                this.SetSpriteByPath(e; this.GetSprite(6), !1, void 0, () =>
+                {
+                    this.GetSprite(6).GetOwner()?.GetComponentByClass(UE.UISpriteAnimator.StaticClass()).ResetSpriteImporter();
+                    this.SPe?.PlayLevelSequenceByName("Switch1to2");
+                    this.SPe?.PlayLevelSequenceByName("Loop2")
                 });
                 break;
             default:
                 this.SPe?.PlayLevelSequenceByName("Loop1")
         }
-        var i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("VisionArena_ScoreItem_Bg_" +
-            this.Wft);
-        i && this.SetTextureShowUntilLoaded(i, this.GetTexture(2))
+        var i = ConfigManager_1.ConfigManager.UiResourceConfig?.GetResourcePath("VisionArena_ScoreItem_Bg_" + this.Wft);
+        i && this.SetTextureShowUntilLoaded(i; this.GetTexture(2))
     }
-    seu() {
-        var e = 1 < this.Wft,
-            i = this.GetUiNiagara(3),
-            t = this.GetUiNiagara(0);
+    seu()
+    {
+        var e = 1 < this.Wft;
+        i = this.GetUiNiagara(3);
+        t = this.GetUiNiagara(0);
         t?.SetUIActive(e), i?.SetUIActive(e);
         let s = void 0;
-        switch (this.Wft) {
+        switch (this.Wft)
+        {
             case 1:
                 i?.SetUIActive(!1);
                 break;
             case 2:
-                s = CommonParamById_1.configCommonParamById.GetStringConfig("VisionArenaScoreEffectConfigB"), i
-                    ?.SetUIActive(!0);
+                s = CommonParamById_1.configCommonParamById.GetStringConfig("VisionArenaScoreEffectConfigB"), i?.SetUIActive(!0);
                 break;
             case 3:
-                s = CommonParamById_1.configCommonParamById.GetStringConfig("VisionArenaScoreEffectConfigA"), i
-                    ?.SetUIActive(!0);
+                s = CommonParamById_1.configCommonParamById.GetStringConfig("VisionArenaScoreEffectConfigA"), i?.SetUIActive(!0);
                 break;
             case 4:
-                s = CommonParamById_1.configCommonParamById.GetStringConfig("VisionArenaScoreEffectConfigS"), i
-                    ?.SetUIActive(!0)
+                s = CommonParamById_1.configCommonParamById.GetStringConfig("VisionArenaScoreEffectConfigS"), i?.SetUIActive(!0)
         }
-        if (s) try {
+        if (s) try
+        {
             var o = JSON.parse(s);
-            if (o) {
-                var r, a, n = (e, i) => {
+            if (o)
+            {
+                var r, a;
+                n = (e, i) =>
+                {
                     if (i)
-                        for (const s in i) {
+                        for (const s in i)
+                        {
                             var t = i[s];
-                            t && (s.includes("Color") ? e?.SetNiagaraVarLinearColor(s, new UE
-                                .LinearColor(UE.Color.FromHex(t))) : e?.SetNiagaraVarFloat(s,
-                                Number(t)))
+                            t && (s.includes("Color") ? e?.SetNiagaraVarLinearColor(s, new UE.LinearColor(UE.Color.FromHex(t))) : e?.SetNiagaraVarFloat(s, Number(t)))
                         }
                 };
-                for (const h in o) "Wave" === h && n(t, o[h]), "Progress" === h && n(i, o[h]), "Burst" ===
-                    h && ((r = this.GetUiNiagara(4)) && (r.SetUIActive(!0), n(r, o[h])), a = this.GetItem(5)
-                        ?.GetOwner()
-                        ?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass())) && a.Play()
+                for (const h in o) "Wave" === h && n(t, o[h]), "Progress" === h && n(i, o[h]), "Burst" === h && ((r = this.GetUiNiagara(4)) && (r.SetUIActive(!0), n(r, o[h])); a = this.GetItem(5)?.GetOwner()?.GetComponentByClass(UE.LGUIPlayTweenComponent.StaticClass())) && a.Play()
             }
-        } catch (e) {
-            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 34,
-                "VisionArenaScoreItem 解析配置失败", ["config", s], ["error", e])
+        }
+        catch (e)
+        {
+            e instanceof Error && Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 34, "VisionArenaScoreItem 解析配置失败", ["config", s], ["error", e])
         }
     }
 }

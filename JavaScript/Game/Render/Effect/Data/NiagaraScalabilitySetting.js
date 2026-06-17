@@ -1,13 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
 const UE = require("ue");
-class NiagaraScalabilitySetting extends UE.PrimaryDataAsset {
-    constructor() {
-        super(...arguments), this.NiagaraEffectTypes = void 0
+class NiagaraScalabilitySetting extends UE.PrimaryDataAsset
+{
+    constructor()
+    {
+        super(...arguments);
+        this.NiagaraEffectTypes = void 0
     }
-    Constructor() {}
+    Constructor()
+    {}
 }
 exports.default = NiagaraScalabilitySetting;
 //# sourceMappingURL=NiagaraScalabilitySetting.js.map

@@ -1,26 +1,38 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ShopMotorSkinData = void 0;
-const StringUtils_1 = require("../../../../Core/Utils/StringUtils"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    MotorSkinData_1 = require("./MotorSkinData");
-class ShopMotorSkinData {
-    constructor() {
-        this.vFi = void 0, this.O7f = new Map, this.G7f = 0, this.F7f = void 0
+});
+exports.ShopMotorSkinData = void 0;
+const StringUtils_1 = require("../../../../Core/Utils/StringUtils");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+MotorSkinData_1 = require("./MotorSkinData");
+class ShopMotorSkinData
+{
+    constructor()
+    {
+        this.vFi = void 0;
+        this.O7f = new Map;
+        this.G7f = 0;
+        this.F7f = void 0
     }
-    static Create(t) {
+    static Create(t)
+    {
         var r = new ShopMotorSkinData;
         return r.InitData(t), r
     }
-    InitData(t) {
-        this.vFi = t, this.O7f.clear();
+    InitData(t)
+    {
+        this.vFi = t;
+        this.O7f.clear();
         var r = ConfigManager_1.ConfigManager.GiftPackageConfig.GetGiftPackageConfig(t.GetPackageRewardId());
-        if (r) {
+        if (r)
+        {
             this.G7f = t.GetPackageRewardId();
             var e = ConfigManager_1.ConfigManager.SkinConfig.GetMotorSkinShowConfig(this.G7f);
             if (e)
-                for (const a of r.Content) {
+                for (const a of r.Content)
+                {
                     var i = a[0];
                     i === e.FreeItem ? this.F7f = {
                         ItemId: i,
@@ -29,31 +41,37 @@ class ShopMotorSkinData {
                 }
         }
     }
-    GetIfCanBuy() {
-        return !(!this.GetPayShopGoods()
-            .IfCanBuy() || this.GetPayShopGoods()
-            .GetGoodsData()
-            ?.HasBuyLimit() && 0 === this.GetPayShopGoods()
-            .GetGoodsData()
-            ?.GetRemainingCount())
+    GetIfCanBuy()
+    {
+        return !(!this.GetPayShopGoods().IfCanBuy() || this.GetPayShopGoods().GetGoodsData()?.HasBuyLimit() && 0 === this.GetPayShopGoods().GetGoodsData()?.GetRemainingCount())
     }
-    GetCurrentGoodsData() {
+    GetCurrentGoodsData()
+    {
         return this.vFi
     }
-    GetItemId() {
+    GetItemId()
+    {
         return this.vFi.GetPackageRewardId()
     }
-    GetAllReward() {
+    GetAllReward()
+    {
         var t = [];
-        return t.push(...this.GetMainReward()), this.F7f && t.push([{
-            ItemId: this.F7f.ItemId,
-            IncId: 0
-        }, this.F7f.Count]), t
+        return t.push(...this.GetMainReward());
+        this.F7f && t.push([
+            {
+                ItemId: this.F7f.ItemId,
+                IncId: 0
+            };
+this.F7f.Count]), t
     }
-    GetMainReward() {
-        var t, r, e = [];
-        for ([t, r] of this.O7f) {
-            var i = [{
+    GetMainReward()
+    {
+        var t, r;
+        e = [];
+        for ([t, r] of this.O7f)
+        {
+            var i = [
+            {
                 IncId: 0,
                 ItemId: t
             }, r];
@@ -61,37 +79,43 @@ class ShopMotorSkinData {
         }
         return e
     }
-    GetOtherReward() {
-        if (this.F7f) return [{
-            ItemId: this.F7f.ItemId,
-            IncId: 0
-        }, this.F7f.Count]
+    GetOtherReward()
+    {
+        if (this.F7f) return [
+            {
+                ItemId: this.F7f.ItemId,
+                IncId: 0
+            };
+this.F7f.Count]
     }
-    GetPayShopGoods() {
+    GetPayShopGoods()
+    {
         return this.vFi
     }
-    GetDiscountText() {
+    GetDiscountText()
+    {
         var t = this.GetCurrentGoodsData();
-        return t.HasDiscount() && 0 < (t = t.GetDiscount()) ? StringUtils_1.StringUtils.Format("-{0}%", t
-        .toString()) : ""
+        return t.HasDiscount() && 0 < (t = t.GetDiscount()) ? StringUtils_1.StringUtils.Format("-{0}%", t.toString()) : ""
     }
-    GetDiscountTimeData() {
+    GetDiscountTimeData()
+    {
         var t = this.GetCurrentGoodsData();
         return t.HasDiscount() && 1 === (t = t.GetCountDownData())[0] ? t[1] : void 0
     }
-    GetPriceData() {
-        return this.GetCurrentGoodsData()
-            .GetPriceData()
+    GetPriceData()
+    {
+        return this.GetCurrentGoodsData().GetPriceData()
     }
-    GetIfDirect() {
-        return this.GetCurrentGoodsData()
-            .IsDirect()
+    GetIfDirect()
+    {
+        return this.GetCurrentGoodsData().IsDirect()
     }
-    GetDirectPriceText() {
-        return this.GetCurrentGoodsData()
-            .GetDirectPriceText()
+    GetDirectPriceText()
+    {
+        return this.GetCurrentGoodsData().GetDirectPriceText()
     }
-    GetMotorSkinData() {
+    GetMotorSkinData()
+    {
         return new MotorSkinData_1.MotorSkinData(this.G7f)
     }
 }

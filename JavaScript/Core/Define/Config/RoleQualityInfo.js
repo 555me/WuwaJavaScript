@@ -1,93 +1,109 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleQualityInfo = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class RoleQualityInfo {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RoleQualityInfo = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class RoleQualityInfo
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Icon() {
+    get Icon()
+    {
         return this.icon()
     }
-    get QualityColor() {
+    get QualityColor()
+    {
         return this.qualitycolor()
     }
-    get Image() {
+    get Image()
+    {
         return this.image()
     }
-    get GachaQualityImage() {
+    get GachaQualityImage()
+    {
         return this.gachaqualityimage()
     }
-    get SpiloverCompensate() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.spilovercompensateLength(), this.spilovercompensateKey, this
-            .spilovercompensateValue, this)
+    get SpiloverCompensate()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.spilovercompensateLength(); this.spilovercompensateKey; this.spilovercompensateValue, this)
     }
-    spilovercompensateKey(t) {
-        return this.spilovercompensate(t)
-            ?.key()
+    spilovercompensateKey(t)
+    {
+        return this.spilovercompensate(t)?.key()
     }
-    spilovercompensateValue(t) {
-        return this.spilovercompensate(t)
-            ?.value()
+    spilovercompensateValue(t)
+    {
+        return this.spilovercompensate(t)?.value()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsRoleQualityInfo(t, i) {
-        return (i || new RoleQualityInfo)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRoleQualityInfo(t, i)
+    {
+        return (i || new RoleQualityInfo).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    name(t)
+    {
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    icon(t)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    qualitycolor(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    qualitycolor(t)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    image(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    image(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    gachaqualityimage(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    gachaqualityimage(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetSpilovercompensateAt(t, i) {
+    GetSpilovercompensateAt(t, i)
+    {
         return this.spilovercompensate(t)
     }
-    spilovercompensate(t, i) {
+    spilovercompensate(t, i)
+    {
         var e = this.J7.__offset(this.z7, 16);
-        return e ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
-    spilovercompensateLength() {
+    spilovercompensateLength()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

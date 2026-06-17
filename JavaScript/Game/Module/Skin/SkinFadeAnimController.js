@@ -1,33 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SkinFadeAnimController = void 0;
-const UiModelUtil_1 = require("../UiModel/UiModelUtil"),
-    fadeCurveMap = new Map([
-        [0, new Map([
-            [1, [0, "WeaponSkinRoleFadeInCurve"]],
-            [2, [0, "FlySkinRoleFadeInCurve"]],
-            [3, [0, "TerminalSkinRoleFadeInCurve"]]
-        ])],
-        [1, new Map([
-            [0, [1, "WeaponSkinRoleFadeOutCurve"]]
-        ])],
-        [2, new Map([
-            [0, [1, "FlySkinRoleFadeOutCurve"]]
-        ])],
-        [3, new Map([
-            [0, [1, "TerminalSkinRoleFadeOutCurve"]]
-        ])]
-    ]);
-class SkinFadeAnimController {
-    constructor() {
-        this.TsUiSceneRoleActor = void 0, this.S6c = 0
+});
+exports.SkinFadeAnimController = void 0;
+const UiModelUtil_1 = require("../UiModel/UiModelUtil");
+fadeCurveMap = new Map([[0, new Map([[1, [0, "WeaponSkinRoleFadeInCurve"]], [2, [0, "FlySkinRoleFadeInCurve"]], [3, [0, "TerminalSkinRoleFadeInCurve"]]])], [1, new Map([[0, [1, "WeaponSkinRoleFadeOutCurve"]]])], [2, new Map([[0, [1, "FlySkinRoleFadeOutCurve"]]])], [3, new Map([[0, [1, "TerminalSkinRoleFadeOutCurve"]]])]]);
+class SkinFadeAnimController
+{
+    constructor()
+    {
+        this.TsUiSceneRoleActor = void 0;
+        this.S6c = 0
     }
-    ChangeModelState(e) {
+    ChangeModelState(e)
+    {
         var i, l, n;
-        this.S6c !== e && (l = this.S6c, e = this.S6c = e, i = this.TsUiSceneRoleActor?.Model) && (l = fadeCurveMap
-            .get(l)) && (n = l.get(e)) && (0 === n[0] ? UiModelUtil_1.UiModelUtil.ModelFadeIn(i, n[1]) :
-            UiModelUtil_1.UiModelUtil.ModelFadeOut(i, n[1]))
+        this.S6c !== e && (l = this.S6c; e = this.S6c = e; i = this.TsUiSceneRoleActor?.Model) && (l = fadeCurveMap.get(l)) && (n = l.get(e)) && (0 === n[0] ? UiModelUtil_1.UiModelUtil.ModelFadeIn(i, n[1]) : UiModelUtil_1.UiModelUtil.ModelFadeOut(i, n[1]))
     }
 }
 exports.SkinFadeAnimController = SkinFadeAnimController;

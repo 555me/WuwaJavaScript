@@ -1,133 +1,194 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SplineConstrainedDragModel = void 0;
-const UE = require("ue"),
-    ModelBase_1 = require("../../../Core/Framework/ModelBase"),
-    Vector_1 = require("../../../Core/Utils/Math/Vector"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    GlobalData_1 = require("../../GlobalData");
-class SplineConstrainedDragModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.Pev = !1, this.n4p = new Map, this.om0 = void 0, this.nm0 = 0, this.sm0 =
-            new Map, this.am0 = void 0, this.Aev = new Map, this.Uev = new Map, this.hm0 = 0, this.lm0 = 0, this
-            .Dev = void 0, this.xev = void 0, this.l$0 = 0, this.KuroHitResult = new UE.KuroHitResult, this
-            .TempPointerPosition = Vector_1.Vector.Create(), this.TempBeginScreenPosition = Vector_1.Vector
-            .Create(), this.LastPointerPosition = Vector_1.Vector.Create(), this.TempPointerScreenDelta =
-            Vector_1.Vector.Create(), this.TempGamepadScreenDelta = Vector_1.Vector.Create(), this
-            .TempActorScreenPos2D = new UE.Vector2D
+});
+exports.SplineConstrainedDragModel = void 0;
+const UE = require("ue");
+ModelBase_1 = require("../../../Core/Framework/ModelBase");
+Vector_1 = require("../../../Core/Utils/Math/Vector");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+GlobalData_1 = require("../../GlobalData");
+class SplineConstrainedDragModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Pev = !1;
+        this.n4p = new Map;
+        this.om0 = void 0;
+        this.nm0 = 0;
+        this.sm0 = new Map;
+        this.am0 = void 0;
+        this.Aev = new Map;
+        this.Uev = new Map;
+        this.hm0 = 0;
+        this.lm0 = 0;
+        this.Dev = void 0;
+        this.xev = void 0;
+        this.l$0 = 0;
+        this.KuroHitResult = new UE.KuroHitResult;
+        this.TempPointerPosition = Vector_1.Vector.Create();
+        this.TempBeginScreenPosition = Vector_1.Vector.Create();
+        this.LastPointerPosition = Vector_1.Vector.Create();
+        this.TempPointerScreenDelta = Vector_1.Vector.Create();
+        this.TempGamepadScreenDelta = Vector_1.Vector.Create();
+        this.TempActorScreenPos2D = new UE.Vector2D
     }
-    OnInit() {
+    OnInit()
+    {
         return !0
     }
-    OnClear() {
-        return this.n4p.clear(), this.om0 = void 0, this.nm0 = 0, this.sm0.clear(), this.am0 = void 0, this.Aev
-            .clear(), this.Uev.clear(), this.hm0 = 0, this.lm0 = 0, this.Dev = void 0, this.xev = void 0, this
-            .LastPointerPosition.Reset(), this.Pev = !1, 0 < this.l$0 && (this.l$0 = 0, UE.KismetSystemLibrary
-                .ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !0
+    OnClear()
+    {
+        return this.n4p.clear();
+        this.om0 = void 0;
+        this.nm0 = 0;
+        this.sm0.clear();
+        this.am0 = void 0;
+        this.Aev.clear();
+        this.Uev.clear();
+        this.hm0 = 0;
+        this.lm0 = 0;
+        this.Dev = void 0;
+        this.xev = void 0;
+        this.LastPointerPosition.Reset();
+        this.Pev = !1, 0 < this.l$0 && (this.l$0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !0
     }
-    GetDragActorPlayActive() {
+    GetDragActorPlayActive()
+    {
         return this.Pev
     }
-    SetDragActorPlayActive(t) {
-        this.Pev !== t && (this.Pev = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
-            .DragActorPlayActivationChanged, t))
+    SetDragActorPlayActive(t)
+    {
+        this.Pev !== t && (this.Pev = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayActivationChanged, t))
     }
-    BroadcastDragActorPlayConditionRecheck() {
+    BroadcastDragActorPlayConditionRecheck()
+    {
         this.Pev && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.DragActorPlayConditionRecheck)
     }
-    RegisterKuroSplineConstrainedDrag(t, e) {
+    RegisterKuroSplineConstrainedDrag(t, e)
+    {
         this.n4p.set(t, e)
     }
-    GetKuroSplineConstrainedDrag(t) {
+    GetKuroSplineConstrainedDrag(t)
+    {
         return this.n4p.get(t)
     }
-    GetAllKuroSplineConstrainedDrags() {
+    GetAllKuroSplineConstrainedDrags()
+    {
         return this.n4p
     }
-    GetActiveSplineConstrainedDrag() {
+    GetActiveSplineConstrainedDrag()
+    {
         return this.om0
     }
-    GetActiveDragSource() {
+    GetActiveDragSource()
+    {
         return this.nm0
     }
-    SetActiveSplineConstrainedDrag(t, e) {
-        this.om0 = t, this.nm0 = void 0 === t ? 0 : e
+    SetActiveSplineConstrainedDrag(t, e)
+    {
+        this.om0 = t;
+        this.nm0 = void 0 === t ? 0 : e
     }
-    GetSelectionMatCacheEntry(t) {
+    GetSelectionMatCacheEntry(t)
+    {
         return this.sm0.get(t)
     }
-    AddSelectionMatRef(t, e) {
+    AddSelectionMatRef(t, e)
+    {
         var i = this.sm0.get(t);
         return i ? (i.RefHolders.add(e), !1) : (i = {
             Asset: void 0,
             RefHolders: new Set([e])
-        }, this.sm0.set(t, i), !0)
+        }; this.sm0.set(t, i), !0)
     }
-    SetSelectionMatAsset(t, e) {
+    SetSelectionMatAsset(t, e)
+    {
         t = this.sm0.get(t);
         t && (t.Asset = e)
     }
-    RemoveSelectionMatRefByHolder(t) {
+    RemoveSelectionMatRefByHolder(t)
+    {
         for (var [e, i] of this.sm0) i.RefHolders.delete(t) && 0 === i.RefHolders.size && this.sm0.delete(e)
     }
-    GetSelectionMatHandle() {
+    GetSelectionMatHandle()
+    {
         return this.am0
     }
-    SetSelectionMatHandle(t) {
+    SetSelectionMatHandle(t)
+    {
         this.am0 = t
     }
-    RegisterDraggableStateApplier(t, e) {
-        this.Aev.set(t, e), this.Uev.set(t, 0)
+    RegisterDraggableStateApplier(t, e)
+    {
+        this.Aev.set(t, e);
+        this.Uev.set(t, 0)
     }
-    UnregisterDraggableStateApplier(t) {
+    UnregisterDraggableStateApplier(t)
+    {
         var e = this.Aev.get(t);
-        return this.Aev.delete(t), this.Uev.delete(t), e
+        return this.Aev.delete(t);
+        this.Uev.delete(t), e
     }
-    GetDraggableStateApplier(t) {
+    GetDraggableStateApplier(t)
+    {
         return this.Aev.get(t)
     }
-    GetDraggableState(t) {
+    GetDraggableState(t)
+    {
         return this.Uev.get(t) ?? 0
     }
-    SetDraggableState(t, e) {
+    SetDraggableState(t, e)
+    {
         this.Uev.set(t, e)
     }
-    GetAllDraggableStateAppliers() {
+    GetAllDraggableStateAppliers()
+    {
         return this.Aev
     }
-    GetTitleTid() {
+    GetTitleTid()
+    {
         return this.Dev
     }
-    GetDescTid() {
+    GetDescTid()
+    {
         return this.xev
     }
-    SetTitleTid(t) {
+    SetTitleTid(t)
+    {
         this.Dev = t
     }
-    SetDescTid(t) {
+    SetDescTid(t)
+    {
         this.xev = t
     }
-    GetGamepadAxisX() {
+    GetGamepadAxisX()
+    {
         return this.hm0
     }
-    GetGamepadAxisY() {
+    GetGamepadAxisY()
+    {
         return this.lm0
     }
-    SetGamepadAxisX(t) {
+    SetGamepadAxisX(t)
+    {
         this.hm0 = t
     }
-    SetGamepadAxisY(t) {
+    SetGamepadAxisY(t)
+    {
         this.lm0 = t
     }
-    AcquireForbidEvalDisable() {
-        this.l$0++, 1 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData
-            .World, "Animation.ForbiddenEvaluateTwice 0")
+    AcquireForbidEvalDisable()
+    {
+        this.l$0++;
+        1 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 0")
     }
-    ReleaseForbidEvalDisable() {
-        this.l$0 <= 0 || (this.l$0--, 0 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(
-            GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
+    ReleaseForbidEvalDisable()
+    {
+        this.l$0 <= 0 || (this.l$0--; 0 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
     }
 }
 exports.SplineConstrainedDragModel = SplineConstrainedDragModel;

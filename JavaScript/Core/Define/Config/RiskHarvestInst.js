@@ -1,188 +1,231 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RiskHarvestInst = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    IntPair_1 = require("./SubType/IntPair");
-class RiskHarvestInst {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RiskHarvestInst = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+IntPair_1 = require("./SubType/IntPair");
+class RiskHarvestInst
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get InstanceID() {
+    get InstanceID()
+    {
         return this.instanceid()
     }
-    get UnlockDay() {
+    get UnlockDay()
+    {
         return this.unlockday()
     }
-    get UnlockInst() {
+    get UnlockInst()
+    {
         return this.unlockinst()
     }
-    get UnlockScore() {
+    get UnlockScore()
+    {
         return this.unlockscore()
     }
-    get RewardScore() {
+    get RewardScore()
+    {
         return this.rewardscore()
     }
-    get MaxScore() {
+    get MaxScore()
+    {
         return this.maxscore()
     }
-    get HarvestBuff() {
+    get HarvestBuff()
+    {
         return this.harvestbuff()
     }
-    get Reward() {
+    get Reward()
+    {
         return this.reward()
     }
-    get Difficulty() {
+    get Difficulty()
+    {
         return this.difficulty()
     }
-    get DifficultyName() {
+    get DifficultyName()
+    {
         return this.difficultyname()
     }
-    get MonsterRatio() {
+    get MonsterRatio()
+    {
         return this.monsterratio()
     }
-    get TimePointName() {
+    get TimePointName()
+    {
         return this.timepointname()
     }
-    get ScorePointName() {
+    get ScorePointName()
+    {
         return this.scorepointname()
     }
-    get TimeScoreValidName() {
+    get TimeScoreValidName()
+    {
         return this.timescorevalidname()
     }
-    get MaxTimeScore() {
+    get MaxTimeScore()
+    {
         return this.maxtimescore()
     }
-    get StarRewardList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.starrewardlistLength(), this.starrewardlist, this)
+    get StarRewardList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.starrewardlistLength(); this.starrewardlist, this)
     }
-    get Accumulate() {
+    get Accumulate()
+    {
         return this.accumulate()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get StarRewardDesc() {
+    get StarRewardDesc()
+    {
         return this.starrewarddesc()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsRiskHarvestInst(t, i) {
-        return (i || new RiskHarvestInst)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRiskHarvestInst(t, i)
+    {
+        return (i || new RiskHarvestInst).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instanceid() {
+    instanceid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockday() {
+    unlockday()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockinst() {
+    unlockinst()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockscore() {
+    unlockscore()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    rewardscore() {
+    rewardscore()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxscore() {
+    maxscore()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    harvestbuff() {
+    harvestbuff()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    reward() {
+    reward()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    difficulty() {
+    difficulty()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    difficultyname(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    difficultyname(t)
+    {
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    monsterratio(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    monsterratio(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    timepointname(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    timepointname(t)
+    {
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    scorepointname(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    scorepointname(t)
+    {
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    timescorevalidname(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    timescorevalidname(t)
+    {
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    maxtimescore() {
+    maxtimescore()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetStarrewardlistAt(t, i) {
+    GetStarrewardlistAt(t, i)
+    {
         return this.starrewardlist(t)
     }
-    starrewardlist(t, i) {
+    starrewardlist(t, i)
+    {
         var s = this.J7.__offset(this.z7, 38);
-        return s ? (i || new IntPair_1.IntPair)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntPair_1.IntPair).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    starrewardlistLength() {
+    starrewardlistLength()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    accumulate() {
+    accumulate()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    desc(t) {
-        var i = this.J7.__offset(this.z7, 42),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    desc(t)
+    {
+        var i = this.J7.__offset(this.z7, 42);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    starrewarddesc(t) {
-        var i = this.J7.__offset(this.z7, 44),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    starrewarddesc(t)
+    {
+        var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.RiskHarvestInst = RiskHarvestInst;

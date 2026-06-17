@@ -25,8 +25,8 @@ let KuroFastCollisionComponent = class KuroFastCollisionComponent extends Entity
     }
     OnStart() {
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BulletPatternEnvironmentChanged, this
-            .J4g), BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm() && this
-        .K5C(), !0
+                .J4g), BulletPatternComponent_1.BulletPatternComponent.GetKuroFastCollisionAlgorithm() && this
+            .K5C(), !0
     }
     OnEnd() {
         return this.Q5C(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName

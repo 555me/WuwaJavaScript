@@ -1,18 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.DefaultQuestTrackSlot = void 0;
-class DefaultQuestTrackSlot {
-    constructor() {
+});
+exports.DefaultQuestTrackSlot = void 0;
+class DefaultQuestTrackSlot
+{
+    constructor()
+    {
         this.sno = void 0
     }
-    GetTrack() {
+    GetTrack()
+    {
         return this.sno
     }
-    SetTrack(t) {
+    SetTrack(t)
+    {
         this.sno = t
     }
-    Accept(t) {
+    Accept(t)
+    {
         return !0
     }
 }

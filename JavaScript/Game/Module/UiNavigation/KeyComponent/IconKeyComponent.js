@@ -1,36 +1,39 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.IconKeyComponent = void 0;
-const UE = require("ue"),
-    KeyComponent_1 = require("./KeyComponent");
-class IconKeyComponent extends KeyComponent_1.KeyBaseComponent {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [4, UE.UIText],
-            [1, UE.UIItem],
-            [2, UE.UIItem],
-            [3, UE.UIItem],
-            [0, UE.UITexture],
-            [5, UE.UITexture]
-        ]
+});
+exports.IconKeyComponent = void 0;
+const UE = require("ue");
+KeyComponent_1 = require("./KeyComponent");
+class IconKeyComponent extends KeyComponent_1.KeyBaseComponent
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[4, UE.UIText], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [0, UE.UITexture], [5, UE.UITexture]]
     }
-    GetNameText() {
+    GetNameText()
+    {
         return this.GetText(4)
     }
-    GetKeyTexture() {
+    GetKeyTexture()
+    {
         return this.GetTexture(0)
     }
-    GetLongPressItem() {
+    GetLongPressItem()
+    {
         return this.GetItem(1)
     }
-    GetCircleItem() {
+    GetCircleItem()
+    {
         return this.GetItem(2)
     }
-    GetSquareItem() {
+    GetSquareItem()
+    {
         return this.GetItem(3)
     }
-    GetLongPressTipTexture() {
+    GetLongPressTipTexture()
+    {
         return this.GetTexture(5)
     }
 }

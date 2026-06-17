@@ -1,16 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionHitBulletTypeHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbHitBulletTypeAllCharacterAttack_1 = require("./FbHitBulletTypeAllCharacterAttack"),
-    FbHitBulletTypeCrystalAttack_1 = require("./FbHitBulletTypeCrystalAttack"),
-    FbHitBulletTypeFixedBulletId_1 = require("./FbHitBulletTypeFixedBulletId"),
-    FbHitBulletTypeOnlyDropAttack_1 = require("./FbHitBulletTypeOnlyDropAttack"),
-    FbHitBulletTypePlayerAttack_1 = require("./FbHitBulletTypePlayerAttack");
-class UnionHitBulletTypeHelper {
-    static GetUnionHitBulletTypeObject(e) {
-        switch (e) {
+});
+exports.UnionHitBulletTypeHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbHitBulletTypeAllCharacterAttack_1 = require("./FbHitBulletTypeAllCharacterAttack");
+FbHitBulletTypeCrystalAttack_1 = require("./FbHitBulletTypeCrystalAttack");
+FbHitBulletTypeFixedBulletId_1 = require("./FbHitBulletTypeFixedBulletId");
+FbHitBulletTypeOnlyDropAttack_1 = require("./FbHitBulletTypeOnlyDropAttack");
+FbHitBulletTypePlayerAttack_1 = require("./FbHitBulletTypePlayerAttack");
+class UnionHitBulletTypeHelper
+{
+    static GetUnionHitBulletTypeObject(e)
+    {
+        switch (e)
+        {
             case fb_component_1.UnionHitBulletType.HitBulletTypeAllCharacterAttack:
                 return new fb_component_1.HitBulletTypeAllCharacterAttack;
             case fb_component_1.UnionHitBulletType.HitBulletTypeCrystalAttack:
@@ -25,8 +30,10 @@ class UnionHitBulletTypeHelper {
                 return
         }
     }
-    static ReadUnionHitBulletType(e, t) {
-        if (void 0 !== t) switch (e) {
+    static ReadUnionHitBulletType(e, t)
+    {
+        if (void 0 !== t) switch (e)
+        {
             case fb_component_1.UnionHitBulletType.HitBulletTypeAllCharacterAttack:
                 return FbHitBulletTypeAllCharacterAttack_1.FbHitBulletTypeAllCharacterAttack.Create(t);
             case fb_component_1.UnionHitBulletType.HitBulletTypeCrystalAttack:

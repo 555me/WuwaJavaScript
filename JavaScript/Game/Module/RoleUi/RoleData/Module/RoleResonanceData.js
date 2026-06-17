@@ -1,37 +1,51 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleResonanceData = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    ResonanceDataInfo_1 = require("./DataInfo/ResonanceDataInfo"),
-    RoleModuleDataBase_1 = require("./RoleModuleDataBase");
-class RoleResonanceData extends RoleModuleDataBase_1.RoleModuleDataBase {
-    constructor() {
-        super(...arguments), this.ResonantChainGroupIndex = 0, this.ResonanceInfoMap = new Map, this
-            .ResonanceLockSet = new Set
+});
+exports.RoleResonanceData = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+ResonanceDataInfo_1 = require("./DataInfo/ResonanceDataInfo");
+RoleModuleDataBase_1 = require("./RoleModuleDataBase");
+class RoleResonanceData extends RoleModuleDataBase_1.RoleModuleDataBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.ResonantChainGroupIndex = 0;
+        this.ResonanceInfoMap = new Map;
+        this.ResonanceLockSet = new Set
     }
-    SetResonance(e) {
+    SetResonance(e)
+    {
         this.ResonanceInfoMap.set(e.ResonId, e)
     }
-    GetResonance(e) {
+    GetResonance(e)
+    {
         return this.ResonanceInfoMap.get(e)
     }
-    SetResonanceLock(e) {
+    SetResonanceLock(e)
+    {
         this.ResonanceLockSet.add(e)
     }
-    SetResonantChainGroupIndex(e) {
+    SetResonantChainGroupIndex(e)
+    {
         this.ResonantChainGroupIndex = e
     }
-    GetResonantChainGroupIndex() {
+    GetResonantChainGroupIndex()
+    {
         return this.ResonantChainGroupIndex
     }
-    CheckFrontResonanceOpen(e, n) {
+    CheckFrontResonanceOpen(e, n)
+    {
         return !0
     }
-    IsEnoughResonanceActive(e) {
+    IsEnoughResonanceActive(e)
+    {
         e = ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceById(e);
-        if (e) {
+        if (e)
+        {
             if (!this.CheckFrontResonanceOpen(e.Id, e.GroupId)) return !1;
             for (const n of e.ActivateConsume)
                 if (ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(n[0]) < n[1]) return !1;
@@ -39,39 +53,46 @@ class RoleResonanceData extends RoleModuleDataBase_1.RoleModuleDataBase {
         }
         return !1
     }
-    GetResonanceLevel() {
+    GetResonanceLevel()
+    {
         let e = 0;
-        for (const n of this.ResonanceInfoMap.values()) {
+        for (const n of this.ResonanceInfoMap.values())
+        {
             if (!n.IsOpen) break;
             e += 1
         }
         return e
     }
-    GetResonanceIncreaseLevel() {
+    GetResonanceIncreaseLevel()
+    {
         let e = 0;
-        for (const n of this.ResonanceInfoMap.values()) {
+        for (const n of this.ResonanceInfoMap.values())
+        {
             if (!n.IsOpen) break;
             e += n.Increase
         }
         return e
     }
-    IsResonanceFullyUnLock() {
-        var e = this.GetRoleConfig()
-            .ResonanceId;
+    IsResonanceFullyUnLock()
+    {
+        var e = this.GetRoleConfig().ResonanceId;
         for (const n of ConfigManager_1.ConfigManager.RoleResonanceConfig.GetRoleResonanceList(e))
-            if (!this.GetResonance(n.Id)
-                ?.IsOpen) return !1;
+            if (!this.GetResonance(n.Id)?.IsOpen) return !1;
         return !0
     }
-    CopyFrom(e) {
-        this.ResonantChainGroupIndex = e.ResonantChainGroupIndex, this.ResonanceInfoMap.clear();
-        for (var [n, t] of e.ResonanceInfoMap) this.ResonanceInfoMap.set(n, new ResonanceDataInfo_1
-            .ResonanceDataInfo(t.ResonId, t.IsOpen, t.Increase));
+    CopyFrom(e)
+    {
+        this.ResonantChainGroupIndex = e.ResonantChainGroupIndex;
+        this.ResonanceInfoMap.clear();
+        for (var [n, t] of e.ResonanceInfoMap) this.ResonanceInfoMap.set(n, new ResonanceDataInfo_1.ResonanceDataInfo(t.ResonId, t.IsOpen, t.Increase));
         this.ResonanceLockSet.clear();
         for (const o of e.ResonanceLockSet) this.ResonanceLockSet.add(o)
     }
-    Clear() {
-        this.ResonantChainGroupIndex = 0, this.ResonanceInfoMap.clear(), this.ResonanceLockSet.clear()
+    Clear()
+    {
+        this.ResonantChainGroupIndex = 0;
+        this.ResonanceInfoMap.clear();
+        this.ResonanceLockSet.clear()
     }
 }
 exports.RoleResonanceData = RoleResonanceData;

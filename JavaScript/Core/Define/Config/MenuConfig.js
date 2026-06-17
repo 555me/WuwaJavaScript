@@ -1,516 +1,608 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MenuConfig = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt"),
-    DicIntString_1 = require("./SubType/DicIntString");
-class MenuConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.MenuConfig = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+DicIntString_1 = require("./SubType/DicIntString");
+class MenuConfig
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get FunctionId() {
+    get FunctionId()
+    {
         return this.functionid()
     }
-    get SliderDefault() {
+    get SliderDefault()
+    {
         return this.sliderdefault()
     }
-    get OptionsDefault() {
+    get OptionsDefault()
+    {
         return this.optionsdefault()
     }
-    get MainType() {
+    get MainType()
+    {
         return this.maintype()
     }
-    get SubName() {
+    get SubName()
+    {
         return this.subname()
     }
-    get SubType() {
+    get SubType()
+    {
         return this.subtype()
     }
-    get NeedScale() {
+    get NeedScale()
+    {
         return this.needscale()
     }
-    get SubSort() {
+    get SubSort()
+    {
         return this.subsort()
     }
-    get SubImage() {
+    get SubImage()
+    {
         return this.subimage()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Platform() {
+    get Platform()
+    {
         return this.platform()
     }
-    get Device() {
+    get Device()
+    {
         return this.device()
     }
-    get FunctionSort() {
+    get FunctionSort()
+    {
         return this.functionsort()
     }
-    get FunctionImage() {
+    get FunctionImage()
+    {
         return this.functionimage()
     }
-    get SetType() {
+    get SetType()
+    {
         return this.settype()
     }
-    get IsDataCache() {
+    get IsDataCache()
+    {
         return this.isdatacache()
     }
-    get SliderRange() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.sliderrangeLength(), this.sliderrange, this)
+    get SliderRange()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.sliderrangeLength(); this.sliderrange, this)
     }
-    get SliderRangeDisplay() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.sliderrangedisplayLength(), this.sliderrangedisplay, this)
+    get SliderRangeDisplay()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.sliderrangedisplayLength(); this.sliderrangedisplay, this)
     }
-    get Digits() {
+    get Digits()
+    {
         return this.digits()
     }
-    get OptionsName() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.optionsnameLength(), this.optionsname, this)
+    get OptionsName()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.optionsnameLength(); this.optionsname, this)
     }
-    get OptionsValue() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.optionsvalueLength(), this.optionsvalue, this)
+    get OptionsValue()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.optionsvalueLength(); this.optionsvalue, this)
     }
-    get KeyMap() {
+    get KeyMap()
+    {
         return this.keymap()
     }
-    get ButtonText() {
+    get ButtonText()
+    {
         return this.buttontext()
     }
-    get BtnDisableTips() {
+    get BtnDisableTips()
+    {
         return this.btndisabletips()
     }
-    get BtnDisableTipsEnable() {
+    get BtnDisableTipsEnable()
+    {
         return this.btndisabletipsenable()
     }
-    get OpenView() {
+    get OpenView()
+    {
         return this.openview()
     }
-    get RelationFunction() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.relationfunctionLength(), this.relationfunction, this)
+    get RelationFunction()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.relationfunctionLength(); this.relationfunction, this)
     }
-    get DisableValue() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.disablevalueLength(), this.disablevalue, this)
+    get DisableValue()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.disablevalueLength(); this.disablevalue, this)
     }
-    get DisableFunction() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.disablefunctionLength(), this.disablefunction, this)
+    get DisableFunction()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.disablefunctionLength(); this.disablefunction, this)
     }
-    get DisableOverrideText() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.disableoverridetextLength(), this.disableoverridetextKey,
-            this.disableoverridetextValue, this)
+    get DisableOverrideText()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.disableoverridetextLength(); this.disableoverridetextKey; this.disableoverridetextValue, this)
     }
-    disableoverridetextKey(t) {
-        return this.disableoverridetext(t)
-            ?.key()
+    disableoverridetextKey(t)
+    {
+        return this.disableoverridetext(t)?.key()
     }
-    disableoverridetextValue(t) {
-        return this.disableoverridetext(t)
-            ?.value()
+    disableoverridetextValue(t)
+    {
+        return this.disableoverridetext(t)?.value()
     }
-    get AffectedValue() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.affectedvalueLength(), this.affectedvalue, this)
+    get AffectedValue()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.affectedvalueLength(); this.affectedvalue, this)
     }
-    get AffectedFunction() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.affectedfunctionLength(), this.affectedfunctionKey, this
-            .affectedfunctionValue, this)
+    get AffectedFunction()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.affectedfunctionLength(); this.affectedfunctionKey; this.affectedfunctionValue, this)
     }
-    affectedfunctionKey(t) {
-        return this.affectedfunction(t)
-            ?.key()
+    affectedfunctionKey(t)
+    {
+        return this.affectedfunction(t)?.key()
     }
-    affectedfunctionValue(t) {
-        return this.affectedfunction(t)
-            ?.value()
+    affectedfunctionValue(t)
+    {
+        return this.affectedfunction(t)?.value()
     }
-    get ValueTipsMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.valuetipsmapLength(), this.valuetipsmapKey, this
-            .valuetipsmapValue, this)
+    get ValueTipsMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.valuetipsmapLength(); this.valuetipsmapKey; this.valuetipsmapValue, this)
     }
-    valuetipsmapKey(t) {
-        return this.valuetipsmap(t)
-            ?.key()
+    valuetipsmapKey(t)
+    {
+        return this.valuetipsmap(t)?.key()
     }
-    valuetipsmapValue(t) {
-        return this.valuetipsmap(t)
-            ?.value()
+    valuetipsmapValue(t)
+    {
+        return this.valuetipsmap(t)?.value()
     }
-    get ClickedTipsMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.clickedtipsmapLength(), this.clickedtipsmapKey, this
-            .clickedtipsmapValue, this)
+    get ClickedTipsMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.clickedtipsmapLength(); this.clickedtipsmapKey; this.clickedtipsmapValue, this)
     }
-    clickedtipsmapKey(t) {
-        return this.clickedtipsmap(t)
-            ?.key()
+    clickedtipsmapKey(t)
+    {
+        return this.clickedtipsmap(t)?.key()
     }
-    clickedtipsmapValue(t) {
-        return this.clickedtipsmap(t)
-            ?.value()
+    clickedtipsmapValue(t)
+    {
+        return this.clickedtipsmap(t)?.value()
     }
-    get ClickedTips() {
+    get ClickedTips()
+    {
         return this.clickedtips()
     }
-    get BlockOnIosCheckServer() {
+    get BlockOnIosCheckServer()
+    {
         return this.blockonioscheckserver()
     }
-    get DetailText() {
+    get DetailText()
+    {
         return this.detailtext()
     }
-    get DetailPop() {
+    get DetailPop()
+    {
         return this.detailpop()
     }
-    get CanDisableDetailShow() {
+    get CanDisableDetailShow()
+    {
         return this.candisabledetailshow()
     }
-    get ConditionGroup() {
+    get ConditionGroup()
+    {
         return this.conditiongroup()
     }
-    get Ps5Hide() {
+    get Ps5Hide()
+    {
         return this.ps5hide()
     }
-    get CanShowInLogin() {
+    get CanShowInLogin()
+    {
         return this.canshowinlogin()
     }
-    get XboxHide() {
+    get XboxHide()
+    {
         return this.xboxhide()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsMenuConfig(t, i) {
-        return (i || new MenuConfig)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMenuConfig(t, i)
+    {
+        return (i || new MenuConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    functionid() {
+    functionid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    sliderdefault() {
+    sliderdefault()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readFloat32(this.z7 + t) : 0
     }
-    optionsdefault() {
+    optionsdefault()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maintype() {
+    maintype()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    subname(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    subname(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    subtype() {
+    subtype()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    needscale() {
+    needscale()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    subsort() {
+    subsort()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    subimage(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    subimage(t)
+    {
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    name(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    platform() {
+    platform()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    device(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    device(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    functionsort() {
+    functionsort()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    functionimage(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    functionimage(t)
+    {
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    settype() {
+    settype()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    isdatacache() {
+    isdatacache()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    GetSliderrangeAt(t) {
+    GetSliderrangeAt(t)
+    {
         return this.sliderrange(t)
     }
-    sliderrange(t) {
+    sliderrange(t)
+    {
         var i = this.J7.__offset(this.z7, 38);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    sliderrangeLength() {
+    sliderrangeLength()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    sliderrangeArray() {
+    sliderrangeArray()
+    {
         var t = this.J7.__offset(this.z7, 38);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSliderrangedisplayAt(t) {
+    GetSliderrangedisplayAt(t)
+    {
         return this.sliderrangedisplay(t)
     }
-    sliderrangedisplay(t) {
+    sliderrangedisplay(t)
+    {
         var i = this.J7.__offset(this.z7, 40);
         return i ? this.J7.readFloat32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    sliderrangedisplayLength() {
+    sliderrangedisplayLength()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    sliderrangedisplayArray() {
+    sliderrangedisplayArray()
+    {
         var t = this.J7.__offset(this.z7, 40);
-        return t ? new Float32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    digits() {
+    digits()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetOptionsnameAt(t) {
+    GetOptionsnameAt(t)
+    {
         return this.optionsname(t)
     }
-    optionsname(t, i) {
-        var s = this.J7.__offset(this.z7, 44),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    optionsname(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 44);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    optionsnameLength() {
+    optionsnameLength()
+    {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetOptionsvalueAt(t) {
+    GetOptionsvalueAt(t)
+    {
         return this.optionsvalue(t)
     }
-    optionsvalue(t) {
+    optionsvalue(t)
+    {
         var i = this.J7.__offset(this.z7, 46);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    optionsvalueLength() {
+    optionsvalueLength()
+    {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    optionsvalueArray() {
+    optionsvalueArray()
+    {
         var t = this.J7.__offset(this.z7, 46);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    keymap(t) {
-        var i = this.J7.__offset(this.z7, 48),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    keymap(t)
+    {
+        var i = this.J7.__offset(this.z7, 48);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    buttontext(t) {
-        var i = this.J7.__offset(this.z7, 50),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    buttontext(t)
+    {
+        var i = this.J7.__offset(this.z7, 50);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    btndisabletips(t) {
-        var i = this.J7.__offset(this.z7, 52),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    btndisabletips(t)
+    {
+        var i = this.J7.__offset(this.z7, 52);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    btndisabletipsenable() {
+    btndisabletipsenable()
+    {
         var t = this.J7.__offset(this.z7, 54);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    openview(t) {
-        var i = this.J7.__offset(this.z7, 56),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    openview(t)
+    {
+        var i = this.J7.__offset(this.z7, 56);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetRelationfunctionAt(t) {
+    GetRelationfunctionAt(t)
+    {
         return this.relationfunction(t)
     }
-    relationfunction(t) {
+    relationfunction(t)
+    {
         var i = this.J7.__offset(this.z7, 58);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    relationfunctionLength() {
+    relationfunctionLength()
+    {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    relationfunctionArray() {
+    relationfunctionArray()
+    {
         var t = this.J7.__offset(this.z7, 58);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDisablevalueAt(t) {
+    GetDisablevalueAt(t)
+    {
         return this.disablevalue(t)
     }
-    disablevalue(t) {
+    disablevalue(t)
+    {
         var i = this.J7.__offset(this.z7, 60);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    disablevalueLength() {
+    disablevalueLength()
+    {
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    disablevalueArray() {
+    disablevalueArray()
+    {
         var t = this.J7.__offset(this.z7, 60);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDisablefunctionAt(t) {
+    GetDisablefunctionAt(t)
+    {
         return this.disablefunction(t)
     }
-    disablefunction(t) {
+    disablefunction(t)
+    {
         var i = this.J7.__offset(this.z7, 62);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    disablefunctionLength() {
+    disablefunctionLength()
+    {
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    disablefunctionArray() {
+    disablefunctionArray()
+    {
         var t = this.J7.__offset(this.z7, 62);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetDisableoverridetextAt(t, i) {
+    GetDisableoverridetextAt(t, i)
+    {
         return this.disableoverridetext(t)
     }
-    disableoverridetext(t, i) {
+    disableoverridetext(t, i)
+    {
         var s = this.J7.__offset(this.z7, 64);
-        return s ? (i || new DicIntString_1.DicIntString)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    disableoverridetextLength() {
+    disableoverridetextLength()
+    {
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAffectedvalueAt(t) {
+    GetAffectedvalueAt(t)
+    {
         return this.affectedvalue(t)
     }
-    affectedvalue(t) {
+    affectedvalue(t)
+    {
         var i = this.J7.__offset(this.z7, 66);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    affectedvalueLength() {
+    affectedvalueLength()
+    {
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    affectedvalueArray() {
+    affectedvalueArray()
+    {
         var t = this.J7.__offset(this.z7, 66);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetAffectedfunctionAt(t, i) {
+    GetAffectedfunctionAt(t, i)
+    {
         return this.affectedfunction(t)
     }
-    affectedfunction(t, i) {
+    affectedfunction(t, i)
+    {
         var s = this.J7.__offset(this.z7, 68);
-        return s ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    affectedfunctionLength() {
+    affectedfunctionLength()
+    {
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetValuetipsmapAt(t, i) {
+    GetValuetipsmapAt(t, i)
+    {
         return this.valuetipsmap(t)
     }
-    valuetipsmap(t, i) {
+    valuetipsmap(t, i)
+    {
         var s = this.J7.__offset(this.z7, 70);
-        return s ? (i || new DicIntString_1.DicIntString)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    valuetipsmapLength() {
+    valuetipsmapLength()
+    {
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetClickedtipsmapAt(t, i) {
+    GetClickedtipsmapAt(t, i)
+    {
         return this.clickedtipsmap(t)
     }
-    clickedtipsmap(t, i) {
+    clickedtipsmap(t, i)
+    {
         var s = this.J7.__offset(this.z7, 72);
-        return s ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    clickedtipsmapLength() {
+    clickedtipsmapLength()
+    {
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    clickedtips(t) {
-        var i = this.J7.__offset(this.z7, 74),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    clickedtips(t)
+    {
+        var i = this.J7.__offset(this.z7, 74);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    blockonioscheckserver() {
+    blockonioscheckserver()
+    {
         var t = this.J7.__offset(this.z7, 76);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    detailtext(t) {
-        var i = this.J7.__offset(this.z7, 78),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    detailtext(t)
+    {
+        var i = this.J7.__offset(this.z7, 78);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    detailpop() {
+    detailpop()
+    {
         var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    candisabledetailshow() {
+    candisabledetailshow()
+    {
         var t = this.J7.__offset(this.z7, 82);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    conditiongroup() {
+    conditiongroup()
+    {
         var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ps5hide() {
+    ps5hide()
+    {
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    canshowinlogin() {
+    canshowinlogin()
+    {
         var t = this.J7.__offset(this.z7, 88);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    xboxhide() {
+    xboxhide()
+    {
         var t = this.J7.__offset(this.z7, 90);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

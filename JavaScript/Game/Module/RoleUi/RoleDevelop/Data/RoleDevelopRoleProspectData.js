@@ -1,106 +1,129 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleDevelopRoleProspectData = void 0;
-const ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    RoleDevelopRoleBaseData_1 = require("./RoleDevelopRoleBaseData");
-class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseData {
-    GetRoleType() {
+});
+exports.RoleDevelopRoleProspectData = void 0;
+const ConfigManager_1 = require("../../../../Manager/ConfigManager");
+RoleDevelopRoleBaseData_1 = require("./RoleDevelopRoleBaseData");
+class RoleDevelopRoleProspectData extends RoleDevelopRoleBaseData_1.RoleDevelopRoleBaseData
+{
+    GetRoleType()
+    {
         return 1
     }
-    tVp() {
+    tVp()
+    {
         return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProsProjectConfig(this.Id)
     }
-    GetName() {
-        return this.tVp()
-            .RoleName
+    GetName()
+    {
+        return this.tVp().RoleName
     }
-    GetElementId() {
-        return this.tVp()
-            .ElementId
+    GetElementId()
+    {
+        return this.tVp().ElementId
     }
-    GetRoleIllustrationPath() {
-        return this.tVp()
-            .FormationRoleCard
+    GetRoleIllustrationPath()
+    {
+        return this.tVp().FormationRoleCard
     }
-    GetRoleIconPath() {
-        return this.tVp()
-            .RoleHeadIcon
+    GetRoleIconPath()
+    {
+        return this.tVp().RoleHeadIcon
     }
-    GetRoleSmallIconPath() {
-        return this.tVp()
-            .RoleHeadIconSmall
+    GetRoleSmallIconPath()
+    {
+        return this.tVp().RoleHeadIconSmall
     }
-    GetRoleCircleIconPath() {
-        return this.tVp()
-            .RoleHeadIconSmall
+    GetRoleCircleIconPath()
+    {
+        return this.tVp().RoleHeadIconSmall
     }
-    GetKeyProperty() {
+    GetKeyProperty()
+    {
         return 0
     }
-    GetRoleLevel() {
+    GetRoleLevel()
+    {
         return 1
     }
-    GetRoleBreachLevel() {
+    GetRoleBreachLevel()
+    {
         return 0
     }
-    GetRoleExp() {
+    GetRoleExp()
+    {
         return 0
     }
-    IsRoleMaxLevel() {
+    IsRoleMaxLevel()
+    {
         return !1
     }
-    IsRoleNeedBreakUp() {
+    IsRoleNeedBreakUp()
+    {
         return !0
     }
-    GetRoleTargetLevel() {
-        return this.tVp()
-            .RoleGoalLevel
+    GetRoleTargetLevel()
+    {
+        return this.tVp().RoleGoalLevel
     }
-    GetRoleTargetBreachLevel() {
+    GetRoleTargetBreachLevel()
+    {
         return 0
     }
-    GetWeaponType() {
-        return this.tVp()
-            .WeaponType
+    GetWeaponType()
+    {
+        return this.tVp().WeaponType
     }
-    GetWeaponInstance() {}
-    GetWeaponName() {
-        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.GetWeaponType())
-            .WeaponTypeDescribe
+    GetWeaponInstance()
+    {}
+    GetWeaponName()
+    {
+        return ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevWeaponItemConfig(this.GetWeaponType()).WeaponTypeDescribe
     }
-    GetWeaponLevel() {
+    GetWeaponLevel()
+    {
         return 1
     }
-    GetWeaponBreachLevel() {
+    GetWeaponBreachLevel()
+    {
         return 0
     }
-    GetWeaponExp() {
+    GetWeaponExp()
+    {
         return 0
     }
-    GetWeaponTargetLevel() {
-        return this.tVp()
-            .WeaponGoalLevel
+    GetWeaponTargetLevel()
+    {
+        return this.tVp().WeaponGoalLevel
     }
-    GetWeaponTargetBreachLevel() {
+    GetWeaponTargetBreachLevel()
+    {
         return 0
     }
-    IsWeaponMaxLevel() {
+    IsWeaponMaxLevel()
+    {
         return !1
     }
-    IsWeaponNeedBreakUp() {
+    IsWeaponNeedBreakUp()
+    {
         return !1
     }
-    GetPhantomIdList() {
+    GetPhantomIdList()
+    {
         return []
     }
-    CanDevelopPhantom() {
+    CanDevelopPhantom()
+    {
         return !1
     }
-    GetRecommendPhantomSuits(e) {
+    GetRecommendPhantomSuits(e)
+    {
         return []
     }
-    GetRecommendFetterGroupId() {
+    GetRecommendFetterGroupId()
+    {
         return 0
     }
 }

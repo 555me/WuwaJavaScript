@@ -1,44 +1,48 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.InfrMaterialsDeliveryDoneItem = exports.InfrMaterialsDeliveryLockItem = exports
-    .InfrMaterialsDeliveryLockItemBase = void 0;
-const UE = require("ue"),
-    UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase"),
-    LguiUtil_1 = require("../../../Util/LguiUtil");
-class InfrMaterialsDeliveryLockItemBase extends UiPanelBase_1.UiPanelBase {
-    Refresh(e) {
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.InfrMaterialsDeliveryDoneItem = exports.InfrMaterialsDeliveryLockItem = exports.InfrMaterialsDeliveryLockItemBase = void 0;
+const UE = require("ue");
+UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
+LguiUtil_1 = require("../../../Util/LguiUtil");
+class InfrMaterialsDeliveryLockItemBase extends UiPanelBase_1.UiPanelBase
+{
+    Refresh(e)
+    {
         var t = this.GetText(1);
         LguiUtil_1.LguiUtil.SetLocalTextNew(t, e.LockDescriptionTextId, e.LockDescriptionTextArgs)
     }
 }
-class InfrMaterialsDeliveryLockItem extends(exports.InfrMaterialsDeliveryLockItemBase =
-    InfrMaterialsDeliveryLockItemBase) {
-    constructor() {
-        super(...arguments), this.HVm = void 0, this.GGt = () => {
+class InfrMaterialsDeliveryLockItem extends(exports.InfrMaterialsDeliveryLockItemBase = InfrMaterialsDeliveryLockItemBase)
+{
+    constructor()
+    {
+        super(...arguments);
+        this.HVm = void 0;
+        this.GGt = () =>
+        {
             this.HVm?.()
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite],
-            [1, UE.UIText],
-            [2, UE.UIButtonComponent]
-        ], this.BtnBindInfo = [
-            [2, this.GGt]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText], [2, UE.UIButtonComponent]];
+        this.BtnBindInfo = [[2;
+this.GGt]]
     }
-    SetOnClickFunction(e) {
+    SetOnClickFunction(e)
+    {
         this.HVm = e
     }
 }
 exports.InfrMaterialsDeliveryLockItem = InfrMaterialsDeliveryLockItem;
-class InfrMaterialsDeliveryDoneItem extends InfrMaterialsDeliveryLockItemBase {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UISprite],
-            [1, UE.UIText]
-        ]
+class InfrMaterialsDeliveryDoneItem extends InfrMaterialsDeliveryLockItemBase
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UIText]]
     }
 }
 exports.InfrMaterialsDeliveryDoneItem = InfrMaterialsDeliveryDoneItem;

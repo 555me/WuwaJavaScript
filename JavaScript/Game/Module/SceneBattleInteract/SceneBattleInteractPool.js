@@ -1,37 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SceneBattleInteractPool = void 0;
-const UE = require("ue"),
-    GlobalData_1 = require("../../GlobalData");
-class SceneBattleInteractPool {
-    static GetTraceCapsuleElement(e) {
-        return this.Ljo(UE.TraceCapsuleElement.StaticClass(), this.SU1, e)
+});
+exports.SceneBattleInteractPool = void 0;
+const UE = require("ue");
+GlobalData_1 = require("../../GlobalData");
+class SceneBattleInteractPool
+{
+    static GetTraceCapsuleElement(e)
+    {
+        return this.Ljo(UE.TraceCapsuleElement.StaticClass(); this.SU1, e)
     }
-    static GetTraceLineElement(e) {
-        return this.Ljo(UE.TraceLineElement.StaticClass(), this.Rjo, e)
+    static GetTraceLineElement(e)
+    {
+        return this.Ljo(UE.TraceLineElement.StaticClass(); this.Rjo, e)
     }
-    static GetTraceSphereElement(e) {
-        return this.Ljo(UE.TraceSphereElement.StaticClass(), this.Ujo, e)
+    static GetTraceSphereElement(e)
+    {
+        return this.Ljo(UE.TraceSphereElement.StaticClass(); this.Ujo, e)
     }
-    static Ljo(e, t, a, r = !1) {
-        return 0 < t.length ? (t = t.pop())
-            .SetTraceTypeQuery(a) : ((t = UE.NewObject(e))
-                .WorldContextObject = GlobalData_1.GlobalData.World, t.SetTraceTypeQuery(a), t.bTraceComplex = !1, t
-                .bIgnoreSelf = !0), t.bIsSingle = r, t
+    static Ljo(e, t, a; r = !1)
+    {
+        return 0 < t.length ? (t = t.pop()).SetTraceTypeQuery(a) : ((t = UE.NewObject(e)).WorldContextObject = GlobalData_1.GlobalData.World; t.SetTraceTypeQuery(a); t.bTraceComplex = !1; t.bIgnoreSelf = !0);
+        t.bIsSingle = r, t
     }
-    static RecycleTraceCapsuleElement(e) {
-        e && (e.ClearCacheData(), this.SU1.push(e))
+    static RecycleTraceCapsuleElement(e)
+    {
+        e && (e.ClearCacheData(); this.SU1.push(e))
     }
-    static RecycleTraceLineElement(e) {
-        e && (e.ClearCacheData(), this.Rjo.push(e))
+    static RecycleTraceLineElement(e)
+    {
+        e && (e.ClearCacheData(); this.Rjo.push(e))
     }
-    static RecycleTraceSphereElement(e) {
-        e && (e.ClearCacheData(), this.Ujo.push(e))
+    static RecycleTraceSphereElement(e)
+    {
+        e && (e.ClearCacheData(); this.Ujo.push(e))
     }
-    static Clear() {
-        this.SU1.length = 0, this.Rjo.length = 0, this.Ujo.length = 0
+    static Clear()
+    {
+        this.SU1.length = 0;
+        this.Rjo.length = 0;
+        this.Ujo.length = 0
     }
-}(exports.SceneBattleInteractPool = SceneBattleInteractPool)
-.SU1 = new Array, SceneBattleInteractPool.Rjo = new Array, SceneBattleInteractPool.Ujo = new Array;
+}(exports.SceneBattleInteractPool = SceneBattleInteractPool).SU1 = new Array;
+SceneBattleInteractPool.Rjo = new Array;
+SceneBattleInteractPool.Ujo = new Array;
 //# sourceMappingURL=SceneBattleInteractPool.js.map

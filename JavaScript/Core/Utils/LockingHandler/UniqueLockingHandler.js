@@ -1,27 +1,37 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UniqueLockingHandler = void 0;
-class UniqueLockingHandler {
-    constructor() {
+});
+exports.UniqueLockingHandler = void 0;
+class UniqueLockingHandler
+{
+    constructor()
+    {
         this.D6C = new Set
     }
-    Lock(s) {
+    Lock(s)
+    {
         this.D6C.has(s) || this.D6C.add(s)
     }
-    Unlock(s) {
+    Unlock(s)
+    {
         this.D6C.has(s) && this.D6C.delete(s)
     }
-    IsLocked() {
+    IsLocked()
+    {
         return 0 < this.D6C.size
     }
-    IsUnlocked() {
+    IsUnlocked()
+    {
         return this.D6C.size <= 0
     }
-    HasLock(s) {
+    HasLock(s)
+    {
         return this.D6C.has(s)
     }
-    Clear() {
+    Clear()
+    {
         this.D6C.clear()
     }
 }

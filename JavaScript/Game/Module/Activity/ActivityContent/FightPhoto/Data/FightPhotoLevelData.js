@@ -1,89 +1,116 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FightPhotoLevelData = void 0;
-const PhotoFightActivityById_1 = require("../../../../../../Core/Define/ConfigQuery/PhotoFightActivityById"),
-    LocalStorage_1 = require("../../../../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../../../../Common/LocalStorageDefine");
-class FightPhotoLevelData {
-    constructor(t) {
-        this.Lo = void 0, this.Wke = [], this.S6d = void 0, this.P4e = !1, this.jqc = !1, this.Lo = t
+});
+exports.FightPhotoLevelData = void 0;
+const PhotoFightActivityById_1 = require("../../../../../../Core/Define/ConfigQuery/PhotoFightActivityById");
+LocalStorage_1 = require("../../../../../Common/LocalStorage");
+LocalStorageDefine_1 = require("../../../../../Common/LocalStorageDefine");
+class FightPhotoLevelData
+{
+    constructor(t)
+    {
+        this.Lo = void 0;
+        this.Wke = [];
+        this.S6d = void 0;
+        this.P4e = !1;
+        this.jqc = !1;
+        this.Lo = t
     }
-    set IsUnLock(t) {
+    set IsUnLock(t)
+    {
         this.P4e = t
     }
-    get IsUnLock() {
+    get IsUnLock()
+    {
         return this.LevelGroupData.IsUnLock && this.P4e
     }
-    set IsFinished(t) {
+    set IsFinished(t)
+    {
         this.jqc = t
     }
-    get IsFinished() {
+    get IsFinished()
+    {
         return this.jqc
     }
-    set LevelGroupData(t) {
+    set LevelGroupData(t)
+    {
         this.S6d = t
     }
-    get LevelGroupData() {
+    get LevelGroupData()
+    {
         return this.S6d
     }
-    SetRoleIdList(t) {
+    SetRoleIdList(t)
+    {
         0 === t.length ? this.Wke = this.Lo.PreSelectRoleList : this.Wke = t
     }
-    GetRoleIdList() {
+    GetRoleIdList()
+    {
         return this.Wke
     }
-    GetRoleIdListIncludeZero() {
+    GetRoleIdListIncludeZero()
+    {
         for (var t = [...this.Wke]; t.length < 3;) t.push(0);
         return t
     }
-    get HasRedDot() {
-        return !(!this.IsUnLock || this.IsFinished || (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1
-                .ELocalStoragePlayerKey.FightPhotoLevelRedDot) ?? new Set)
-            .has(this.LevelId))
+    get HasRedDot()
+    {
+        return !(!this.IsUnLock || this.IsFinished || (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FightPhotoLevelRedDot) ?? new Set).has(this.LevelId))
     }
-    ReadRedDot() {
-        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
-            .FightPhotoLevelRedDot) ?? new Set;
-        t.add(this.LevelId), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
-            .FightPhotoLevelRedDot, t)
+    ReadRedDot()
+    {
+        var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FightPhotoLevelRedDot) ?? new Set;
+        t.add(this.LevelId), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.FightPhotoLevelRedDot, t)
     }
-    get LevelId() {
+    get LevelId()
+    {
         return this.Lo.Id
     }
-    get Name() {
+    get Name()
+    {
         return this.Lo.LevelName
     }
-    get PreLevelName() {
+    get PreLevelName()
+    {
         var t = this.Lo.PreInstId;
-        return PhotoFightActivityById_1.configPhotoFightActivityById.GetConfig(t)
-            .LevelName
+        return PhotoFightActivityById_1.configPhotoFightActivityById.GetConfig(t).LevelName
     }
-    get IsDifficulty() {
+    get IsDifficulty()
+    {
         return this.Lo.IsDifficulty
     }
-    get RoleBigTexture() {
+    get RoleBigTexture()
+    {
         return this.Lo.RoleBigTexture
     }
-    get TaskTargetText() {
+    get TaskTargetText()
+    {
         return this.Lo.TaskDescriptionText
     }
-    get TrialRoleList() {
+    get TrialRoleList()
+    {
         return this.Lo.TrailRole
     }
-    get InstanceId() {
+    get InstanceId()
+    {
         return this.Lo.InstId
     }
-    get NpcHeadIcon() {
+    get NpcHeadIcon()
+    {
         return this.Lo.NpcHeadIcon
     }
-    get NpcDialogue() {
+    get NpcDialogue()
+    {
         return this.Lo.NpcDialogue
     }
-    get LoadingId() {
+    get LoadingId()
+    {
         return this.Lo.LoadingId
     }
-    get TargetRoles() {
+    get TargetRoles()
+    {
         return this.Lo.TargetRoles
     }
 }

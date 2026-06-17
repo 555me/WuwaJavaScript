@@ -1,29 +1,40 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomPropRandom = void 0;
-class PhantomPropRandom {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.PhantomPropRandom = void 0;
+class PhantomPropRandom
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get RandGroupId() {
+    get RandGroupId()
+    {
         return this.randgroupid()
     }
-    get RandNum() {
+    get RandNum()
+    {
         return this.randnum()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsPhantomPropRandom(t, r) {
-        return (r || new PhantomPropRandom)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPhantomPropRandom(t, r)
+    {
+        return (r || new PhantomPropRandom).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    randgroupid() {
+    randgroupid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    randnum() {
+    randnum()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

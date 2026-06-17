@@ -147,7 +147,7 @@ class TeleportControllerNew extends ControllerBase_1.ControllerBase {
                 return !ModelManager_1.ModelManager.GameModeModel.UseWorldPartition || (r = UE
                     .KuroRenderingRuntimeBPPluginBPLibrary.GetSubsystem(GlobalData_1.GlobalData.World, UE
                         .WorldPartitionSubsystem.StaticClass()), (t = new UE
-                    .WorldPartitionStreamingQuerySource())
+                        .WorldPartitionStreamingQuerySource())
                     .Location = e.op_ToVector(), t.bUseGridLoadingRange = false, t.Radius = ResourceSystem_1
                     .STREAMING_SOURCE_RADIUS, (e = UE.NewArray(UE.WorldPartitionStreamingQuerySource))
                     .Add(t), r.IsStreamingCompleted(2, e, false, undefined, undefined, true));
@@ -425,13 +425,13 @@ class TeleportControllerNew extends ControllerBase_1.ControllerBase {
             ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetRotation(
                 CameraUtility_1.CameraUtility.GetCameraDefaultFocusUeRotator());
             ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ResetFightCameraLogic(
-            e);
+                e);
         }
         static Cnm(e = true) {
             ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.SetRotation(
                 ModelManager_1.ModelManager.TeleportModel.TargetRotation.ToUeRotator());
             ControllerHolder_1.ControllerHolder.CameraController.FightCamera.LogicComponent.ResetFightCameraLogic(
-            e);
+                e);
         }
         static dnm(e) {
             var r = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;

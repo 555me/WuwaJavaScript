@@ -1,58 +1,83 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ItemGridComponent = void 0;
-const CustomPromise_1 = require("../../../../Core/Common/CustomPromise"),
-    Log_1 = require("../../../../Core/Common/Log"),
-    UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-class ItemGridComponent extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.sit = void 0, this.NPt = void 0, this.OPt = void 0, this.kPt = !1, this
-            .FPt = !1, this.VPt = void 0, this.OnComponentVisibleChanged = void 0, this.wYu = !1
+});
+exports.ItemGridComponent = void 0;
+const CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
+Log_1 = require("../../../../Core/Common/Log");
+UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
+class ItemGridComponent extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.sit = void 0;
+        this.NPt = void 0;
+        this.OPt = void 0;
+        this.kPt = !1;
+        this.FPt = !1;
+        this.VPt = void 0;
+        this.OnComponentVisibleChanged = void 0;
+        this.wYu = !1
     }
-    Initialize(t, i) {
-        this.kPt || (this.sit = t, this.NPt = this.GetResourceId(), this.wYu = i, this.OnInitialize(), this
-            .kPt = !0)
+    Initialize(t, i)
+    {
+        this.kPt || (this.sit = t; this.NPt = this.GetResourceId(); this.wYu = i; this.OnInitialize(); this.kPt = !0)
     }
-    async Load() {
-        return this.VPt = new CustomPromise_1.CustomPromise, this.wYu ? await this.CreateByResourceIdAsync(this
-                .NPt, this.sit) : await this.CreateThenShowByResourceIdAsync(this.NPt, this.sit), this.VPt
-            .SetResult(this), this
+    async Load()
+    {
+        return this.VPt = new CustomPromise_1.CustomPromise;
+        this.wYu ? await this.CreateByResourceIdAsync(this.NPt; this.sit) : await this.CreateThenShowByResourceIdAsync(this.NPt; this.sit);
+        this.VPt.SetResult(this), this
     }
-    async GetAsync() {
+    async GetAsync()
+    {
         return this.IsCreating ? this.VPt.Promise : this
     }
-    OnStartImplement() {
-        this.FPt = !0, this.OnActivate(), void 0 !== this.OPt && this.OnRefresh(this.OPt)
+    OnStartImplement()
+    {
+        this.FPt = !0;
+        this.OnActivate(), void 0 !== this.OPt && this.OnRefresh(this.OPt)
     }
-    Refresh(t) {
-        this.OPt = t, this.InAsyncLoading() || (this.wYu ? void 0 !== this.OPt && this.OnRefresh(this.OPt) :
-            this.OnRefresh(t))
+    Refresh(t)
+    {
+        this.OPt = t;
+        this.InAsyncLoading() || (this.wYu ? void 0 !== this.OPt && this.OnRefresh(this.OPt) : this.OnRefresh(t))
     }
-    OnBeforeDestroyImplement() {
-        this.FPt && this.OnDeactivate(), this.FPt = !1, this.kPt = !1, this.OPt = void 0
+    OnBeforeDestroyImplement()
+    {
+        this.FPt && this.OnDeactivate();
+        this.FPt = !1;
+        this.kPt = !1;
+        this.OPt = void 0
     }
-    OnInitialize() {}
-    OnActivate() {}
-    OnDeactivate() {}
-    OnRefresh(t) {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现 OnRefresh", ["ComponentName", this
-            .constructor.name
-        ])
+    OnInitialize()
+    {}
+    OnActivate()
+    {}
+    OnDeactivate()
+    {}
+    OnRefresh(t)
+    {
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现 OnRefresh", ["ComponentName";
+this.constructor.name])
     }
-    GetResourceId() {
-        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现 GetResourceId", ["ComponentName", this
-            .constructor.name
-        ])
+    GetResourceId()
+    {
+        Log_1.Log.CheckError() && Log_1.Log.Error("Inventory", 37, "没有实现 GetResourceId", ["ComponentName";
+this.constructor.name])
     }
-    GetLayoutLevel() {
+    GetLayoutLevel()
+    {
         return 0
     }
-    SetActive(t) {
-        this.wYu ? (super.SetActive(t), this.OnComponentVisibleChanged?.(this, t)) : t && this
-            .IsShowOrShowing || super.SetActive(t)
+    SetActive(t)
+    {
+        this.wYu ? (super.SetActive(t); this.OnComponentVisibleChanged?.(this, t)) : t && this.IsShowOrShowing || super.SetActive(t)
     }
-    SetHierarchyIndex(t) {
+    SetHierarchyIndex(t)
+    {
         this.RootItem.GetHierarchyIndex() !== t && this.RootItem.SetHierarchyIndex(t)
     }
 }

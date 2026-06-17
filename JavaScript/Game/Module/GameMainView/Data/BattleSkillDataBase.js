@@ -1,162 +1,239 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BattleSkillDataBase = void 0;
+});
+exports.BattleSkillDataBase = void 0;
 const InputEnums_1 = require("../../../Input/InputEnums");
-class BattleSkillDataBase {
-    constructor() {
-        this.ZMe = "", this.npo = !1, this.IsExploreAsFight = !1, this.AttributeUsageMode = 0, this
-            .AttributeUsageParams = void 0, this.AttributeId = 0, this.MaxAttributeId = 0, this
-            .IsShowLongPressInternal = !1, this.LongPressDuration = 0, this.IsConfigShowLongPress = !1, this
-            .IsVisibleInternal = !0, this.IsEnableSlideControl = !1, this.IsLimitCountCustom = !1, this
-            .RemainingCountCustom = 0, this.TotalCoolDownCustom = 0, this.HideCoolDownTextCustom = !1, this
-            .IsLimitCountVehicleSkill = !1, this.RemainingCountVehicleSkill = 0, this.IsEnableDotIndicator = !1,
-            this.DotIndicatorCount = 0, this.SharedHoldRingFxActions = void 0
+class BattleSkillDataBase
+{
+    constructor()
+    {
+        this.ZMe = "";
+        this.npo = !1;
+        this.IsExploreAsFight = !1;
+        this.AttributeUsageMode = 0;
+        this.AttributeUsageParams = void 0;
+        this.AttributeId = 0;
+        this.MaxAttributeId = 0;
+        this.IsShowLongPressInternal = !1;
+        this.LongPressDuration = 0;
+        this.IsConfigShowLongPress = !1;
+        this.IsVisibleInternal = !0;
+        this.IsEnableSlideControl = !1;
+        this.IsLimitCountCustom = !1;
+        this.RemainingCountCustom = 0;
+        this.TotalCoolDownCustom = 0;
+        this.HideCoolDownTextCustom = !1;
+        this.IsLimitCountVehicleSkill = !1;
+        this.RemainingCountVehicleSkill = 0;
+        this.IsEnableDotIndicator = !1;
+        this.DotIndicatorCount = 0;
+        this.SharedHoldRingFxActions = void 0
     }
-    InitData(t) {
-        this.ZMe = t, this.OnInitData()
+    InitData(t)
+    {
+        this.ZMe = t;
+        this.OnInitData()
     }
-    OnInitData() {}
-    GetActionType() {
+    OnInitData()
+    {}
+    GetActionType()
+    {
         return InputEnums_1.EInputAction.None
     }
-    GetInputAction() {
+    GetInputAction()
+    {
         return this.GetActionName()
     }
-    IsEnableInput() {
+    IsEnableInput()
+    {
         return !0
     }
-    GetLongPressTime() {
+    GetLongPressTime()
+    {
         return 0
     }
-    RefreshLongPressTime() {}
-    GetIsLongPressControlCamera() {
+    RefreshLongPressTime()
+    {}
+    GetIsLongPressControlCamera()
+    {
         return !1
     }
-    GetActionName() {
+    GetActionName()
+    {
         return this.ZMe
     }
-    IsMultiStageSkill() {
+    IsMultiStageSkill()
+    {
         return !1
     }
-    GetMultiSkillTexturePath() {
+    GetMultiSkillTexturePath()
+    {
         return ""
     }
-    GetSkillTexturePath() {
+    GetSkillTexturePath()
+    {
         return ""
     }
-    GetSkillId() {
+    GetSkillId()
+    {
         return 0
     }
-    GetSkillIconName() {
+    GetSkillIconName()
+    {
         return ""
     }
-    GetMultiSkillInfo() {}
-    GetGroupSkillCdInfo() {}
-    HasCdComponent() {
+    GetMultiSkillInfo()
+    {}
+    GetGroupSkillCdInfo()
+    {}
+    HasCdComponent()
+    {
         return !1
     }
-    GetSkillRemainingCoolDown() {
+    GetSkillRemainingCoolDown()
+    {
         return 0
     }
-    IsCdVisible() {
+    IsCdVisible()
+    {
         return !1
     }
-    RefreshIsEnable() {}
-    IsVehicleSkillInCd() {
+    RefreshIsEnable()
+    {}
+    IsVehicleSkillInCd()
+    {
         return !1
     }
-    GetRemainingCoolDownCustom() {
+    GetRemainingCoolDownCustom()
+    {
         return 0
     }
-    GetAttribute() {
+    GetAttribute()
+    {
         return 0
     }
-    GetMaxAttribute() {
+    GetMaxAttribute()
+    {
         return 0
     }
-    GetButtonType() {
+    GetButtonType()
+    {
         return 0
     }
-    IsSkillInItemUseCd() {
+    IsSkillInItemUseCd()
+    {
         return !1
     }
-    IsEquippedItemBanReqUse() {
+    IsEquippedItemBanReqUse()
+    {
         return !1
     }
-    IsSkillInItemUseBuffCd() {
+    IsSkillInItemUseBuffCd()
+    {
         return !1
     }
-    GetEquippedItemUsingBuffCd() {
+    GetEquippedItemUsingBuffCd()
+    {
         return [0, 0]
     }
-    IsSkillInItemUseSkillCd() {
+    IsSkillInItemUseSkillCd()
+    {
         return !1
     }
-    GetEquippedItemUsingSkillCd() {
+    GetEquippedItemUsingSkillCd()
+    {
         return [0, 0]
     }
-    GetVehicleSkillCd() {
+    GetVehicleSkillCd()
+    {
         return [0, 0]
     }
-    GetExploreSkillChange() {
+    GetExploreSkillChange()
+    {
         return this.npo
     }
-    SetExploreSkillChange(t) {
+    SetExploreSkillChange(t)
+    {
         this.npo = t
     }
-    GetMaxAttributeEffectPath() {
+    GetMaxAttributeEffectPath()
+    {
         return ""
     }
-    GetMaxAttributeColor() {}
-    GetDynamicEffectConfig() {}
-    GetCdCompletedEffectId() {
+    GetMaxAttributeColor()
+    {}
+    GetDynamicEffectConfig()
+    {}
+    GetCdCompletedEffectId()
+    {
         return 0
     }
-    GetCdCompletedEffectConfig() {}
-    HasConfigFollower() {
+    GetCdCompletedEffectConfig()
+    {}
+    HasConfigFollower()
+    {
         return !1
     }
-    GetFrameSpriteColor() {}
-    HasAttribute() {
+    GetFrameSpriteColor()
+    {}
+    HasAttribute()
+    {
         return 0 !== this.AttributeId && 0 !== this.MaxAttributeId
     }
-    IsEnable() {
+    IsEnable()
+    {
         return !0
     }
-    InitVehicleHandle() {}
-    IsShowLongPress() {
+    InitVehicleHandle()
+    {}
+    IsShowLongPress()
+    {
         return this.IsShowLongPressInternal
     }
-    RefreshIsShowLongPress() {}
-    RefreshLongPressDuration() {}
-    GetLongPressDuration() {
+    RefreshIsShowLongPress()
+    {}
+    RefreshLongPressDuration()
+    {}
+    GetLongPressDuration()
+    {
         return this.LongPressDuration
     }
-    GetIsLongPressing() {
+    GetIsLongPressing()
+    {
         return !1
     }
-    GetIsConfigShowLongPress() {
+    GetIsConfigShowLongPress()
+    {
         return this.IsConfigShowLongPress
     }
-    SetIsConfigShowLongPress(t) {
+    SetIsConfigShowLongPress(t)
+    {
         this.IsConfigShowLongPress = t
     }
-    IsVisible() {
+    IsVisible()
+    {
         return this.IsVisibleInternal
     }
-    GetMaxAttributeBurstEffectId() {
+    GetMaxAttributeBurstEffectId()
+    {
         return 0
     }
-    GetMaxAttributeBurstEffectConfig() {}
-    IsEnableLongPress() {
+    GetMaxAttributeBurstEffectConfig()
+    {}
+    IsEnableLongPress()
+    {
         return !1
     }
-    GetFormationData() {}
-    IsSkillIdChangeByTag() {
+    GetFormationData()
+    {}
+    IsSkillIdChangeByTag()
+    {
         return !1
     }
-    GetValidSharedHoldRingFxActions() {}
+    GetValidSharedHoldRingFxActions()
+    {}
 }
 exports.BattleSkillDataBase = BattleSkillDataBase;
 //# sourceMappingURL=BattleSkillDataBase.js.map

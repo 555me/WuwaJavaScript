@@ -1,64 +1,91 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WorldMapExtraUiPanel = void 0;
+});
+exports.WorldMapExtraUiPanel = void 0;
 const UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
-class WorldMapExtraUiPanel extends UiPanelBase_1.UiPanelBase {
-    constructor(e, r) {
-        super(), this.PanelName = e, this.ExtraUiPanelComponent = r, this.OpenParam = void 0, this
-            .ClickMarkItemRet = {
-                IsExtraUiLogic: !1,
-                IsNeedSelected: !0
-            }
+class WorldMapExtraUiPanel extends UiPanelBase_1.UiPanelBase
+{
+    constructor(e, r)
+    {
+        super();
+        this.PanelName = e;
+        this.ExtraUiPanelComponent = r;
+        this.OpenParam = void 0;
+        this.ClickMarkItemRet = {
+            IsExtraUiLogic: !1,
+            IsNeedSelected: !0
+        }
     }
-    GetScaleSlider() {}
-    OnHandleShowParam(e) {}
-    OnClickEmpty(e) {
+    GetScaleSlider()
+    {}
+    OnHandleShowParam(e)
+    {}
+    OnClickEmpty(e)
+    {
         return !1
     }
-    OnClickMarkItem(e) {
+    OnClickMarkItem(e)
+    {
         return this.ClickMarkItemRet
     }
-    OnClickMarks(e, r) {
+    OnClickMarks(e, r)
+    {
         return !1
     }
-    GetIsEnableMapScale() {
+    GetIsEnableMapScale()
+    {
         return !0
     }
-    GetIsEnableMapCursorButton() {
+    GetIsEnableMapCursorButton()
+    {
         return !0
     }
-    OnPointerDrag(e) {
+    OnPointerDrag(e)
+    {
         return !1
     }
-    CloseMe() {
+    CloseMe()
+    {
         this.ExtraUiPanelComponent.CloseUi(this)
     }
-    GetDefaultMapScale() {
+    GetDefaultMapScale()
+    {
         return 0
     }
-    GetMaxMapScale() {
+    GetMaxMapScale()
+    {
         return 0
     }
-    GetMinMapScale() {
+    GetMinMapScale()
+    {
         return 0
     }
-    GetTileRange() {}
-    GetUnlockFogs() {}
-    GetIsShowPlayerMark() {
+    GetTileRange()
+    {}
+    GetUnlockFogs()
+    {}
+    GetIsShowPlayerMark()
+    {
         return !1
     }
-    GetExtraMarkTypes() {
+    GetExtraMarkTypes()
+    {
         return []
     }
-    GetExtraMarkIds() {}
-    GetIsShowAreaMarkProgress() {
+    GetExtraMarkIds()
+    {}
+    GetIsShowAreaMarkProgress()
+    {
         return !1
     }
-    GetIsCanAutoPilotTrack() {
+    GetIsCanAutoPilotTrack()
+    {
         return !1
     }
-    GetStartSequenceInfo() {
+    GetStartSequenceInfo()
+    {
         return {
             ResourceId: "",
             SequenceType: "Start"

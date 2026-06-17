@@ -1,53 +1,71 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MarkResourceComponent = void 0;
-const Vector2D_1 = require("../../../../../Core/Utils/Math/Vector2D"),
-    MapComponent_1 = require("../../Base/MapComponent");
-class MarkResourceComponent extends MapComponent_1.MapComponent {
-    get ComponentType() {
+});
+exports.MarkResourceComponent = void 0;
+const Vector2D_1 = require("../../../../../Core/Utils/Math/Vector2D");
+MapComponent_1 = require("../../Base/MapComponent");
+class MarkResourceComponent extends MapComponent_1.MapComponent
+{
+    get ComponentType()
+    {
         return 11
     }
-    set TopRightIconPath(t) {
+    set TopRightIconPath(t)
+    {
         this.PropertyMap.set(0, t)
     }
-    get TopRightIconPath() {
+    get TopRightIconPath()
+    {
         return this.PropertyMap.tryGet(0, "")
     }
-    set RangeSize(t) {
+    set RangeSize(t)
+    {
         this.PropertyMap.set(2, t)
     }
-    get RangeSize() {
+    get RangeSize()
+    {
         return this.PropertyMap.tryGet(2, 0)
     }
-    set RangeSetAsFirstChild(t) {
+    set RangeSetAsFirstChild(t)
+    {
         this.PropertyMap.set(6, t)
     }
-    get RangeSetAsFirstChild() {
+    get RangeSetAsFirstChild()
+    {
         return this.PropertyMap.tryGet(6, !1)
     }
-    set OutOfBoundDirection(t) {
+    set OutOfBoundDirection(t)
+    {
         this.PropertyMap.set(3, t)
     }
-    get OutOfBoundDirection() {
+    get OutOfBoundDirection()
+    {
         return this.PropertyMap.tryGet(3, void 0, !1) ?? Vector2D_1.Vector2D.ZeroVector
     }
-    get IsOutOfBoundDirectionDirty() {
+    get IsOutOfBoundDirectionDirty()
+    {
         return this.PropertyMap.isDirty(3)
     }
-    SetOutOfBoundDirectionClean() {
+    SetOutOfBoundDirectionClean()
+    {
         this.PropertyMap.cleanDirty(3)
     }
-    set ChildIconPath(t) {
+    set ChildIconPath(t)
+    {
         this.PropertyMap.set(4, t)
     }
-    get ChildIconPath() {
+    get ChildIconPath()
+    {
         return this.PropertyMap.tryGet(4, "", !1)
     }
-    get IsChildIconPathDirty() {
+    get IsChildIconPathDirty()
+    {
         return this.PropertyMap.isDirty(4)
     }
-    SetChildIconPathClean() {
+    SetChildIconPathClean()
+    {
         this.PropertyMap.cleanDirty(4)
     }
 }

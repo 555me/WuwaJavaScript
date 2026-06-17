@@ -1,20 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.QuickHackUtil = void 0;
-const QuickHackDefine_1 = require("./QuickHackDefine"),
-    QuickHackFixRamManager_1 = require("./RamManager/QuickHackFixRamManager"),
-    QuickHackFormationAttributeRamManager_1 = require("./RamManager/QuickHackFormationAttributeRamManager"),
-    QuickHackAimTargetSelector_1 = require("./TargetSelector/QuickHackAimTargetSelector"),
-    QuickHackMonsterOnScreenTargetSelector_1 = require("./TargetSelector/QuickHackMonsterOnScreenTargetSelector"),
-    QuickHackSceneItemOnScreenTargetSelector_1 = require("./TargetSelector/QuickHackSceneItemOnScreenTargetSelector"),
-    QuickHackAbsoluteTimeStopManager_1 = require("./TimeScale/QuickHackAbsoluteTimeStopManager"),
-    QuickHackWorldTimeDilationManager_1 = require("./TimeScale/QuickHackWorldTimeDilationManager");
-class QuickHackUtil {
-    static GetFailTextIdByCondition(e) {
+});
+exports.QuickHackUtil = void 0;
+const QuickHackDefine_1 = require("./QuickHackDefine");
+QuickHackFixRamManager_1 = require("./RamManager/QuickHackFixRamManager");
+QuickHackFormationAttributeRamManager_1 = require("./RamManager/QuickHackFormationAttributeRamManager");
+QuickHackAimTargetSelector_1 = require("./TargetSelector/QuickHackAimTargetSelector");
+QuickHackMonsterOnScreenTargetSelector_1 = require("./TargetSelector/QuickHackMonsterOnScreenTargetSelector");
+QuickHackSceneItemOnScreenTargetSelector_1 = require("./TargetSelector/QuickHackSceneItemOnScreenTargetSelector");
+QuickHackAbsoluteTimeStopManager_1 = require("./TimeScale/QuickHackAbsoluteTimeStopManager");
+QuickHackWorldTimeDilationManager_1 = require("./TimeScale/QuickHackWorldTimeDilationManager");
+class QuickHackUtil
+{
+    static GetFailTextIdByCondition(e)
+    {
         var a = QuickHackDefine_1.QUICK_HACK_CONDITION_FAIL_TEXT;
         if (!e) return a;
-        switch (e) {
+        switch (e)
+        {
             case "CheckTargetTypeMatch":
                 return QuickHackDefine_1.QUICK_HACK_TARGET_NOT_MATCH_TEXT;
             case "CheckRamEnough":
@@ -30,8 +35,10 @@ class QuickHackUtil {
                 return a
         }
     }
-    static CreateRamManager(e) {
-        switch (e) {
+    static CreateRamManager(e)
+    {
+        switch (e)
+        {
             case 0:
                 return new QuickHackFixRamManager_1.QuickHackFixRamManager;
             case 1:
@@ -40,8 +47,10 @@ class QuickHackUtil {
                 return
         }
     }
-    static CreateTargetSelector(e) {
-        switch (e) {
+    static CreateTargetSelector(e)
+    {
+        switch (e)
+        {
             case 0:
                 return new QuickHackMonsterOnScreenTargetSelector_1.QuickHackMonsterOnScreenTargetSelector;
             case 1:
@@ -52,8 +61,10 @@ class QuickHackUtil {
                 return
         }
     }
-    static CreateTimeScaleManager(e) {
-        switch (e) {
+    static CreateTimeScaleManager(e)
+    {
+        switch (e)
+        {
             case 0:
                 return new QuickHackWorldTimeDilationManager_1.QuickHackWorldTimeDilationManager;
             case 1:

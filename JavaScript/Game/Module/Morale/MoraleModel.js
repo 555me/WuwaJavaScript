@@ -1,243 +1,308 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MoraleModel = void 0;
-const Log_1 = require("../../../Core/Common/Log"),
-    Protocol_1 = require("../../../Core/Define/Net/Protocol"),
-    ModelBase_1 = require("../../../Core/Framework/ModelBase"),
-    Macro_1 = require("../../../Core/Preprocessor/Macro"),
-    Vector_1 = require("../../../Core/Utils/Math/Vector"),
-    MathUtils_1 = require("../../../Core/Utils/MathUtils"),
-    EventDefine_1 = require("../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../Common/Event/EventSystem"),
-    LocalStorage_1 = require("../../Common/LocalStorage"),
-    LocalStorageDefine_1 = require("../../Common/LocalStorageDefine"),
-    ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    UiManager_1 = require("../../Ui/UiManager"),
-    FormationDataController_1 = require("../Abilities/FormationDataController"),
-    ActivityMoraleController_1 = require("../Activity/ActivityContent/Morale/ActivityMoraleController"),
-    MapDefine_1 = require("../Map/MapDefine"),
-    TrainingDegreeModel_1 = require("../TrainingDegree/TrainingDegreeModel"),
-    MoraleAreaData_1 = require("./Data/MoraleAreaData"),
-    MoraleBuffData_1 = require("./Data/MoraleBuffData");
-class MoraleModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.AreaDataMap = new Map, this.AreaDataList = [], this.ProgressRewardList = [],
-            this.ProgressRewardMap = new Map, this.FlagMap = new Map, this.MarkIdToFlagId = new Map, this
-            .BuffList = [], this.BuffMap = new Map, this.BuffActiveTipsList = [], this.IsInitData = !1, this
-            .UnlockFlagSet = new Set, this.PlayerMoraleAreaId = 0, this.ActiveAreaBuffSet = new Set, this
-            .TipsAreaBuffSet = new Set, this.GamePlayFinishTeamBuffId = 632400160, this.UiEnterConfig = void 0,
-            this.UiLoopConfig = void 0, this.ExploreBoxEntityIds = void 0, this.CacheAreaBuffIdList = []
+});
+exports.MoraleModel = void 0;
+const Log_1 = require("../../../Core/Common/Log");
+Protocol_1 = require("../../../Core/Define/Net/Protocol");
+ModelBase_1 = require("../../../Core/Framework/ModelBase");
+Macro_1 = require("../../../Core/Preprocessor/Macro");
+Vector_1 = require("../../../Core/Utils/Math/Vector");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
+LocalStorage_1 = require("../../Common/LocalStorage");
+LocalStorageDefine_1 = require("../../Common/LocalStorageDefine");
+ConfigManager_1 = require("../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../Manager/ControllerHolder");
+ModelManager_1 = require("../../Manager/ModelManager");
+UiManager_1 = require("../../Ui/UiManager");
+FormationDataController_1 = require("../Abilities/FormationDataController");
+ActivityMoraleController_1 = require("../Activity/ActivityContent/Morale/ActivityMoraleController");
+MapDefine_1 = require("../Map/MapDefine");
+TrainingDegreeModel_1 = require("../TrainingDegree/TrainingDegreeModel");
+MoraleAreaData_1 = require("./Data/MoraleAreaData");
+MoraleBuffData_1 = require("./Data/MoraleBuffData");
+class MoraleModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.AreaDataMap = new Map;
+        this.AreaDataList = [];
+        this.ProgressRewardList = [];
+        this.ProgressRewardMap = new Map;
+        this.FlagMap = new Map;
+        this.MarkIdToFlagId = new Map;
+        this.BuffList = [];
+        this.BuffMap = new Map;
+        this.BuffActiveTipsList = [];
+        this.IsInitData = !1;
+        this.UnlockFlagSet = new Set;
+        this.PlayerMoraleAreaId = 0;
+        this.ActiveAreaBuffSet = new Set;
+        this.TipsAreaBuffSet = new Set;
+        this.GamePlayFinishTeamBuffId = 632400160;
+        this.UiEnterConfig = void 0;
+        this.UiLoopConfig = void 0;
+        this.ExploreBoxEntityIds = void 0;
+        this.CacheAreaBuffIdList = []
     }
-    OnInit() {
+    OnInit()
+    {
         return !0
     }
-    OnClear() {
+    OnClear()
+    {
         return !0
     }
-    OnLeaveLevel() {
+    OnLeaveLevel()
+    {
         return !0
     }
-    InitData() {
-        this.IsInitData || (this.IsInitData = !0, this.n_u(), this.O$1(), this.q$1(), this.TJ1(), this
-            .CheckCacheAreaBuffIdList())
+    InitData()
+    {
+        this.IsInitData || (this.IsInitData = !0; this.n_u(); this.O$1(); this.q$1(); this.TJ1(); this.CheckCacheAreaBuffIdList())
     }
-    n_u() {
-        this.UnlockFlagSet = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
-                .MoraleAreaUnlockFlagSet) ?? new Set, this.ActiveAreaBuffSet = LocalStorage_1.LocalStorage
-            .GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleActiveAreaBuff) ?? new Set, this
-            .TipsAreaBuffSet = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
-                .MoraleTipsAreaBuff) ?? new Set
+    n_u()
+    {
+        this.UnlockFlagSet = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleAreaUnlockFlagSet) ?? new Set;
+        this.ActiveAreaBuffSet = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleActiveAreaBuff) ?? new Set;
+        this.TipsAreaBuffSet = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleTipsAreaBuff) ?? new Set
     }
-    SaveLocalData() {
-        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey
-            .MoraleAreaUnlockFlagSet, this.UnlockFlagSet)
+    SaveLocalData()
+    {
+        LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleAreaUnlockFlagSet; this.UnlockFlagSet)
     }
-    O$1() {
-        ConfigManager_1.ConfigManager.MoraleConfig.GetAllAreaConfigList()
-            .forEach(e => {
-                e = MoraleAreaData_1.MoraleAreaData.Create(e);
-                this.AreaDataMap.set(e.Id, e), this.AreaDataList.push(e), e.GetFlagList()
-                    .forEach(e => {
-                        this.FlagMap.set(e.Id, e), 0 < e.Config.MarkId && this.MarkIdToFlagId.set(e
-                            .Config.MarkId, e.Id)
-                    })
-            }), this.AreaDataList.sort((e, t) => e.Id - t.Id)
+    O$1()
+    {
+        ConfigManager_1.ConfigManager.MoraleConfig.GetAllAreaConfigList().forEach(e =>
+        {
+            e = MoraleAreaData_1.MoraleAreaData.Create(e);
+            this.AreaDataMap.set(e.Id, e);
+            this.AreaDataList.push(e);
+            e.GetFlagList().forEach(e =>
+            {
+                this.FlagMap.set(e.Id, e), 0 < e.Config.MarkId && this.MarkIdToFlagId.set(e.Config.MarkId, e.Id)
+            })
+        });
+        this.AreaDataList.sort((e, t) => e.Id - t.Id)
     }
-    q$1() {
-        const i = ConfigManager_1.ConfigManager.MoraleConfig.GetAllScoreConfigList(),
-            o = this.GetCurrentProgressScore();
-        i.forEach((e, t) => {
-            var r = e.ScoreReward,
-                r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(r)[0] ?? [{
-                    ItemId: 2,
-                    IncId: 0
-                }, 0],
-                a = e.NeedScore,
-                t = 0 < t ? i[t - 1].NeedScore : 0,
-                e = {
-                    Id: e.Id,
-                    IsReceived: !1,
-                    IsCanReceived: o >= a,
-                    ItemId: r[0].ItemId,
-                    ItemNum: r[1],
-                    TargetScore: a,
-                    LastTargetScore: t,
-                    IsInCurrentStage: o >= t && o < a,
-                    StartScore: o
-                };
-            this.ProgressRewardList.push(e), this.ProgressRewardMap.set(e.Id, e)
-        }), this.ProgressRewardList.sort((e, t) => e.Id - t.Id), this.s_u(o)
+    q$1()
+    {
+        const i = ConfigManager_1.ConfigManager.MoraleConfig.GetAllScoreConfigList();
+        o = this.GetCurrentProgressScore();
+        i.forEach((e, t) =>
+        {
+            var r = e.ScoreReward;
+            r = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(r)[0] ?? [
+            {
+                ItemId: 2,
+                IncId: 0
+            }, 0];
+            a = e.NeedScore;
+            t = 0 < t ? i[t - 1].NeedScore : 0;
+            e = {
+                Id: e.Id,
+                IsReceived: !1,
+                IsCanReceived: o >= a,
+                ItemId: r[0].ItemId,
+                ItemNum: r[1],
+                TargetScore: a,
+                LastTargetScore: t,
+                IsInCurrentStage: o >= t && o < a,
+                StartScore: o
+            };
+            this.ProgressRewardList.push(e);
+            this.ProgressRewardMap.set(e.Id, e)
+        });
+        this.ProgressRewardList.sort((e, t) => e.Id - t.Id);
+        this.s_u(o)
     }
-    TJ1() {
-        ConfigManager_1.ConfigManager.MoraleConfig.GetAllMoraleLvPowerConfigList()
-            .forEach(e => {
-                e = MoraleBuffData_1.MoraleBuffData.Create(e);
-                this.BuffMap.set(e.Id, e), this.BuffList.push(e)
-            }), this.BuffList.sort((e, t) => e.Id - t.Id);
-        for (let e = 1; e < this.BuffList.length; e++) {
-            var t = this.BuffList[e],
-                r = this.BuffList[e - 1];
-            t.SetStartStageLv(r.EndStageLv + 1), t.SetIndex(e)
+    TJ1()
+    {
+        ConfigManager_1.ConfigManager.MoraleConfig.GetAllMoraleLvPowerConfigList().forEach(e =>
+        {
+            e = MoraleBuffData_1.MoraleBuffData.Create(e);
+            this.BuffMap.set(e.Id, e);
+            this.BuffList.push(e)
+        });
+        this.BuffList.sort((e, t) => e.Id - t.Id);
+        for (let e = 1; e < this.BuffList.length; e++)
+        {
+            var t = this.BuffList[e];
+            r = this.BuffList[e - 1];
+            t.SetStartStageLv(r.EndStageLv + 1);
+            t.SetIndex(e)
         }
     }
-    GetAreaData(e) {
+    GetAreaData(e)
+    {
         return this.AreaDataMap.get(e)
     }
-    async RequestProgressReward(e, t = !1) {
-        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "领取城区进度奖励", ["Id", e], ["IsAll", t]), t ? (t =
-                this.ProgressRewardList.filter(e => e.IsCanReceived)
-                .map(e => e.Id), await ControllerHolder_1.ControllerHolder.MoraleController
-                ?.RequestProgressReward(t)) : await ControllerHolder_1.ControllerHolder.MoraleController
-            ?.RequestProgressReward([e])
+    async RequestProgressReward(e; t = !1)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "领取城区进度奖励", ["Id", e], ["IsAll", t]), t ? (t = this.ProgressRewardList.filter(e => e.IsCanReceived).map(e => e.Id), await ControllerHolder_1.ControllerHolder.MoraleController?.RequestProgressReward(t)) : await ControllerHolder_1.ControllerHolder.MoraleController?.RequestProgressReward([e])
     }
-    ProtoProgressRewardResponse(e) {
-        e.BVn.forEach(e => {
-                this.ProgressRewardMap.has(e) && ((e = this.ProgressRewardMap.get(e))
-                    .IsCanReceived = !1, e.IsReceived = !0)
-            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoraleProgressRewardUpdate),
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleScoreBox),
-            ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()
+    ProtoProgressRewardResponse(e)
+    {
+        e.BVn.forEach(e =>
+        {
+            this.ProgressRewardMap.has(e) && ((e = this.ProgressRewardMap.get(e)).IsCanReceived = !1; e.IsReceived = !0)
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoraleProgressRewardUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleScoreBox), ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()
     }
-    ProtoMoralePosResponse(e) {
+    ProtoMoralePosResponse(e)
+    {
         this.PlayerMoraleAreaId = e?.puu ?? 0
     }
-    GetProgressTotalScore() {
+    GetProgressTotalScore()
+    {
         var e = this.ProgressRewardList;
         return e[e.length - 1]?.TargetScore ?? 1
     }
-    IsFinishProgress() {
+    IsFinishProgress()
+    {
         return this.GetCurrentProgressScore() >= this.GetProgressTotalScore()
     }
-    GetCurrentProgressScore() {
+    GetCurrentProgressScore()
+    {
         return this.GetProgressScoreFormFlag() + this.GetProgressScoreFormBox()
     }
-    GetProgressScoreFormFlag() {
+    GetProgressScoreFormFlag()
+    {
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(50)
     }
-    GetProgressScoreFormBox() {
+    GetProgressScoreFormBox()
+    {
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(52)
     }
-    IsProgressScoreId(e) {
+    IsProgressScoreId(e)
+    {
         return this.IsProgressScoreFlag(e) || this.IsProgressScoreBox(e)
     }
-    IsProgressScoreFlag(e) {
+    IsProgressScoreFlag(e)
+    {
         return 50 === e
     }
-    IsProgressScoreBox(e) {
+    IsProgressScoreBox(e)
+    {
         return 52 === e
     }
-    GetProgressRewardPercent() {
-        return Math.min(1, this.GetCurrentProgressScore() / this.GetProgressTotalScore())
+    GetProgressRewardPercent()
+    {
+        return Math.min(1; this.GetCurrentProgressScore() / this.GetProgressTotalScore())
     }
-    GetUnbreakableLvExp() {
+    GetUnbreakableLvExp()
+    {
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(47)
     }
-    GetMoraleLvExp() {
+    GetMoraleLvExp()
+    {
         return ModelManager_1.ModelManager.InventoryModel.GetItemCountByConfigId(48)
     }
-    IsExistScoreBoxRewardCanGet() {
+    IsExistScoreBoxRewardCanGet()
+    {
         return this.ProgressRewardList.some(e => e.IsCanReceived)
     }
-    IsAllScoreBoxRewardReceived() {
+    IsAllScoreBoxRewardReceived()
+    {
         return this.ProgressRewardList.every(e => e.IsReceived)
     }
-    RedDotScoreBox() {
+    RedDotScoreBox()
+    {
         return this.IsExistScoreBoxRewardCanGet()
     }
-    RedDotAreaBuff() {
+    RedDotAreaBuff()
+    {
         return !(0 < this.ActiveAreaBuffSet.size) && this.IsExistNewActiveAreaBuff()
     }
-    RedDotFlagBox() {
-        return this.AreaDataList.some(e => e.GetUiFlagList()
-            .some(e => e.HasBoxCanGet()))
+    RedDotFlagBox()
+    {
+        return this.AreaDataList.some(e => e.GetUiFlagList().some(e => e.HasBoxCanGet()))
     }
-    IsExistNewActiveAreaBuff() {
+    IsExistNewActiveAreaBuff()
+    {
         return !this.IsMoraleGameOver() && this.AreaDataList.some(e => e.IsNewActiveAreaBuff)
     }
-    ClearNewActiveAreaBuff() {
+    ClearNewActiveAreaBuff()
+    {
         var e = this.AreaDataList.filter(e => e.IsNewActiveAreaBuff);
-        e.length <= 0 || (e.forEach(e => {
-                e.SetNewActiveAreaBuff(!1), this.ActiveAreaBuffSet.add(e.Id)
-            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleAreaBuff),
-            ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot(), LocalStorage_1
-            .LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleActiveAreaBuff, this
-                .ActiveAreaBuffSet))
+        e.length <= 0 || (e.forEach(e =>
+        {
+            e.SetNewActiveAreaBuff(!1);
+            this.ActiveAreaBuffSet.add(e.Id)
+        }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleAreaBuff), ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot(), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleActiveAreaBuff; this.ActiveAreaBuffSet))
     }
-    InitActivityData(e) {
-        this.InitData(), this.FlagMap.forEach(e => {
-            e.SetActiveState(!1), e.SetBoxReceivedCount(0)
-        }), e.sau.forEach(e => {
+    InitActivityData(e)
+    {
+        this.InitData();
+        this.FlagMap.forEach(e =>
+        {
+            e.SetActiveState(!1);
+            e.SetBoxReceivedCount(0)
+        }), e.sau.forEach(e =>
+        {
             var t = this.FlagMap.get(e.oau);
-            t && (this.UnlockFlagSet.has(t.Id) || t.SetNewUnlockState(!0), this.UnlockFlagSet.add(t.Id),
-                t.SetActiveState(!0), t.SetBoxReceivedCount(e.nau))
-        }), e.H91.forEach(e => {
+            t && (this.UnlockFlagSet.has(t.Id) || t.SetNewUnlockState(!0); this.UnlockFlagSet.add(t.Id); t.SetActiveState(!0); t.SetBoxReceivedCount(e.nau))
+        }), e.H91.forEach(e =>
+        {
             e = this.ProgressRewardMap.get(e);
-            e && (e.IsCanReceived = !1, e.IsReceived = !0)
-        }), e.Cuu.forEach(e => {
+            e && (e.IsCanReceived = !1; e.IsReceived = !0)
+        }), e.Cuu.forEach(e =>
+        {
             var t = this.AreaDataMap.get(e.fuu);
             t && t.UpdateExploreBoxReceived(e.guu)
         })
     }
-    ClearAllFlagNewUnlockState() {
-        this.FlagMap.forEach(e => {
+    ClearAllFlagNewUnlockState()
+    {
+        this.FlagMap.forEach(e =>
+        {
             e.SetNewUnlockState(!1)
         })
     }
-    GetFlagDataByMarkId(e) {
+    GetFlagDataByMarkId(e)
+    {
         e = this.MarkIdToFlagId.get(e);
         if (void 0 !== e) return this.FlagMap.get(e)
     }
-    UpdateProgressScore() {
+    UpdateProgressScore()
+    {
         const t = this.GetCurrentProgressScore();
-        this.ProgressRewardList.forEach(e => {
-                e.StartScore = t, e.IsInCurrentStage = t >= e.LastTargetScore && t < e.TargetScore, e
-                    .IsReceived || e.IsCanReceived || e.TargetScore <= t && (e.IsCanReceived = !0)
-            }), this.s_u(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoraleProgressScoreUpdate),
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleScoreBox),
-            ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()
+        this.ProgressRewardList.forEach(e =>
+        {
+            e.StartScore = t;
+            e.IsInCurrentStage = t >= e.LastTargetScore && t < e.TargetScore, e.IsReceived || e.IsCanReceived || e.TargetScore <= t && (e.IsCanReceived = !0)
+        });
+        this.s_u(t), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.MoraleProgressScoreUpdate), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleScoreBox), ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()
     }
-    s_u(e) {
-        var t = this.ProgressRewardList.length,
-            t = this.ProgressRewardList[t - 1];
+    s_u(e)
+    {
+        var t = this.ProgressRewardList.length;
+        t = this.ProgressRewardList[t - 1];
         t && t.TargetScore <= e && (t.IsInCurrentStage = !0)
     }
-    UpdateProgressScoreByFlag(e, t) {
+    UpdateProgressScoreByFlag(e, t)
+    {
         this.a_u("Morale_title_27", e, t)
     }
-    UpdateProgressScoreByBox(e, t) {
+    UpdateProgressScoreByBox(e, t)
+    {
         this.a_u("Morale_title_28", e, t)
     }
-    a_u(e, t, r) {
-        if (!(this.ProgressRewardList.length <= 0)) {
+    a_u(e, t, r)
+    {
+        if (!(this.ProgressRewardList.length <= 0))
+        {
             const a = (r ?? this.GetCurrentProgressScore()) - t;
-            UiManager_1.UiManager.OpenView("MoraleAreaProgressTips", {
+            UiManager_1.UiManager.OpenView("MoraleAreaProgressTips",
+            {
                 StartNum: a,
                 AddNum: t,
                 SourceDescKey: e,
-                InfoList: this.ProgressRewardList.map(e => {
+                InfoList: this.ProgressRewardList.map(e =>
+                {
                     return {
                         TargetScore: e.TargetScore,
                         LastTargetScore: e.LastTargetScore,
@@ -248,223 +313,244 @@ class MoraleModel extends ModelBase_1.ModelBase {
             })
         }
     }
-    CheckProgressScoreChange(e, t, r) {
-        this.UpdateProgressScore(), this.IsProgressScoreFlag(e) ? this.UpdateProgressScoreByFlag(t, r) : this
-            .IsProgressScoreBox(e) && this.UpdateProgressScoreByBox(t, r)
+    CheckProgressScoreChange(e, t, r)
+    {
+        this.UpdateProgressScore();
+        this.IsProgressScoreFlag(e) ? this.UpdateProgressScoreByFlag(t, r) : this.IsProgressScoreBox(e) && this.UpdateProgressScoreByBox(t, r)
     }
-    GetStageProgressPercent(e) {
-        var t = this.GetCurrentProgressScore(),
-            r = e.LastTargetScore;
+    GetStageProgressPercent(e)
+    {
+        var t = this.GetCurrentProgressScore();
+        r = e.LastTargetScore;
         return t <= r ? 0 : (t - r) / (e.TargetScore - r)
     }
-    IsOccupyAllArea() {
+    IsOccupyAllArea()
+    {
         return 0 < this.AreaDataList.length && this.AreaDataList.every(e => e.IsAllUiFlagActive())
     }
-    IsRichTargetMoraleLv(e) {
+    IsRichTargetMoraleLv(e)
+    {
         return this.GetSumMoraleLv() >= e
     }
-    GetAllRoleAttrAddList() {
-        var e = ModelManager_1.ModelManager.MoraleBattleModel?.GetMoraleLevel() ?? 0,
-            t = ModelManager_1.ModelManager.MoraleBattleModel?.GetTempMoraleLevel() ?? 0,
-            r = e + t,
-            a = ConfigManager_1.ConfigManager.MoraleConfig?.GetRoleAttrAddConfigByLv(r);
-        if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("Morale", 69, "通过士气等级得到属性成长配置-未找到", ["士气等级",
-            e], ["临时士气等级", t], ["总士气等级", r]), [];
+    GetAllRoleAttrAddList()
+    {
+        var e = ModelManager_1.ModelManager.MoraleBattleModel?.GetMoraleLevel() ?? 0;
+        t = ModelManager_1.ModelManager.MoraleBattleModel?.GetTempMoraleLevel() ?? 0;
+        r = e + t;
+        a = ConfigManager_1.ConfigManager.MoraleConfig?.GetRoleAttrAddConfigByLv(r);
+        if (!a) return Log_1.Log.CheckError() && Log_1.Log.Error("Morale", 69, "通过士气等级得到属性成长配置-未找到", ["士气等级", e], ["临时士气等级", t], ["总士气等级", r]), [];
         const i = ConfigManager_1.ConfigManager.MoraleConfig.GetAllAttrAddIdList();
         e = [a.LifeMaxRatio, a.AtkRatio, a.DefRatio];
         const o = [];
-        return e.forEach((e, t) => {
-            e <= 1e4 || (t = i[t], t = ConfigManager_1.ConfigManager.PropertyIndexConfig
-                .GetPropertyIndexInfo(t), o.push({
-                    IconPath: t?.Icon ?? "",
-                    NameKey: t?.Name ?? "",
-                    Value: `+${(e-1e4)/100}%`
-                }))
+        return e.forEach((e, t) =>
+        {
+            e <= 1e4 || (t = i[t]; t = ConfigManager_1.ConfigManager.PropertyIndexConfig.GetPropertyIndexInfo(t), o.push(
+            {
+                IconPath: t?.Icon ?? "",
+                NameKey: t?.Name ?? "",
+                Value: `+${(e-1e4)/100}%`
+            }))
         }), o
     }
-    GetStageBuffDataByLv(t) {
+    GetStageBuffDataByLv(t)
+    {
         var e = this.BuffList.find(e => e.StartStageLv <= t && e.EndStageLv >= t);
-        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "通过等级得到所在阶段Buff数据-未找到(BackEnd)", [
-            "等级", t
-        ]), this.BuffList[this.BuffList.length - 1])
+        return e || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "通过等级得到所在阶段Buff数据-未找到(BackEnd)", ["等级", t]); this.BuffList[this.BuffList.length - 1])
     }
-    GetStageBuffData() {
+    GetStageBuffData()
+    {
         var e = this.GetSumMoraleLv();
         return this.GetStageBuffDataByLv(e)
     }
-    GetSumMoraleLv() {
-        return (ModelManager_1.ModelManager.MoraleBattleModel?.GetMoraleLevel() ?? 0) + (ModelManager_1
-            .ModelManager.MoraleBattleModel?.GetTempMoraleLevel() ?? 0)
+    GetSumMoraleLv()
+    {
+        return (ModelManager_1.ModelManager.MoraleBattleModel?.GetMoraleLevel() ?? 0) + (ModelManager_1.ModelManager.MoraleBattleModel?.GetTempMoraleLevel() ?? 0)
     }
-    GetInTheBattleBuffInfo() {
+    GetInTheBattleBuffInfo()
+    {
         return {
             TitleKey: "Morale_title_15",
-            DescInfoList: [{
+            DescInfoList: [
+            {
                 DescKey: "Morale_title_23"
             }]
         }
     }
-    GetBattleIsShowBuff() {
-        return !!(FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager
-                    .CreatureModel.GetPlayerId())
-                ?.GetComponent(215))
-            ?.HasBuff(this.GamePlayFinishTeamBuffId)
+    GetBattleIsShowBuff()
+    {
+        return !!(FormationDataController_1.FormationDataController.GetPlayerEntity(ModelManager_1.ModelManager.CreatureModel.GetPlayerId())?.GetComponent(215))?.HasBuff(this.GamePlayFinishTeamBuffId)
     }
-    CheckSumLevelChanged(e, t) {
+    CheckSumLevelChanged(e, t)
+    {
         e = this.GetBuffActiveTipsInfoListByLv(e, t);
-        e.length <= 0 || (this.BuffActiveTipsList.push(...e), t = "MoraleBuffActiveTips", UiManager_1.UiManager
-            .IsViewOpen(t)) || UiManager_1.UiManager.OpenView(t)
+        e.length <= 0 || (this.BuffActiveTipsList.push(...e); t = "MoraleBuffActiveTips", UiManager_1.UiManager.IsViewOpen(t)) || UiManager_1.UiManager.OpenView(t)
     }
-    GetBuffActiveTipsInfoListByLv(e, t) {
+    GetBuffActiveTipsInfoListByLv(e, t)
+    {
         if (t <= e) return [];
         var r = [];
         for (const a of this.BuffList)
-            if (!(e >= a.EndStageLv)) {
+            if (!(e >= a.EndStageLv))
+            {
                 if (t < a.EndStageLv) break;
-                r.push({
+                r.push(
+                {
                     BuffId: a.Id,
                     State: a.GetActiveState()
                 })
             } return r
     }
-    GetMoraleBuffDataList() {
-        var e = new TrainingDegreeModel_1.TrainingData,
-            t = new TrainingDegreeModel_1.TrainingData,
-            r = new TrainingDegreeModel_1.TrainingData;
-        return e.Icon = "SP_IconDeathExplore", e.NameId = "Morale_title_30", t.Icon = "SP_IconDeathKillEnemy", t
-            .NameId = "Morale_title_31", r.Icon = "SP_IconDeathCapturePoint", r.NameId = "Morale_title_32", [r,
-                e, t
-            ]
+    GetMoraleBuffDataList()
+    {
+        var e = new TrainingDegreeModel_1.TrainingData;
+        t = new TrainingDegreeModel_1.TrainingData;
+        r = new TrainingDegreeModel_1.TrainingData;
+        return e.Icon = "SP_IconDeathExplore";
+        e.NameId = "Morale_title_30";
+        t.Icon = "SP_IconDeathKillEnemy";
+        t.NameId = "Morale_title_31";
+        r.Icon = "SP_IconDeathCapturePoint";
+        r.NameId = "Morale_title_32", [r, e, t]
     }
-    IsExistAreaFlagRewardCanGet() {
+    IsExistAreaFlagRewardCanGet()
+    {
         return this.AreaDataList.some(e => e.IsExistFlagRewardCanGet())
     }
-    IsAllAreaFlagRewardReceived() {
+    IsAllAreaFlagRewardReceived()
+    {
         return this.AreaDataList.every(e => e.IsAllFlagRewardReceived())
     }
-    IsAllAreaFlagActive() {
+    IsAllAreaFlagActive()
+    {
         return this.AreaDataList.every(e => e.IsAllFlagActive())
     }
-    IsProgressScoreReachTarget() {
+    IsProgressScoreReachTarget()
+    {
         var e = ConfigManager_1.ConfigManager.MoraleConfig.GetScoreProgressRichValue();
         return this.GetCurrentProgressScore() >= e && !this.IsMoraleGameOver()
     }
-    IsMoraleGameOver() {
+    IsMoraleGameOver()
+    {
         var e = ConfigManager_1.ConfigManager.MoraleConfig.GetMoraleGameOverQuestId();
         return ModelManager_1.ModelManager.QuestNewModel.GetQuestState(e) >= Protocol_1.Aki.Protocol.hTs.a3_
     }
-    GetAllUnlockPlotList() {
+    GetAllUnlockPlotList()
+    {
         var e = this.AreaDataList.flatMap(e => e.GetUnlockPlotList());
         return 2 < e.length && MathUtils_1.MathUtils.Shuffle(e), e
     }
-    GetAllNewUnlockPlotList() {
+    GetAllNewUnlockPlotList()
+    {
         return this.AreaDataList.flatMap(e => e.GetNewUnlockPlotList())
     }
-    TryAddAreaBuffActiveState(t) {
+    TryAddAreaBuffActiveState(t)
+    {
         var e;
-        this.IsInitData ? (e = this.AreaDataList.find(e => e.Config.BuffId === t)) && !e.IsNewActiveAreaBuff &&
-            (this.ActiveAreaBuffSet.has(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69,
-                "重复激活区域BuffId", ["BuffId", t]) : (e.SetNewActiveAreaBuff(!0), this
-                .UpdateAreaBuffActiveByAreaId(e.Id), this.ActiveAreaBuffSet.size <= 0 && (EventSystem_1
-                    .EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleAreaBuff),
-                    ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()))) : (this
-                .CacheAreaBuffIdList.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69,
-                    "缓存区域BuffId", ["BuffId", t]))
+        this.IsInitData ? (e = this.AreaDataList.find(e => e.Config.BuffId === t)) && !e.IsNewActiveAreaBuff && (this.ActiveAreaBuffSet.has(e.Id) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "重复激活区域BuffId", ["BuffId", t]) : (e.SetNewActiveAreaBuff(!0); this.UpdateAreaBuffActiveByAreaId(e.Id); this.ActiveAreaBuffSet.size <= 0 && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RedDotUpdateMoraleAreaBuff), ActivityMoraleController_1.ActivityMoraleController.RefreshActivityRedDot()))) : (this.CacheAreaBuffIdList.push(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "缓存区域BuffId", ["BuffId", t]))
     }
-    CheckCacheAreaBuffIdList() {
-        this.CacheAreaBuffIdList.length <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69,
-            "缓存区域BuffId列表为空") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "检测缓存的区域BuffId列表",
-            ["BuffIdList", this.CacheAreaBuffIdList]), this.CacheAreaBuffIdList.forEach(e => {
+    CheckCacheAreaBuffIdList()
+    {
+        this.CacheAreaBuffIdList.length <= 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "缓存区域BuffId列表为空") : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "检测缓存的区域BuffId列表", ["BuffIdList";
+this.CacheAreaBuffIdList]); this.CacheAreaBuffIdList.forEach(e =>
+        {
             this.TryAddAreaBuffActiveState(e)
-        }), this.CacheAreaBuffIdList.length = 0)
+        }); this.CacheAreaBuffIdList.length = 0)
     }
-    CheckAreaBuffRedDotState() {
+    CheckAreaBuffRedDotState()
+    {
         this.AreaDataList.some(e => e.IsNewActiveAreaBuff) && this.ClearNewActiveAreaBuff()
     }
-    UpdateAreaBuffActiveByAreaId(e) {
+    UpdateAreaBuffActiveByAreaId(e)
+    {
         var t;
-        this.TipsAreaBuffSet.has(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "区域Buff已提示过", [
-            "AreaId", e
-        ]) : (t = this.AreaDataMap.get(e)) && (t = t.Config.BuffActiveDesc, this.OpenViewAreaBuffActiveTips(
-            "Morale_title_38", t), this.TipsAreaBuffSet.add(e), LocalStorage_1.LocalStorage.SetPlayer(
-            LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleTipsAreaBuff, this.TipsAreaBuffSet))
+        this.TipsAreaBuffSet.has(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "区域Buff已提示过", ["AreaId", e]) : (t = this.AreaDataMap.get(e)) && (t = t.Config.BuffActiveDesc; this.OpenViewAreaBuffActiveTips("Morale_title_38", t); this.TipsAreaBuffSet.add(e), LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.MoraleTipsAreaBuff; this.TipsAreaBuffSet))
     }
-    OpenViewAreaBuffActiveTips(e, t) {
-        UiManager_1.UiManager.OpenView("MoraleAreaBuffActiveTips", {
+    OpenViewAreaBuffActiveTips(e, t)
+    {
+        UiManager_1.UiManager.OpenView("MoraleAreaBuffActiveTips",
+        {
             TitleKey: e,
             DescKey: t,
             IsMultipleView: !0
         })
     }
-    TrackAreaExploreBox(e) {
-        this.AreaDataMap.get(e)
-            ?.ExploreBoxIsAllGet() || ControllerHolder_1.ControllerHolder.MoraleController
-            .RequestGetExplorerBoxTrackList(e)
+    TrackAreaExploreBox(e)
+    {
+        this.AreaDataMap.get(e)?.ExploreBoxIsAllGet() || ControllerHolder_1.ControllerHolder.MoraleController.RequestGetExplorerBoxTrackList(e)
     }
-    ProtoMoraleTreasureBoxTraceResponse(e) {
-        this.ExploreBoxEntityIds = e.PSs, e.PSs.length <= 0 || (this.CalcExploreBoxDistance(), this
-            .OpenMapTrackExploreBox())
+    ProtoMoraleTreasureBoxTraceResponse(e)
+    {
+        this.ExploreBoxEntityIds = e.PSs, e.PSs.length <= 0 || (this.CalcExploreBoxDistance(); this.OpenMapTrackExploreBox())
     }
-    OpenMapTrackExploreBox(e) {
+    OpenMapTrackExploreBox(e)
+    {
         var e = e ?? this.ExploreBoxEntityIds?.[0];
-        e && (e = ModelManager_1.ModelManager.MapModel.CreateDyMarkByEntity(e, 35, 7591, MapDefine_1
-            .BIG_WORLD_MAP_ID), ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark({
+        e && (e = ModelManager_1.ModelManager.MapModel.CreateDyMarkByEntity(e, 35, 7591, MapDefine_1.BIG_WORLD_MAP_ID), ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
+        {
             MarkType: 35,
             MarkId: e,
             Track: !0,
             TrackMode: 0
-        }), e = {
+        }); e = {
             MarkId: e,
             MarkType: 35
         }, ControllerHolder_1.ControllerHolder.WorldMapController.OpenView(2, !1, e))
     }
-    CheckExplorerBoxOpen(e) {
+    CheckExplorerBoxOpen(e)
+    {
         const t = ModelManager_1.ModelManager.CreatureModel?.GetCreaturePbDataId(e);
-        this.ExploreBoxEntityIds?.[0] !== t ? (e = this.ExploreBoxEntityIds?.findIndex(e => e === t)) && -1 !==
-            e && this.ExploreBoxEntityIds?.splice(e, 1) : (this.ExploreBoxEntityIds?.shift(), this
-                .ExploreBoxEntityIds?.length ? (this.CalcExploreBoxDistance(), this.OpenMapTrackExploreBox()) :
-                35 === (e = ModelManager_1.ModelManager.MapModel.GetCurTrackMark())
-                ?.MarkType && ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark({
-                    MarkType: 35,
-                    MarkId: e.MarkId,
-                    Track: !1,
-                    TrackMode: 0
-                }))
+        this.ExploreBoxEntityIds?.[0] !== t ? (e = this.ExploreBoxEntityIds?.findIndex(e => e === t)) && -1 !== e && this.ExploreBoxEntityIds?.splice(e, 1) : (this.ExploreBoxEntityIds?.shift(); this.ExploreBoxEntityIds?.length ? (this.CalcExploreBoxDistance(); this.OpenMapTrackExploreBox()) : 35 === (e = ModelManager_1.ModelManager.MapModel.GetCurTrackMark())?.MarkType && ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
+        {
+            MarkType: 35,
+            MarkId: e.MarkId,
+            Track: !1,
+            TrackMode: 0
+        }))
     }
-    CalcExploreBoxDistance() {
-        if (this.ExploreBoxEntityIds && !(this.ExploreBoxEntityIds.length < 2)) {
-            const i = MapDefine_1.BIG_WORLD_MAP_ID,
-                o = ModelManager_1.ModelManager.WorldMapModel.GetPlayerPosition();
-            let r = Number.MAX_VALUE,
-                a = 0;
+    CalcExploreBoxDistance()
+    {
+        if (this.ExploreBoxEntityIds && !(this.ExploreBoxEntityIds.length < 2))
+        {
+            const i = MapDefine_1.BIG_WORLD_MAP_ID;
+            o = ModelManager_1.ModelManager.WorldMapModel.GetPlayerPosition();
+            let r = Number.MAX_VALUE;
+            a = 0;
             var e;
-            o.DivisionEqual(1e3), this.ExploreBoxEntityIds.forEach((e, t) => {
-                e = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(e, i), e.DivisionEqual(
-                    1e3 * MapDefine_1.UNIT), e = Vector_1.Vector.DistSquared(o, e);
-                e < r && (r = e, a = t)
-            }), 0 < a && (e = this.ExploreBoxEntityIds[a], this.ExploreBoxEntityIds.splice(a, 1), this
-                .ExploreBoxEntityIds.unshift(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69,
-                "距离最近的宝箱", ["EntityId", this.ExploreBoxEntityIds[0]])
+            o.DivisionEqual(1e3);
+            this.ExploreBoxEntityIds.forEach((e, t) =>
+            {
+                e = ModelManager_1.ModelManager.WorldMapModel.GetEntityPosition(e, i), e.DivisionEqual(1e3 * MapDefine_1.UNIT);
+                e = Vector_1.Vector.DistSquared(o, e);
+                e < r && (r = e; a = t)
+            }), 0 < a && (e = this.ExploreBoxEntityIds[a]; this.ExploreBoxEntityIds.splice(a, 1); this.ExploreBoxEntityIds.unshift(e)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Morale", 69, "距离最近的宝箱", ["EntityId";
+this.ExploreBoxEntityIds[0]])
         }
     }
-    TestSetOccupyAllArea() {
-        this.AreaDataList.forEach(e => {
-            e.GetUiFlagList()
-                .forEach(e => {
-                    e.SetActiveState(!0)
-                })
-        }), this.AreaDataList[0].GetUiFlagList()[0].SetNewUnlockState(!0)
+    TestSetOccupyAllArea()
+    {
+        this.AreaDataList.forEach(e =>
+        {
+            e.GetUiFlagList().forEach(e =>
+            {
+                e.SetActiveState(!0)
+            })
+        });
+        this.AreaDataList[0].GetUiFlagList()[0].SetNewUnlockState(!0)
     }
-    GetAllHighMonsterProgress() {
+    GetAllHighMonsterProgress()
+    {
         return this.AreaDataList.reduce((e, t) => e + t.GetHighMonsterProgress(), 0)
     }
-    GetAllHighMonsterProgressExcludeNew() {
+    GetAllHighMonsterProgressExcludeNew()
+    {
         return this.AreaDataList.reduce((e, t) => e + t.GetHighMonsterProgressExcludeNew(), 0)
     }
-    GetAllHighMonsterTotal() {
+    GetAllHighMonsterTotal()
+    {
         return this.AreaDataList.reduce((e, t) => e + t.GetHighMonsterTotal(), 0)
     }
-    GetRecommendHighFlagUnActiveArea() {
+    GetRecommendHighFlagUnActiveArea()
+    {
         return this.AreaDataList.find(e => e.HighDifficultyFlagSomeUnActive())
     }
 }

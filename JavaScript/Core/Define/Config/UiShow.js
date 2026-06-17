@@ -1,338 +1,409 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UiShow = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    BlackScreen_1 = require("./SubType/BlackScreen");
-class UiShow {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.UiShow = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+BlackScreen_1 = require("./SubType/BlackScreen");
+class UiShow
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get ViewName() {
+    get ViewName()
+    {
         return this.viewname()
     }
-    get MemoryModuleTag() {
+    get MemoryModuleTag()
+    {
         return this.memorymoduletag()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get LoadAsync() {
+    get LoadAsync()
+    {
         return this.loadasync()
     }
-    get ShowCursorType() {
+    get ShowCursorType()
+    {
         return this.showcursortype()
     }
-    get ObstructUi() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.obstructuiLength(), this.obstructui, this)
+    get ObstructUi()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.obstructuiLength(); this.obstructui, this)
     }
-    get EffectStart() {
+    get EffectStart()
+    {
         return this.effectstart()
     }
-    get EffectBone() {
+    get EffectBone()
+    {
         return this.effectbone()
     }
-    get MontageStart() {
+    get MontageStart()
+    {
         return this.montagestart()
     }
-    get AudioEvent() {
+    get AudioEvent()
+    {
         return this.audioevent()
     }
-    get OpenAudioEvent() {
+    get OpenAudioEvent()
+    {
         return this.openaudioevent()
     }
-    get LoopAudioEvent() {
+    get LoopAudioEvent()
+    {
         return this.loopaudioevent()
     }
-    get CloseAudioEvent() {
+    get CloseAudioEvent()
+    {
         return this.closeaudioevent()
     }
-    get KeepLoopEvent() {
+    get KeepLoopEvent()
+    {
         return this.keeploopevent()
     }
-    get DelayTime() {
+    get DelayTime()
+    {
         return this.delaytime()
     }
-    get EffectDelayTime() {
+    get EffectDelayTime()
+    {
         return this.effectdelaytime()
     }
-    get SetMaskActive() {
+    get SetMaskActive()
+    {
         return this.setmaskactive()
     }
-    get TimeDilation() {
+    get TimeDilation()
+    {
         return this.timedilation()
     }
-    get IsAllowFightInput() {
+    get IsAllowFightInput()
+    {
         return this.isallowfightinput()
     }
-    get CanOpenViewByShortcutKey() {
+    get CanOpenViewByShortcutKey()
+    {
         return this.canopenviewbyshortcutkey()
     }
-    get IsShortKeysExitView() {
+    get IsShortKeysExitView()
+    {
         return this.isshortkeysexitview()
     }
-    get ScenePointTag() {
+    get ScenePointTag()
+    {
         return this.scenepointtag()
     }
-    get NeedGC() {
+    get NeedGC()
+    {
         return this.needgc()
     }
-    get IsFullScreen() {
+    get IsFullScreen()
+    {
         return this.isfullscreen()
     }
-    get CommonPopBg() {
+    get CommonPopBg()
+    {
         return this.commonpopbg()
     }
-    get CommonPopBgKey() {
+    get CommonPopBgKey()
+    {
         return this.commonpopbgkey()
     }
-    get ScenePath() {
+    get ScenePath()
+    {
         return this.scenepath()
     }
-    get ExtraScenePath() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.extrascenepathLength(), this.extrascenepath, this)
+    get ExtraScenePath()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.extrascenepathLength(); this.extrascenepath, this)
     }
-    get IsPermanent() {
+    get IsPermanent()
+    {
         return this.ispermanent()
     }
-    get StartBlackScreen() {
+    get StartBlackScreen()
+    {
         return this.startblackscreen()
     }
-    get CloseBlackScreen() {
+    get CloseBlackScreen()
+    {
         return this.closeblackscreen()
     }
-    get SkipAnim() {
+    get SkipAnim()
+    {
         return this.skipanim()
     }
-    get PartialBlur() {
+    get PartialBlur()
+    {
         return this.partialblur()
     }
-    get AudioFilter() {
+    get AudioFilter()
+    {
         return this.audiofilter()
     }
-    get AllowAutoMoving() {
+    get AllowAutoMoving()
+    {
         return this.allowautomoving()
     }
-    get FunctionCondition() {
+    get FunctionCondition()
+    {
         return this.functioncondition()
     }
-    get HomeBtnShowType() {
+    get HomeBtnShowType()
+    {
         return this.homebtnshowtype()
     }
-    get HomeBtnStyle() {
+    get HomeBtnStyle()
+    {
         return this.homebtnstyle()
     }
-    get AllowAutoMotor() {
+    get AllowAutoMotor()
+    {
         return this.allowautomotor()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsUiShow(t, i) {
-        return (i || new UiShow)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsUiShow(t, i)
+    {
+        return (i || new UiShow).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    viewname(t) {
-        var i = this.J7.__offset(this.z7, 4),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    viewname(t)
+    {
+        var i = this.J7.__offset(this.z7, 4);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    memorymoduletag(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    memorymoduletag(t)
+    {
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    type(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    type(t)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    loadasync() {
+    loadasync()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    showcursortype() {
+    showcursortype()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetObstructuiAt(t) {
+    GetObstructuiAt(t)
+    {
         return this.obstructui(t)
     }
-    obstructui(t, i) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    obstructui(t, i)
+    {
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    obstructuiLength() {
+    obstructuiLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    effectstart(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    effectstart(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    effectbone(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    effectbone(t)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    montagestart(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    montagestart(t)
+    {
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    audioevent(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    audioevent(t)
+    {
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    openaudioevent(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    openaudioevent(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    loopaudioevent(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    loopaudioevent(t)
+    {
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    closeaudioevent(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    closeaudioevent(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    keeploopevent() {
+    keeploopevent()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    delaytime() {
+    delaytime()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    effectdelaytime() {
+    effectdelaytime()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    setmaskactive() {
+    setmaskactive()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    timedilation() {
+    timedilation()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    isallowfightinput() {
+    isallowfightinput()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    canopenviewbyshortcutkey() {
+    canopenviewbyshortcutkey()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isshortkeysexitview() {
+    isshortkeysexitview()
+    {
         var t = this.J7.__offset(this.z7, 44);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    scenepointtag(t) {
-        var i = this.J7.__offset(this.z7, 46),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    scenepointtag(t)
+    {
+        var i = this.J7.__offset(this.z7, 46);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    needgc() {
+    needgc()
+    {
         var t = this.J7.__offset(this.z7, 48);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isfullscreen() {
+    isfullscreen()
+    {
         var t = this.J7.__offset(this.z7, 50);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    commonpopbg() {
+    commonpopbg()
+    {
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : -1
     }
-    commonpopbgkey(t) {
-        var i = this.J7.__offset(this.z7, 54),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    commonpopbgkey(t)
+    {
+        var i = this.J7.__offset(this.z7, 54);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    scenepath(t) {
-        var i = this.J7.__offset(this.z7, 56),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    scenepath(t)
+    {
+        var i = this.J7.__offset(this.z7, 56);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetExtrascenepathAt(t) {
+    GetExtrascenepathAt(t)
+    {
         return this.extrascenepath(t)
     }
-    extrascenepath(t, i) {
-        var e = this.J7.__offset(this.z7, 58),
-            e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    extrascenepath(t, i)
+    {
+        var e = this.J7.__offset(this.z7, 58);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, i) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    extrascenepathLength() {
+    extrascenepathLength()
+    {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    ispermanent() {
+    ispermanent()
+    {
         var t = this.J7.__offset(this.z7, 60);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    startblackscreen(t) {
+    startblackscreen(t)
+    {
         var i = this.J7.__offset(this.z7, 62);
-        return i ? (t || new BlackScreen_1.BlackScreen)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new BlackScreen_1.BlackScreen).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    closeblackscreen(t) {
+    closeblackscreen(t)
+    {
         var i = this.J7.__offset(this.z7, 64);
-        return i ? (t || new BlackScreen_1.BlackScreen)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new BlackScreen_1.BlackScreen).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    skipanim() {
+    skipanim()
+    {
         var t = this.J7.__offset(this.z7, 66);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    partialblur() {
+    partialblur()
+    {
         var t = this.J7.__offset(this.z7, 68);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    audiofilter(t) {
-        var i = this.J7.__offset(this.z7, 70),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    audiofilter(t)
+    {
+        var i = this.J7.__offset(this.z7, 70);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    allowautomoving() {
+    allowautomoving()
+    {
         var t = this.J7.__offset(this.z7, 72);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    functioncondition() {
+    functioncondition()
+    {
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    homebtnshowtype() {
+    homebtnshowtype()
+    {
         var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    homebtnstyle() {
+    homebtnstyle()
+    {
         var t = this.J7.__offset(this.z7, 78);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    allowautomotor() {
+    allowautomotor()
+    {
         var t = this.J7.__offset(this.z7, 80);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

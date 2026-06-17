@@ -1,8 +1,11 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RedDotInfrastructure = void 0;
+});
+exports.RedDotInfrastructure = void 0;
 const RedDotBase_1 = require("../../RedDotBase");
-class RedDotInfrastructure extends RedDotBase_1.RedDotBase {}
+class RedDotInfrastructure extends RedDotBase_1.RedDotBase
+{}
 exports.RedDotInfrastructure = RedDotInfrastructure;
 //# sourceMappingURL=RedDotInfrastructure.js.map

@@ -1,38 +1,56 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WuWaGoGlobal = void 0;
-const UE = require("ue"),
-    CustomPromise_1 = require("../../../Core/Common/CustomPromise"),
-    Log_1 = require("../../../Core/Common/Log"),
-    ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem"),
-    StringUtils_1 = require("../../../Core/Utils/StringUtils"),
-    IComponent_1 = require("../../../UniverseEditor/Interface/IComponent"),
-    SETTING_DA_PATH = "/Game/Aki/Data/Gameplay/WuWaGo/DA_WuWaGo.DA_WuWaGo";
-class WuWaGoGlobal {
-    static get Setting() {
+});
+exports.WuWaGoGlobal = void 0;
+const UE = require("ue");
+CustomPromise_1 = require("../../../Core/Common/CustomPromise");
+Log_1 = require("../../../Core/Common/Log");
+ResourceSystem_1 = require("../../../Core/Resource/ResourceSystem");
+StringUtils_1 = require("../../../Core/Utils/StringUtils");
+IComponent_1 = require("../../../UniverseEditor/Interface/IComponent");
+SETTING_DA_PATH = "/Game/Aki/Data/Gameplay/WuWaGo/DA_WuWaGo.DA_WuWaGo";
+class WuWaGoGlobal
+{
+    static get Setting()
+    {
         if (WuWaGoGlobal.kKm) return WuWaGoGlobal.kKm;
         Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "SettingDataAsset is undefined")
     }
-    static async LoadSettingData() {
-        if (!this.kKm?.IsValid()) {
+    static async LoadSettingData()
+    {
+        if (!this.kKm?.IsValid())
+        {
             const e = new CustomPromise_1.CustomPromise;
-            ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_WuWaGo_C", () => {
-                    ResourceSystem_1.ResourceSystem.LoadAsync(SETTING_DA_PATH, UE.BP_WuWaGo_C, t => {
-                        e.SetResult(t)
-                    })
-                }), this.kKm = await e.Promise, this.kKm?.IsValid() ? await this.Od0() : Log_1.Log.CheckError() &&
-                Log_1.Log.Error("WuWaGo", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
+            ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_WuWaGo_C", () =>
+            {
+                ResourceSystem_1.ResourceSystem.LoadAsync(SETTING_DA_PATH, UE.BP_WuWaGo_C; t =>
+                {
+                    e.SetResult(t)
+                })
+            });
+            this.kKm = await e.Promise;
+            this.kKm?.IsValid() ? await this.Od0() : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "Load Setting Failed", ["Path", SETTING_DA_PATH])
         }
         return this.kKm
     }
-    static ClearSettingData() {
-        this.kKm = void 0, this.Fd0.clear(), this.Nd0.clear(), this.Vd0.clear(), this.Hd0.clear(), this.D90 =
-            void 0, this.x90 = void 0, this.Yov = void 0
+    static ClearSettingData()
+    {
+        this.kKm = void 0;
+        this.Fd0.clear();
+        this.Nd0.clear();
+        this.Vd0.clear();
+        this.Hd0.clear();
+        this.D90 = void 0;
+        this.x90 = void 0;
+        this.Yov = void 0
     }
-    static GetRoleClassPath(t) {
+    static GetRoleClassPath(t)
+    {
         let e = void 0;
-        switch (t) {
+        switch (t)
+        {
             case "AircraftSoldiers":
                 e = this.Setting?.MainControlClass.ToAssetPathName();
                 break;
@@ -44,9 +62,11 @@ class WuWaGoGlobal {
         }
         return e
     }
-    static GetRoleAnimClassPath(t) {
+    static GetRoleAnimClassPath(t)
+    {
         let e = void 0;
-        switch (t) {
+        switch (t)
+        {
             case "AircraftSoldiers":
                 e = this.Setting?.MainControlAnimationBlueprint.ToAssetPathName();
                 break;
@@ -57,9 +77,11 @@ class WuWaGoGlobal {
         }
         return e
     }
-    static GetMonsterAttackRangeEffect(t) {
+    static GetMonsterAttackRangeEffect(t)
+    {
         let e = void 0;
-        switch (t) {
+        switch (t)
+        {
             case "AircraftSoldiers":
                 break;
             case "HeatFusionEnemy":
@@ -70,10 +92,13 @@ class WuWaGoGlobal {
         }
         return e
     }
-    static GetAppliqueMaterialPath(e) {
-        if (this.Setting) {
+    static GetAppliqueMaterialPath(e)
+    {
+        if (this.Setting)
+        {
             let t = void 0;
-            switch (e) {
+            switch (e)
+            {
                 case IComponent_1.EWuWaGoGridLinkType.AllLinkGrid:
                     t = this.Setting.AllLinkGridMaterial.ToAssetPathName();
                     break;
@@ -92,21 +117,26 @@ class WuWaGoGlobal {
             return t
         }
     }
-    static GetRoleAttackAnimations(t) {
+    static GetRoleAttackAnimations(t)
+    {
         return WuWaGoGlobal.Fd0.get(t) ?? []
     }
-    static GetRoleDeathAnimations(t) {
+    static GetRoleDeathAnimations(t)
+    {
         return WuWaGoGlobal.Nd0.get(t) ?? []
     }
-    static GetRoleBeHitAnimations(t) {
+    static GetRoleBeHitAnimations(t)
+    {
         return WuWaGoGlobal.Vd0.get(t) ?? []
     }
-    static GetRoleClimbMontage(t, e) {
-        return WuWaGoGlobal.Hd0.get(t)
-            ?.get(e)
+    static GetRoleClimbMontage(t, e)
+    {
+        return WuWaGoGlobal.Hd0.get(t)?.get(e)
     }
-    static GetMainControlPullRodMontageByState(t) {
-        switch (t) {
+    static GetMainControlPullRodMontageByState(t)
+    {
+        switch (t)
+        {
             case "关卡.Common.状态.常态":
                 return WuWaGoGlobal.D90;
             case "关卡.Common.状态.激活":
@@ -115,62 +145,79 @@ class WuWaGoGlobal {
                 return
         }
     }
-    static GetAlertMontage() {
+    static GetAlertMontage()
+    {
         return WuWaGoGlobal.Yov
     }
-    static async Od0() {
+    static async Od0()
+    {
         var t = this.kKm;
-        t?.IsValid() && await Promise.all([this.jd0("AircraftSoldiers", t.MainControlAnim), this.jd0(
-                "DiffractionEnemy", t.MoveMonsterAnim), this.jd0("HeatFusionEnemy", t.StaticMonsterAnim),
-            this.B90(t), this.zov(t)
-        ])
+        t?.IsValid() && await Promise.all([this.jd0("AircraftSoldiers", t.MainControlAnim);
+this.jd0("DiffractionEnemy", t.MoveMonsterAnim);
+this.jd0("HeatFusionEnemy", t.StaticMonsterAnim);
+this.B90(t);
+this.zov(t)])
     }
-    static async B90(t) {
-        var [t, e] = await Promise.all([this.Jzo(t.MainControlPullRodOpenMontage?.ToAssetPathName()), this.Jzo(t
-            .MainControlPullRodCloseMontage?.ToAssetPathName())]);
-        this.D90 = t, this.x90 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "主控拉杆动画预加载完成", [
-            "openMontage", this.D90?.GetName() ?? "None"
-        ], ["closeMontage", this.x90?.GetName() ?? "None"])
+    static async B90(t)
+    {
+        var [t, e] = await Promise.all([this.Jzo(t.MainControlPullRodOpenMontage?.ToAssetPathName());
+this.Jzo(t.MainControlPullRodCloseMontage?.ToAssetPathName())]);
+        this.D90 = t;
+        this.x90 = e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "主控拉杆动画预加载完成", ["openMontage";
+this.D90?.GetName() ?? "None"], ["closeMontage";
+this.x90?.GetName() ?? "None"])
     }
-    static async zov(t) {
-        this.Yov = await this.Jzo(t.AlertMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug(
-            "WuWaGo", 18, "警戒动画预加载完成", ["alertMontage", this.Yov?.GetName() ?? "None"])
+    static async zov(t)
+    {
+        this.Yov = await this.Jzo(t.AlertMontage?.ToAssetPathName()), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "警戒动画预加载完成", ["alertMontage";
+this.Yov?.GetName() ?? "None"])
     }
-    static async jd0(t, e) {
-        var [e, a, o, i] = await Promise.all([this.$d0(e.Attack), this.$d0(e.Death), this.$d0(e.BeHit), this.Wd0(e
-            .Climb)]);
-        this.Fd0.set(t, e), this.Nd0.set(t, a), this.Vd0.set(t, o), this.Hd0.set(t, i), Log_1.Log.CheckDebug() &&
-            Log_1.Log.Debug("WuWaGo", 18, "角色动画预加载完成", ["type", t], ["attackNum", e.length], ["deathNum", a.length],
-                ["beHitNum", o.length], ["climbNum", i.size])
+    static async jd0(t, e)
+    {
+        var [e, a, o, i] = await Promise.all([this.$d0(e.Attack);
+this.$d0(e.Death);
+this.$d0(e.BeHit);
+this.Wd0(e.Climb)]);
+        this.Fd0.set(t, e);
+        this.Nd0.set(t, a);
+        this.Vd0.set(t, o);
+        this.Hd0.set(t, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("WuWaGo", 18, "角色动画预加载完成", ["type", t], ["attackNum", e.length], ["deathNum", a.length], ["beHitNum", o.length], ["climbNum", i.size])
     }
-    static async $d0(e) {
+    static async $d0(e)
+    {
         if (!e) return [];
-        var a = e.Num(),
-            o = [];
-        for (let t = 0; t < a; t++) {
-            const i = e.Get(t)
-                ?.ToAssetPathName();
-            i && !StringUtils_1.StringUtils.IsBlank(i) && o.push(new Promise(e => {
-                ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.AnimMontage, t => {
+        var a = e.Num();
+        o = [];
+        for (let t = 0; t < a; t++)
+        {
+            const i = e.Get(t)?.ToAssetPathName();
+            i && !StringUtils_1.StringUtils.IsBlank(i) && o.push(new Promise(e =>
+            {
+                ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.AnimMontage; t =>
+                {
                     e(t)
                 })
             }))
         }
-        return (await Promise.all(o))
-            .filter(t => !!t && t.IsValid())
+        return (await Promise.all(o)).filter(t => !!t && t.IsValid())
     }
-    static async Wd0(e) {
+    static async Wd0(e)
+    {
         var t = new Map;
-        if (e) {
-            var a = e.Num(),
-                o = [];
-            for (let t = 0; t < a; t++) {
-                const i = e.GetKey(t),
-                    s = e.Get(i)
-                    ?.ToAssetPathName();
-                s && !StringUtils_1.StringUtils.IsBlank(s) && o.push(new Promise(e => {
-                    ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.AnimMontage, t => {
-                        e({
+        if (e)
+        {
+            var a = e.Num();
+            o = [];
+            for (let t = 0; t < a; t++)
+            {
+                const i = e.GetKey(t);
+                s = e.Get(i)?.ToAssetPathName();
+                s && !StringUtils_1.StringUtils.IsBlank(s) && o.push(new Promise(e =>
+                {
+                    ResourceSystem_1.ResourceSystem.LoadAsync(s, UE.AnimMontage; t =>
+                    {
+                        e(
+                        {
                             Key: i,
                             Montage: t
                         })
@@ -181,16 +228,23 @@ class WuWaGoGlobal {
         }
         return t
     }
-    static async Jzo(t) {
+    static async Jzo(t)
+    {
         var e;
-        return t && !StringUtils_1.StringUtils.IsBlank(t) && (e = await new Promise(e => {
-                ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimMontage, t => {
-                    e(t)
-                })
-            }))
-            ?.IsValid() ? e : void 0
+        return t && !StringUtils_1.StringUtils.IsBlank(t) && (e = await new Promise(e =>
+        {
+            ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.AnimMontage; t =>
+            {
+                e(t)
+            })
+        }))?.IsValid() ? e : void 0
     }
-}(exports.WuWaGoGlobal = WuWaGoGlobal)
-.kKm = void 0, WuWaGoGlobal.Fd0 = new Map, WuWaGoGlobal.Nd0 = new Map, WuWaGoGlobal.Vd0 = new Map, WuWaGoGlobal.Hd0 =
-    new Map, WuWaGoGlobal.D90 = void 0, WuWaGoGlobal.x90 = void 0, WuWaGoGlobal.Yov = void 0;
+}(exports.WuWaGoGlobal = WuWaGoGlobal).kKm = void 0;
+WuWaGoGlobal.Fd0 = new Map;
+WuWaGoGlobal.Nd0 = new Map;
+WuWaGoGlobal.Vd0 = new Map;
+WuWaGoGlobal.Hd0 = new Map;
+WuWaGoGlobal.D90 = void 0;
+WuWaGoGlobal.x90 = void 0;
+WuWaGoGlobal.Yov = void 0;
 //# sourceMappingURL=WuWaGoGlobal.js.map

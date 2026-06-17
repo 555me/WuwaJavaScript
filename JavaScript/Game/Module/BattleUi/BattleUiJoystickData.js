@@ -1,61 +1,83 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BattleUiJoystickData = void 0;
-const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById"),
-    GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils"),
-    GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine"),
-    GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager"),
-    ModelManager_1 = require("../../Manager/ModelManager");
-class BattleUiJoystickData {
-    constructor() {
-        this.kzC = [], this.mQ0 = new Set, this.qzC = (e, t) => {
-            t ? this.mQ0.add(e) : this.mQ0.delete(e), this.RefreshMotorcycleRoundJoystick()
+});
+exports.BattleUiJoystickData = void 0;
+const CommonParamById_1 = require("../../../Core/Define/ConfigCommon/CommonParamById");
+GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils");
+GameSettingsDefine_1 = require("../../GameSettings/GameSettingsDefine");
+GameSettingsManager_1 = require("../../GameSettings/GameSettingsManager");
+ModelManager_1 = require("../../Manager/ModelManager");
+class BattleUiJoystickData
+{
+    constructor()
+    {
+        this.kzC = [];
+        this.mQ0 = new Set;
+        this.qzC = (e, t) =>
+        {
+            t ? this.mQ0.add(e) : this.mQ0.delete(e);
+            this.RefreshMotorcycleRoundJoystick()
         }
     }
-    Init() {}
-    Clear() {
+    Init()
+    {}
+    Clear()
+    {
         this.GzC()
     }
-    OnLeaveLevel() {
+    OnLeaveLevel()
+    {
         this.GzC()
     }
-    EnterVehicle(e) {
-        if (e.IsRolePassenger(!0)) {
+    EnterVehicle(e)
+    {
+        if (e.IsRolePassenger(!0))
+        {
             e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(e.VehicleEntity?.Id ?? 0);
-            if (e?.Valid) {
+            if (e?.Valid)
+            {
                 var t = e.Entity.GetComponent(221);
-                for (const a of CommonParamById_1.configCommonParamById.GetStringArrayConfig(
-                        "VehicleRoundJoystickTriggerTags")) {
-                    var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a),
-                        i = (t.HasTag(i) && this.mQ0.add(i), t.ListenForTagAddOrRemove(i, this.qzC));
+                for (const a of CommonParamById_1.configCommonParamById.GetStringArrayConfig("VehicleRoundJoystickTriggerTags"))
+                {
+                    var i = GameplayTagUtils_1.GameplayTagUtils.GetTagIdByName(a);
+                    i = (t.HasTag(i) && this.mQ0.add(i), t.ListenForTagAddOrRemove(i; this.qzC));
                     this.kzC.push(i)
                 }
             }
             this.RefreshMotorMobileButtonLayout()
         }
     }
-    LeaveVehicle(e) {
+    LeaveVehicle(e)
+    {
         this.GzC()
     }
-    RefreshMotorcycleRoundJoystick(e) {
-        e = this.gQ0(e), e = 0 < this.mQ0.size || e;
+    RefreshMotorcycleRoundJoystick(e)
+    {
+        e = this.gQ0(e);
+        e = 0 < this.mQ0.size || e;
         ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.SetIsRoundJoystick(e)
     }
-    RefreshMotorMobileSkillButtonLayout(e) {
+    RefreshMotorMobileSkillButtonLayout(e)
+    {
         e = this.gQ0(e);
         ModelManager_1.ModelManager.BattleUiModel.MotorcycleData.SetIsRoundJoystickButtonLayout(e)
     }
-    RefreshMotorMobileButtonLayout(e) {
-        this.RefreshMotorMobileSkillButtonLayout(e), this.RefreshMotorcycleRoundJoystick(e)
+    RefreshMotorMobileButtonLayout(e)
+    {
+        this.RefreshMotorMobileSkillButtonLayout(e);
+        this.RefreshMotorcycleRoundJoystick(e)
     }
-    gQ0(e) {
-        return void 0 !== e ? e : 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(
-            GameSettingsDefine_1.EFunction.MotorMobileButtonLayout)
+    gQ0(e)
+    {
+        return void 0 !== e ? e : 0 === GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.MotorMobileButtonLayout)
     }
-    GzC() {
+    GzC()
+    {
         for (const e of this.kzC) e.EndTask();
-        this.kzC.length = 0, this.mQ0.clear()
+        this.kzC.length = 0;
+        this.mQ0.clear()
     }
 }
 exports.BattleUiJoystickData = BattleUiJoystickData;

@@ -1,208 +1,253 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.GuessJokerLevel = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntString_1 = require("./SubType/DicIntString");
-class GuessJokerLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.GuessJokerLevel = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntString_1 = require("./SubType/DicIntString");
+class GuessJokerLevel
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get InstId() {
+    get InstId()
+    {
         return this.instid()
     }
-    get AiRole() {
+    get AiRole()
+    {
         return this.airole()
     }
-    get PreLevelId() {
+    get PreLevelId()
+    {
         return this.prelevelid()
     }
-    get UnLockCondition() {
+    get UnLockCondition()
+    {
         return this.unlockcondition()
     }
-    get PassReward() {
+    get PassReward()
+    {
         return this.passreward()
     }
-    get WhoCardSkill() {
+    get WhoCardSkill()
+    {
         return this.whocardskill()
     }
-    get AiCardSkill() {
+    get AiCardSkill()
+    {
         return this.aicardskill()
     }
-    get InitHP() {
+    get InitHP()
+    {
         return this.inithp()
     }
-    get CoinIconPath() {
+    get CoinIconPath()
+    {
         return this.coiniconpath()
     }
-    get WinEmojiPath() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.winemojipathLength(), this.winemojipath, this)
+    get WinEmojiPath()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.winemojipathLength(); this.winemojipath, this)
     }
-    get FailEmojiPath() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.failemojipathLength(), this.failemojipath, this)
+    get FailEmojiPath()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.failemojipathLength(); this.failemojipath, this)
     }
-    get WinText() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.wintextLength(), this.wintextKey, this.wintextValue, this)
+    get WinText()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.wintextLength(); this.wintextKey; this.wintextValue, this)
     }
-    wintextKey(t) {
-        return this.wintext(t)
-            ?.key()
+    wintextKey(t)
+    {
+        return this.wintext(t)?.key()
     }
-    wintextValue(t) {
-        return this.wintext(t)
-            ?.value()
+    wintextValue(t)
+    {
+        return this.wintext(t)?.value()
     }
-    get FailText() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.failtextLength(), this.failtextKey, this.failtextValue, this)
+    get FailText()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.failtextLength(); this.failtextKey; this.failtextValue, this)
     }
-    failtextKey(t) {
-        return this.failtext(t)
-            ?.key()
+    failtextKey(t)
+    {
+        return this.failtext(t)?.key()
     }
-    failtextValue(t) {
-        return this.failtext(t)
-            ?.value()
+    failtextValue(t)
+    {
+        return this.failtext(t)?.value()
     }
-    get LockText() {
+    get LockText()
+    {
         return this.locktext()
     }
-    get FirstEnterFlow() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.firstenterflowLength(), this.firstenterflow, this)
+    get FirstEnterFlow()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.firstenterflowLength(); this.firstenterflow, this)
     }
-    get FirstLeftFlow() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.firstleftflowLength(), this.firstleftflow, this)
+    get FirstLeftFlow()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.firstleftflowLength(); this.firstleftflow, this)
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsGuessJokerLevel(t, i) {
-        return (i || new GuessJokerLevel)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsGuessJokerLevel(t, i)
+    {
+        return (i || new GuessJokerLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    airole() {
+    airole()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    prelevelid() {
+    prelevelid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    unlockcondition() {
+    unlockcondition()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    passreward() {
+    passreward()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    whocardskill() {
+    whocardskill()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    aicardskill() {
+    aicardskill()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    inithp() {
+    inithp()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    coiniconpath(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    coiniconpath(t)
+    {
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetWinemojipathAt(t) {
+    GetWinemojipathAt(t)
+    {
         return this.winemojipath(t)
     }
-    winemojipath(t, i) {
-        var s = this.J7.__offset(this.z7, 24),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    winemojipath(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 24);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    winemojipathLength() {
+    winemojipathLength()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetFailemojipathAt(t) {
+    GetFailemojipathAt(t)
+    {
         return this.failemojipath(t)
     }
-    failemojipath(t, i) {
-        var s = this.J7.__offset(this.z7, 26),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    failemojipath(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    failemojipathLength() {
+    failemojipathLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetWintextAt(t, i) {
+    GetWintextAt(t, i)
+    {
         return this.wintext(t)
     }
-    wintext(t, i) {
+    wintext(t, i)
+    {
         var s = this.J7.__offset(this.z7, 28);
-        return s ? (i || new DicIntString_1.DicIntString)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    wintextLength() {
+    wintextLength()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetFailtextAt(t, i) {
+    GetFailtextAt(t, i)
+    {
         return this.failtext(t)
     }
-    failtext(t, i) {
+    failtext(t, i)
+    {
         var s = this.J7.__offset(this.z7, 30);
-        return s ? (i || new DicIntString_1.DicIntString)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntString_1.DicIntString).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    failtextLength() {
+    failtextLength()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    locktext(t) {
-        var i = this.J7.__offset(this.z7, 32),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    locktext(t)
+    {
+        var i = this.J7.__offset(this.z7, 32);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetFirstenterflowAt(t) {
+    GetFirstenterflowAt(t)
+    {
         return this.firstenterflow(t)
     }
-    firstenterflow(t, i) {
-        var s = this.J7.__offset(this.z7, 34),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    firstenterflow(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 34);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    firstenterflowLength() {
+    firstenterflowLength()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetFirstleftflowAt(t) {
+    GetFirstleftflowAt(t)
+    {
         return this.firstleftflow(t)
     }
-    firstleftflow(t, i) {
-        var s = this.J7.__offset(this.z7, 36),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    firstleftflow(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 36);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    firstleftflowLength() {
+    firstleftflowLength()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }

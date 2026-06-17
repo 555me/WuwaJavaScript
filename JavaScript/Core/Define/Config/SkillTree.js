@@ -1,225 +1,269 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SkillTree = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    ConfigPropValue_1 = require("./SubType/ConfigPropValue"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class SkillTree {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.SkillTree = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+ConfigPropValue_1 = require("./SubType/ConfigPropValue");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class SkillTree
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get NodeIndex() {
+    get NodeIndex()
+    {
         return this.nodeindex()
     }
-    get NodeGroup() {
+    get NodeGroup()
+    {
         return this.nodegroup()
     }
-    get ParentNodes() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.parentnodesLength(), this.parentnodes, this)
+    get ParentNodes()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.parentnodesLength(); this.parentnodes, this)
     }
-    get NodeType() {
+    get NodeType()
+    {
         return this.nodetype()
     }
-    get Coordinate() {
+    get Coordinate()
+    {
         return this.coordinate()
     }
-    get Condition() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.conditionLength(), this.condition, this)
+    get Condition()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.conditionLength(); this.condition, this)
     }
-    get SkillId() {
+    get SkillId()
+    {
         return this.skillid()
     }
-    get SkillBranchIds() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillbranchidsLength(), this.skillbranchids, this)
+    get SkillBranchIds()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillbranchidsLength(); this.skillbranchids, this)
     }
-    get SkillBranchDescList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.skillbranchdesclistLength(), this.skillbranchdesclist,
-            this)
+    get SkillBranchDescList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.skillbranchdesclistLength(); this.skillbranchdesclist, this)
     }
-    get PropertyNodeTitle() {
+    get PropertyNodeTitle()
+    {
         return this.propertynodetitle()
     }
-    get PropertyNodeDescribe() {
+    get PropertyNodeDescribe()
+    {
         return this.propertynodedescribe()
     }
-    get PropertyNodeParam() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.propertynodeparamLength(), this.propertynodeparam, this)
+    get PropertyNodeParam()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.propertynodeparamLength(); this.propertynodeparam, this)
     }
-    get PropertyNodeIcon() {
+    get PropertyNodeIcon()
+    {
         return this.propertynodeicon()
     }
-    get Property() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.propertyLength(), this.property, this)
+    get Property()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.propertyLength(); this.property, this)
     }
-    get Consume() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
+    get Consume()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(); this.consumeKey; this.consumeValue, this)
     }
-    consumeKey(t) {
-        return this.consume(t)
-            ?.key()
+    consumeKey(t)
+    {
+        return this.consume(t)?.key()
     }
-    consumeValue(t) {
-        return this.consume(t)
-            ?.value()
+    consumeValue(t)
+    {
+        return this.consume(t)?.value()
     }
-    get UnLockCondition() {
+    get UnLockCondition()
+    {
         return this.unlockcondition()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSkillTree(t, i) {
-        return (i || new SkillTree)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSkillTree(t, i)
+    {
+        return (i || new SkillTree).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    nodeindex() {
+    nodeindex()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    nodegroup() {
+    nodegroup()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetParentnodesAt(t) {
+    GetParentnodesAt(t)
+    {
         return this.parentnodes(t)
     }
-    parentnodes(t) {
+    parentnodes(t)
+    {
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    parentnodesLength() {
+    parentnodesLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    parentnodesArray() {
+    parentnodesArray()
+    {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    nodetype() {
+    nodetype()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    coordinate() {
+    coordinate()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetConditionAt(t) {
+    GetConditionAt(t)
+    {
         return this.condition(t)
     }
-    condition(t) {
+    condition(t)
+    {
         var i = this.J7.__offset(this.z7, 16);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    conditionLength() {
+    conditionLength()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    conditionArray() {
+    conditionArray()
+    {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    skillid() {
+    skillid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSkillbranchidsAt(t) {
+    GetSkillbranchidsAt(t)
+    {
         return this.skillbranchids(t)
     }
-    skillbranchids(t) {
+    skillbranchids(t)
+    {
         var i = this.J7.__offset(this.z7, 20);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    skillbranchidsLength() {
+    skillbranchidsLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    skillbranchidsArray() {
+    skillbranchidsArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetSkillbranchdesclistAt(t) {
+    GetSkillbranchdesclistAt(t)
+    {
         return this.skillbranchdesclist(t)
     }
-    skillbranchdesclist(t, i) {
-        var s = this.J7.__offset(this.z7, 22),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    skillbranchdesclist(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 22);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    skillbranchdesclistLength() {
+    skillbranchdesclistLength()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    propertynodetitle(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    propertynodetitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    propertynodedescribe(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    propertynodedescribe(t)
+    {
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetPropertynodeparamAt(t) {
+    GetPropertynodeparamAt(t)
+    {
         return this.propertynodeparam(t)
     }
-    propertynodeparam(t, i) {
-        var s = this.J7.__offset(this.z7, 28),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    propertynodeparam(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 28);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    propertynodeparamLength() {
+    propertynodeparamLength()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    propertynodeicon(t) {
-        var i = this.J7.__offset(this.z7, 30),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    propertynodeicon(t)
+    {
+        var i = this.J7.__offset(this.z7, 30);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetPropertyAt(t, i) {
+    GetPropertyAt(t, i)
+    {
         return this.property(t)
     }
-    property(t, i) {
+    property(t, i)
+    {
         var s = this.J7.__offset(this.z7, 32);
-        return s ? (i || new ConfigPropValue_1.ConfigPropValue)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new ConfigPropValue_1.ConfigPropValue).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    propertyLength() {
+    propertyLength()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetConsumeAt(t, i) {
+    GetConsumeAt(t, i)
+    {
         return this.consume(t)
     }
-    consume(t, i) {
+    consume(t, i)
+    {
         var s = this.J7.__offset(this.z7, 34);
-        return s ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    consumeLength() {
+    consumeLength()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    unlockcondition() {
+    unlockcondition()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

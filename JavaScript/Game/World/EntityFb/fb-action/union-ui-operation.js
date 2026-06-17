@@ -1,14 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionUiOperation = exports.unionToUnionUiOperation = exports.UnionUiOperation = void 0;
-const disable_ui_operation_js_1 = require("../fb-action/disable-ui-operation.js"),
-    enable_sectional_ui_js_1 = require("../fb-action/enable-sectional-ui.js"),
-    enable_ui_operation_js_1 = require("../fb-action/enable-ui-operation.js");
+});
+exports.unionListToUnionUiOperation = exports.unionToUnionUiOperation = exports.UnionUiOperation = void 0;
+const disable_ui_operation_js_1 = require("../fb-action/disable-ui-operation.js");
+enable_sectional_ui_js_1 = require("../fb-action/enable-sectional-ui.js");
+enable_ui_operation_js_1 = require("../fb-action/enable-ui-operation.js");
 var UnionUiOperation;
 
-function unionToUnionUiOperation(e, n) {
-    switch (UnionUiOperation[e]) {
+function unionToUnionUiOperation(e, n)
+{
+    switch (UnionUiOperation[e])
+    {
         case "NONE":
             return;
         case "DisableUiOperation":
@@ -22,8 +26,10 @@ function unionToUnionUiOperation(e, n) {
     }
 }
 
-function unionListToUnionUiOperation(e, n, i) {
-    switch (UnionUiOperation[e]) {
+function unionListToUnionUiOperation(e, n, i)
+{
+    switch (UnionUiOperation[e])
+    {
         case "NONE":
             return;
         case "DisableUiOperation":
@@ -35,9 +41,13 @@ function unionListToUnionUiOperation(e, n, i) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.DisableUiOperation = 1] = "DisableUiOperation", e[e.EnableSectionalUi = 2] =
-        "EnableSectionalUi", e[e.EnableUiOperation = 3] = "EnableUiOperation"
-}(UnionUiOperation = exports.UnionUiOperation || (exports.UnionUiOperation = {})), exports.unionToUnionUiOperation =
-    unionToUnionUiOperation, exports.unionListToUnionUiOperation = unionListToUnionUiOperation;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.DisableUiOperation = 1] = "DisableUiOperation";
+    e[e.EnableSectionalUi = 2] = "EnableSectionalUi";
+    e[e.EnableUiOperation = 3] = "EnableUiOperation"
+}(UnionUiOperation = exports.UnionUiOperation || (exports.UnionUiOperation = {}));
+exports.unionToUnionUiOperation = unionToUnionUiOperation;
+exports.unionListToUnionUiOperation = unionListToUnionUiOperation;
 //# sourceMappingURL=union-ui-operation.js.map

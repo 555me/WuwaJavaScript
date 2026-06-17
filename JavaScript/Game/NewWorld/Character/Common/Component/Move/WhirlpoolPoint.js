@@ -1,47 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WhirlpoolPoint = void 0;
+});
+exports.WhirlpoolPoint = void 0;
 const Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
-class WhirlpoolPoint {
-    constructor() {
-        this.xe = 0, this.ToLocation = Vector_1.Vector.Create(), this.BeginLocation = Vector_1.Vector.Create(), this
-            .WI = !1, this.J7o = 0, this.H6 = 0, this.r1t = -1, this.dzo = 0, this.Hhf = !0, this.jhf = 0
+class WhirlpoolPoint
+{
+    constructor()
+    {
+        this.xe = 0;
+        this.ToLocation = Vector_1.Vector.Create();
+        this.BeginLocation = Vector_1.Vector.Create();
+        this.WI = !1;
+        this.J7o = 0;
+        this.H6 = 0;
+        this.r1t = -1;
+        this.dzo = 0;
+        this.Hhf = !0;
+        this.jhf = 0
     }
-    static GenId() {
+    static GenId()
+    {
         return WhirlpoolPoint.Czo++
     }
-    GetEnable() {
+    GetEnable()
+    {
         return this.WI
     }
-    GetCancelByHit() {
+    GetCancelByHit()
+    {
         return this.Hhf
     }
-    GetMoveTime() {
+    GetMoveTime()
+    {
         return this.J7o
     }
-    GetId() {
+    GetId()
+    {
         return this.xe
     }
-    Begin(t, i, s, h, e = -1, r = 0, n = !0, o = 0) {
-        this.xe = t, this.J7o = i, this.ToLocation.FromUeVector(s), this.BeginLocation.FromUeVector(h), this.WI = !
-            0, this.H6 = 0, this.r1t = e, this.dzo = r, this.Hhf = n, this.jhf = o
+    Begin(t, i, s, h; e = -1; r = 0; n = !0; o = 0)
+    {
+        this.xe = t;
+        this.J7o = i;
+        this.ToLocation.FromUeVector(s);
+        this.BeginLocation.FromUeVector(h);
+        this.WI = !0;
+        this.H6 = 0;
+        this.r1t = e;
+        this.dzo = r;
+        this.Hhf = n;
+        this.jhf = o
     }
-    UpdateLocation(t) {
+    UpdateLocation(t)
+    {
         this.ToLocation.FromUeVector(t)
     }
-    OnTick(t) {
+    OnTick(t)
+    {
         return this.H6 += t, !(0 < this.r1t && this.r1t <= this.H6 && (this.H6 = this.r1t, 1))
     }
-    OnEnd() {
+    OnEnd()
+    {
         this.WI = !1
     }
-    ClearObject() {
-        return this.xe = 0, this.J7o = 0, this.WI = !1, this.H6 = 0, !(this.r1t = 0)
+    ClearObject()
+    {
+        return this.xe = 0;
+        this.J7o = 0;
+        this.WI = !1;
+        this.H6 = 0, !(this.r1t = 0)
     }
-    GetAlpha() {
+    GetAlpha()
+    {
         var t = this.H6 / this.J7o;
-        switch (this.dzo) {
+        switch (this.dzo)
+        {
             case 1:
                 return 1 + Math.pow(t - 1, 3);
             case 3:
@@ -51,9 +86,9 @@ class WhirlpoolPoint {
         }
         return t
     }
-    GetNeedTagId() {
+    GetNeedTagId()
+    {
         return this.jhf
     }
-}(exports.WhirlpoolPoint = WhirlpoolPoint)
-.Czo = 0;
+}(exports.WhirlpoolPoint = WhirlpoolPoint).Czo = 0;
 //# sourceMappingURL=WhirlpoolPoint.js.map

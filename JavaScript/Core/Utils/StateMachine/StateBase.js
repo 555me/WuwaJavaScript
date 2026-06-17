@@ -1,48 +1,71 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.StateBase = void 0;
-class StateBase {
-    constructor(t, e, r) {
-        this.Owner = t, this.State = e, this.StateMachine = r
+});
+exports.StateBase = void 0;
+class StateBase
+{
+    constructor(t, e, r)
+    {
+        this.Owner = t;
+        this.State = e;
+        this.StateMachine = r
     }
-    GetState(t) {
+    GetState(t)
+    {
         return this.StateMachine?.GetState(t)
     }
-    Create(t) {
+    Create(t)
+    {
         this.OnCreate(t)
     }
-    Start() {
+    Start()
+    {
         this.OnStart()
     }
-    Update(t) {
+    Update(t)
+    {
         this.OnUpdate(t)
     }
-    Enter(t) {
+    Enter(t)
+    {
         this.OnEnter(t)
     }
-    ReEnter() {
+    ReEnter()
+    {
         this.OnReEnter()
     }
-    Exit(t) {
+    Exit(t)
+    {
         this.OnExit(t)
     }
-    Destroy() {
+    Destroy()
+    {
         this.OnDestroy()
     }
-    CanReEnter() {
+    CanReEnter()
+    {
         return !1
     }
-    CanChangeFrom(t) {
+    CanChangeFrom(t)
+    {
         return !0
     }
-    OnCreate(t) {}
-    OnStart() {}
-    OnUpdate(t) {}
-    OnEnter(t) {}
-    OnReEnter() {}
-    OnExit(t) {}
-    OnDestroy() {}
+    OnCreate(t)
+    {}
+    OnStart()
+    {}
+    OnUpdate(t)
+    {}
+    OnEnter(t)
+    {}
+    OnReEnter()
+    {}
+    OnExit(t)
+    {}
+    OnDestroy()
+    {}
 }
 exports.StateBase = StateBase;
 //# sourceMappingURL=StateBase.js.map

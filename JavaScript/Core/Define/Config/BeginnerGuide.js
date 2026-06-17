@@ -1,85 +1,112 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BeginnerGuide = void 0;
-class BeginnerGuide {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.BeginnerGuide = void 0;
+class BeginnerGuide
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get PlayerId() {
+    get PlayerId()
+    {
         return this.playerid()
     }
-    get WorldLevel() {
+    get WorldLevel()
+    {
         return this.worldlevel()
     }
-    get PlayerLevel() {
+    get PlayerLevel()
+    {
         return this.playerlevel()
     }
-    get Region() {
+    get Region()
+    {
         return this.region()
     }
-    get ClientPlatform() {
+    get ClientPlatform()
+    {
         return this.clientplatform()
     }
-    get NetStatus() {
+    get NetStatus()
+    {
         return this.netstatus()
     }
-    get DeviceId() {
+    get DeviceId()
+    {
         return this.deviceid()
     }
-    get GuideId() {
+    get GuideId()
+    {
         return this.guideid()
     }
-    get GameDuration() {
+    get GameDuration()
+    {
         return this.gameduration()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsBeginnerGuide(t, i) {
-        return (i || new BeginnerGuide)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsBeginnerGuide(t, i)
+    {
+        return (i || new BeginnerGuide).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    playerid() {
+    playerid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    worldlevel() {
+    worldlevel()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    playerlevel() {
+    playerlevel()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    region() {
+    region()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    clientplatform() {
+    clientplatform()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    netstatus() {
+    netstatus()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    deviceid() {
+    deviceid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    guideid() {
+    guideid()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gameduration() {
+    gameduration()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

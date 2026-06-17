@@ -1,43 +1,59 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.QuestMultiLineBranchData = void 0;
-const QuestMultiLineConfig_1 = require("../QuestMultiLineConfig"),
-    QuestMultiLineComponentData_1 = require("./QuestMultiLineComponentData");
-class QuestMultiLineBranchData {
-    constructor(t) {
-        this.Cbp = 0, this.Lo = void 0, this.pbp = [], this.Lo = QuestMultiLineConfig_1.QuestMultiLineConfig
-            .GetQuestBranchConfig(t);
-        for (const i of this.Lo.Component) {
+});
+exports.QuestMultiLineBranchData = void 0;
+const QuestMultiLineConfig_1 = require("../QuestMultiLineConfig");
+QuestMultiLineComponentData_1 = require("./QuestMultiLineComponentData");
+class QuestMultiLineBranchData
+{
+    constructor(t)
+    {
+        this.Cbp = 0;
+        this.Lo = void 0;
+        this.pbp = [];
+        this.Lo = QuestMultiLineConfig_1.QuestMultiLineConfig.GetQuestBranchConfig(t);
+        for (const i of this.Lo.Component)
+        {
             var e = new QuestMultiLineComponentData_1.QuestMultiLineComponentData(i);
             this.pbp.push(e)
         }
     }
-    get BranchId() {
+    get BranchId()
+    {
         return this.Lo.Id
     }
-    get Name() {
+    get Name()
+    {
         return this.Lo.Name
     }
-    get Icon() {
+    get Icon()
+    {
         return this.Lo.Icon
     }
-    get Icons() {
+    get Icons()
+    {
         return this.Lo.Icons
     }
-    get Desc() {
+    get Desc()
+    {
         return this.Lo.Desc
     }
-    get FightingAreas() {
+    get FightingAreas()
+    {
         return this.Lo.ShownAreaRoute
     }
-    get Components() {
+    get Components()
+    {
         return this.pbp
     }
-    get State() {
+    get State()
+    {
         return this.Cbp
     }
-    set State(t) {
+    set State(t)
+    {
         this.Cbp = t
     }
 }

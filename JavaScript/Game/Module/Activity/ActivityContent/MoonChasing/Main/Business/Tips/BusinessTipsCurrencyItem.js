@@ -1,34 +1,45 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BusinessTipsCurrencyItem = void 0;
-const TimerSystem_1 = require("../../../../../../../../Core/Timer/TimerSystem"),
-    CommonCurrencyItem_1 = require("../../../../../../Common/CommonCurrencyItem"),
-    MoonChasingDefine_1 = require("../../MoonChasingDefine");
-class BusinessTipsCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem {
-    constructor() {
-        super(...arguments), this.GOe = void 0
+});
+exports.BusinessTipsCurrencyItem = void 0;
+const TimerSystem_1 = require("../../../../../../../../Core/Timer/TimerSystem");
+CommonCurrencyItem_1 = require("../../../../../../Common/CommonCurrencyItem");
+MoonChasingDefine_1 = require("../../MoonChasingDefine");
+class BusinessTipsCurrencyItem extends CommonCurrencyItem_1.CommonCurrencyItem
+{
+    constructor()
+    {
+        super(...arguments);
+        this.GOe = void 0
     }
-    AddEventListener() {}
-    RemoveEventListener() {}
-    OnBeforeDestroy() {
-        super.OnBeforeDestroy(), this.xHe()
+    AddEventListener()
+    {}
+    RemoveEventListener()
+    {}
+    OnBeforeDestroy()
+    {
+        super.OnBeforeDestroy();
+        this.xHe()
     }
-    PlayReduceTweener(e, s) {
+    PlayReduceTweener(e, s)
+    {
         void 0 !== this.GOe && this.xHe();
-        let t = 0,
-            i = e;
+        let t = 0;
+        i = e;
         const r = MoonChasingDefine_1.BUSINESS_TIPS_CURRENCY_TWEEN_TIME;
-        this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(e => {
+        this.GOe = TimerSystem_1.GameplayTimerSystem.Forever(e =>
+        {
             t = Math.min(t + e, r);
             e = i + Math.floor((s - i) * (e / r) * Math.random());
-            i = e, this.RefreshCountText(e.toString()), t >= r && (this.RefreshCountText(s.toString()),
-                this.xHe())
+            i = e;
+            this.RefreshCountText(e.toString()), t >= r && (this.RefreshCountText(s.toString()); this.xHe())
         }, TimerSystem_1.MIN_TIME)
     }
-    xHe() {
-        this.GOe && TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem
-            .Remove(this.GOe), this.GOe = void 0)
+    xHe()
+    {
+        this.GOe && TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0)
     }
 }
 exports.BusinessTipsCurrencyItem = BusinessTipsCurrencyItem;

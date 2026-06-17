@@ -1,18 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PinballBattlePlayerHpHandle = void 0;
-class PinballBattlePlayerHpHandle {
-    constructor() {
+});
+exports.PinballBattlePlayerHpHandle = void 0;
+class PinballBattlePlayerHpHandle
+{
+    constructor()
+    {
         this.gU = !1
     }
-    Init() {
+    Init()
+    {
         this.gU = !0
     }
-    OnPlayerHpChange(e) {
+    OnPlayerHpChange(e)
+    {
         this.gU
     }
-    Clear() {
+    Clear()
+    {
         this.gU = !1
     }
 }

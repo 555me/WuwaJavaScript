@@ -1,51 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.configAdvertisingTabActivityById = void 0;
-const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
-    Stats_1 = require("../../Common/Stats"),
-    ConfigCommon_1 = require("../../Config/ConfigCommon"),
-    AdvertisingTabActivity_1 = require("../Config/AdvertisingTabActivity"),
-    DB = "db_advertisingpage.db",
-    FILE = "x.下一版本核心内容展示.xlsx",
-    TABLE = "AdvertisingTabActivity",
-    COMMAND = "select BinData from `AdvertisingTabActivity` where Id=?",
-    KEY_PREFIX = "AdvertisingTabActivityById",
-    logPair = [
-        ["数据库", DB],
-        ["文件", FILE],
-        ["表名", TABLE],
-        ["语句", COMMAND]
-    ];
+});
+exports.configAdvertisingTabActivityById = void 0;
+const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer");
+Stats_1 = require("../../Common/Stats");
+ConfigCommon_1 = require("../../Config/ConfigCommon");
+AdvertisingTabActivity_1 = require("../Config/AdvertisingTabActivity");
+DB = "db_advertisingpage.db";
+FILE = "x.下一版本核心内容展示.xlsx";
+TABLE = "AdvertisingTabActivity";
+COMMAND = "select BinData from `AdvertisingTabActivity` where Id=?";
+KEY_PREFIX = "AdvertisingTabActivityById";
+logPair = [["数据库", DB], ["文件", FILE], ["表名", TABLE], ["语句", COMMAND]];
 let handleId = 0;
-const initStat = Stats_1.Stat.CreateNoFlameGraph("configAdvertisingTabActivityById.Init"),
-    getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configAdvertisingTabActivityById.GetConfig"),
-    CONFIG_STAT_PREFIX = "configAdvertisingTabActivityById.GetConfig(";
+const initStat = Stats_1.Stat.CreateNoFlameGraph("configAdvertisingTabActivityById.Init");
+getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configAdvertisingTabActivityById.GetConfig");
+CONFIG_STAT_PREFIX = "configAdvertisingTabActivityById.GetConfig(";
 exports.configAdvertisingTabActivityById = {
-    Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
-            initStat?.Stop()
+    Init: () =>
+    {
+        initStat?.Start();
+        handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfig: (i, t = !0) => {
+    GetConfig: (i; t = !0) =>
+    {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${i})`),
-            o = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
-        if (o) {
-            if (t) {
+        var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${i})`);
+        o = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
+        if (o)
+        {
+            if (t)
+            {
                 var e = KEY_PREFIX + `#${i})`;
                 const g = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (g) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
-                    .AllConfigStatementStat.Stop(), g
+                if (g) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
             }
-            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && 0 < ConfigCommon_1
-                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", i])) {
+            if (o = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, i, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", i]))
+            {
                 e = void 0;
-                if ([o, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", i]), o) {
-                    const g = AdvertisingTabActivity_1.AdvertisingTabActivity.getRootAsAdvertisingTabActivity(
-                        new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return t && (o = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, g)),
-                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
-                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
+                if ([o, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", i]), o)
+                {
+                    const g = AdvertisingTabActivity_1.AdvertisingTabActivity.getRootAsAdvertisingTabActivity(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    return t && (o = KEY_PREFIX + `#${i})`, ConfigCommon_1.ConfigCommon.SaveConfig(o, g)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), g
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

@@ -1,46 +1,30 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.getFloroRanchEntityComponentDefine = void 0;
-const FloroRanchCardDataComponent_1 = require("./Component/FloroRanchCardDataComponent"),
-    FloroRanchEmptyUiComponent_1 = require("./Component/FloroRanchEmptyUiComponent"),
-    FloroRanchEntityDataComponent_1 = require("./Component/FloroRanchEntityDataComponent"),
-    FloroRanchMoveComponent_1 = require("./Component/FloroRanchMoveComponent"),
-    FloroRanchRoleSkillDataComponent_1 = require("./Component/FloroRanchRoleSkillDataComponent"),
-    FloroRanchTerrainDataComponent_1 = require("./Component/FloroRanchTerrainDataComponent"),
-    FloroRanchToyDataComponent_1 = require("./Component/FloroRanchToyDataComponent"),
-    FloroRanchUiCardComponent_1 = require("./Component/FloroRanchUiCardComponent"),
-    FloroRanchUiPopupRewardComponent_1 = require("./Component/FloroRanchUiPopupRewardComponent"),
-    FloroRanchUiRoleSkillComponent_1 = require("./Component/FloroRanchUiRoleSkillComponent"),
-    FloroRanchUiTerrainComponent_1 = require("./Component/FloroRanchUiTerrainComponent"),
-    FloroRanchUiToyComponent_1 = require("./Component/FloroRanchUiToyComponent"),
-    FloroRanchEntityCreateData_1 = require("./FloroRanchEntityCreateData");
+});
+exports.getFloroRanchEntityComponentDefine = void 0;
+const FloroRanchCardDataComponent_1 = require("./Component/FloroRanchCardDataComponent");
+FloroRanchEmptyUiComponent_1 = require("./Component/FloroRanchEmptyUiComponent");
+FloroRanchEntityDataComponent_1 = require("./Component/FloroRanchEntityDataComponent");
+FloroRanchMoveComponent_1 = require("./Component/FloroRanchMoveComponent");
+FloroRanchRoleSkillDataComponent_1 = require("./Component/FloroRanchRoleSkillDataComponent");
+FloroRanchTerrainDataComponent_1 = require("./Component/FloroRanchTerrainDataComponent");
+FloroRanchToyDataComponent_1 = require("./Component/FloroRanchToyDataComponent");
+FloroRanchUiCardComponent_1 = require("./Component/FloroRanchUiCardComponent");
+FloroRanchUiPopupRewardComponent_1 = require("./Component/FloroRanchUiPopupRewardComponent");
+FloroRanchUiRoleSkillComponent_1 = require("./Component/FloroRanchUiRoleSkillComponent");
+FloroRanchUiTerrainComponent_1 = require("./Component/FloroRanchUiTerrainComponent");
+FloroRanchUiToyComponent_1 = require("./Component/FloroRanchUiToyComponent");
+FloroRanchEntityCreateData_1 = require("./FloroRanchEntityCreateData");
 let floroRanchEntityComponentDefine = void 0;
-const getFloroRanchEntityComponentDefine = o => (floroRanchEntityComponentDefine = floroRanchEntityComponentDefine || {
-    [1]: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(1, [FloroRanchEntityDataComponent_1
-        .FloroRanchEntityDataComponent, FloroRanchCardDataComponent_1.FloroRanchCardDataComponent,
-        FloroRanchMoveComponent_1.FloroRanchMoveComponent, FloroRanchUiPopupRewardComponent_1
-        .FloroRanchUiPopupRewardComponent, FloroRanchUiCardComponent_1.FloroRanchUiCardComponent
-    ]),
-    0: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(0, [FloroRanchEntityDataComponent_1
-        .FloroRanchEntityDataComponent, FloroRanchTerrainDataComponent_1.FloroRanchTerrainDataComponent,
-        FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent,
-        FloroRanchUiTerrainComponent_1.FloroRanchUiTerrainComponent
-    ]),
-    2: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(2, [FloroRanchEntityDataComponent_1
-        .FloroRanchEntityDataComponent, FloroRanchToyDataComponent_1.FloroRanchToyDataComponent,
-        FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiToyComponent_1
-        .FloroRanchUiToyComponent
-    ]),
-    3: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(3, [FloroRanchEntityDataComponent_1
-        .FloroRanchEntityDataComponent, FloroRanchEmptyUiComponent_1.FloroRanchEmptyUiComponent
-    ]),
-    4: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(4, [FloroRanchEntityDataComponent_1
-        .FloroRanchEntityDataComponent, FloroRanchRoleSkillDataComponent_1
-        .FloroRanchRoleSkillDataComponent, FloroRanchUiRoleSkillComponent_1
-        .FloroRanchUiRoleSkillComponent, FloroRanchUiPopupRewardComponent_1
-        .FloroRanchUiPopupRewardComponent
-    ])
+const getFloroRanchEntityComponentDefine = o => (floroRanchEntityComponentDefine = floroRanchEntityComponentDefine ||
+{
+    [1]: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(1, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchCardDataComponent_1.FloroRanchCardDataComponent, FloroRanchMoveComponent_1.FloroRanchMoveComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiCardComponent_1.FloroRanchUiCardComponent]),
+    0: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(0, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchTerrainDataComponent_1.FloroRanchTerrainDataComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiTerrainComponent_1.FloroRanchUiTerrainComponent]),
+    2: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(2, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchToyDataComponent_1.FloroRanchToyDataComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent, FloroRanchUiToyComponent_1.FloroRanchUiToyComponent]),
+    3: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(3, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchEmptyUiComponent_1.FloroRanchEmptyUiComponent]),
+    4: new FloroRanchEntityCreateData_1.FloroRanchEntityCreateData(4, [FloroRanchEntityDataComponent_1.FloroRanchEntityDataComponent, FloroRanchRoleSkillDataComponent_1.FloroRanchRoleSkillDataComponent, FloroRanchUiRoleSkillComponent_1.FloroRanchUiRoleSkillComponent, FloroRanchUiPopupRewardComponent_1.FloroRanchUiPopupRewardComponent])
 })[o];
 exports.getFloroRanchEntityComponentDefine = getFloroRanchEntityComponentDefine;
 //# sourceMappingURL=FloroRanchEntityDefine.js.map

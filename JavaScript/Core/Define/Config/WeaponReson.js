@@ -1,109 +1,135 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WeaponReson = void 0;
+});
+exports.WeaponReson = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class WeaponReson {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class WeaponReson
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ResonId() {
+    get ResonId()
+    {
         return this.resonid()
     }
-    get Level() {
+    get Level()
+    {
         return this.level()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Effect() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.effectLength(), this.effect, this)
+    get Effect()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.effectLength(); this.effect, this)
     }
-    get Consume() {
+    get Consume()
+    {
         return this.consume()
     }
-    get GoldConsume() {
+    get GoldConsume()
+    {
         return this.goldconsume()
     }
-    get MaterialPlaceType() {
+    get MaterialPlaceType()
+    {
         return this.materialplacetype()
     }
-    get AlternativeConsume() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.alternativeconsumeLength(), this.alternativeconsume, this)
+    get AlternativeConsume()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.alternativeconsumeLength(); this.alternativeconsume, this)
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsWeaponReson(t, s) {
-        return (s || new WeaponReson)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsWeaponReson(t, s)
+    {
+        return (s || new WeaponReson).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    resonid() {
+    resonid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    name(t)
+    {
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    GetEffectAt(t) {
+    GetEffectAt(t)
+    {
         return this.effect(t)
     }
-    effect(t) {
+    effect(t)
+    {
         var s = this.J7.__offset(this.z7, 12);
         return s ? this.J7.readFloat64(this.J7.__vector(this.z7 + s) + 8 * t) : 0
     }
-    effectLength() {
+    effectLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    effectArray() {
+    effectArray()
+    {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Float64Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Float64Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    consume() {
+    consume()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    goldconsume() {
+    goldconsume()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    materialplacetype() {
+    materialplacetype()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetAlternativeconsumeAt(t) {
+    GetAlternativeconsumeAt(t)
+    {
         return this.alternativeconsume(t)
     }
-    alternativeconsume(t) {
+    alternativeconsume(t)
+    {
         var s = this.J7.__offset(this.z7, 20);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    alternativeconsumeLength() {
+    alternativeconsumeLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    alternativeconsumeArray() {
+    alternativeconsumeArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
 }
 exports.WeaponReson = WeaponReson;

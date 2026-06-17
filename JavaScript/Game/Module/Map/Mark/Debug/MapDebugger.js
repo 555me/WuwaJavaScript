@@ -1,31 +1,33 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MapDebugger = void 0;
-const StringUtils_1 = require("../../../../../Core/Utils/StringUtils"),
-    ConfigManager_1 = require("../../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    WorldMapDefine_1 = require("../../../WorldMap/WorldMapDefine"),
-    MapLogger_1 = require("../../Misc/MapLogger"),
-    MarkUiUtils_1 = require("../Misc/MarkUiUtils");
-class MapDebugger {
-    static I4c(e, r) {
-        const a = r.MarkItemEntity.GetComponent(18)
-            ?.EntityId ?? 0;
+});
+exports.MapDebugger = void 0;
+const StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+WorldMapDefine_1 = require("../../../WorldMap/WorldMapDefine");
+MapLogger_1 = require("../../Misc/MapLogger");
+MarkUiUtils_1 = require("../Misc/MarkUiUtils");
+class MapDebugger
+{
+    static I4c(e, r)
+    {
+        const a = r.MarkItemEntity.GetComponent(18)?.EntityId ?? 0;
         var e = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(e, r),
-            $ = r.MarkItemEntity.GetComponent(15)
-            ?.MapMarkConfig,
-            i = r.MarkItemEntity.GamePlay.IsHide;
+            $ = r.MarkItemEntity.GetComponent(15)?.MapMarkConfig;
+        i = r.MarkItemEntity.GamePlay.IsHide;
         let t = "";
-        if (i) {
-            var d = r.MarkItemEntity.GetComponent(14),
-                n = d?.GetRelativeDungeonId(),
-                M = d?.GetRelativeId();
-            if (void 0 !== d && void 0 !== n && void 0 !== M) t = ModelManager_1.ModelManager.LevelPlayReportModel
-                .GetLevelPlayHideReason(n, M);
-            else {
-                const a = r.MarkItemEntity.GetComponent(18)
-                    .EntityId ?? 0;
+        if (i)
+        {
+            var d = r.MarkItemEntity.GetComponent(14);
+            n = d?.GetRelativeDungeonId();
+            M = d?.GetRelativeId();
+            if (void 0 !== d && void 0 !== n && void 0 !== M) t = ModelManager_1.ModelManager.LevelPlayReportModel.GetLevelPlayHideReason(n, M);
+            else
+            {
+                const a = r.MarkItemEntity.GetComponent(18).EntityId ?? 0;
                 t = ModelManager_1.ModelManager.MapModel.GetMarkHideReason(r.MapId, a)
             }
             StringUtils_1.StringUtils.IsEmpty(t) && (t = "PlayPointClearDesc_Text")
@@ -89,12 +91,10 @@ class MapDebugger {
 
         ------------------------标记信息End------------------`
     }
-    static DumpMarkItemForUi(e, r) {
-        var a = r.MarkItemEntity.GetComponent(18)
-            ?.EntityId ?? 0,
-            e = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(e, r),
-            $ = r.MarkItemEntity.GetComponent(15)
-            ?.MapMarkConfig;
+    static DumpMarkItemForUi(e, r)
+    {
+        var a = r.MarkItemEntity.GetComponent(18)?.EntityId ?? 0;
+        e = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(e, r), $ = r.MarkItemEntity.GetComponent(15)?.MapMarkConfig;
         return `---简单标记信息Start---        
 标记Id:${r.MarkId}类型:${r.MarkType}地图Id:${r.MapId} 副本Id:${r.InstanceDungeonId}        
 追踪区域:${r.TrackAreaId}迷雾FogHide:${$?.FogHide}区域:${ConfigManager_1.ConfigManager.MapConfig.GetEntityConfigByMapIdAndEntityId(r.MapId,a)?.AreaId??0}分层地图Id:${r.GetMultiMapId()}        
@@ -106,10 +106,12 @@ Ui坐标X:${r.UiPosition.X.toFixed(2)},Ui坐标Y:${r.UiPosition.Y.toFixed(2)},Ui
 玩法状态:${r.MarkItemEntity.GamePlay.GamePlayState} 附近可前往的标记信息-MarkId:${e?.MarkId}        
 ---标记信息End---`
     }
-    static PrintMarkItemDumpInfo(e, r) {
+    static PrintMarkItemDumpInfo(e, r)
+    {
         MapLogger_1.MapLogger.Debug(63, "地图调试信息->当前标记ItemDump信息", ["标记信息", MapDebugger.I4c(e, r)])
     }
-    static PrintTrackDataInfo(e, r) {
+    static PrintTrackDataInfo(e, r)
+    {
         r = `
         ------------------------追踪信息Start--------------------
 

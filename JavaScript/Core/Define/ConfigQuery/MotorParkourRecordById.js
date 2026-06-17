@@ -1,51 +1,49 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.configMotorParkourRecordById = void 0;
-const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer"),
-    Stats_1 = require("../../Common/Stats"),
-    ConfigCommon_1 = require("../../Config/ConfigCommon"),
-    MotorParkourRecord_1 = require("../Config/MotorParkourRecord"),
-    DB = "db_motorparkour.db",
-    FILE = "m.摩托跑酷.xlsx",
-    TABLE = "MotorParkourRecord",
-    COMMAND = "select BinData from `MotorParkourRecord` where Id=?",
-    KEY_PREFIX = "MotorParkourRecordById",
-    logPair = [
-        ["数据库", DB],
-        ["文件", FILE],
-        ["表名", TABLE],
-        ["语句", COMMAND]
-    ];
+});
+exports.configMotorParkourRecordById = void 0;
+const byte_buffer_1 = require("../../../RunTimeLibs/FlatBuffers/byte-buffer");
+Stats_1 = require("../../Common/Stats");
+ConfigCommon_1 = require("../../Config/ConfigCommon");
+MotorParkourRecord_1 = require("../Config/MotorParkourRecord");
+DB = "db_motorparkour.db";
+FILE = "m.摩托跑酷.xlsx";
+TABLE = "MotorParkourRecord";
+COMMAND = "select BinData from `MotorParkourRecord` where Id=?";
+KEY_PREFIX = "MotorParkourRecordById";
+logPair = [["数据库", DB], ["文件", FILE], ["表名", TABLE], ["语句", COMMAND]];
 let handleId = 0;
-const initStat = Stats_1.Stat.CreateNoFlameGraph("configMotorParkourRecordById.Init"),
-    getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configMotorParkourRecordById.GetConfig"),
-    CONFIG_STAT_PREFIX = "configMotorParkourRecordById.GetConfig(";
+const initStat = Stats_1.Stat.CreateNoFlameGraph("configMotorParkourRecordById.Init");
+getConfigStat = Stats_1.Stat.CreateNoFlameGraph("configMotorParkourRecordById.GetConfig");
+CONFIG_STAT_PREFIX = "configMotorParkourRecordById.GetConfig(";
 exports.configMotorParkourRecordById = {
-    Init: () => {
-        initStat?.Start(), handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND),
-            initStat?.Stop()
+    Init: () =>
+    {
+        initStat?.Start();
+        handleId = ConfigCommon_1.ConfigCommon.InitDataStatement(handleId, DB, COMMAND), initStat?.Stop()
     },
-    GetConfig: (o, r = !0) => {
+    GetConfig: (o; r = !0) =>
+    {
         ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Start(), getConfigStat?.Start();
-        var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`),
-            t = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
-        if (t) {
-            if (r) {
+        var n = Stats_1.Stat.CreateNoFlameGraph(CONFIG_STAT_PREFIX + `#${o})`);
+        t = (n?.Start(), ConfigCommon_1.ConfigCommon.CheckStatement(handleId, ...logPair));
+        if (t)
+        {
+            if (r)
+            {
                 var e = KEY_PREFIX + `#${o})`;
                 const i = ConfigCommon_1.ConfigCommon.GetConfig(e);
-                if (i) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon
-                    .AllConfigStatementStat.Stop(), i
+                if (i) return n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
             }
-            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1
-                .ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o])) {
+            if (t = ConfigCommon_1.ConfigCommon.BindInt(handleId, 1, o, ...logPair) && 0 < ConfigCommon_1.ConfigCommon.Step(handleId, !0, ...logPair, ["Id", o]))
+            {
                 e = void 0;
-                if ([t, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), t) {
-                    const i = MotorParkourRecord_1.MotorParkourRecord.getRootAsMotorParkourRecord(
-                        new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
-                    return r && (t = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, i)),
-                        ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat
-                        ?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
+                if ([t, e] = ConfigCommon_1.ConfigCommon.GetValue(handleId, 0, ...logPair, ["Id", o]), t)
+                {
+                    const i = MotorParkourRecord_1.MotorParkourRecord.getRootAsMotorParkourRecord(new byte_buffer_1.ByteBuffer(new Uint8Array(e.buffer)));
+                    return r && (t = KEY_PREFIX + `#${o})`, ConfigCommon_1.ConfigCommon.SaveConfig(t, i)), ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair), n?.Stop(), getConfigStat?.Stop(), ConfigCommon_1.ConfigCommon.AllConfigStatementStat.Stop(), i
                 }
             }
             ConfigCommon_1.ConfigCommon.Reset(handleId, ...logPair)

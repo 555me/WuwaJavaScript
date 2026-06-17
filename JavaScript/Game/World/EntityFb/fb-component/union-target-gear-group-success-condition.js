@@ -1,17 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionTargetGearGroupSuccessCondition = exports.unionToUnionTargetGearGroupSuccessCondition =
-    exports.UnionTargetGearGroupSuccessCondition = void 0;
-const success_condition_count_down_state_js_1 = require("../fb-component/success-condition-count-down-state.js"),
-    success_condition_same_arbitrary_state_js_1 = require("../fb-component/success-condition-same-arbitrary-state.js"),
-    success_condition_same_specific_state_js_1 = require("../fb-component/success-condition-same-specific-state.js"),
-    success_condition_specific_target_state_js_1 = require(
-    "../fb-component/success-condition-specific-target-state.js");
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionTargetGearGroupSuccessCondition = exports.unionToUnionTargetGearGroupSuccessCondition = exports.UnionTargetGearGroupSuccessCondition = void 0;
+const success_condition_count_down_state_js_1 = require("../fb-component/success-condition-count-down-state.js");
+success_condition_same_arbitrary_state_js_1 = require("../fb-component/success-condition-same-arbitrary-state.js");
+success_condition_same_specific_state_js_1 = require("../fb-component/success-condition-same-specific-state.js");
+success_condition_specific_target_state_js_1 = require("../fb-component/success-condition-specific-target-state.js");
 var UnionTargetGearGroupSuccessCondition;
 
-function unionToUnionTargetGearGroupSuccessCondition(e, s) {
-    switch (UnionTargetGearGroupSuccessCondition[e]) {
+function unionToUnionTargetGearGroupSuccessCondition(e, s)
+{
+    switch (UnionTargetGearGroupSuccessCondition[e])
+    {
         case "NONE":
             return;
         case "SuccessConditionCountDownState":
@@ -27,8 +29,10 @@ function unionToUnionTargetGearGroupSuccessCondition(e, s) {
     }
 }
 
-function unionListToUnionTargetGearGroupSuccessCondition(e, s, t) {
-    switch (UnionTargetGearGroupSuccessCondition[e]) {
+function unionListToUnionTargetGearGroupSuccessCondition(e, s, t)
+{
+    switch (UnionTargetGearGroupSuccessCondition[e])
+    {
         case "NONE":
             return;
         case "SuccessConditionCountDownState":
@@ -42,13 +46,14 @@ function unionListToUnionTargetGearGroupSuccessCondition(e, s, t) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.SuccessConditionCountDownState = 1] = "SuccessConditionCountDownState", e[e
-        .SuccessConditionSameArbitraryState = 2] = "SuccessConditionSameArbitraryState", e[e
-        .SuccessConditionSameSpecificState = 3] = "SuccessConditionSameSpecificState", e[e
-        .SuccessConditionSpecificTargetState = 4] = "SuccessConditionSpecificTargetState"
-}(UnionTargetGearGroupSuccessCondition = exports.UnionTargetGearGroupSuccessCondition || (exports
-    .UnionTargetGearGroupSuccessCondition = {})), exports.unionToUnionTargetGearGroupSuccessCondition =
-    unionToUnionTargetGearGroupSuccessCondition, exports.unionListToUnionTargetGearGroupSuccessCondition =
-    unionListToUnionTargetGearGroupSuccessCondition;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.SuccessConditionCountDownState = 1] = "SuccessConditionCountDownState";
+    e[e.SuccessConditionSameArbitraryState = 2] = "SuccessConditionSameArbitraryState";
+    e[e.SuccessConditionSameSpecificState = 3] = "SuccessConditionSameSpecificState";
+    e[e.SuccessConditionSpecificTargetState = 4] = "SuccessConditionSpecificTargetState"
+}(UnionTargetGearGroupSuccessCondition = exports.UnionTargetGearGroupSuccessCondition || (exports.UnionTargetGearGroupSuccessCondition = {}));
+exports.unionToUnionTargetGearGroupSuccessCondition = unionToUnionTargetGearGroupSuccessCondition;
+exports.unionListToUnionTargetGearGroupSuccessCondition = unionListToUnionTargetGearGroupSuccessCondition;
 //# sourceMappingURL=union-target-gear-group-success-condition.js.map

@@ -1,27 +1,38 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FloroRanchRaceData = void 0;
-class FloroRanchRaceData {
-    constructor(t) {
-        this.Lo = void 0, this.Lo = t
+});
+exports.FloroRanchRaceData = void 0;
+class FloroRanchRaceData
+{
+    constructor(t)
+    {
+        this.Lo = void 0;
+        this.Lo = t
     }
-    get Id() {
+    get Id()
+    {
         return this.Lo.Id
     }
-    GetRaceName() {
+    GetRaceName()
+    {
         return this.Lo.Name
     }
-    get Icon() {
+    get Icon()
+    {
         return this.Lo.Icon
     }
-    get SmallIcon() {
+    get SmallIcon()
+    {
         return this.Lo.SmallIcon
     }
-    GetDesc() {
+    GetDesc()
+    {
         return this.Lo.Description
     }
-    get IsCommon() {
+    get IsCommon()
+    {
         return this.Lo.IsCommon
     }
 }

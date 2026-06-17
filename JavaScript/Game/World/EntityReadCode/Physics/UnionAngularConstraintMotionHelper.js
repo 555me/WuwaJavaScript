@@ -1,14 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionAngularConstraintMotionHelper = void 0;
-const fb_physics_1 = require("../../../../Game/World/EntityFb/fb-physics"),
-    FbAcmFree_1 = require("./FbAcmFree"),
-    FbAcmLimited_1 = require("./FbAcmLimited"),
-    FbAcmLocked_1 = require("./FbAcmLocked");
-class UnionAngularConstraintMotionHelper {
-    static GetUnionAngularConstraintMotionObject(e) {
-        switch (e) {
+});
+exports.UnionAngularConstraintMotionHelper = void 0;
+const fb_physics_1 = require("../../../../Game/World/EntityFb/fb-physics");
+FbAcmFree_1 = require("./FbAcmFree");
+FbAcmLimited_1 = require("./FbAcmLimited");
+FbAcmLocked_1 = require("./FbAcmLocked");
+class UnionAngularConstraintMotionHelper
+{
+    static GetUnionAngularConstraintMotionObject(e)
+    {
+        switch (e)
+        {
             case fb_physics_1.UnionAngularConstraintMotion.AcmFree:
                 return new fb_physics_1.AcmFree;
             case fb_physics_1.UnionAngularConstraintMotion.AcmLimited:
@@ -19,8 +24,10 @@ class UnionAngularConstraintMotionHelper {
                 return
         }
     }
-    static ReadUnionAngularConstraintMotion(e, s) {
-        if (void 0 !== s) switch (e) {
+    static ReadUnionAngularConstraintMotion(e, s)
+    {
+        if (void 0 !== s) switch (e)
+        {
             case fb_physics_1.UnionAngularConstraintMotion.AcmFree:
                 return FbAcmFree_1.FbAcmFree.Create(s);
             case fb_physics_1.UnionAngularConstraintMotion.AcmLimited:

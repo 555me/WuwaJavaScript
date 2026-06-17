@@ -1,10 +1,14 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomArenaNormalSkillInteract = void 0;
+});
+exports.PhantomArenaNormalSkillInteract = void 0;
 const PhantomArenaSkillInteractBase_1 = require("./PhantomArenaSkillInteractBase");
-class PhantomArenaNormalSkillInteract extends PhantomArenaSkillInteractBase_1.PhantomArenaSkillInteractBase {
-    async OnExecute(e) {
+class PhantomArenaNormalSkillInteract extends PhantomArenaSkillInteractBase_1.PhantomArenaSkillInteractBase
+{
+    async OnExecute(e)
+    {
         return await this.RequestSelectResultInfo([]) ? 0 : 1
     }
 }

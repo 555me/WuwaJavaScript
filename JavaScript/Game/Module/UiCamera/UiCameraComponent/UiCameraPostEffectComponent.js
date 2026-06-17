@@ -1,40 +1,54 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UiCameraPostEffectComponent = void 0;
+});
+exports.UiCameraPostEffectComponent = void 0;
 const UiCameraComponent_1 = require("./UiCameraComponent");
-class UiCameraPostEffectComponent extends UiCameraComponent_1.UiCameraComponent {
-    SetCameraFocusMethod(e) {
+class UiCameraPostEffectComponent extends UiCameraComponent_1.UiCameraComponent
+{
+    SetCameraFocusMethod(e)
+    {
         this.CineCameraComponent.FocusSettings.FocusMethod = e
     }
-    SetCameraFieldOfView(e) {
+    SetCameraFieldOfView(e)
+    {
         this.CineCameraComponent.SetFieldOfView(e)
     }
-    SetCameraFocalDistance(e) {
+    SetCameraFocalDistance(e)
+    {
         this.CineCameraComponent.FocusSettings.ManualFocusDistance = e
     }
-    SetCameraCurrentFocalLength(e) {
+    SetCameraCurrentFocalLength(e)
+    {
         this.CineCameraComponent.CurrentFocalLength = e
     }
-    SetCameraAperture(e) {
+    SetCameraAperture(e)
+    {
         this.CineCameraComponent.CurrentAperture = e
     }
-    SetCameraFocalRegion(e) {
+    SetCameraFocalRegion(e)
+    {
         this.CineCameraComponent.CurrentFocalRegion = e
     }
-    SetCameraPostProcessBlendWeight(e) {
+    SetCameraPostProcessBlendWeight(e)
+    {
         this.CineCameraComponent.SetPostProcessBlendWeight(e)
     }
-    GetFieldOfView() {
+    GetFieldOfView()
+    {
         return this.CineCameraComponent.FieldOfView
     }
-    GetManualFocusDistance() {
+    GetManualFocusDistance()
+    {
         return this.CineCameraComponent.FocusSettings.ManualFocusDistance
     }
-    GetCurrentAperture() {
+    GetCurrentAperture()
+    {
         return this.CineCameraComponent.CurrentAperture
     }
-    GetPostProcessBlendWeight() {
+    GetPostProcessBlendWeight()
+    {
         return this.CineCameraComponent.PostProcessBlendWeight
     }
 }

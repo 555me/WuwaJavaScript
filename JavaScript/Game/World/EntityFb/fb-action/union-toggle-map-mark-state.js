@@ -1,15 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionToggleMapMarkState = exports.unionToUnionToggleMapMarkState = exports
-    .UnionToggleMapMarkState = void 0;
-const disable_map_mark_js_1 = require("../fb-action/disable-map-mark.js"),
-    hide_map_mark_js_1 = require("../fb-action/hide-map-mark.js"),
-    show_map_mark_js_1 = require("../fb-action/show-map-mark.js");
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionToggleMapMarkState = exports.unionToUnionToggleMapMarkState = exports.UnionToggleMapMarkState = void 0;
+const disable_map_mark_js_1 = require("../fb-action/disable-map-mark.js");
+hide_map_mark_js_1 = require("../fb-action/hide-map-mark.js");
+show_map_mark_js_1 = require("../fb-action/show-map-mark.js");
 var UnionToggleMapMarkState;
 
-function unionToUnionToggleMapMarkState(a, e) {
-    switch (UnionToggleMapMarkState[a]) {
+function unionToUnionToggleMapMarkState(a, e)
+{
+    switch (UnionToggleMapMarkState[a])
+    {
         case "NONE":
             return;
         case "DisableMapMark":
@@ -23,8 +26,10 @@ function unionToUnionToggleMapMarkState(a, e) {
     }
 }
 
-function unionListToUnionToggleMapMarkState(a, e, r) {
-    switch (UnionToggleMapMarkState[a]) {
+function unionListToUnionToggleMapMarkState(a, e, r)
+{
+    switch (UnionToggleMapMarkState[a])
+    {
         case "NONE":
             return;
         case "DisableMapMark":
@@ -36,10 +41,13 @@ function unionListToUnionToggleMapMarkState(a, e, r) {
         default:
             return
     }
-}! function (a) {
-    a[a.NONE = 0] = "NONE", a[a.DisableMapMark = 1] = "DisableMapMark", a[a.HideMapMark = 2] = "HideMapMark", a[a
-        .ShowMapMark = 3] = "ShowMapMark"
-}(UnionToggleMapMarkState = exports.UnionToggleMapMarkState || (exports.UnionToggleMapMarkState = {})), exports
-    .unionToUnionToggleMapMarkState = unionToUnionToggleMapMarkState, exports.unionListToUnionToggleMapMarkState =
-    unionListToUnionToggleMapMarkState;
+}! function (a)
+{
+    a[a.NONE = 0] = "NONE";
+    a[a.DisableMapMark = 1] = "DisableMapMark";
+    a[a.HideMapMark = 2] = "HideMapMark";
+    a[a.ShowMapMark = 3] = "ShowMapMark"
+}(UnionToggleMapMarkState = exports.UnionToggleMapMarkState || (exports.UnionToggleMapMarkState = {}));
+exports.unionToUnionToggleMapMarkState = unionToUnionToggleMapMarkState;
+exports.unionListToUnionToggleMapMarkState = unionListToUnionToggleMapMarkState;
 //# sourceMappingURL=union-toggle-map-mark-state.js.map

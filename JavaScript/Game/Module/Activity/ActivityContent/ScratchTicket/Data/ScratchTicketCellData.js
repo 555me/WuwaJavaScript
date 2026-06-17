@@ -1,21 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ScratchTicketCellData = void 0;
-class ScratchTicketCellData {
-    constructor(t) {
-        this.Index = 0, this.Dol = void 0, this.Index = t
+});
+exports.ScratchTicketCellData = void 0;
+class ScratchTicketCellData
+{
+    constructor(t)
+    {
+        this.Index = 0;
+        this.Dol = void 0;
+        this.Index = t
     }
-    SetRewardItem(t) {
-        this.Dol = [{
+    SetRewardItem(t)
+    {
+        this.Dol = [
+        {
             ItemId: t.L8n,
             IncId: 0
         }, t.D8n]
     }
-    IsLock() {
+    IsLock()
+    {
         return void 0 === this.Dol
     }
-    GetItemData() {
+    GetItemData()
+    {
         return this.Dol
     }
 }

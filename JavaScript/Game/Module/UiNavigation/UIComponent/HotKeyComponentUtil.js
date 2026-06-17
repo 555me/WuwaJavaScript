@@ -1,60 +1,75 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.HotKeyComponentUtil = exports.cacheKey2CompMap = void 0;
-const UE = require("ue"),
-    Info_1 = require("../../../../Core/Common/Info"),
-    RewardTakeComponent_1 = require("./RewardTakeComponent");
+});
+exports.HotKeyComponentUtil = exports.cacheKey2CompMap = void 0;
+const UE = require("ue");
+Info_1 = require("../../../../Core/Common/Info");
+RewardTakeComponent_1 = require("./RewardTakeComponent");
 exports.cacheKey2CompMap = {
     RewardTakeDataCallback: RewardTakeComponent_1.RewardTakeComponent
 };
-class HotKeyComponentUtil {
-    static HRp(t, e) {
+class HotKeyComponentUtil
+{
+    static HRp(t, e)
+    {
         var o = [];
         if (t?.HotKeyItemSet)
             for (const a of t.HotKeyItemSet)
                 for (const n of a.GetHotKeyComponentArray()) n instanceof e && o.push(n);
         return o
     }
-    static jRp(t) {
-        if (t?.IsValid()) {
+    static jRp(t)
+    {
+        if (t?.IsValid())
+        {
             t = t.GetOwner();
             if (t?.IsValid()) return t.GetComponentByClass(UE.TsUiNavigationPanelConfig_C.StaticClass())
         }
     }
-    static SetupComponents(t, e, o) {
-        if (!Info_1.Info.IsInTouch()) {
+    static SetupComponents(t, e, o)
+    {
+        if (!Info_1.Info.IsInTouch())
+        {
             t = this.jRp(t);
-            if (t) {
-                var a = exports.cacheKey2CompMap[e],
-                    n = this.HRp(t, a);
+            if (t)
+            {
+                var a = exports.cacheKey2CompMap[e];
+                n = this.HRp(t, a);
                 if (0 < n.length)
                     for (const r of n) r instanceof a && r.SetDataCallback(o);
                 else this.$Rp(t, e, a, o)
             }
         }
     }
-    static ExecuteOnComponents(t, e, o) {
-        return Info_1.Info.IsInTouch() ? 0 : (t = this.jRp(t), this.WRp(t, e, o))
+    static ExecuteOnComponents(t, e, o)
+    {
+        return Info_1.Info.IsInTouch() ? 0 : (t = this.jRp(t); this.WRp(t, e, o))
     }
-    static WRp(t, e, o) {
+    static WRp(t, e, o)
+    {
         t = this.HRp(t, e);
         for (const a of t) o(a);
         return t.length
     }
-    static $Rp(t, e, o, a) {
-        t.CacheHotKeyComponentCallbackMap || (t.CacheHotKeyComponentCallbackMap = new Map), t
-            .CacheHotKeyComponentCallbackMap.set(e, t => {
-                for (const e of t.GetHotKeyComponentArray()) e instanceof o && e.SetDataCallback(a)
-            })
+    static $Rp(t, e, o, a)
+    {
+        t.CacheHotKeyComponentCallbackMap || (t.CacheHotKeyComponentCallbackMap = new Map), t.CacheHotKeyComponentCallbackMap.set(e; t =>
+        {
+            for (const e of t.GetHotKeyComponentArray()) e instanceof o && e.SetDataCallback(a)
+        })
     }
-    static GetCacheCallback(t, e) {
+    static GetCacheCallback(t, e)
+    {
         return t.CacheHotKeyComponentCallbackMap?.get(e)
     }
-    static ClearCacheCallback(t, e) {
+    static ClearCacheCallback(t, e)
+    {
         t.CacheHotKeyComponentCallbackMap?.delete(e)
     }
-    static ClearAllCacheCallbacks(t) {
+    static ClearAllCacheCallbacks(t)
+    {
         t.CacheHotKeyComponentCallbackMap?.clear()
     }
 }

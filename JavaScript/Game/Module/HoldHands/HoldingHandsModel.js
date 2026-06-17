@@ -1,25 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.HoldingHandsModel = void 0;
+});
+exports.HoldingHandsModel = void 0;
 const ModelBase_1 = require("../../../Core/Framework/ModelBase");
-class HoldingHandsModel extends ModelBase_1.ModelBase {
-    constructor() {
-        super(...arguments), this.Relations = new Map
+class HoldingHandsModel extends ModelBase_1.ModelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.Relations = new Map
     }
-    OnInit() {
+    OnInit()
+    {
         return !0
     }
-    OnClear() {
+    OnClear()
+    {
         return this.Relations.clear(), !0
     }
-    SetRelation(e, t) {
+    SetRelation(e, t)
+    {
         this.Relations.set(e, t)
     }
-    DeleteRelation(e) {
+    DeleteRelation(e)
+    {
         this.Relations.delete(e)
     }
-    GetRelation(e) {
+    GetRelation(e)
+    {
         return this.Relations.get(e)
     }
 }

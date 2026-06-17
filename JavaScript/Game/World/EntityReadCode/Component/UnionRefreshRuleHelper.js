@@ -1,14 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionRefreshRuleHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbCdRefreshRule_1 = require("./FbCdRefreshRule"),
-    FbFixedDateTimeRefreshRule_1 = require("./FbFixedDateTimeRefreshRule"),
-    FbRandomNpcRule_1 = require("./FbRandomNpcRule");
-class UnionRefreshRuleHelper {
-    static GetUnionRefreshRuleObject(e) {
-        switch (e) {
+});
+exports.UnionRefreshRuleHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbCdRefreshRule_1 = require("./FbCdRefreshRule");
+FbFixedDateTimeRefreshRule_1 = require("./FbFixedDateTimeRefreshRule");
+FbRandomNpcRule_1 = require("./FbRandomNpcRule");
+class UnionRefreshRuleHelper
+{
+    static GetUnionRefreshRuleObject(e)
+    {
+        switch (e)
+        {
             case fb_component_1.UnionRefreshRule.CdRefreshRule:
                 return new fb_component_1.CdRefreshRule;
             case fb_component_1.UnionRefreshRule.FixedDateTimeRefreshRule:
@@ -19,8 +24,10 @@ class UnionRefreshRuleHelper {
                 return
         }
     }
-    static ReadUnionRefreshRule(e, n) {
-        if (void 0 !== n) switch (e) {
+    static ReadUnionRefreshRule(e, n)
+    {
+        if (void 0 !== n) switch (e)
+        {
             case fb_component_1.UnionRefreshRule.CdRefreshRule:
                 return FbCdRefreshRule_1.FbCdRefreshRule.Create(n);
             case fb_component_1.UnionRefreshRule.FixedDateTimeRefreshRule:

@@ -1,182 +1,198 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RoleSkinData = void 0;
-const QualityInfoById_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoById"),
-    LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    WeaponSkinDefine_1 = require("../Tab/Weapon/WeaponSkinDefine");
-class RoleSkinData {
-    constructor(e) {
-        this.ItemId = void 0, this.qIl = void 0, this.Rjt = !0, this.ItemId = e, this.qIl = ConfigManager_1
-            .ConfigManager.SkinConfig.GetRoleSkinConfig(this.ItemId)
+});
+exports.RoleSkinData = void 0;
+const QualityInfoById_1 = require("../../../../Core/Define/ConfigQuery/QualityInfoById");
+LocalStorageDefine_1 = require("../../../Common/LocalStorageDefine");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+WeaponSkinDefine_1 = require("../Tab/Weapon/WeaponSkinDefine");
+class RoleSkinData
+{
+    constructor(e)
+    {
+        this.ItemId = void 0;
+        this.qIl = void 0;
+        this.Rjt = !0;
+        this.ItemId = e;
+        this.qIl = ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(this.ItemId)
     }
-    GetItemConfig() {
+    GetItemConfig()
+    {
         return ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfigData(this.ItemId)
     }
-    GetItemId() {
+    GetItemId()
+    {
         return this.ItemId
     }
-    GetName() {
-        return this.GetItemConfig()
-            .Name
+    GetName()
+    {
+        return this.GetItemConfig().Name
     }
-    GetTitleName() {
-        return this.GetRoleSkinConfig()
-            .TitleName
+    GetTitleName()
+    {
+        return this.GetRoleSkinConfig().TitleName
     }
-    GetSubTitle() {
-        return this.GetRoleSkinConfig()
-            .SubDecName
+    GetSubTitle()
+    {
+        return this.GetRoleSkinConfig().SubDecName
     }
-    GetDesc() {
-        return this.GetItemConfig()
-            .BgDescription
+    GetDesc()
+    {
+        return this.GetItemConfig().BgDescription
     }
-    GetFunctionDesc() {
-        return this.GetRoleSkinConfig()
-            .FunctionDesc
+    GetFunctionDesc()
+    {
+        return this.GetRoleSkinConfig().FunctionDesc
     }
-    GetQuality() {
-        return this.GetItemConfig()
-            .QualityId
+    GetQuality()
+    {
+        return this.GetItemConfig().QualityId
     }
-    IsLocked() {
+    IsLocked()
+    {
         return this.Rjt
     }
-    LockSkin() {
+    LockSkin()
+    {
         this.Rjt = !0
     }
-    UnlockSkin() {
+    UnlockSkin()
+    {
         this.Rjt = !1
     }
-    IsWear() {
+    IsWear()
+    {
         var e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.GetRoleId());
         return void 0 !== e && e.GetRoleSkinId() === this.ItemId
     }
-    IsOriginalSkin() {
+    IsOriginalSkin()
+    {
         var e = this.qIl.RoleId;
-        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e)
-            .SkinId === this.ItemId
+        return ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e).SkinId === this.ItemId
     }
-    GetItemCount() {
+    GetItemCount()
+    {
         return this.IsLocked() ? 0 : 1
     }
-    GetRoleSkinConfig() {
+    GetRoleSkinConfig()
+    {
         return this.qIl
     }
-    GetRoleId() {
-        return this.GetRoleSkinConfig()
-            .RoleId
+    GetRoleId()
+    {
+        return this.GetRoleSkinConfig().RoleId
     }
-    GetUiMeshId() {
+    GetUiMeshId()
+    {
         return this.qIl.UiMeshId
     }
-    GetIfHaveRole() {
+    GetIfHaveRole()
+    {
         return void 0 !== ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.GetRoleId())
     }
-    IsWearWeaponSkin() {
+    IsWearWeaponSkin()
+    {
         var e;
-        return !this.IsLocked() && !(!this.IsWear() || (e = this.qIl.SuitWeaponSkinId) <= 0 || ModelManager_1
-            .ModelManager.WeaponSkinModel.GetSkinIdByRoleId(this.GetRoleId()) !== e)
+        return !this.IsLocked() && !(!this.IsWear() || (e = this.qIl.SuitWeaponSkinId) <= 0 || ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(this.GetRoleId()) !== e)
     }
-    GetBuyPreviewRoleCardPath() {
-        return this.GetRoleSkinConfig()
-            .PreviewRoleCard
+    GetBuyPreviewRoleCardPath()
+    {
+        return this.GetRoleSkinConfig().PreviewRoleCard
     }
-    GetBuyPreviewRoleQualityBgPath() {
+    GetBuyPreviewRoleQualityBgPath()
+    {
         var e = this.GetQuality();
-        return QualityInfoById_1.configQualityInfoById.GetConfig(e)
-            .RoleSkinQualityBg
+        return QualityInfoById_1.configQualityInfoById.GetConfig(e).RoleSkinQualityBg
     }
-    GetShopBuyPreviewCardPath() {
-        return this.GetRoleSkinConfig()
-            .BuyShopPreviewRoleCard
+    GetShopBuyPreviewCardPath()
+    {
+        return this.GetRoleSkinConfig().BuyShopPreviewRoleCard
     }
-    GetSuitWeaponPreviewTexturePath() {
-        return this.GetSuitWeaponSkinConfig()
-            ?.CardIconPath ?? ""
+    GetSuitWeaponPreviewTexturePath()
+    {
+        return this.GetSuitWeaponSkinConfig()?.CardIconPath ?? ""
     }
-    GetSuitWeaponQualityBgPath() {
-        var e = this.GetSuitWeaponSkinConfig()
-            ?.QualityId ?? 0;
-        return QualityInfoById_1.configQualityInfoById.GetConfig(e)
-            .WeaponSkinQualityBg
+    GetSuitWeaponQualityBgPath()
+    {
+        var e = this.GetSuitWeaponSkinConfig()?.QualityId ?? 0;
+        return QualityInfoById_1.configQualityInfoById.GetConfig(e).WeaponSkinQualityBg
     }
-    GetSuitWeaponSkinConfig() {
+    GetSuitWeaponSkinConfig()
+    {
         var e = this.GetSuitWeaponSkinId();
-        if (!(e <= 0)) return ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(this
-        .GetSuitWeaponSkinId())
+        if (!(e <= 0)) return ConfigManager_1.ConfigManager.SkinConfig.GetWeaponSkinConfig(this.GetSuitWeaponSkinId())
     }
-    GetSuitWeaponMeshData() {
-        return this.GetSuitWeaponSkinConfig()
-            ?.Models ?? []
+    GetSuitWeaponMeshData()
+    {
+        return this.GetSuitWeaponSkinConfig()?.Models ?? []
     }
-    GetRoleMeshId() {
-        return this.GetRoleSkinConfig()
-            .MeshId
+    GetRoleMeshId()
+    {
+        return this.GetRoleSkinConfig().MeshId
     }
-    GetRoleUiMeshId() {
-        return this.GetRoleSkinConfig()
-            .UiMeshId
+    GetRoleUiMeshId()
+    {
+        return this.GetRoleSkinConfig().UiMeshId
     }
-    GetRoleBody() {
-        return this.GetRoleSkinConfig()
-            .RoleBody
+    GetRoleBody()
+    {
+        return this.GetRoleSkinConfig().RoleBody
     }
-    GetSuitWeaponSkinId() {
-        var e = this.GetRoleSkinConfig()
-            .SuitWeaponSkinId;
+    GetSuitWeaponSkinId()
+    {
+        var e = this.GetRoleSkinConfig().SuitWeaponSkinId;
         return e <= 0 ? WeaponSkinDefine_1.WEAPON_SKIN_DEFAULT_ID : e
     }
-    GetRoleStandPath() {
-        return this.GetRoleSkinConfig()
-            .RoleStand
+    GetRoleStandPath()
+    {
+        return this.GetRoleSkinConfig().RoleStand
     }
-    GetSpineSkeletonData() {
-        return this.GetRoleSkinConfig()
-            .SpineSkeletonData
+    GetSpineSkeletonData()
+    {
+        return this.GetRoleSkinConfig().SpineSkeletonData
     }
-    GetSmallSpineAtlas() {
-        return this.GetRoleSkinConfig()
-            .SmallSpineAtlas
+    GetSmallSpineAtlas()
+    {
+        return this.GetRoleSkinConfig().SmallSpineAtlas
     }
-    GetPayShopPreviewRoleTexturePath() {
-        return this.GetRoleSkinConfig()
-            .PayShopPreviewRoleTexturePath
+    GetPayShopPreviewRoleTexturePath()
+    {
+        return this.GetRoleSkinConfig().PayShopPreviewRoleTexturePath
     }
-    GetPayShopPreviewRoleTextureBgPath() {
-        return this.GetRoleSkinConfig()
-            .PayShopPreviewRoleTextureBgPath
+    GetPayShopPreviewRoleTextureBgPath()
+    {
+        return this.GetRoleSkinConfig().PayShopPreviewRoleTextureBgPath
     }
-    GetPayShopPreviewWeaponTexturePath() {
-        return this.GetRoleSkinConfig()
-            .PayShopPreviewWeaponTexturePath
+    GetPayShopPreviewWeaponTexturePath()
+    {
+        return this.GetRoleSkinConfig().PayShopPreviewWeaponTexturePath
     }
-    GetObtainFrameColor1() {
-        return this.GetRoleSkinConfig()
-            .RoleObtainColor1
+    GetObtainFrameColor1()
+    {
+        return this.GetRoleSkinConfig().RoleObtainColor1
     }
-    GetObtainFrameColor2() {
-        return this.GetRoleSkinConfig()
-            .RoleObtainColor2
+    GetObtainFrameColor2()
+    {
+        return this.GetRoleSkinConfig().RoleObtainColor2
     }
-    GetPayShopPreviewBuyRoleTexturePath() {
-        return this.GetRoleSkinConfig()
-            .PayShopPreviewBuyRoleTexturePath
+    GetPayShopPreviewBuyRoleTexturePath()
+    {
+        return this.GetRoleSkinConfig().PayShopPreviewBuyRoleTexturePath
     }
-    GetPayShopPreviewBuyRoleSuitWeaponTexturePath() {
-        return this.GetRoleSkinConfig()
-            .PayShopPreviewBuyRoleSuitWeaponTexturePath
+    GetPayShopPreviewBuyRoleSuitWeaponTexturePath()
+    {
+        return this.GetRoleSkinConfig().PayShopPreviewBuyRoleSuitWeaponTexturePath
     }
-    GetShareTexturePath() {
-        return this.GetRoleSkinConfig()
-            .ShareTexturePath
+    GetShareTexturePath()
+    {
+        return this.GetRoleSkinConfig().ShareTexturePath
     }
-    GetHasNewFlag() {
-        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey
-            .RoleSkinRedDot, this.GetItemId())
+    GetHasNewFlag()
+    {
+        return ModelManager_1.ModelManager.NewFlagModel.HasNewFlag(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleSkinRedDot; this.GetItemId())
     }
 }
 exports.RoleSkinData = RoleSkinData;

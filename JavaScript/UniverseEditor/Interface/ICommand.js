@@ -1,18 +1,29 @@
 "use strict";
 
-function parseGameCommand(e) {
-    try {
+function parseGameCommand(e)
+{
+    try
+    {
         return JSON.parse(e)
-    } catch (e) {}
+    }
+    catch (e)
+    {}
 }
 
-function parseEditorCommand(e) {
-    try {
+function parseEditorCommand(e)
+{
+    try
+    {
         return JSON.parse(e)
-    } catch (e) {}
+    }
+    catch (e)
+    {}
 }
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.parseEditorCommand = exports.parseGameCommand = void 0, exports.parseGameCommand = parseGameCommand,
-    exports.parseEditorCommand = parseEditorCommand;
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.parseEditorCommand = exports.parseGameCommand = void 0;
+exports.parseGameCommand = parseGameCommand;
+exports.parseEditorCommand = parseEditorCommand;
 //# sourceMappingURL=ICommand.js.map

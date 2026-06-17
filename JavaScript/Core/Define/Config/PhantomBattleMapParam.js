@@ -1,78 +1,99 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomBattleMapParam = void 0;
+});
+exports.PhantomBattleMapParam = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PhantomBattleMapParam {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PhantomBattleMapParam
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get MapId() {
+    get MapId()
+    {
         return this.mapid()
     }
-    get BigMapDefaultScale() {
+    get BigMapDefaultScale()
+    {
         return this.bigmapdefaultscale()
     }
-    get BigMapMinScale() {
+    get BigMapMinScale()
+    {
         return this.bigmapminscale()
     }
-    get BigMapMaxScale() {
+    get BigMapMaxScale()
+    {
         return this.bigmapmaxscale()
     }
-    get TileRange() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.tilerangeLength(), this.tilerange, this)
+    get TileRange()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.tilerangeLength(); this.tilerange, this)
     }
-    get MapName() {
+    get MapName()
+    {
         return this.mapname()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsPhantomBattleMapParam(t, i) {
-        return (i || new PhantomBattleMapParam)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPhantomBattleMapParam(t, i)
+    {
+        return (i || new PhantomBattleMapParam).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapid() {
+    mapid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bigmapdefaultscale() {
+    bigmapdefaultscale()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bigmapminscale() {
+    bigmapminscale()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    bigmapmaxscale() {
+    bigmapmaxscale()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetTilerangeAt(t) {
+    GetTilerangeAt(t)
+    {
         return this.tilerange(t)
     }
-    tilerange(t, i) {
-        var s = this.J7.__offset(this.z7, 14),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    tilerange(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    tilerangeLength() {
+    tilerangeLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    mapname(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    mapname(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.PhantomBattleMapParam = PhantomBattleMapParam;

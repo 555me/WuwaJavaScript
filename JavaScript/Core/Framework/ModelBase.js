@@ -1,30 +1,41 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ModelBase = void 0;
-class ModelBase {
-    Init() {
+});
+exports.ModelBase = void 0;
+class ModelBase
+{
+    Init()
+    {
         return this.OnInit()
     }
-    Clear() {
+    Clear()
+    {
         return this.OnClear()
     }
-    LeaveLevel() {
+    LeaveLevel()
+    {
         return this.OnLeaveLevel()
     }
-    ChangeMode() {
+    ChangeMode()
+    {
         return this.OnChangeMode()
     }
-    OnInit() {
+    OnInit()
+    {
         return !0
     }
-    OnClear() {
+    OnClear()
+    {
         return !0
     }
-    OnLeaveLevel() {
+    OnLeaveLevel()
+    {
         return !0
     }
-    OnChangeMode() {
+    OnChangeMode()
+    {
         return !0
     }
 }

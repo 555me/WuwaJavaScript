@@ -1,33 +1,37 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FilterLogic = void 0;
-const Log_1 = require("../../../../../../Core/Common/Log"),
-    ConfigManager_1 = require("../../../../../Manager/ConfigManager"),
-    FilterTypeFunctionLibrary_1 = require("./FilterTypeFunctionLibrary"),
-    CalabashCollectFilter_1 = require("./Rule/CalabashCollectFilter"),
-    ComposeFilter_1 = require("./Rule/ComposeFilter"),
-    CookFilter_1 = require("./Rule/CookFilter"),
-    DangoAbyssPluginFilter_1 = require("./Rule/DangoAbyssPluginFilter"),
-    DungeonDetectFilter_1 = require("./Rule/DungeonDetectFilter"),
-    FishingItemFilter_1 = require("./Rule/FishingItemFilter"),
-    InventoryFilter_1 = require("./Rule/InventoryFilter"),
-    ItemFilter_1 = require("./Rule/ItemFilter"),
-    MonsterDetectFilter_1 = require("./Rule/MonsterDetectFilter"),
-    MonsterHandBookFilter_1 = require("./Rule/MonsterHandBookFilter"),
-    PhantomFetterFilter_1 = require("./Rule/PhantomFetterFilter"),
-    PhantomFilter_1 = require("./Rule/PhantomFilter"),
-    PinballFormationFilter_1 = require("./Rule/PinballFormationFilter"),
-    PinballRoleSelectFilter_1 = require("./Rule/PinballRoleSelectFilter"),
-    PinballWeaponFilter_1 = require("./Rule/PinballWeaponFilter"),
-    RoleFilter_1 = require("./Rule/RoleFilter"),
-    SilentAreaDetectFilter_1 = require("./Rule/SilentAreaDetectFilter"),
-    VisionAssembleFilter_1 = require("./Rule/VisionAssembleFilter"),
-    VisionDestroyFilter_1 = require("./Rule/VisionDestroyFilter"),
-    WeaponHandBookFilter_1 = require("./Rule/WeaponHandBookFilter"),
-    WeaponSkinHandBookFilter_1 = require("./Rule/WeaponSkinHandBookFilter");
-class FilterLogic {
-    constructor() {
+});
+exports.FilterLogic = void 0;
+const Log_1 = require("../../../../../../Core/Common/Log");
+ConfigManager_1 = require("../../../../../Manager/ConfigManager");
+FilterTypeFunctionLibrary_1 = require("./FilterTypeFunctionLibrary");
+CalabashCollectFilter_1 = require("./Rule/CalabashCollectFilter");
+ComposeFilter_1 = require("./Rule/ComposeFilter");
+CookFilter_1 = require("./Rule/CookFilter");
+DangoAbyssPluginFilter_1 = require("./Rule/DangoAbyssPluginFilter");
+DungeonDetectFilter_1 = require("./Rule/DungeonDetectFilter");
+FishingItemFilter_1 = require("./Rule/FishingItemFilter");
+InventoryFilter_1 = require("./Rule/InventoryFilter");
+ItemFilter_1 = require("./Rule/ItemFilter");
+MonsterDetectFilter_1 = require("./Rule/MonsterDetectFilter");
+MonsterHandBookFilter_1 = require("./Rule/MonsterHandBookFilter");
+PhantomFetterFilter_1 = require("./Rule/PhantomFetterFilter");
+PhantomFilter_1 = require("./Rule/PhantomFilter");
+PinballFormationFilter_1 = require("./Rule/PinballFormationFilter");
+PinballRoleSelectFilter_1 = require("./Rule/PinballRoleSelectFilter");
+PinballWeaponFilter_1 = require("./Rule/PinballWeaponFilter");
+RoleFilter_1 = require("./Rule/RoleFilter");
+SilentAreaDetectFilter_1 = require("./Rule/SilentAreaDetectFilter");
+VisionAssembleFilter_1 = require("./Rule/VisionAssembleFilter");
+VisionDestroyFilter_1 = require("./Rule/VisionDestroyFilter");
+WeaponHandBookFilter_1 = require("./Rule/WeaponHandBookFilter");
+WeaponSkinHandBookFilter_1 = require("./Rule/WeaponSkinHandBookFilter");
+class FilterLogic
+{
+    constructor()
+    {
         this.VLt = {
             [1]: new RoleFilter_1.RoleFilter,
             2: new PhantomFilter_1.PhantomFilter,
@@ -52,7 +56,8 @@ class FilterLogic {
             21: new PinballFormationFilter_1.PinballFormationFilter,
             22: new PinballWeaponFilter_1.PinballWeaponFilter,
             23: new PinballRoleSelectFilter_1.PinballRoleSelectFilter
-        }, this.HLt = {
+        };
+        this.HLt = {
             [1]: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetElementFilterData,
             2: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetWeaponFilterData,
             3: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetPhantomFilterData,
@@ -99,88 +104,106 @@ class FilterLogic {
             47: FilterTypeFunctionLibrary_1.FilterTypeFunctionLibrary.GetRoleLangCustomData
         }
     }
-    GetDataFuncByType(e) {
+    GetDataFuncByType(e)
+    {
         var r = this.HLt[e];
         return r || Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 75, "GetDataFuncByType not found " + e), r
     }
-    jLt(e) {
+    jLt(e)
+    {
         return this.VLt[e].DefaultFilterList()
     }
-    WLt(e, r) {
-        var i = this.VLt[e],
-            i = (i.InitFilterMap(), i.GetFilterFunction(r));
+    WLt(e, r)
+    {
+        var i = this.VLt[e];
+        i = (i.InitFilterMap(); i.GetFilterFunction(r));
         if (i) return i;
         Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 10, "传入的筛选项id查找不到对应方法", ["数据类型", e], ["筛选表格类型", r])
     }
-    KLt(e, r, i, t) {
+    KLt(e, r, i, t)
+    {
         var n = this.WLt(r, i);
         if (!n) return e;
         var l = [];
-        for (const F of e) {
+        for (const F of e)
+        {
             var o = n(F, t);
-            if (o instanceof Array) {
+            if (o instanceof Array)
+            {
                 for (const a of o)
-                    if (t.has(a)) {
+                    if (t.has(a))
+                    {
                         l.push(F);
                         break
                     }
-            } else t.has(o) && l.push(F)
+            }
+            else t.has(o) && l.push(F)
         }
         return l
     }
-    QLt(e, r, i, t) {
+    QLt(e, r, i, t)
+    {
         var n = this.WLt(r, i);
         if (!n) return {
             FindList: [],
             UnFindList: e
         };
-        var l = [],
-            o = [];
-        for (const a of e) {
+        var l = [];
+        o = [];
+        for (const a of e)
+        {
             var F = n(a, t);
-            if (F instanceof Array) {
+            if (F instanceof Array)
+            {
                 let e = !1;
                 for (const u of F)
-                    if (t.has(u)) {
-                        l.push(a), e = !0;
+                    if (t.has(u))
+                    {
+                        l.push(a);
+                        e = !0;
                         break
                     } e || o.push(a)
-            } else(t.has(F) ? l : o)
-                .push(a)
+            }
+            else(t.has(F) ? l : o).push(a)
         }
         return {
             FindList: l,
             UnFindList: o
         }
     }
-    GetFilterList(e, i, r, t, n) {
+    GetFilterList(e, i, r, t, n)
+    {
         var l = [];
         let o = [];
-        var F, a, u = this.jLt(i);
+        var F, a;
+        u = this.jLt(i);
         0 === u.length && (o = e);
         for (const b of u)
-            for (const L of e)(b(L) ? l : o)
-                .push(L);
-        if (r && t) {
+            for (const L of e)(b(L) ? l : o).push(L);
+        if (r && t)
+        {
             let e = o;
-            var y, _, c, s = [];
+            var y, _, c;
+            s = [];
             let r = !1;
-            for ([y, _] of n) _.size <= 0 || (r = !0, c = this.QLt(e, i, y, _), e = c.UnFindList, s.push(...c
-                .FindList));
+            for ([y, _] of n) _.size <= 0 || (r = !0; c = this.QLt(e, i, y, _); e = c.UnFindList, s.push(...c.FindList));
             return r ? s.concat(l) : e.concat(l)
         }
         let p = o;
         for ([F, a] of n) a.size <= 0 || (p = this.KLt(p, i, F, a));
         return p.concat(l)
     }
-    GetFilterItemDataList(e, r) {
-        var i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(e),
-            e = i.FilterType,
-            t = this.HLt[e];
-        if (t) {
-            var n = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(r),
-                r = t(i.IdList);
-            for (const l of r) l.SetIsShowIcon(n.IsShowIcon), l.NeedChangeColor = i.NeedChangeColor;
+    GetFilterItemDataList(e, r)
+    {
+        var i = ConfigManager_1.ConfigManager.FilterConfig.GetFilterRuleConfig(e);
+        e = i.FilterType;
+        t = this.HLt[e];
+        if (t)
+        {
+            var n = ConfigManager_1.ConfigManager.FilterConfig.GetFilterConfig(r);
+            r = t(i.IdList);
+            for (const l of r) l.SetIsShowIcon(n.IsShowIcon);
+            l.NeedChangeColor = i.NeedChangeColor;
             return r
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("Filter", 10, "传入的筛选表格类型未进行枚举定义以及方法实现", ["EFilterType", e])

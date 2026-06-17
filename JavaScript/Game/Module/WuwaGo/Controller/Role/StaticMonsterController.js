@@ -1,13 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.StaticMonsterController = void 0;
+});
+exports.StaticMonsterController = void 0;
 const WuWaGoMonsterControllerBase_1 = require("./WuWaGoMonsterControllerBase");
-class StaticMonsterController extends WuWaGoMonsterControllerBase_1.WuWaGoMonsterControllerBase {
-    constructor(e, t, o) {
+class StaticMonsterController extends WuWaGoMonsterControllerBase_1.WuWaGoMonsterControllerBase
+{
+    constructor(e, t, o)
+    {
         super(e, t, o)
     }
-    async OnExecuteAction() {
+    async OnExecuteAction()
+    {
         await this.TryAttackForward()
     }
 }

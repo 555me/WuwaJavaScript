@@ -1,19 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SurvivorsRogueCommandRewardSelect = void 0;
+});
+exports.SurvivorsRogueCommandRewardSelect = void 0;
 const SurvivorsRogueCommandBaseObtain_1 = require("./SurvivorsRogueCommandBaseObtain");
-class SurvivorsRogueCommandRewardSelect extends SurvivorsRogueCommandBaseObtain_1.SurvivorsRogueCommandBaseObtain {
-    constructor() {
-        super(...arguments), this.StepSize = 1
+class SurvivorsRogueCommandRewardSelect extends SurvivorsRogueCommandBaseObtain_1.SurvivorsRogueCommandBaseObtain
+{
+    constructor()
+    {
+        super(...arguments);
+        this.StepSize = 1
     }
-    ToString() {
+    ToString()
+    {
         return `[RewardSelect] Count: ${this.Uwd().zTd.length} `
     }
-    Uwd() {
+    Uwd()
+    {
         return this.Data.HTd.XTd
     }
-    GetViewInfo() {
+    GetViewInfo()
+    {
         var e = this.Uwd();
         return {
             CaptionId: "SurvivorPropSelection_ScreenName",

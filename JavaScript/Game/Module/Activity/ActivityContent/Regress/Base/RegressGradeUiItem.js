@@ -1,19 +1,28 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RegressGradeUiItem = void 0;
-class RegressGradeUiItem {
-    constructor() {
+});
+exports.RegressGradeUiItem = void 0;
+class RegressGradeUiItem
+{
+    constructor()
+    {
         this.u_1 = 1
     }
-    get Grade() {
+    get Grade()
+    {
         return this.u_1
     }
-    set Grade(e) {
-        this.u_1 = e, this.Cl()
+    set Grade(e)
+    {
+        this.u_1 = e;
+        this.Cl()
     }
-    Cl() {
-        switch (this.Grade) {
+    Cl()
+    {
+        switch (this.Grade)
+        {
             case 1:
                 this.OnSetToNormal();
                 break;
@@ -21,9 +30,12 @@ class RegressGradeUiItem {
                 this.OnSetToHyper()
         }
     }
-    OnSetToNormal() {}
-    OnSetToHyper() {}
-    BindRedDot(e) {}
+    OnSetToNormal()
+    {}
+    OnSetToHyper()
+    {}
+    BindRedDot(e)
+    {}
 }
 exports.RegressGradeUiItem = RegressGradeUiItem;
 //# sourceMappingURL=RegressGradeUiItem.js.map

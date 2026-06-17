@@ -1,80 +1,104 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FightPhotoLevelGroupData = void 0;
-const Log_1 = require("../../../../../../Core/Common/Log"),
-    TimeUtil_1 = require("../../../../../Common/TimeUtil"),
-    ConfigManager_1 = require("../../../../../Manager/ConfigManager");
-class FightPhotoLevelGroupData {
-    constructor(t) {
-        this.Lo = void 0, this.yPd = [], this.NAu = 0, this.TD0 = [], this.Lo = t
+});
+exports.FightPhotoLevelGroupData = void 0;
+const Log_1 = require("../../../../../../Core/Common/Log");
+TimeUtil_1 = require("../../../../../Common/TimeUtil");
+ConfigManager_1 = require("../../../../../Manager/ConfigManager");
+class FightPhotoLevelGroupData
+{
+    constructor(t)
+    {
+        this.Lo = void 0;
+        this.yPd = [];
+        this.NAu = 0;
+        this.TD0 = [];
+        this.Lo = t
     }
-    PushFightPhotoLevel(t) {
+    PushFightPhotoLevel(t)
+    {
         this.yPd.push(t);
         for (const e of t.TargetRoles) this.TD0.includes(e) || this.TD0.push(e)
     }
-    get LevelIdList() {
+    get LevelIdList()
+    {
         return this.Lo.Difficulty
     }
-    get LevelDataList() {
+    get LevelDataList()
+    {
         return this.yPd
     }
-    set UnlockTime(t) {
+    set UnlockTime(t)
+    {
         this.NAu = t / TimeUtil_1.TimeUtil.InverseMillisecond
     }
-    get UnlockTime() {
+    get UnlockTime()
+    {
         return this.NAu
     }
-    IsReachUnlockTime() {
+    IsReachUnlockTime()
+    {
         var t = TimeUtil_1.TimeUtil.GetServerTime();
         return 0 === this.NAu || this.UnlockTime < t
     }
-    get IsUnLock() {
+    get IsUnLock()
+    {
         return this.IsReachUnlockTime()
     }
-    get IsFinished() {
+    get IsFinished()
+    {
         for (const t of this.yPd)
             if (!t.IsFinished) return !1;
         return !0
     }
-    get FirstUnFinishedLevelData() {
-        return this.yPd.find(t => t.IsUnLock && !t.IsFinished) ?? this.yPd.find(t => !t.IsUnLock) ?? this.yPd[this
-            .yPd.length - 1]
+    get FirstUnFinishedLevelData()
+    {
+        return this.yPd.find(t => t.IsUnLock && !t.IsFinished) ?? this.yPd.find(t => !t.IsUnLock) ?? this.yPd[this.yPd.length - 1]
     }
-    get HasRedDot() {
+    get HasRedDot()
+    {
         for (const t of this.yPd)
             if (t.HasRedDot) return !0;
         return !1
     }
-    get Id() {
+    get Id()
+    {
         return this.Lo.Id
     }
-    get SortId() {
+    get SortId()
+    {
         return this.Lo.SortId
     }
-    get ThemeName() {
+    get ThemeName()
+    {
         return this.Lo.ThemeName
     }
-    get RoleTextureLight() {
+    get RoleTextureLight()
+    {
         return this.Lo.RoleTextureLight
     }
-    get RoleTextureDark() {
+    get RoleTextureDark()
+    {
         return this.Lo.RoleTextureDark
     }
-    get NumTexture() {
+    get NumTexture()
+    {
         return this.Lo.NumSprite
     }
-    get NumTexture2() {
+    get NumTexture2()
+    {
         return this.Lo.NumTextureAdd
     }
-    get TargetRoleName() {
+    get TargetRoleName()
+    {
         var t, e;
-        return 1 < this.TD0.length ? this.Lo.TargetRoleListName : void 0 === (t = this.TD0[0]) ? "" : (e =
-            ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)) ? e.Name : (Log_1.Log.CheckError() &&
-            Log_1.Log.Error("FightPhotograph", 71, "关卡组拍照目标不存在", ["levelGroupId", this.Lo.Id], ["roleId", t]),
-            "")
+        return 1 < this.TD0.length ? this.Lo.TargetRoleListName : void 0 === (t = this.TD0[0]) ? "" : (e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t)) ? e.Name : (Log_1.Log.CheckError() && Log_1.Log.Error("FightPhotograph", 71, "关卡组拍照目标不存在", ["levelGroupId";
+this.Lo.Id], ["roleId", t]), "")
     }
-    get TargetRoleIds() {
+    get TargetRoleIds()
+    {
         return this.TD0
     }
 }

@@ -1,79 +1,98 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WeaponInstance = void 0;
-const ConfigManager_1 = require("../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../Manager/ModelManager"),
-    WeaponDataBase_1 = require("./Data/WeaponDataBase");
-class WeaponInstance extends WeaponDataBase_1.WeaponDataBase {
-    constructor() {
-        super(...arguments), this.WeaponItem = void 0
+});
+exports.WeaponInstance = void 0;
+const ConfigManager_1 = require("../../Manager/ConfigManager");
+ModelManager_1 = require("../../Manager/ModelManager");
+WeaponDataBase_1 = require("./Data/WeaponDataBase");
+class WeaponInstance extends WeaponDataBase_1.WeaponDataBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.WeaponItem = void 0
     }
-    SetWeaponItem(e) {
+    SetWeaponItem(e)
+    {
         this.WeaponItem = e
     }
-    SetLevel(e) {
+    SetLevel(e)
+    {
         this.WeaponItem.Cjn = e
     }
-    GetLevel() {
+    GetLevel()
+    {
         return this.WeaponItem.Cjn
     }
-    SetExp(e) {
+    SetExp(e)
+    {
         this.WeaponItem.gjn = e
     }
-    GetExp() {
+    GetExp()
+    {
         return this.WeaponItem.gjn
     }
-    SetResonanceLevel(e) {
+    SetResonanceLevel(e)
+    {
         this.WeaponItem.fjn = e
     }
-    GetResonanceLevel() {
+    GetResonanceLevel()
+    {
         return this.WeaponItem.fjn
     }
-    SetBreachLevel(e) {
+    SetBreachLevel(e)
+    {
         this.WeaponItem.ujn = e
     }
-    GetBreachLevel() {
+    GetBreachLevel()
+    {
         return this.WeaponItem.ujn
     }
-    GetIncId() {
+    GetIncId()
+    {
         return this.WeaponItem.b9n
     }
-    GetItemId() {
+    GetItemId()
+    {
         var e = this.GetIncId();
-        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e)
-            .GetConfigId()
+        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e).GetConfigId()
     }
-    IsLock() {
+    IsLock()
+    {
         var e = this.GetIncId();
-        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e)
-            .GetIsLock()
+        return ModelManager_1.ModelManager.InventoryModel.GetWeaponItemData(e).GetIsLock()
     }
-    IsTrial() {
+    IsTrial()
+    {
         return !1
     }
-    HasRole() {
+    HasRole()
+    {
         return 0 < this.GetRoleId()
     }
-    SetRoleId(e) {
+    SetRoleId(e)
+    {
         this.WeaponItem.Q6n = e
     }
-    GetRoleId() {
+    GetRoleId()
+    {
         return this.WeaponItem.Q6n
     }
-    GetMaterialExp() {
-        var e = this.GetItemConfig()
-            .QualityId,
-            e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponQualityInfo(e),
-            t = this.GetExp(),
-            a = this.GetLevel();
-        return t <= 0 && 1 === a ? e.BasicExp : (a = ConfigManager_1.ConfigManager.WeaponConfig
-            .GetWeaponExpCoefficient(), Math.floor(e.BasicExp + (this.GetLastLevelMaxExp() + t) * a))
+    GetMaterialExp()
+    {
+        var e = this.GetItemConfig().QualityId;
+        e = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponQualityInfo(e);
+        t = this.GetExp();
+        a = this.GetLevel();
+        return t <= 0 && 1 === a ? e.BasicExp : (a = ConfigManager_1.ConfigManager.WeaponConfig.GetWeaponExpCoefficient(), Math.floor(e.BasicExp + (this.GetLastLevelMaxExp() + t) * a))
     }
-    HasWeaponCultivated() {
-        var e = 1 < this.GetResonanceLevel(),
-            t = 1 < this.GetLevel(),
-            a = 0 < this.GetExp();
+    HasWeaponCultivated()
+    {
+        var e = 1 < this.GetResonanceLevel();
+        t = 1 < this.GetLevel();
+        a = 0 < this.GetExp();
         return e || t || a
     }
 }

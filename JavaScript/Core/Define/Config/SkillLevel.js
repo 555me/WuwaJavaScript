@@ -1,77 +1,96 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SkillLevel = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class SkillLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.SkillLevel = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class SkillLevel
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get SkillLevelGroupId() {
+    get SkillLevelGroupId()
+    {
         return this.skilllevelgroupid()
     }
-    get SkillId() {
+    get SkillId()
+    {
         return this.skillid()
     }
-    get LevelNewDescribe() {
+    get LevelNewDescribe()
+    {
         return this.levelnewdescribe()
     }
-    get Consume() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
+    get Consume()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(); this.consumeKey; this.consumeValue, this)
     }
-    consumeKey(t) {
-        return this.consume(t)
-            ?.key()
+    consumeKey(t)
+    {
+        return this.consume(t)?.key()
     }
-    consumeValue(t) {
-        return this.consume(t)
-            ?.value()
+    consumeValue(t)
+    {
+        return this.consume(t)?.value()
     }
-    get Condition() {
+    get Condition()
+    {
         return this.condition()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsSkillLevel(t, i) {
-        return (i || new SkillLevel)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSkillLevel(t, i)
+    {
+        return (i || new SkillLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skilllevelgroupid() {
+    skilllevelgroupid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    skillid() {
+    skillid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    levelnewdescribe(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    levelnewdescribe(t)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    GetConsumeAt(t, i) {
+    GetConsumeAt(t, i)
+    {
         return this.consume(t)
     }
-    consume(t, i) {
+    consume(t, i)
+    {
         var e = this.J7.__offset(this.z7, 12);
-        return e ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t), this.J7) : null
+        return e ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + e) + 4 * t); this.J7) : null
     }
-    consumeLength() {
+    consumeLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    condition() {
+    condition()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

@@ -1,13 +1,16 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionTeleportToLatestResetPointOption = exports
-    .unionToUnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption = void 0;
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionTeleportToLatestResetPointOption = exports.unionToUnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption = void 0;
 const teleport_to_latest_reset_point_directly_js_1 = require("../fb-action/teleport-to-latest-reset-point-directly.js");
 var UnionTeleportToLatestResetPointOption;
 
-function unionToUnionTeleportToLatestResetPointOption(t, e) {
-    switch (UnionTeleportToLatestResetPointOption[t]) {
+function unionToUnionTeleportToLatestResetPointOption(t, e)
+{
+    switch (UnionTeleportToLatestResetPointOption[t])
+    {
         case "NONE":
             return;
         case "TeleportToLatestResetPointDirectly":
@@ -17,8 +20,10 @@ function unionToUnionTeleportToLatestResetPointOption(t, e) {
     }
 }
 
-function unionListToUnionTeleportToLatestResetPointOption(t, e, o) {
-    switch (UnionTeleportToLatestResetPointOption[t]) {
+function unionListToUnionTeleportToLatestResetPointOption(t, e, o)
+{
+    switch (UnionTeleportToLatestResetPointOption[t])
+    {
         case "NONE":
             return;
         case "TeleportToLatestResetPointDirectly":
@@ -26,10 +31,11 @@ function unionListToUnionTeleportToLatestResetPointOption(t, e, o) {
         default:
             return
     }
-}! function (t) {
-    t[t.NONE = 0] = "NONE", t[t.TeleportToLatestResetPointDirectly = 1] = "TeleportToLatestResetPointDirectly"
-}(UnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption || (exports
-    .UnionTeleportToLatestResetPointOption = {})), exports.unionToUnionTeleportToLatestResetPointOption =
-    unionToUnionTeleportToLatestResetPointOption, exports.unionListToUnionTeleportToLatestResetPointOption =
-    unionListToUnionTeleportToLatestResetPointOption;
+}! function (t)
+{
+    t[t.NONE = 0] = "NONE";
+    t[t.TeleportToLatestResetPointDirectly = 1] = "TeleportToLatestResetPointDirectly"
+}(UnionTeleportToLatestResetPointOption = exports.UnionTeleportToLatestResetPointOption || (exports.UnionTeleportToLatestResetPointOption = {}));
+exports.unionToUnionTeleportToLatestResetPointOption = unionToUnionTeleportToLatestResetPointOption;
+exports.unionListToUnionTeleportToLatestResetPointOption = unionListToUnionTeleportToLatestResetPointOption;
 //# sourceMappingURL=union-teleport-to-latest-reset-point-option.js.map

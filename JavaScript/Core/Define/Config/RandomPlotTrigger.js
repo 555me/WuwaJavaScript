@@ -1,50 +1,67 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RandomPlotTrigger = void 0;
-class RandomPlotTrigger {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RandomPlotTrigger = void 0;
+class RandomPlotTrigger
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get TriggerGroupId() {
+    get TriggerGroupId()
+    {
         return this.triggergroupid()
     }
-    get RandomPlotId() {
+    get RandomPlotId()
+    {
         return this.randomplotid()
     }
-    get TriggerCondition() {
+    get TriggerCondition()
+    {
         return this.triggercondition()
     }
-    get ResetCondition() {
+    get ResetCondition()
+    {
         return this.resetcondition()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsRandomPlotTrigger(t, r) {
-        return (r || new RandomPlotTrigger)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRandomPlotTrigger(t, r)
+    {
+        return (r || new RandomPlotTrigger).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    triggergroupid() {
+    triggergroupid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    randomplotid() {
+    randomplotid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    triggercondition() {
+    triggercondition()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    resetcondition() {
+    resetcondition()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

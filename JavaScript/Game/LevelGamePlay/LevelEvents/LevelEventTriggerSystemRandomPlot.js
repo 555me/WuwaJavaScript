@@ -1,11 +1,15 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LevelEventTriggerSystemRandomPlot = void 0;
-const ControllerHolder_1 = require("../../Manager/ControllerHolder"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelEventTriggerSystemRandomPlot extends LevelGeneralBase_1.LevelEventBase {
-    ExecuteNew(e, r) {
+});
+exports.LevelEventTriggerSystemRandomPlot = void 0;
+const ControllerHolder_1 = require("../../Manager/ControllerHolder");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelEventTriggerSystemRandomPlot extends LevelGeneralBase_1.LevelEventBase
+{
+    ExecuteNew(e, r)
+    {
         ControllerHolder_1.ControllerHolder.RandomPlotController.PlayRandomPlot(e.Id)
     }
 }

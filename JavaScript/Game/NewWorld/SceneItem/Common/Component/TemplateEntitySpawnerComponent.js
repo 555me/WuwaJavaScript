@@ -1,110 +1,133 @@
 "use strict";
-var TemplateEntitySpawnerComponent_1, __decorate = this && this.__decorate || function (t, e, n, o) {
-    var i, r = arguments.length,
-        s = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, n) : o;
+var TemplateEntitySpawnerComponent_1;
+__decorate = this && this.__decorate || function (t, e, n, o)
+{
+    var i;
+    r = arguments.length;
+    s = r < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, n) : o;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, n, o);
     else
-        for (var a = t.length - 1; 0 <= a; a--)(i = t[a]) && (s = (r < 3 ? i(s) : 3 < r ? i(e, n, s) : i(e, n)) ||
-            s);
+        for (var a = t.length - 1; 0 <= a; a--)(i = t[a]) && (s = (r < 3 ? i(s) : 3 < r ? i(e, n, s) : i(e, n)) || s);
     return 3 < r && s && Object.defineProperty(e, n, s), s
 };
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.TemplateEntitySpawnerComponent = void 0;
-const Log_1 = require("../../../../../Core/Common/Log"),
-    EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent"),
-    RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent"),
-    TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem"),
-    MathUtils_1 = require("../../../../../Core/Utils/MathUtils"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    ControllerHolder_1 = require("../../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    WaitEntityTask_1 = require("../../../../World/Define/WaitEntityTask");
-let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 =
-    class TemplateEntitySpawnerComponent extends EntityComponent_1.EntityComponent {
-        constructor() {
-            super(...arguments), this.EIe = void 0, this.kHa = void 0, this.hb1 = [], this._Z1 = !1, this.vQ1 =
-                new Set, this.lb1 = new Map, this.yQ1 = new Set, this.cb1 = t => {
-                    if (this.kHa = void 0, t) {
-                        for (const r of this.hb1) {
-                            var e = [],
-                                n = r.ES1?.ES1;
-                            if (void 0 !== n)
-                                for (const s of n) e.push(s);
-                            var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils
-                                .LongToNumber(r.w5n));
-                            if (o && o.Entity) {
-                                this.vQ1.add(o.Entity);
-                                for (const a of e) this.lb1.has(a) || this.lb1.set(a, new Set), this.lb1.get(a)
-                                    .add(o.Entity)
-                            } else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 31,
-                                "[TemplateEntitySpawner] 未找到实体", ["id", r.w5n])
-                        }
-                        for (var [, i] of this.lb1) ControllerHolder_1.ControllerHolder.SlashGameplayController
-                            .AddGroupEntities(i);
-                        this._Z1 && this.SQ1()
-                    } else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 31,
-                        "[TemplateEntitySpawner] 生成实体失败或者等待超时")
-                }, this.MQ1 = () => {
-                    for (const t of this.vQ1) {
-                        const e = t.GetComponent(221);
-                        e && TimerSystem_1.TimerSystem.Next(() => {
-                            e.RemoveTag(1090344258)
-                        })
+});
+exports.TemplateEntitySpawnerComponent = void 0;
+const Log_1 = require("../../../../../Core/Common/Log");
+EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
+RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
+TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
+MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+WaitEntityTask_1 = require("../../../../World/Define/WaitEntityTask");
+let TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = class TemplateEntitySpawnerComponent extends EntityComponent_1.EntityComponent
+{
+    constructor()
+    {
+        super(...arguments);
+        this.EIe = void 0;
+        this.kHa = void 0;
+        this.hb1 = [];
+        this._Z1 = !1;
+        this.vQ1 = new Set;
+        this.lb1 = new Map;
+        this.yQ1 = new Set;
+        this.cb1 = t =>
+        {
+            if (this.kHa = void 0, t)
+            {
+                for (const r of this.hb1)
+                {
+                    var e = [];
+                    n = r.ES1?.ES1;
+                    if (void 0 !== n)
+                        for (const s of n) e.push(s);
+                    var o = ModelManager_1.ModelManager.CreatureModel.GetEntity(MathUtils_1.MathUtils.LongToNumber(r.w5n));
+                    if (o && o.Entity)
+                    {
+                        this.vQ1.add(o.Entity);
+                        for (const a of e) this.lb1.has(a) || this.lb1.set(a, new Set);
+                        this.lb1.get(a).add(o.Entity)
                     }
+                    else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 31, "[TemplateEntitySpawner] 未找到实体", ["id", r.w5n])
                 }
+                for (var [, i] of this.lb1) ControllerHolder_1.ControllerHolder.SlashGameplayController.AddGroupEntities(i);
+                this._Z1 && this.SQ1()
+            }
+            else Log_1.Log.CheckError() && Log_1.Log.Error("TemplateEntitySpawner", 31, "[TemplateEntitySpawner] 生成实体失败或者等待超时")
+        };
+        this.MQ1 = () =>
+        {
+            for (const t of this.vQ1)
+            {
+                const e = t.GetComponent(221);
+                e && TimerSystem_1.TimerSystem.Next(() =>
+                {
+                    e.RemoveTag(1090344258)
+                })
+            }
         }
-        OnInitData(t) {
-            t = t.GetParam(TemplateEntitySpawnerComponent_1)[0];
-            return this._Z1 = t.SpawnConfig.IsInitHide ?? !1, !0
-        }
-        OnStart() {
-            this.EIe = this.Entity.GetComponent(0);
-            var t = [];
-            for (const e of this.EIe.SpawnedEntityInfos) t.push(MathUtils_1.MathUtils.LongToNumber(e.w5n));
-            return this.hb1 = this.EIe.SpawnedEntityInfos, this.vQ1.clear(), 0 < t.length && (this.kHa =
-                WaitEntityTask_1.WaitEntityTask.Create("TemplateEntitySpawnerComponent", t, this.cb1, -1, !1, !
-                    0)), !0
-        }
-        OnEnd() {
-            this.kHa && this.kHa.Cancel();
-            for (var [, t] of this.lb1) ControllerHolder_1.ControllerHolder.SlashGameplayController
-                .RemoveGroupEntities(t);
-            return !0
-        }
-        OnNotifyUpdateContent(t) {
-            var e = [];
-            for (const n of t) e.push(MathUtils_1.MathUtils.LongToNumber(n.w5n));
-            this.hb1 = t, 0 < e.length && (this.kHa = WaitEntityTask_1.WaitEntityTask.Create(
-                "TemplateEntitySpawnerComponent", e, this.cb1, -1, !1, !0))
-        }
-        SQ1() {
-            for (const n of this.vQ1) {
-                var t = n.GetComponent(218);
-                if (t) {
-                    var e = n.GetComponent(221);
-                    if (e) {
-                        if (e.AddTag(1090344258), !t.GetIsSceneInteractionLoadCompleted()) {
-                            this.yQ1.add(n);
-                            const o = () => {
-                                EventSystem_1.EventSystem.RemoveWithTarget(n, EventDefine_1.EEventName
-                                        .OnSceneInteractionLoadCompleted, o), this.yQ1.delete(n), 0 === this.yQ1
-                                    .size && this.MQ1()
-                            };
-                            EventSystem_1.EventSystem.AddWithTarget(n, EventDefine_1.EEventName
-                                .OnSceneInteractionLoadCompleted, o)
-                        }
-                        TimerSystem_1.TimerSystem.Next(() => {
-                            ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(n, !0,
-                                "TemplateEntitySpawnerComponent")
-                        })
+    }
+    OnInitData(t)
+    {
+        t = t.GetParam(TemplateEntitySpawnerComponent_1)[0];
+        return this._Z1 = t.SpawnConfig.IsInitHide ?? !1, !0
+    }
+    OnStart()
+    {
+        this.EIe = this.Entity.GetComponent(0);
+        var t = [];
+        for (const e of this.EIe.SpawnedEntityInfos) t.push(MathUtils_1.MathUtils.LongToNumber(e.w5n));
+        return this.hb1 = this.EIe.SpawnedEntityInfos;
+        this.vQ1.clear(), 0 < t.length && (this.kHa = WaitEntityTask_1.WaitEntityTask.Create("TemplateEntitySpawnerComponent", t; this.cb1, -1, !1, !0)), !0
+    }
+    OnEnd()
+    {
+        this.kHa && this.kHa.Cancel();
+        for (var [, t] of this.lb1) ControllerHolder_1.ControllerHolder.SlashGameplayController.RemoveGroupEntities(t);
+        return !0
+    }
+    OnNotifyUpdateContent(t)
+    {
+        var e = [];
+        for (const n of t) e.push(MathUtils_1.MathUtils.LongToNumber(n.w5n));
+        this.hb1 = t, 0 < e.length && (this.kHa = WaitEntityTask_1.WaitEntityTask.Create("TemplateEntitySpawnerComponent", e; this.cb1, -1, !1, !0))
+    }
+    SQ1()
+    {
+        for (const n of this.vQ1)
+        {
+            var t = n.GetComponent(218);
+            if (t)
+            {
+                var e = n.GetComponent(221);
+                if (e)
+                {
+                    if (e.AddTag(1090344258), !t.GetIsSceneInteractionLoadCompleted())
+                    {
+                        this.yQ1.add(n);
+                        const o = () =>
+                        {
+                            EventSystem_1.EventSystem.RemoveWithTarget(n, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, o);
+                            this.yQ1.delete(n);
+                            0 === this.yQ1.size && this.MQ1()
+                        };
+                        EventSystem_1.EventSystem.AddWithTarget(n, EventDefine_1.EEventName.OnSceneInteractionLoadCompleted, o)
                     }
+                    TimerSystem_1.TimerSystem.Next(() =>
+                    {
+                        ControllerHolder_1.ControllerHolder.CreatureController.SetEntityEnable(n, !0, "TemplateEntitySpawnerComponent")
+                    })
                 }
             }
         }
-    };
-TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = __decorate([(0, RegisterComponent_1
-        .RegisterComponent)(329)], TemplateEntitySpawnerComponent), exports.TemplateEntitySpawnerComponent =
-    TemplateEntitySpawnerComponent;
+    }
+};
+TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(329)], TemplateEntitySpawnerComponent);
+exports.TemplateEntitySpawnerComponent = TemplateEntitySpawnerComponent;
 //# sourceMappingURL=TemplateEntitySpawnerComponent.js.map

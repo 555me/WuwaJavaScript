@@ -1,17 +1,22 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.WuWaGoGridController = void 0;
-const Vector_1 = require("../../../../Core/Utils/Math/Vector"),
-    WuWaGoUtil_1 = require("../WuWaGoUtil"),
-    WuWaGoActorMoveHelper_1 = require("./WuWaGoActorMoveHelper");
-class WuWaGoGridController {
-    constructor(r) {
+});
+exports.WuWaGoGridController = void 0;
+const Vector_1 = require("../../../../Core/Utils/Math/Vector");
+WuWaGoUtil_1 = require("../WuWaGoUtil");
+WuWaGoActorMoveHelper_1 = require("./WuWaGoActorMoveHelper");
+class WuWaGoGridController
+{
+    constructor(r)
+    {
         this.Grid = r
     }
-    CreateRelocationRequest(r) {
-        var e = Vector_1.Vector.Create(this.Grid.Coordinate),
-            r = Vector_1.Vector.Create(r);
+    CreateRelocationRequest(r)
+    {
+        var e = Vector_1.Vector.Create(this.Grid.Coordinate);
+        r = Vector_1.Vector.Create(r);
         return {
             GridController: this,
             Grid: this.Grid,
@@ -22,9 +27,9 @@ class WuWaGoGridController {
             Participants: this.Grid.SnapshotMoveParticipants()
         }
     }
-    BuildWorldMoveTargets(e) {
-        var r = e.Participants.map(r => r.CreateWorldMoveTarget?.(e))
-            .filter(r => !!r);
+    BuildWorldMoveTargets(e)
+    {
+        var r = e.Participants.map(r => r.CreateWorldMoveTarget?.(e)).filter(r => !!r);
         return WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.BuildGridMoveTargets(e.Grid, void 0, void 0, r)
     }
 }

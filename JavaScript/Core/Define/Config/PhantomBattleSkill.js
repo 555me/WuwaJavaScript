@@ -1,138 +1,172 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomBattleSkill = void 0;
+});
+exports.PhantomBattleSkill = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class PhantomBattleSkill {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class PhantomBattleSkill
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get ExecuteTimes() {
+    get ExecuteTimes()
+    {
         return this.executetimes()
     }
-    get CostDurability() {
+    get CostDurability()
+    {
         return this.costdurability()
     }
-    get DescParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.descparamsLength(), this.descparams, this)
+    get DescParams()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.descparamsLength(); this.descparams, this)
     }
-    get TargetSelectType() {
+    get TargetSelectType()
+    {
         return this.targetselecttype()
     }
-    get TargetSelectParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.targetselectparamsLength(), this.targetselectparams, this)
+    get TargetSelectParams()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.targetselectparamsLength(); this.targetselectparams, this)
     }
-    get BattlePower() {
+    get BattlePower()
+    {
         return this.battlepower()
     }
-    get CostConsume() {
+    get CostConsume()
+    {
         return this.costconsume()
     }
-    get EffectType() {
+    get EffectType()
+    {
         return this.effecttype()
     }
-    get EffectParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.effectparamsLength(), this.effectparams, this)
+    get EffectParams()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.effectparamsLength(); this.effectparams, this)
     }
-    get ActivateCondition() {
+    get ActivateCondition()
+    {
         return this.activatecondition()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsPhantomBattleSkill(t, s) {
-        return (s || new PhantomBattleSkill)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsPhantomBattleSkill(t, s)
+    {
+        return (s || new PhantomBattleSkill).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 6),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    name(t)
+    {
+        var s = this.J7.__offset(this.z7, 6);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    desc(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    desc(t)
+    {
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    executetimes() {
+    executetimes()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    costdurability() {
+    costdurability()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetDescparamsAt(t) {
+    GetDescparamsAt(t)
+    {
         return this.descparams(t)
     }
-    descparams(t, s) {
-        var e = this.J7.__offset(this.z7, 14),
-            e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    descparams(t, s)
+    {
+        var e = this.J7.__offset(this.z7, 14);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    descparamsLength() {
+    descparamsLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    targetselecttype() {
+    targetselecttype()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetTargetselectparamsAt(t) {
+    GetTargetselectparamsAt(t)
+    {
         return this.targetselectparams(t)
     }
-    targetselectparams(t, s) {
-        var e = this.J7.__offset(this.z7, 18),
-            e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    targetselectparams(t, s)
+    {
+        var e = this.J7.__offset(this.z7, 18);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    targetselectparamsLength() {
+    targetselectparamsLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    battlepower() {
+    battlepower()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    costconsume() {
+    costconsume()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    effecttype() {
+    effecttype()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetEffectparamsAt(t) {
+    GetEffectparamsAt(t)
+    {
         return this.effectparams(t)
     }
-    effectparams(t, s) {
-        var e = this.J7.__offset(this.z7, 26),
-            e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    effectparams(t, s)
+    {
+        var e = this.J7.__offset(this.z7, 26);
+        e = e ? this.J7.__string(this.J7.__vector(this.z7 + e) + 4 * t, s) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    effectparamsLength() {
+    effectparamsLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    activatecondition() {
+    activatecondition()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

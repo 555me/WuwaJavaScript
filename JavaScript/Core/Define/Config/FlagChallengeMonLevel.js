@@ -1,43 +1,58 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FlagChallengeMonLevel = void 0;
-class FlagChallengeMonLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.FlagChallengeMonLevel = void 0;
+class FlagChallengeMonLevel
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ChallengeLevelId() {
+    get ChallengeLevelId()
+    {
         return this.challengelevelid()
     }
-    get PropGroup() {
+    get PropGroup()
+    {
         return this.propgroup()
     }
-    get Level() {
+    get Level()
+    {
         return this.level()
     }
-    __init(e, t) {
-        return this.z7 = e, this.J7 = t, this
+    __init(e, t)
+    {
+        return this.z7 = e;
+        this.J7 = t, this
     }
-    static getRootAsFlagChallengeMonLevel(e, t) {
-        return (t || new FlagChallengeMonLevel)
-            .__init(e.readInt32(e.position()) + e.position(), e)
+    static getRootAsFlagChallengeMonLevel(e, t)
+    {
+        return (t || new FlagChallengeMonLevel).__init(e.readInt32(e.position()) + e.position(), e)
     }
-    id() {
+    id()
+    {
         var e = this.J7.__offset(this.z7, 4);
         return e ? this.J7.readInt32(this.z7 + e) : 0
     }
-    challengelevelid() {
+    challengelevelid()
+    {
         var e = this.J7.__offset(this.z7, 6);
         return e ? this.J7.readInt32(this.z7 + e) : 0
     }
-    propgroup() {
+    propgroup()
+    {
         var e = this.J7.__offset(this.z7, 8);
         return e ? this.J7.readInt32(this.z7 + e) : 0
     }
-    level() {
+    level()
+    {
         var e = this.J7.__offset(this.z7, 10);
         return e ? this.J7.readInt32(this.z7 + e) : 0
     }

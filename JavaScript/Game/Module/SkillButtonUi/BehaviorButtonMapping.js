@@ -1,30 +1,38 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BehaviorButtonMapping = void 0;
-class BehaviorButtonMapping {
-    constructor() {
+});
+exports.BehaviorButtonMapping = void 0;
+class BehaviorButtonMapping
+{
+    constructor()
+    {
         this.Tet = new Map
     }
-    Add(t, e) {
-        for (const s of t) {
+    Add(t, e)
+    {
+        for (const s of t)
+        {
             let t = this.Tet.get(s);
-            t ? t.add(e) : ((t = new Set)
-                .add(e), this.Tet.set(s, t))
+            t ? t.add(e) : ((t = new Set).add(e); this.Tet.set(s, t))
         }
     }
-    AddSingle(t, e) {
+    AddSingle(t, e)
+    {
         let s = this.Tet.get(t);
-        s ? s.add(e) : ((s = new Set)
-            .add(e), this.Tet.set(t, s))
+        s ? s.add(e) : ((s = new Set).add(e); this.Tet.set(t, s))
     }
-    Get(t) {
+    Get(t)
+    {
         return this.Tet.get(t)
     }
-    GetAllKey() {
+    GetAllKey()
+    {
         return this.Tet.keys()
     }
-    Clear() {
+    Clear()
+    {
         this.Tet.clear()
     }
 }

@@ -1,52 +1,60 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.LevelConditionOnFloroRanchStageStartTaskFinish = exports.LevelConditionCheckFloroRanchLevel = exports
-    .LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode = exports.LevelConditionCheckFloroRanchHasTechCanUnlock =
-    exports.LevelConditionCheckFloroRanchRound = exports.LevelConditionOnFloroRanchCardCountReachTarget = void 0;
-const ModelManager_1 = require("../../Manager/ModelManager"),
-    LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionOnFloroRanchCardCountReachTarget extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, n) {
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.LevelConditionOnFloroRanchStageStartTaskFinish = exports.LevelConditionCheckFloroRanchLevel = exports.LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode = exports.LevelConditionCheckFloroRanchHasTechCanUnlock = exports.LevelConditionCheckFloroRanchRound = exports.LevelConditionOnFloroRanchCardCountReachTarget = void 0;
+const ModelManager_1 = require("../../Manager/ModelManager");
+LevelGeneralBase_1 = require("../LevelGeneralBase");
+class LevelConditionOnFloroRanchCardCountReachTarget extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, n)
+    {
         e = e.LimitParams.get("TargetCount");
-        return void 0 !== e && !isNaN(Number(e)) && ModelManager_1.ModelManager.FloroRanchGamePlayModel
-            .OwnCardEntityCount >= Number(e)
+        return void 0 !== e && !isNaN(Number(e)) && ModelManager_1.ModelManager.FloroRanchGamePlayModel.OwnCardEntityCount >= Number(e)
     }
 }
 exports.LevelConditionOnFloroRanchCardCountReachTarget = LevelConditionOnFloroRanchCardCountReachTarget;
-class LevelConditionCheckFloroRanchRound extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, n) {
+class LevelConditionCheckFloroRanchRound extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, n)
+    {
         e = e.LimitParams.get("Round");
-        return void 0 !== e && !isNaN(Number(e)) && ModelManager_1.ModelManager.FloroRanchGamePlayModel
-            .TotalDayCount >= Number(e)
+        return void 0 !== e && !isNaN(Number(e)) && ModelManager_1.ModelManager.FloroRanchGamePlayModel.TotalDayCount >= Number(e)
     }
 }
 exports.LevelConditionCheckFloroRanchRound = LevelConditionCheckFloroRanchRound;
-class LevelConditionCheckFloroRanchHasTechCanUnlock extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, n) {
+class LevelConditionCheckFloroRanchHasTechCanUnlock extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, n)
+    {
         var o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData();
         return !!o && o.HasAnyTechPointCanUnlock()
     }
 }
 exports.LevelConditionCheckFloroRanchHasTechCanUnlock = LevelConditionCheckFloroRanchHasTechCanUnlock;
-class LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, n, ...o) {
+class LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, n, ...o)
+    {
         var [o] = o;
         return o
     }
 }
-exports.LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode =
-    LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode;
-class LevelConditionCheckFloroRanchLevel extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, n) {
+exports.LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode = LevelConditionOnFloroRanchSettleViewOpenWithEndlessMode;
+class LevelConditionCheckFloroRanchLevel extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, n)
+    {
         e = e.LimitParams.get("TargetLevel");
-        return void 0 !== e && !isNaN(Number(e)) && ModelManager_1.ModelManager.FloroRanchGamePlayModel
-            .SubInstanceId === Number(e)
+        return void 0 !== e && !isNaN(Number(e)) && ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId === Number(e)
     }
 }
 exports.LevelConditionCheckFloroRanchLevel = LevelConditionCheckFloroRanchLevel;
-class LevelConditionOnFloroRanchStageStartTaskFinish extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, n, ...o) {
+class LevelConditionOnFloroRanchStageStartTaskFinish extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, n, ...o)
+    {
         var [o] = o;
         return o
     }

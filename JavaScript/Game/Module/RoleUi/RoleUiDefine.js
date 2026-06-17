@@ -1,8 +1,12 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.roleSystemModeUiParam = void 0, exports.roleSystemModeUiParam = {
-    [0]: {
+});
+exports.roleSystemModeUiParam = void 0;
+exports.roleSystemModeUiParam = {
+    [0]:
+    {
         RoleListButton: !0,
         RoleListButtonRedDot: !1,
         RoleList: !0,
@@ -13,7 +17,8 @@ Object.defineProperty(exports, "__esModule", {
         SwitchSkin: !1,
         BackgroundMusicSwitch: !1
     },
-    1: {
+    1:
+    {
         RoleListButton: !0,
         RoleListButtonRedDot: !0,
         RoleList: !0,
@@ -24,7 +29,8 @@ Object.defineProperty(exports, "__esModule", {
         SwitchSkin: !0,
         BackgroundMusicSwitch: !0
     },
-    2: {
+    2:
+    {
         RoleListButton: !0,
         RoleListButtonRedDot: !1,
         RoleList: !0,
@@ -35,7 +41,8 @@ Object.defineProperty(exports, "__esModule", {
         SwitchSkin: !1,
         BackgroundMusicSwitch: !1
     },
-    3: {
+    3:
+    {
         RoleListButton: !1,
         RoleListButtonRedDot: !1,
         RoleList: !0,
@@ -46,7 +53,8 @@ Object.defineProperty(exports, "__esModule", {
         SwitchSkin: !1,
         BackgroundMusicSwitch: !1
     },
-    4: {
+    4:
+    {
         RoleListButton: !0,
         RoleListButtonRedDot: !1,
         RoleList: !0,

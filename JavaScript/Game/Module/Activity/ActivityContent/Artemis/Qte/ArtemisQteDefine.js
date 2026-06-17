@@ -1,120 +1,169 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.ContinuousRingArea = exports.RingArea = exports.ArtemisQteRingInfo = exports.ArtemisQteGameInfo =
-    exports.fixedCellIndex = exports.calculateCellSize = exports.QTE_SINGLECELL_ANGLE = exports.QTE_RING_ANGLE = exports
-    .QTE_RINGCELLCOUNT = void 0;
-const EventDefine_1 = require("../../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../../Common/Event/EventSystem");
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.ContinuousRingArea = exports.RingArea = exports.ArtemisQteRingInfo = exports.ArtemisQteGameInfo = exports.fixedCellIndex = exports.calculateCellSize = exports.QTE_SINGLECELL_ANGLE = exports.QTE_RING_ANGLE = exports.QTE_RINGCELLCOUNT = void 0;
+const EventDefine_1 = require("../../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../../Common/Event/EventSystem");
 
-function calculateCellSize(e, t) {
+function calculateCellSize(e, t)
+{
     return e <= t ? t - e + 1 : exports.QTE_RINGCELLCOUNT - e + t + 1
 }
 
-function fixedCellIndex(e) {
+function fixedCellIndex(e)
+{
     var t;
-    return e > exports.QTE_RINGCELLCOUNT ? 0 == (t = e % exports.QTE_RINGCELLCOUNT) ? exports.QTE_RINGCELLCOUNT : t :
-        e <= 0 ? e + exports.QTE_RINGCELLCOUNT : e
+    return e > exports.QTE_RINGCELLCOUNT ? 0 == (t = e % exports.QTE_RINGCELLCOUNT) ? exports.QTE_RINGCELLCOUNT : t : e <= 0 ? e + exports.QTE_RINGCELLCOUNT : e
 }
-exports.QTE_RINGCELLCOUNT = 36, exports.QTE_RING_ANGLE = 360, exports.QTE_SINGLECELL_ANGLE = exports.QTE_RING_ANGLE /
-    exports.QTE_RINGCELLCOUNT, exports.calculateCellSize = calculateCellSize, exports.fixedCellIndex = fixedCellIndex;
-class ArtemisQteGameInfo {
-    constructor() {
-        this.Ebl = void 0, this.afl = 0, this.CurrentScore = 0, this.CurrentRound = 0, this.MaxRound = 0, this
-            .CursorSpeed = 0, this.RingSpeed = 0, this.PerfectAppearRate = 0
+exports.QTE_RINGCELLCOUNT = 36;
+exports.QTE_RING_ANGLE = 360;
+exports.QTE_SINGLECELL_ANGLE = exports.QTE_RING_ANGLE / exports.QTE_RINGCELLCOUNT;
+exports.calculateCellSize = calculateCellSize;
+exports.fixedCellIndex = fixedCellIndex;
+class ArtemisQteGameInfo
+{
+    constructor()
+    {
+        this.Ebl = void 0;
+        this.afl = 0;
+        this.CurrentScore = 0;
+        this.CurrentRound = 0;
+        this.MaxRound = 0;
+        this.CursorSpeed = 0;
+        this.RingSpeed = 0;
+        this.PerfectAppearRate = 0
     }
-    CreateRingInfo(e) {
+    CreateRingInfo(e)
+    {
         this.Ebl = new ArtemisQteRingInfo(e)
     }
-    GetRingInfo() {
+    GetRingInfo()
+    {
         return this.Ebl
     }
-    Clear() {
-        this.Ebl?.Clear(), this.Ebl = void 0, this.afl = 0, this.CurrentScore = 0, this.CurrentRound = 0, this
-            .MaxRound = 0
+    Clear()
+    {
+        this.Ebl?.Clear();
+        this.Ebl = void 0;
+        this.afl = 0;
+        this.CurrentScore = 0;
+        this.CurrentRound = 0;
+        this.MaxRound = 0
     }
-    SetGameStage(e) {
+    SetGameStage(e)
+    {
         this.afl = e
     }
-    GetGameStage() {
+    GetGameStage()
+    {
         return this.afl
     }
-    IsGamePause() {
+    IsGamePause()
+    {
         return 2 !== this.afl
     }
-    IsGameEnd() {
+    IsGameEnd()
+    {
         return 4 <= this.afl
     }
 }
 exports.ArtemisQteGameInfo = ArtemisQteGameInfo;
-class ArtemisQteRingInfo {
-    constructor(e) {
-        this.ArrowDirection = e, this.CurrentArrowStayRelativeValidAreaIndex = -1, this.CurrentArrowStayCellIndex =
-            0, this.ValidAreas = [], this.ft_ = new Map, this.Mbl = new Map, this.IsWholeRing = !0
+class ArtemisQteRingInfo
+{
+    constructor(e)
+    {
+        this.ArrowDirection = e;
+        this.CurrentArrowStayRelativeValidAreaIndex = -1;
+        this.CurrentArrowStayCellIndex = 0;
+        this.ValidAreas = [];
+        this.ft_ = new Map;
+        this.Mbl = new Map;
+        this.IsWholeRing = !0
     }
-    Clear() {
-        this.ValidAreas.length = 0, this.ft_.clear()
+    Clear()
+    {
+        this.ValidAreas.length = 0;
+        this.ft_.clear()
     }
-    GetValidAreas() {
+    GetValidAreas()
+    {
         return this.ValidAreas
     }
-    AddValidArea(e, t) {
-        this.ValidAreas.push(new RingArea(e, t, this.ArrowDirection))
+    AddValidArea(e, t)
+    {
+        this.ValidAreas.push(new RingArea(e, t; this.ArrowDirection))
     }
-    ClearValidAreas() {
+    ClearValidAreas()
+    {
         this.ValidAreas.length = 0
     }
-    GetQteAreas() {
+    GetQteAreas()
+    {
         return this.ft_
     }
-    GetQteArea(e) {
+    GetQteArea(e)
+    {
         return this.ft_.get(e)
     }
-    AddQteArea(e, t, s) {
-        this.ft_.set(e, new ContinuousRingArea(e, t, s, this.ArrowDirection))
+    AddQteArea(e, t, s)
+    {
+        this.ft_.set(e, new ContinuousRingArea(e, t, s; this.ArrowDirection))
     }
-    RemoveQteArea(e) {
+    RemoveQteArea(e)
+    {
         this.ft_.delete(e)
     }
-    GetPerfectAreas() {
+    GetPerfectAreas()
+    {
         return this.Mbl
     }
-    GetPerfectArea(e) {
+    GetPerfectArea(e)
+    {
         return this.Mbl.get(e)
     }
-    AddPerfectArea(e, t, s) {
-        this.Mbl.set(e, new ContinuousRingArea(e, t, s, this.ArrowDirection))
+    AddPerfectArea(e, t, s)
+    {
+        this.Mbl.set(e, new ContinuousRingArea(e, t, s; this.ArrowDirection))
     }
-    RemovePerfectArea(e) {
+    RemovePerfectArea(e)
+    {
         this.Mbl.delete(e)
     }
-    CheckInArea(e, t) {
-        for (var [, s] of e) {
-            var r = s.StartCellIndex,
-                i = s.EndCellIndex;
-            if (r <= i) {
+    CheckInArea(e, t)
+    {
+        for (var [, s] of e)
+        {
+            var r = s.StartCellIndex;
+            i = s.EndCellIndex;
+            if (r <= i)
+            {
                 if (r <= t && t <= i) return s
-            } else if (r <= t && t <= exports.QTE_RINGCELLCOUNT || 1 <= t && t <= i) return s
+            }
+            else if (r <= t && t <= exports.QTE_RINGCELLCOUNT || 1 <= t && t <= i) return s
         }
     }
-    EnterNextValidArea() {
+    EnterNextValidArea()
+    {
         var e = this.ValidAreas.length;
-        if (e) {
-            switch (this.ArrowDirection) {
+        if (e)
+        {
+            switch (this.ArrowDirection)
+            {
                 case 0:
                     this.CurrentArrowStayRelativeValidAreaIndex++;
                     break;
                 case 1:
                     this.CurrentArrowStayRelativeValidAreaIndex--
             }
-            this.CurrentArrowStayRelativeValidAreaIndex >= e ? this.CurrentArrowStayRelativeValidAreaIndex = 0 :
-                this.CurrentArrowStayRelativeValidAreaIndex < 0 && (this.CurrentArrowStayRelativeValidAreaIndex =
-                    e - 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisQteAreaChange, this
-                    .CurrentArrowStayRelativeValidAreaIndex)
+            this.CurrentArrowStayRelativeValidAreaIndex >= e ? this.CurrentArrowStayRelativeValidAreaIndex = 0 : this.CurrentArrowStayRelativeValidAreaIndex < 0 && (this.CurrentArrowStayRelativeValidAreaIndex = e - 1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnArtemisQteAreaChange; this.CurrentArrowStayRelativeValidAreaIndex)
         }
     }
-    OnArrowDirectionReverse() {
-        switch (this.ArrowDirection) {
+    OnArrowDirectionReverse()
+    {
+        switch (this.ArrowDirection)
+        {
             case 0:
                 this.ArrowDirection = 1;
                 break;
@@ -126,12 +175,18 @@ class ArtemisQteRingInfo {
     }
 }
 exports.ArtemisQteRingInfo = ArtemisQteRingInfo;
-class RingArea {
-    constructor(e, t, s) {
-        this.StartCellIndex = e, this.EndCellIndex = t, this.ArrowDirection = s
+class RingArea
+{
+    constructor(e, t, s)
+    {
+        this.StartCellIndex = e;
+        this.EndCellIndex = t;
+        this.ArrowDirection = s
     }
-    OnArrowDirectionReverse() {
-        switch (this.ArrowDirection) {
+    OnArrowDirectionReverse()
+    {
+        switch (this.ArrowDirection)
+        {
             case 0:
                 this.ArrowDirection = 1;
                 break;
@@ -140,10 +195,15 @@ class RingArea {
         }
     }
 }
-class ContinuousRingArea extends(exports.RingArea = RingArea) {
-    constructor(e, t, s, r) {
-        super(t, s, r), this.ContinuousIndex = e, this.StartCellIndex = t, this.EndCellIndex = s, this
-            .ArrowDirection = r
+class ContinuousRingArea extends(exports.RingArea = RingArea)
+{
+    constructor(e, t, s, r)
+    {
+        super(t, s, r);
+        this.ContinuousIndex = e;
+        this.StartCellIndex = t;
+        this.EndCellIndex = s;
+        this.ArrowDirection = r
     }
 }
 exports.ContinuousRingArea = ContinuousRingArea;

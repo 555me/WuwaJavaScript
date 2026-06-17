@@ -1,56 +1,65 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RewardSmallItemGrid = void 0;
-const CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById"),
-    EventDefine_1 = require("../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../Common/Event/EventSystem"),
-    ConfigManager_1 = require("../../../Manager/ConfigManager"),
-    ModelManager_1 = require("../../../Manager/ModelManager"),
-    LoopScrollSmallItemGrid_1 = require("../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
-class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid {
-    constructor() {
-        super(...arguments), this.fGt = void 0, this.xVu = e => {
+});
+exports.RewardSmallItemGrid = void 0;
+const CommonParamById_1 = require("../../../../Core/Define/ConfigCommon/CommonParamById");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
+ConfigManager_1 = require("../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../Manager/ModelManager");
+LoopScrollSmallItemGrid_1 = require("../../Common/SmallItemGrid/LoopScrollSmallItemGrid");
+class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemGrid
+{
+    constructor()
+    {
+        super(...arguments);
+        this.fGt = void 0;
+        this.xVu = e =>
+        {
             this.fGt && this.fGt.UniqueId === e && this.c4e(this.fGt)
         }
     }
-    OnStart() {
+    OnStart()
+    {
         this.SetUseFixedAsync(!0)
     }
-    OnAddEvents() {
-        super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange, this
-            .xVu)
+    OnAddEvents()
+    {
+        super.OnAddEvents(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.xVu)
     }
-    OnRemoveEvents() {
-        super.OnRemoveEvents(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange,
-            this.xVu)
+    OnRemoveEvents()
+    {
+        super.OnRemoveEvents(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.xVu)
     }
-    OnRefresh(e, o, t) {
+    OnRefresh(e, o, t)
+    {
         this.c4e(e)
     }
-    c4e(e) {
-        var o = (this.fGt = e)
-            .GetConfig(),
-            t = e.ConfigId;
-        let a = void 0,
-            r = void 0,
-            i = void 0,
-            n = !1;
-        switch (e.GetDropItemType()) {
+    c4e(e)
+    {
+        var o = (this.fGt = e).GetConfig();
+        t = e.ConfigId;
+        let a = void 0;
+        r = void 0;
+        i = void 0;
+        n = !1;
+        switch (e.GetDropItemType())
+        {
             case 1:
-                ModelManager_1.ModelManager.DailyActivityModel.ShouldShowLivenessRewardDoubleTag(t) ? n = !0 : (
-                    a = "Reward_Tag_Extra", r = CommonParamById_1.configCommonParamById.GetStringConfig(
-                        "Reward_Tag_Extra_Bg_Color"), i = CommonParamById_1.configCommonParamById
-                    .GetStringConfig("Reward_Tag_Extra_Text_Color"));
+                ModelManager_1.ModelManager.DailyActivityModel.ShouldShowLivenessRewardDoubleTag(t) ? n = !0 : (a = "Reward_Tag_Extra"; r = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Bg_Color"); i = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Extra_Text_Color"));
                 break;
             case 2:
-                a = "Reward_Tag_Magnification", r = CommonParamById_1.configCommonParamById.GetStringConfig(
-                        "Reward_Tag_Magnification_Bg_Color"), i = CommonParamById_1.configCommonParamById
-                    .GetStringConfig("Reward_Tag_Magnification_Text_Color")
+                a = "Reward_Tag_Magnification";
+                r = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Bg_Color");
+                i = CommonParamById_1.configCommonParamById.GetStringConfig("Reward_Tag_Magnification_Text_Color")
         }
         let s = !0;
-        switch (o.ItemDataType) {
-            case 1: {
+        switch (o.ItemDataType)
+        {
+            case 1:
+            {
                 var m = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
                 const l = {
                     Data: e,
@@ -65,11 +74,11 @@ class RewardSmallItemGrid extends LoopScrollSmallItemGrid_1.LoopScrollSmallItemG
                 };
                 return void this.Apply(l)
             }
-            case 3: {
-                if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t)
-                    .ParentMonsterId) break;
-                var m = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId),
-                    d = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
+            case 3:
+            {
+                if (0 !== ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomItemById(t).ParentMonsterId) break;
+                var m = ModelManager_1.ModelManager.InventoryModel.GetPhantomItemData(e.UniqueId);
+                d = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(e.UniqueId);
                 const l = {
                     Data: e,
                     Type: 3,

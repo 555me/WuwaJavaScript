@@ -1,155 +1,202 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MotorFightAttr = void 0;
-class MotorFightAttr {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.MotorFightAttr = void 0;
+class MotorFightAttr
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Life() {
+    get Life()
+    {
         return this.life()
     }
-    get LifeMax() {
+    get LifeMax()
+    {
         return this.lifemax()
     }
-    get Atk() {
+    get Atk()
+    {
         return this.atk()
     }
-    get Shield() {
+    get Shield()
+    {
         return this.shield()
     }
-    get Crit() {
+    get Crit()
+    {
         return this.crit()
     }
-    get CritDamage() {
+    get CritDamage()
+    {
         return this.critdamage()
     }
-    get AtkChange() {
+    get AtkChange()
+    {
         return this.atkchange()
     }
-    get MaxLifeShieldChange() {
+    get MaxLifeShieldChange()
+    {
         return this.maxlifeshieldchange()
     }
-    get CritChange() {
+    get CritChange()
+    {
         return this.critchange()
     }
-    get DamageChange() {
+    get DamageChange()
+    {
         return this.damagechange()
     }
-    get DamageReduce() {
+    get DamageReduce()
+    {
         return this.damagereduce()
     }
-    get DamageLifeSteal() {
+    get DamageLifeSteal()
+    {
         return this.damagelifesteal()
     }
-    get HealedChange() {
+    get HealedChange()
+    {
         return this.healedchange()
     }
-    get DamageReduceCollision() {
+    get DamageReduceCollision()
+    {
         return this.damagereducecollision()
     }
-    get HealBase() {
+    get HealBase()
+    {
         return this.healbase()
     }
-    get MoveSpeed() {
+    get MoveSpeed()
+    {
         return this.movespeed()
     }
-    get DamageAbsorptionCount() {
+    get DamageAbsorptionCount()
+    {
         return this.damageabsorptioncount()
     }
-    get AttackSpeed() {
+    get AttackSpeed()
+    {
         return this.attackspeed()
     }
-    get AttackSpeedChange() {
+    get AttackSpeedChange()
+    {
         return this.attackspeedchange()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsMotorFightAttr(t, e) {
-        return (e || new MotorFightAttr)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMotorFightAttr(t, e)
+    {
+        return (e || new MotorFightAttr).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    life() {
+    life()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifemax() {
+    lifemax()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    atk() {
+    atk()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    shield() {
+    shield()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    crit() {
+    crit()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    critdamage() {
+    critdamage()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    atkchange() {
+    atkchange()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    maxlifeshieldchange() {
+    maxlifeshieldchange()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    critchange() {
+    critchange()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagechange() {
+    damagechange()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereduce() {
+    damagereduce()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagelifesteal() {
+    damagelifesteal()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    healedchange() {
+    healedchange()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    damagereducecollision() {
+    damagereducecollision()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    healbase() {
+    healbase()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    movespeed() {
+    movespeed()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 100
     }
-    damageabsorptioncount() {
+    damageabsorptioncount()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    attackspeed() {
+    attackspeed()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    attackspeedchange() {
+    attackspeedchange()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

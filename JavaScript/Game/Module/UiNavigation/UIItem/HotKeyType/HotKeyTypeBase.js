@@ -1,19 +1,27 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.HotKeyTypeBase = void 0;
+});
+exports.HotKeyTypeBase = void 0;
 const UiPanelBase_1 = require("../../../../Ui/Base/UiPanelBase");
-class HotKeyTypeBase extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.IsMultiKeyItem = !1
+class HotKeyTypeBase extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.IsMultiKeyItem = !1
     }
-    SetIsMultiKeyItem(e) {
+    SetIsMultiKeyItem(e)
+    {
         this.IsMultiKeyItem = e
     }
-    Clear() {
+    Clear()
+    {
         this.OnClear()
     }
-    OnClear() {}
+    OnClear()
+    {}
 }
 exports.HotKeyTypeBase = HotKeyTypeBase;
 //# sourceMappingURL=HotKeyTypeBase.js.map

@@ -1,397 +1,486 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MapMark = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt"),
-    IntVector_1 = require("./SubType/IntVector");
-class MapMark {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.MapMark = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+IntVector_1 = require("./SubType/IntVector");
+class MapMark
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get MarkId() {
+    get MarkId()
+    {
         return this.markid()
     }
-    get InstanceDungeonId() {
+    get InstanceDungeonId()
+    {
         return this.instancedungeonid()
     }
-    get MapId() {
+    get MapId()
+    {
         return this.mapid()
     }
-    get RelativeDungeonId() {
+    get RelativeDungeonId()
+    {
         return this.relativedungeonid()
     }
-    get RelativeType() {
+    get RelativeType()
+    {
         return this.relativetype()
     }
-    get RelativeSubType() {
+    get RelativeSubType()
+    {
         return this.relativesubtype()
     }
-    get RelativeId() {
+    get RelativeId()
+    {
         return this.relativeid()
     }
-    get EntityConfigId() {
+    get EntityConfigId()
+    {
         return this.entityconfigid()
     }
-    get FogHide() {
+    get FogHide()
+    {
         return this.foghide()
     }
-    get MarkVector() {
+    get MarkVector()
+    {
         return this.markvector()
     }
-    get ObjectType() {
+    get ObjectType()
+    {
         return this.objecttype()
     }
-    get MarkTitle() {
+    get MarkTitle()
+    {
         return this.marktitle()
     }
-    get MarkDesc() {
+    get MarkDesc()
+    {
         return this.markdesc()
     }
-    get ToBeDiscovered() {
+    get ToBeDiscovered()
+    {
         return this.tobediscovered()
     }
-    get IsMonster() {
+    get IsMonster()
+    {
         return this.ismonster()
     }
-    get ShowPriority() {
+    get ShowPriority()
+    {
         return this.showpriority()
     }
-    get ShowRange() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showrangeLength(), this.showrange, this)
+    get ShowRange()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.showrangeLength(); this.showrange, this)
     }
-    get LockMarkPic() {
+    get LockMarkPic()
+    {
         return this.lockmarkpic()
     }
-    get UnlockMarkPic() {
+    get UnlockMarkPic()
+    {
         return this.unlockmarkpic()
     }
-    get ShowCondition() {
+    get ShowCondition()
+    {
         return this.showcondition()
     }
-    get FogShow() {
+    get FogShow()
+    {
         return this.fogshow()
     }
-    get MapShow() {
+    get MapShow()
+    {
         return this.mapshow()
     }
-    get Scale() {
+    get Scale()
+    {
         return this.scale()
     }
-    get CornerScale() {
+    get CornerScale()
+    {
         return this.cornerscale()
     }
-    get FirstReward() {
+    get FirstReward()
+    {
         return this.firstreward()
     }
-    get Reward() {
+    get Reward()
+    {
         return this.reward()
     }
-    get MultiMapFloorId() {
+    get MultiMapFloorId()
+    {
         return this.multimapfloorid()
     }
-    get ConnetMultiMapFloorId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.connetmultimapflooridLength(), this.connetmultimapfloorid,
-            this)
+    get ConnetMultiMapFloorId()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.connetmultimapflooridLength(); this.connetmultimapfloorid, this)
     }
-    get TrackHudEnable() {
+    get TrackHudEnable()
+    {
         return this.trackhudenable()
     }
-    get TrackAutoCancelDistance() {
+    get TrackAutoCancelDistance()
+    {
         return this.trackautocanceldistance()
     }
-    get CreateOnStart() {
+    get CreateOnStart()
+    {
         return this.createonstart()
     }
-    get EnableQuickTransfer() {
+    get EnableQuickTransfer()
+    {
         return this.enablequicktransfer()
     }
-    get FinishIsShow() {
+    get FinishIsShow()
+    {
         return this.finishisshow()
     }
-    get HistoryState() {
+    get HistoryState()
+    {
         return this.historystate()
     }
-    get GravityFlip() {
+    get GravityFlip()
+    {
         return this.gravityflip()
     }
-    get DeliveryProp() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.deliverypropLength(), this.deliverypropKey, this
-            .deliverypropValue, this)
+    get DeliveryProp()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.deliverypropLength(); this.deliverypropKey; this.deliverypropValue, this)
     }
-    deliverypropKey(t) {
-        return this.deliveryprop(t)
-            ?.key()
+    deliverypropKey(t)
+    {
+        return this.deliveryprop(t)?.key()
     }
-    deliverypropValue(t) {
-        return this.deliveryprop(t)
-            ?.value()
+    deliverypropValue(t)
+    {
+        return this.deliveryprop(t)?.value()
     }
-    get AssociatedGameplayMarks() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.associatedgameplaymarksLength(), this
-            .associatedgameplaymarks, this)
+    get AssociatedGameplayMarks()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.associatedgameplaymarksLength(); this.associatedgameplaymarks, this)
     }
-    get GameplayLockText() {
+    get GameplayLockText()
+    {
         return this.gameplaylocktext()
     }
-    get GameplayLockJumpId() {
+    get GameplayLockJumpId()
+    {
         return this.gameplaylockjumpid()
     }
-    get AreaShowText() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.areashowtextLength(), this.areashowtext, this)
+    get AreaShowText()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.areashowtextLength(); this.areashowtext, this)
     }
-    get IsDisableGameplayFinishIcon() {
+    get IsDisableGameplayFinishIcon()
+    {
         return this.isdisablegameplayfinishicon()
     }
-    get MultiFloorShowCondition() {
+    get MultiFloorShowCondition()
+    {
         return this.multifloorshowcondition()
     }
-    get IsDisableBtnGoto() {
+    get IsDisableBtnGoto()
+    {
         return this.isdisablebtngoto()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsMapMark(t, i) {
-        return (i || new MapMark)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMapMark(t, i)
+    {
+        return (i || new MapMark).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    markid() {
+    markid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instancedungeonid() {
+    instancedungeonid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapid() {
+    mapid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 8
     }
-    relativedungeonid() {
+    relativedungeonid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 8
     }
-    relativetype() {
+    relativetype()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    relativesubtype() {
+    relativesubtype()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    relativeid() {
+    relativeid()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    entityconfigid() {
+    entityconfigid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    foghide() {
+    foghide()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    markvector(t) {
+    markvector(t)
+    {
         var i = this.J7.__offset(this.z7, 22);
-        return i ? (t || new IntVector_1.IntVector)
-            .__init(this.J7.__indirect(this.z7 + i), this.J7) : null
+        return i ? (t || new IntVector_1.IntVector).__init(this.J7.__indirect(this.z7 + i); this.J7) : null
     }
-    objecttype() {
+    objecttype()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    marktitle(t) {
-        var i = this.J7.__offset(this.z7, 26),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    marktitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 26);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    markdesc(t) {
-        var i = this.J7.__offset(this.z7, 28),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    markdesc(t)
+    {
+        var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tobediscovered() {
+    tobediscovered()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ismonster() {
+    ismonster()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    showpriority() {
+    showpriority()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetShowrangeAt(t) {
+    GetShowrangeAt(t)
+    {
         return this.showrange(t)
     }
-    showrange(t) {
+    showrange(t)
+    {
         var i = this.J7.__offset(this.z7, 36);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    showrangeLength() {
+    showrangeLength()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    showrangeArray() {
+    showrangeArray()
+    {
         var t = this.J7.__offset(this.z7, 36);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    lockmarkpic(t) {
-        var i = this.J7.__offset(this.z7, 38),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    lockmarkpic(t)
+    {
+        var i = this.J7.__offset(this.z7, 38);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    unlockmarkpic(t) {
-        var i = this.J7.__offset(this.z7, 40),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    unlockmarkpic(t)
+    {
+        var i = this.J7.__offset(this.z7, 40);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showcondition() {
+    showcondition()
+    {
         var t = this.J7.__offset(this.z7, 42);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    fogshow() {
+    fogshow()
+    {
         var t = this.J7.__offset(this.z7, 44);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapshow() {
+    mapshow()
+    {
         var t = this.J7.__offset(this.z7, 46);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    scale() {
+    scale()
+    {
         var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    cornerscale() {
+    cornerscale()
+    {
         var t = this.J7.__offset(this.z7, 50);
         return t ? this.J7.readFloat32(this.z7 + t) : 1
     }
-    firstreward() {
+    firstreward()
+    {
         var t = this.J7.__offset(this.z7, 52);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    reward() {
+    reward()
+    {
         var t = this.J7.__offset(this.z7, 54);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    multimapfloorid() {
+    multimapfloorid()
+    {
         var t = this.J7.__offset(this.z7, 56);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetConnetmultimapflooridAt(t) {
+    GetConnetmultimapflooridAt(t)
+    {
         return this.connetmultimapfloorid(t)
     }
-    connetmultimapfloorid(t) {
+    connetmultimapfloorid(t)
+    {
         var i = this.J7.__offset(this.z7, 58);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    connetmultimapflooridLength() {
+    connetmultimapflooridLength()
+    {
         var t = this.J7.__offset(this.z7, 58);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    connetmultimapflooridArray() {
+    connetmultimapflooridArray()
+    {
         var t = this.J7.__offset(this.z7, 58);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    trackhudenable() {
+    trackhudenable()
+    {
         var t = this.J7.__offset(this.z7, 60);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    trackautocanceldistance() {
+    trackautocanceldistance()
+    {
         var t = this.J7.__offset(this.z7, 62);
         return t ? this.J7.readFloat32(this.z7 + t) : 400
     }
-    createonstart() {
+    createonstart()
+    {
         var t = this.J7.__offset(this.z7, 64);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    enablequicktransfer() {
+    enablequicktransfer()
+    {
         var t = this.J7.__offset(this.z7, 66);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    finishisshow() {
+    finishisshow()
+    {
         var t = this.J7.__offset(this.z7, 68);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    historystate() {
+    historystate()
+    {
         var t = this.J7.__offset(this.z7, 70);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    gravityflip() {
+    gravityflip()
+    {
         var t = this.J7.__offset(this.z7, 72);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetDeliverypropAt(t, i) {
+    GetDeliverypropAt(t, i)
+    {
         return this.deliveryprop(t)
     }
-    deliveryprop(t, i) {
+    deliveryprop(t, i)
+    {
         var s = this.J7.__offset(this.z7, 74);
-        return s ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    deliverypropLength() {
+    deliverypropLength()
+    {
         var t = this.J7.__offset(this.z7, 74);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetAssociatedgameplaymarksAt(t) {
+    GetAssociatedgameplaymarksAt(t)
+    {
         return this.associatedgameplaymarks(t)
     }
-    associatedgameplaymarks(t) {
+    associatedgameplaymarks(t)
+    {
         var i = this.J7.__offset(this.z7, 76);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    associatedgameplaymarksLength() {
+    associatedgameplaymarksLength()
+    {
         var t = this.J7.__offset(this.z7, 76);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    associatedgameplaymarksArray() {
+    associatedgameplaymarksArray()
+    {
         var t = this.J7.__offset(this.z7, 76);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    gameplaylocktext(t) {
-        var i = this.J7.__offset(this.z7, 78),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    gameplaylocktext(t)
+    {
+        var i = this.J7.__offset(this.z7, 78);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    gameplaylockjumpid() {
+    gameplaylockjumpid()
+    {
         var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetAreashowtextAt(t) {
+    GetAreashowtextAt(t)
+    {
         return this.areashowtext(t)
     }
-    areashowtext(t, i) {
-        var s = this.J7.__offset(this.z7, 82),
-            s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    areashowtext(t, i)
+    {
+        var s = this.J7.__offset(this.z7, 82);
+        s = s ? this.J7.__string(this.J7.__vector(this.z7 + s) + 4 * t, i) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    areashowtextLength() {
+    areashowtextLength()
+    {
         var t = this.J7.__offset(this.z7, 82);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    isdisablegameplayfinishicon() {
+    isdisablegameplayfinishicon()
+    {
         var t = this.J7.__offset(this.z7, 84);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    multifloorshowcondition() {
+    multifloorshowcondition()
+    {
         var t = this.J7.__offset(this.z7, 86);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    isdisablebtngoto() {
+    isdisablebtngoto()
+    {
         var t = this.J7.__offset(this.z7, 88);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

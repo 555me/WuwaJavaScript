@@ -1,25 +1,31 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SmallItemGridRoleDevelopStateTagComponent = void 0;
-const UE = require("ue"),
-    RoleDevelopDefine_1 = require("../../../RoleUi/RoleDevelop/RoleDevelopDefine"),
-    SmallItemGridComponent_1 = require("./SmallItemGridComponent");
-class SmallItemGridRoleDevelopStateTagComponent extends SmallItemGridComponent_1.SmallItemGridComponent {
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UITexture]
-        ]
+});
+exports.SmallItemGridRoleDevelopStateTagComponent = void 0;
+const UE = require("ue");
+RoleDevelopDefine_1 = require("../../../RoleUi/RoleDevelop/RoleDevelopDefine");
+SmallItemGridComponent_1 = require("./SmallItemGridComponent");
+class SmallItemGridRoleDevelopStateTagComponent extends SmallItemGridComponent_1.SmallItemGridComponent
+{
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UITexture]]
     }
-    GetResourceId() {
+    GetResourceId()
+    {
         return RoleDevelopDefine_1.ROLE_DEVELOP_ITEM_STATE_TAG_PREFAB
     }
-    GetLayoutLevel() {
+    GetLayoutLevel()
+    {
         return 0
     }
-    OnRefresh(e) {
+    OnRefresh(e)
+    {
         let o = void 0;
-        switch (e) {
+        switch (e)
+        {
             case 1:
                 o = "/Game/Aki/UI/UIResources/Common/Image/Com/T_RoleDevelopTag2.T_RoleDevelopTag2";
                 break;
@@ -32,7 +38,8 @@ class SmallItemGridRoleDevelopStateTagComponent extends SmallItemGridComponent_1
             default:
                 return void this.SetActive(!1)
         }
-        this.SetTextureByPath(o, this.GetTexture(0)), this.SetActive(!0)
+        this.SetTextureByPath(o; this.GetTexture(0));
+        this.SetActive(!0)
     }
 }
 exports.SmallItemGridRoleDevelopStateTagComponent = SmallItemGridRoleDevelopStateTagComponent;

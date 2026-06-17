@@ -1,13 +1,16 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionPullingFoundation = exports.unionToUnionPullingFoundation = exports
-    .UnionPullingFoundation = void 0;
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionPullingFoundation = exports.unionToUnionPullingFoundation = exports.UnionPullingFoundation = void 0;
 const pulling_category_matching_foundation_js_1 = require("../fb-component/pulling-category-matching-foundation.js");
 var UnionPullingFoundation;
 
-function unionToUnionPullingFoundation(n, o) {
-    switch (UnionPullingFoundation[n]) {
+function unionToUnionPullingFoundation(n, o)
+{
+    switch (UnionPullingFoundation[n])
+    {
         case "NONE":
             return;
         case "PullingCategoryMatchingFoundation":
@@ -17,8 +20,10 @@ function unionToUnionPullingFoundation(n, o) {
     }
 }
 
-function unionListToUnionPullingFoundation(n, o, i) {
-    switch (UnionPullingFoundation[n]) {
+function unionListToUnionPullingFoundation(n, o, i)
+{
+    switch (UnionPullingFoundation[n])
+    {
         case "NONE":
             return;
         case "PullingCategoryMatchingFoundation":
@@ -26,9 +31,11 @@ function unionListToUnionPullingFoundation(n, o, i) {
         default:
             return
     }
-}! function (n) {
-    n[n.NONE = 0] = "NONE", n[n.PullingCategoryMatchingFoundation = 1] = "PullingCategoryMatchingFoundation"
-}(UnionPullingFoundation = exports.UnionPullingFoundation || (exports.UnionPullingFoundation = {})), exports
-    .unionToUnionPullingFoundation = unionToUnionPullingFoundation, exports.unionListToUnionPullingFoundation =
-    unionListToUnionPullingFoundation;
+}! function (n)
+{
+    n[n.NONE = 0] = "NONE";
+    n[n.PullingCategoryMatchingFoundation = 1] = "PullingCategoryMatchingFoundation"
+}(UnionPullingFoundation = exports.UnionPullingFoundation || (exports.UnionPullingFoundation = {}));
+exports.unionToUnionPullingFoundation = unionToUnionPullingFoundation;
+exports.unionListToUnionPullingFoundation = unionListToUnionPullingFoundation;
 //# sourceMappingURL=union-pulling-foundation.js.map

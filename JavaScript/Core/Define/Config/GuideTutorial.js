@@ -1,163 +1,205 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.GuideTutorial = void 0;
+});
+exports.GuideTutorial = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class GuideTutorial {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class GuideTutorial
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get TutorialType() {
+    get TutorialType()
+    {
         return this.tutorialtype()
     }
-    get TutorialOrder() {
+    get TutorialOrder()
+    {
         return this.tutorialorder()
     }
-    get PageId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.pageidLength(), this.pageid, this)
+    get PageId()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.pageidLength(); this.pageid, this)
     }
-    get PageReplaceConditionGroupId() {
+    get PageReplaceConditionGroupId()
+    {
         return this.pagereplaceconditiongroupid()
     }
-    get ReplacePageId() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.replacepageidLength(), this.replacepageid, this)
+    get ReplacePageId()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.replacepageidLength(); this.replacepageid, this)
     }
-    get GroupName() {
+    get GroupName()
+    {
         return this.groupname()
     }
-    get ExclusiveType() {
+    get ExclusiveType()
+    {
         return this.exclusivetype()
     }
-    get TutorialTip() {
+    get TutorialTip()
+    {
         return this.tutorialtip()
     }
-    get DropId() {
+    get DropId()
+    {
         return this.dropid()
     }
-    get DisableDropReward() {
+    get DisableDropReward()
+    {
         return this.disabledropreward()
     }
-    get RequireReadAll() {
+    get RequireReadAll()
+    {
         return this.requirereadall()
     }
-    get ExcludeFromWiki() {
+    get ExcludeFromWiki()
+    {
         return this.excludefromwiki()
     }
-    get CopiedFrom() {
+    get CopiedFrom()
+    {
         return this.copiedfrom()
     }
-    get DefaultUnlock() {
+    get DefaultUnlock()
+    {
         return this.defaultunlock()
     }
-    get SilentUnlock() {
+    get SilentUnlock()
+    {
         return this.silentunlock()
     }
-    get ShowLayer() {
+    get ShowLayer()
+    {
         return this.showlayer()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsGuideTutorial(t, i) {
-        return (i || new GuideTutorial)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsGuideTutorial(t, i)
+    {
+        return (i || new GuideTutorial).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    tutorialtype() {
+    tutorialtype()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 11
     }
-    tutorialorder() {
+    tutorialorder()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetPageidAt(t) {
+    GetPageidAt(t)
+    {
         return this.pageid(t)
     }
-    pageid(t) {
+    pageid(t)
+    {
         var i = this.J7.__offset(this.z7, 10);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    pageidLength() {
+    pageidLength()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    pageidArray() {
+    pageidArray()
+    {
         var t = this.J7.__offset(this.z7, 10);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    pagereplaceconditiongroupid() {
+    pagereplaceconditiongroupid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetReplacepageidAt(t) {
+    GetReplacepageidAt(t)
+    {
         return this.replacepageid(t)
     }
-    replacepageid(t) {
+    replacepageid(t)
+    {
         var i = this.J7.__offset(this.z7, 14);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    replacepageidLength() {
+    replacepageidLength()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    replacepageidArray() {
+    replacepageidArray()
+    {
         var t = this.J7.__offset(this.z7, 14);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    groupname(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    groupname(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    exclusivetype() {
+    exclusivetype()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    tutorialtip() {
+    tutorialtip()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    dropid() {
+    dropid()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 100001
     }
-    disabledropreward() {
+    disabledropreward()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    requirereadall() {
+    requirereadall()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    excludefromwiki() {
+    excludefromwiki()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    copiedfrom() {
+    copiedfrom()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    defaultunlock() {
+    defaultunlock()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    silentunlock() {
+    silentunlock()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    showlayer() {
+    showlayer()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

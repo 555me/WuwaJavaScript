@@ -1,110 +1,137 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LevelEntityConfig = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    IntVector_1 = require("./SubType/IntVector");
-class LevelEntityConfig {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.LevelEntityConfig = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+IntVector_1 = require("./SubType/IntVector");
+class LevelEntityConfig
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get MapId() {
+    get MapId()
+    {
         return this.mapid()
     }
-    get EntityId() {
+    get EntityId()
+    {
         return this.entityid()
     }
-    get BlueprintType() {
+    get BlueprintType()
+    {
         return this.blueprinttype()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get InSleep() {
+    get InSleep()
+    {
         return this.insleep()
     }
-    get IsHidden() {
+    get IsHidden()
+    {
         return this.ishidden()
     }
-    get AreaId() {
+    get AreaId()
+    {
         return this.areaid()
     }
-    get IsScaleEnabled() {
+    get IsScaleEnabled()
+    {
         return this.isscaleenabled()
     }
-    get Transform() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.transformLength(), this.transform, this)
+    get Transform()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.transformLength(); this.transform, this)
     }
-    get ComponentsData() {
+    get ComponentsData()
+    {
         return this.componentsdata()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsLevelEntityConfig(t, i) {
-        return (i || new LevelEntityConfig)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsLevelEntityConfig(t, i)
+    {
+        return (i || new LevelEntityConfig).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mapid() {
+    mapid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    entityid() {
+    entityid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    blueprinttype(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    blueprinttype(t)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 12),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    name(t)
+    {
+        var i = this.J7.__offset(this.z7, 12);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    insleep() {
+    insleep()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    ishidden() {
+    ishidden()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    areaid() {
+    areaid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    isscaleenabled() {
+    isscaleenabled()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    GetTransformAt(t, i) {
+    GetTransformAt(t, i)
+    {
         return this.transform(t)
     }
-    transform(t, i) {
+    transform(t, i)
+    {
         var s = this.J7.__offset(this.z7, 22);
-        return s ? (i || new IntVector_1.IntVector)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new IntVector_1.IntVector).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    transformLength() {
+    transformLength()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    componentsdata(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    componentsdata(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.LevelEntityConfig = LevelEntityConfig;

@@ -1,163 +1,197 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.TrapDefenseTech = void 0;
+});
+exports.TrapDefenseTech = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class TrapDefenseTech {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class TrapDefenseTech
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get FuncType() {
+    get FuncType()
+    {
         return this.functype()
     }
-    get FuncParams() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.funcparamsLength(), this.funcparams, this)
+    get FuncParams()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.funcparamsLength(); this.funcparams, this)
     }
-    get Gainings() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.gainingsLength(), this.gainings, this)
+    get Gainings()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.gainingsLength(); this.gainings, this)
     }
-    get PreNode() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.prenodeLength(), this.prenode, this)
+    get PreNode()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.prenodeLength(); this.prenode, this)
     }
-    get UnlockCost() {
+    get UnlockCost()
+    {
         return this.unlockcost()
     }
-    get Row() {
+    get Row()
+    {
         return this.row()
     }
-    get Col() {
+    get Col()
+    {
         return this.col()
     }
-    get IconPath() {
+    get IconPath()
+    {
         return this.iconpath()
     }
-    get IconPathBig() {
+    get IconPathBig()
+    {
         return this.iconpathbig()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsTrapDefenseTech(t, s) {
-        return (s || new TrapDefenseTech)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsTrapDefenseTech(t, s)
+    {
+        return (s || new TrapDefenseTech).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var s = this.J7.__offset(this.z7, 8),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    name(t)
+    {
+        var s = this.J7.__offset(this.z7, 8);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    desc(t) {
-        var s = this.J7.__offset(this.z7, 10),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    desc(t)
+    {
+        var s = this.J7.__offset(this.z7, 10);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    functype() {
+    functype()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetFuncparamsAt(t) {
+    GetFuncparamsAt(t)
+    {
         return this.funcparams(t)
     }
-    funcparams(t) {
+    funcparams(t)
+    {
         var s = this.J7.__offset(this.z7, 16);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    funcparamsLength() {
+    funcparamsLength()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    funcparamsArray() {
+    funcparamsArray()
+    {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetGainingsAt(t) {
+    GetGainingsAt(t)
+    {
         return this.gainings(t)
     }
-    gainings(t) {
+    gainings(t)
+    {
         var s = this.J7.__offset(this.z7, 18);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    gainingsLength() {
+    gainingsLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    gainingsArray() {
+    gainingsArray()
+    {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetPrenodeAt(t) {
+    GetPrenodeAt(t)
+    {
         return this.prenode(t)
     }
-    prenode(t) {
+    prenode(t)
+    {
         var s = this.J7.__offset(this.z7, 20);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    prenodeLength() {
+    prenodeLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    prenodeArray() {
+    prenodeArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    unlockcost() {
+    unlockcost()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    row() {
+    row()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    col() {
+    col()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    iconpath(t) {
-        var s = this.J7.__offset(this.z7, 28),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    iconpath(t)
+    {
+        var s = this.J7.__offset(this.z7, 28);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    iconpathbig(t) {
-        var s = this.J7.__offset(this.z7, 30),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    iconpathbig(t)
+    {
+        var s = this.J7.__offset(this.z7, 30);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.TrapDefenseTech = TrapDefenseTech;

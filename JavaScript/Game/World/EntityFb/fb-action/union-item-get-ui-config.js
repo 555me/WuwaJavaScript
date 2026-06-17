@@ -1,13 +1,16 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
-        value: !0
-    }), exports.unionListToUnionItemGetUiConfig = exports.unionToUnionItemGetUiConfig = exports.UnionItemGetUiConfig =
-    void 0;
+Object.defineProperty(exports, "__esModule",
+{
+    value: !0
+});
+exports.unionListToUnionItemGetUiConfig = exports.unionToUnionItemGetUiConfig = exports.UnionItemGetUiConfig = void 0;
 const item_get_ui_config_special_quest_js_1 = require("../fb-action/item-get-ui-config-special-quest.js");
 var UnionItemGetUiConfig;
 
-function unionToUnionItemGetUiConfig(e, t) {
-    switch (UnionItemGetUiConfig[e]) {
+function unionToUnionItemGetUiConfig(e, t)
+{
+    switch (UnionItemGetUiConfig[e])
+    {
         case "NONE":
             return;
         case "ItemGetUiConfigSpecialQuest":
@@ -17,8 +20,10 @@ function unionToUnionItemGetUiConfig(e, t) {
     }
 }
 
-function unionListToUnionItemGetUiConfig(e, t, i) {
-    switch (UnionItemGetUiConfig[e]) {
+function unionListToUnionItemGetUiConfig(e, t, i)
+{
+    switch (UnionItemGetUiConfig[e])
+    {
         case "NONE":
             return;
         case "ItemGetUiConfigSpecialQuest":
@@ -26,9 +31,11 @@ function unionListToUnionItemGetUiConfig(e, t, i) {
         default:
             return
     }
-}! function (e) {
-    e[e.NONE = 0] = "NONE", e[e.ItemGetUiConfigSpecialQuest = 1] = "ItemGetUiConfigSpecialQuest"
-}(UnionItemGetUiConfig = exports.UnionItemGetUiConfig || (exports.UnionItemGetUiConfig = {})), exports
-    .unionToUnionItemGetUiConfig = unionToUnionItemGetUiConfig, exports.unionListToUnionItemGetUiConfig =
-    unionListToUnionItemGetUiConfig;
+}! function (e)
+{
+    e[e.NONE = 0] = "NONE";
+    e[e.ItemGetUiConfigSpecialQuest = 1] = "ItemGetUiConfigSpecialQuest"
+}(UnionItemGetUiConfig = exports.UnionItemGetUiConfig || (exports.UnionItemGetUiConfig = {}));
+exports.unionToUnionItemGetUiConfig = unionToUnionItemGetUiConfig;
+exports.unionListToUnionItemGetUiConfig = unionListToUnionItemGetUiConfig;
 //# sourceMappingURL=union-item-get-ui-config.js.map

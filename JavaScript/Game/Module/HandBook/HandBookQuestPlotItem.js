@@ -1,98 +1,124 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PlotNodeItem = exports.HandBookQuestPlotItem = void 0;
-const UE = require("ue"),
-    PublicUtil_1 = require("../../Common/PublicUtil"),
-    UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
-class HandBookQuestPlotItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.PlotNodeItem = void 0, this.kxn = void 0, this.jBn = void 0
+});
+exports.PlotNodeItem = exports.HandBookQuestPlotItem = void 0;
+const UE = require("ue");
+PublicUtil_1 = require("../../Common/PublicUtil");
+UiPanelBase_1 = require("../../Ui/Base/UiPanelBase");
+class HandBookQuestPlotItem extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.PlotNodeItem = void 0;
+        this.kxn = void 0;
+        this.jBn = void 0
     }
-    async Init(t) {
+    async Init(t)
+    {
         await super.CreateByActorAsync(t.GetOwner(), void 0, !0), await this.WZt()
     }
-    async WZt() {
-        this.PlotNodeItem = new PlotNodeItem, this.AddChild(this.PlotNodeItem), this.GetItem(0)
-            .SetUIActive(!1), await this.PlotNodeItem.CreateByActorAsync(this.GetItem(1)
-                .GetOwner()), this.PlotNodeItem.BindClickCallback(this.kxn)
+    async WZt()
+    {
+        this.PlotNodeItem = new PlotNodeItem;
+        this.AddChild(this.PlotNodeItem);
+        this.GetItem(0).SetUIActive(!1), await this.PlotNodeItem.CreateByActorAsync(this.GetItem(1).GetOwner());
+        this.PlotNodeItem.BindClickCallback(this.kxn)
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIItem],
-            [1, UE.UIItem]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
-    GetUsingItem(t) {
-        return this.GetItem(1)
-            .GetOwner()
+    GetUsingItem(t)
+    {
+        return this.GetItem(1).GetOwner()
     }
-    Update(t, e) {
-        this.PlotNodeItem.SetUiActive(!0), this.PlotNodeItem.Update(t.TidText, this.WBn(t.TidText))
+    Update(t, e)
+    {
+        this.PlotNodeItem.SetUiActive(!0);
+        this.PlotNodeItem.Update(t.TidText; this.WBn(t.TidText))
     }
-    GetNodeToggle() {
+    GetNodeToggle()
+    {
         return this.PlotNodeItem.GetNodeToggle()
     }
-    SetToggleState(t) {
+    SetToggleState(t)
+    {
         this.PlotNodeItem.SetToggleState(t)
     }
-    ClearItem() {
+    ClearItem()
+    {
         this.Destroy()
     }
-    BindClickCallback(t) {
+    BindClickCallback(t)
+    {
         this.kxn = t
     }
-    WBn(t) {
+    WBn(t)
+    {
         return !!this.jBn && this.jBn(t)
     }
-    BindIsSelectFunction(t) {
+    BindIsSelectFunction(t)
+    {
         this.jBn = t
     }
-    GetTidText() {
+    GetTidText()
+    {
         return this.PlotNodeItem?.GetTidText()
     }
-    GetToggleItem() {
+    GetToggleItem()
+    {
         return this.PlotNodeItem?.GetNodeToggle()
     }
 }
 exports.HandBookQuestPlotItem = HandBookQuestPlotItem;
-class PlotNodeItem extends UiPanelBase_1.UiPanelBase {
-    constructor() {
-        super(...arguments), this.kxn = void 0, this.$Ve = void 0, this.os = "", this.OnClickExtendToggle =
-        t => {
-            1 === t && this.kxn && this.kxn(this.os, this.$Ve)
+class PlotNodeItem extends UiPanelBase_1.UiPanelBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.kxn = void 0;
+        this.$Ve = void 0;
+        this.os = "";
+        this.OnClickExtendToggle = t =>
+        {
+            1 === t && this.kxn && this.kxn(this.os; this.$Ve)
         }
     }
-    OnRegisterComponent() {
-        this.ComponentRegisterInfos = [
-            [0, UE.UIExtendToggle],
-            [1, UE.UIText],
-            [2, UE.UIItem]
-        ], this.BtnBindInfo = [
-            [0, this.OnClickExtendToggle]
-        ]
+    OnRegisterComponent()
+    {
+        this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIText], [2, UE.UIItem]];
+        this.BtnBindInfo = [[0;
+this.OnClickExtendToggle]]
     }
-    OnStart() {
-        this.$Ve = this.GetExtendToggle(0), this.$Ve.SetToggleState(0)
+    OnStart()
+    {
+        this.$Ve = this.GetExtendToggle(0);
+        this.$Ve.SetToggleState(0)
     }
-    BindClickCallback(t) {
+    BindClickCallback(t)
+    {
         this.kxn = t
     }
-    Update(t, e) {
+    Update(t, e)
+    {
         this.os = t;
-        t = PublicUtil_1.PublicUtil.GetConfigTextByKey(t)
-            .replace("{q_count}", "0")
-            .replace("{q_countMax}", "-");
-        this.GetText(1)
-            ?.SetText(t), this.$Ve?.SetToggleStateForce(e ? 1 : 0, !1, !1)
+        t = PublicUtil_1.PublicUtil.GetConfigTextByKey(t).replace("{q_count}", "0").replace("{q_countMax}", "-");
+        this.GetText(1)?.SetText(t);
+        this.$Ve?.SetToggleStateForce(e ? 1 : 0, !1, !1)
     }
-    GetTidText() {
+    GetTidText()
+    {
         return this.os
     }
-    SetToggleState(t) {
+    SetToggleState(t)
+    {
         this.$Ve?.SetToggleStateForce(t, !1, !1)
     }
-    GetNodeToggle() {
+    GetNodeToggle()
+    {
         return this.$Ve
     }
 }

@@ -1,174 +1,214 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LordGym = void 0;
+});
+exports.LordGym = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class LordGym {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class LordGym
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Difficulty() {
+    get Difficulty()
+    {
         return this.difficulty()
     }
-    get Version() {
+    get Version()
+    {
         return this.version()
     }
-    get RewardId() {
+    get RewardId()
+    {
         return this.rewardid()
     }
-    get PlayId() {
+    get PlayId()
+    {
         return this.playid()
     }
-    get GuidePlayId() {
+    get GuidePlayId()
+    {
         return this.guideplayid()
     }
-    get GymTitle() {
+    get GymTitle()
+    {
         return this.gymtitle()
     }
-    get FirstGuideGymTitle() {
+    get FirstGuideGymTitle()
+    {
         return this.firstguidegymtitle()
     }
-    get NewGymTitle() {
+    get NewGymTitle()
+    {
         return this.newgymtitle()
     }
-    get IconPath() {
+    get IconPath()
+    {
         return this.iconpath()
     }
-    get PlayDescription() {
+    get PlayDescription()
+    {
         return this.playdescription()
     }
-    get HelpId() {
+    get HelpId()
+    {
         return this.helpid()
     }
-    get MonsterList() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.monsterlistLength(), this.monsterlist, this)
+    get MonsterList()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.monsterlistLength(); this.monsterlist, this)
     }
-    get MonsterLevel() {
+    get MonsterLevel()
+    {
         return this.monsterlevel()
     }
-    get LockCon() {
+    get LockCon()
+    {
         return this.lockcon()
     }
-    get LockDescription() {
+    get LockDescription()
+    {
         return this.lockdescription()
     }
-    get FilterType() {
+    get FilterType()
+    {
         return this.filtertype()
     }
-    get IsNew() {
+    get IsNew()
+    {
         return this.isnew()
     }
-    get IsDebug() {
+    get IsDebug()
+    {
         return this.isdebug()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsLordGym(t, i) {
-        return (i || new LordGym)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsLordGym(t, i)
+    {
+        return (i || new LordGym).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    difficulty() {
+    difficulty()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    version() {
+    version()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    rewardid() {
+    rewardid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    playid() {
+    playid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    guideplayid() {
+    guideplayid()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    gymtitle(t) {
-        var i = this.J7.__offset(this.z7, 16),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    gymtitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 16);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    firstguidegymtitle(t) {
-        var i = this.J7.__offset(this.z7, 18),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    firstguidegymtitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 18);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    newgymtitle(t) {
-        var i = this.J7.__offset(this.z7, 20),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    newgymtitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 20);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    iconpath(t) {
-        var i = this.J7.__offset(this.z7, 22),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    iconpath(t)
+    {
+        var i = this.J7.__offset(this.z7, 22);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    playdescription(t) {
-        var i = this.J7.__offset(this.z7, 24),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    playdescription(t)
+    {
+        var i = this.J7.__offset(this.z7, 24);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    helpid() {
+    helpid()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetMonsterlistAt(t) {
+    GetMonsterlistAt(t)
+    {
         return this.monsterlist(t)
     }
-    monsterlist(t) {
+    monsterlist(t)
+    {
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    monsterlistLength() {
+    monsterlistLength()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    monsterlistArray() {
+    monsterlistArray()
+    {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    monsterlevel() {
+    monsterlevel()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lockcon() {
+    lockcon()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lockdescription(t) {
-        var i = this.J7.__offset(this.z7, 34),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    lockdescription(t)
+    {
+        var i = this.J7.__offset(this.z7, 34);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    filtertype() {
+    filtertype()
+    {
         var t = this.J7.__offset(this.z7, 36);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    isnew() {
+    isnew()
+    {
         var t = this.J7.__offset(this.z7, 38);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    isdebug() {
+    isdebug()
+    {
         var t = this.J7.__offset(this.z7, 40);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

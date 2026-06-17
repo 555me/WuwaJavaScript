@@ -1,90 +1,115 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MotorFightAttrShow = void 0;
+});
+exports.MotorFightAttrShow = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class MotorFightAttrShow {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class MotorFightAttrShow
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get AttriId() {
+    get AttriId()
+    {
         return this.attriid()
     }
-    get Name() {
+    get Name()
+    {
         return this.name()
     }
-    get Desc() {
+    get Desc()
+    {
         return this.desc()
     }
-    get ShowInMainGun() {
+    get ShowInMainGun()
+    {
         return this.showinmaingun()
     }
-    get ShowInWingman() {
+    get ShowInWingman()
+    {
         return this.showinwingman()
     }
-    get ShowInCommon() {
+    get ShowInCommon()
+    {
         return this.showincommon()
     }
-    get SortId() {
+    get SortId()
+    {
         return this.sortid()
     }
-    get Ratio() {
+    get Ratio()
+    {
         return this.ratio()
     }
-    get IsNeedPercentSign() {
+    get IsNeedPercentSign()
+    {
         return this.isneedpercentsign()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsMotorFightAttrShow(t, i) {
-        return (i || new MotorFightAttrShow)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMotorFightAttrShow(t, i)
+    {
+        return (i || new MotorFightAttrShow).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    attriid() {
+    attriid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    name(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    name(t)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    desc(t) {
-        var i = this.J7.__offset(this.z7, 10),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    desc(t)
+    {
+        var i = this.J7.__offset(this.z7, 10);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    showinmaingun() {
+    showinmaingun()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    showinwingman() {
+    showinwingman()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    showincommon() {
+    showincommon()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    sortid() {
+    sortid()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ratio() {
+    ratio()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 1e4
     }
-    isneedpercentsign() {
+    isneedpercentsign()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

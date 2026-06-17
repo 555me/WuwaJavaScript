@@ -1,10 +1,14 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.LevelConditionPickupInTowerDefenceBattle = void 0;
+});
+exports.LevelConditionPickupInTowerDefenceBattle = void 0;
 const LevelGeneralBase_1 = require("../LevelGeneralBase");
-class LevelConditionPickupInTowerDefenceBattle extends LevelGeneralBase_1.LevelConditionBase {
-    Check(e, t) {
+class LevelConditionPickupInTowerDefenceBattle extends LevelGeneralBase_1.LevelConditionBase
+{
+    Check(e, t)
+    {
         return !0
     }
 }

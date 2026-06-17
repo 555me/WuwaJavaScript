@@ -1,20 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.NpcPerformImpactedState = void 0;
-const EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    NpcPerformBaseState_1 = require("./NpcPerformBaseState");
-class NpcPerformImpactedState extends NpcPerformBaseState_1.NpcPerformBaseState {
-    OnEnter(e) {
+});
+exports.NpcPerformImpactedState = void 0;
+const EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+NpcPerformBaseState_1 = require("./NpcPerformBaseState");
+class NpcPerformImpactedState extends NpcPerformBaseState_1.NpcPerformBaseState
+{
+    OnEnter(e)
+    {
         var t = this.Owner.Entity.GetComponent(203);
-        t?.IsMontagePlaying() && t.StopPerformMontage(3, {
+        t?.IsMontagePlaying() && t.StopPerformMontage(3,
+        {
             Method: 0,
             BlendOutTime: 0
-        }), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName
-            .OnNpcBeenImpactedStart)
+        }), EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnNpcBeenImpactedStart)
     }
-    OnExit(e) {
+    OnExit(e)
+    {
         EventSystem_1.EventSystem.EmitWithTarget(this.Owner, EventDefine_1.EEventName.OnNpcBeenImpactedEnd)
     }
 }

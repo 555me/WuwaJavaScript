@@ -1,107 +1,133 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BabelTowerDailyTask = void 0;
+});
+exports.BabelTowerDailyTask = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class BabelTowerDailyTask {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class BabelTowerDailyTask
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get TaskId() {
+    get TaskId()
+    {
         return this.taskid()
     }
-    get ActivityId() {
+    get ActivityId()
+    {
         return this.activityid()
     }
-    get GroupId() {
+    get GroupId()
+    {
         return this.groupid()
     }
-    get Weight() {
+    get Weight()
+    {
         return this.weight()
     }
-    get DropId() {
+    get DropId()
+    {
         return this.dropid()
     }
-    get Title() {
+    get Title()
+    {
         return this.title()
     }
-    get ShowDeTerm() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showdetermLength(), this.showdeterm, this)
+    get ShowDeTerm()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.showdetermLength(); this.showdeterm, this)
     }
-    get ShowBuff() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.showbuffLength(), this.showbuff, this)
+    get ShowBuff()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.showbuffLength(); this.showbuff, this)
     }
-    get JumpToLevelId() {
+    get JumpToLevelId()
+    {
         return this.jumptolevelid()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsBabelTowerDailyTask(t, s) {
-        return (s || new BabelTowerDailyTask)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsBabelTowerDailyTask(t, s)
+    {
+        return (s || new BabelTowerDailyTask).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    taskid() {
+    taskid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    activityid() {
+    activityid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    groupid() {
+    groupid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    weight() {
+    weight()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    dropid() {
+    dropid()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var s = this.J7.__offset(this.z7, 14),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    title(t)
+    {
+        var s = this.J7.__offset(this.z7, 14);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    GetShowdetermAt(t) {
+    GetShowdetermAt(t)
+    {
         return this.showdeterm(t)
     }
-    showdeterm(t) {
+    showdeterm(t)
+    {
         var s = this.J7.__offset(this.z7, 16);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    showdetermLength() {
+    showdetermLength()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    showdetermArray() {
+    showdetermArray()
+    {
         var t = this.J7.__offset(this.z7, 16);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetShowbuffAt(t) {
+    GetShowbuffAt(t)
+    {
         return this.showbuff(t)
     }
-    showbuff(t) {
+    showbuff(t)
+    {
         var s = this.J7.__offset(this.z7, 18);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    showbuffLength() {
+    showbuffLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    showbuffArray() {
+    showbuffArray()
+    {
         var t = this.J7.__offset(this.z7, 18);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    jumptolevelid() {
+    jumptolevelid()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

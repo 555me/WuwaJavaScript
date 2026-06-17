@@ -1,17 +1,26 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SpecialItemLogicBase = void 0;
-class SpecialItemLogicBase {
-    constructor(e) {
-        this.ConfigId = 0, this.ConfigId = e
+});
+exports.SpecialItemLogicBase = void 0;
+class SpecialItemLogicBase
+{
+    constructor(e)
+    {
+        this.ConfigId = 0;
+        this.ConfigId = e
     }
-    Init() {}
-    Destroy() {}
-    CheckUseCondition() {
+    Init()
+    {}
+    Destroy()
+    {}
+    CheckUseCondition()
+    {
         return !0
     }
-    OnUse() {}
+    OnUse()
+    {}
 }
 exports.SpecialItemLogicBase = SpecialItemLogicBase;
 //# sourceMappingURL=SpecialItemLogicBase.js.map

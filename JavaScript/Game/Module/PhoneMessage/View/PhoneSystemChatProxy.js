@@ -1,15 +1,21 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhoneSystemChatProxy = void 0;
-class PhoneSystemChatProxy {
-    constructor() {
+});
+exports.PhoneSystemChatProxy = void 0;
+class PhoneSystemChatProxy
+{
+    constructor()
+    {
         this.Yzt = void 0
     }
-    RegisterView(e) {
+    RegisterView(e)
+    {
         this.Yzt = e
     }
-    SetChatSelectPanelBlackMarkEnable(e) {
+    SetChatSelectPanelBlackMarkEnable(e)
+    {
         this.Yzt.SetChatSelectPanelBlackMarkEnable(e)
     }
 }

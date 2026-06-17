@@ -1,148 +1,182 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.MotorFightMainLevel = void 0;
+});
+exports.MotorFightMainLevel = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class MotorFightMainLevel {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class MotorFightMainLevel
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get LevelId() {
+    get LevelId()
+    {
         return this.levelid()
     }
-    get InstId() {
+    get InstId()
+    {
         return this.instid()
     }
-    get PreLevelId() {
+    get PreLevelId()
+    {
         return this.prelevelid()
     }
-    get LevelType() {
+    get LevelType()
+    {
         return this.leveltype()
     }
-    get SubLevels() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.sublevelsLength(), this.sublevels, this)
+    get SubLevels()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.sublevelsLength(); this.sublevels, this)
     }
-    get PlayerHp() {
+    get PlayerHp()
+    {
         return this.playerhp()
     }
-    get BaseWorldSpeed() {
+    get BaseWorldSpeed()
+    {
         return this.baseworldspeed()
     }
-    get SceneSegmentLength() {
+    get SceneSegmentLength()
+    {
         return this.scenesegmentlength()
     }
-    get Effects() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.effectsLength(), this.effects, this)
+    get Effects()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.effectsLength(); this.effects, this)
     }
-    get BigScore() {
+    get BigScore()
+    {
         return this.bigscore()
     }
-    get SkillEnable() {
+    get SkillEnable()
+    {
         return this.skillenable()
     }
-    get NormalMusic() {
+    get NormalMusic()
+    {
         return this.normalmusic()
     }
-    get BossMusic() {
+    get BossMusic()
+    {
         return this.bossmusic()
     }
-    get StopMusic() {
+    get StopMusic()
+    {
         return this.stopmusic()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsMotorFightMainLevel(t, s) {
-        return (s || new MotorFightMainLevel)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsMotorFightMainLevel(t, s)
+    {
+        return (s || new MotorFightMainLevel).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    levelid() {
+    levelid()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    instid() {
+    instid()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    prelevelid() {
+    prelevelid()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    leveltype() {
+    leveltype()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetSublevelsAt(t) {
+    GetSublevelsAt(t)
+    {
         return this.sublevels(t)
     }
-    sublevels(t) {
+    sublevels(t)
+    {
         var s = this.J7.__offset(this.z7, 12);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    sublevelsLength() {
+    sublevelsLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    sublevelsArray() {
+    sublevelsArray()
+    {
         var t = this.J7.__offset(this.z7, 12);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    playerhp() {
+    playerhp()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    baseworldspeed() {
+    baseworldspeed()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readFloat32(this.z7 + t) : 100
     }
-    scenesegmentlength() {
+    scenesegmentlength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readFloat32(this.z7 + t) : 1e4
     }
-    GetEffectsAt(t) {
+    GetEffectsAt(t)
+    {
         return this.effects(t)
     }
-    effects(t) {
+    effects(t)
+    {
         var s = this.J7.__offset(this.z7, 20);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    effectsLength() {
+    effectsLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    effectsArray() {
+    effectsArray()
+    {
         var t = this.J7.__offset(this.z7, 20);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    bigscore() {
+    bigscore()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 20
     }
-    skillenable() {
+    skillenable()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    normalmusic(t) {
-        var s = this.J7.__offset(this.z7, 26),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    normalmusic(t)
+    {
+        var s = this.J7.__offset(this.z7, 26);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    bossmusic(t) {
-        var s = this.J7.__offset(this.z7, 28),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    bossmusic(t)
+    {
+        var s = this.J7.__offset(this.z7, 28);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
-    stopmusic(t) {
-        var s = this.J7.__offset(this.z7, 30),
-            s = s ? this.J7.__string(this.z7 + s, t) : null;
-        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(s), s
+    stopmusic(t)
+    {
+        var s = this.J7.__offset(this.z7, 30);
+        s = s ? this.J7.__string(this.z7 + s, t) : null;
+        return "string" == typeof s && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(s), s
     }
 }
 exports.MotorFightMainLevel = MotorFightMainLevel;

@@ -1,43 +1,58 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.XboxGift = void 0;
-class XboxGift {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.XboxGift = void 0;
+class XboxGift
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get Content() {
+    get Content()
+    {
         return this.content()
     }
-    get MailId() {
+    get MailId()
+    {
         return this.mailid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsXboxGift(t, i) {
-        return (i || new XboxGift)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsXboxGift(t, i)
+    {
+        return (i || new XboxGift).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    content() {
+    content()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    mailid() {
+    mailid()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

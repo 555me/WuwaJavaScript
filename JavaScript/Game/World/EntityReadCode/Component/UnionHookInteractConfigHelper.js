@@ -1,19 +1,24 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.UnionHookInteractConfigHelper = void 0;
-const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component"),
-    FbChargeSlashHook_1 = require("./FbChargeSlashHook"),
-    FbFixedPointHook_1 = require("./FbFixedPointHook"),
-    FbKiteHook_1 = require("./FbKiteHook"),
-    FbMovementPointHook_1 = require("./FbMovementPointHook"),
-    FbRagDollClimbingPoint_1 = require("./FbRagDollClimbingPoint"),
-    FbRagDollJumpingPoint_1 = require("./FbRagDollJumpingPoint"),
-    FbSlashHook_1 = require("./FbSlashHook"),
-    FbSuiGuangHook_1 = require("./FbSuiGuangHook");
-class UnionHookInteractConfigHelper {
-    static GetUnionHookInteractConfigObject(o) {
-        switch (o) {
+});
+exports.UnionHookInteractConfigHelper = void 0;
+const fb_component_1 = require("../../../../Game/World/EntityFb/fb-component");
+FbChargeSlashHook_1 = require("./FbChargeSlashHook");
+FbFixedPointHook_1 = require("./FbFixedPointHook");
+FbKiteHook_1 = require("./FbKiteHook");
+FbMovementPointHook_1 = require("./FbMovementPointHook");
+FbRagDollClimbingPoint_1 = require("./FbRagDollClimbingPoint");
+FbRagDollJumpingPoint_1 = require("./FbRagDollJumpingPoint");
+FbSlashHook_1 = require("./FbSlashHook");
+FbSuiGuangHook_1 = require("./FbSuiGuangHook");
+class UnionHookInteractConfigHelper
+{
+    static GetUnionHookInteractConfigObject(o)
+    {
+        switch (o)
+        {
             case fb_component_1.UnionHookInteractConfig.ChargeSlashHook:
                 return new fb_component_1.ChargeSlashHook;
             case fb_component_1.UnionHookInteractConfig.FixedPointHook:
@@ -34,8 +39,10 @@ class UnionHookInteractConfigHelper {
                 return
         }
     }
-    static ReadUnionHookInteractConfig(o, e) {
-        if (void 0 !== e) switch (o) {
+    static ReadUnionHookInteractConfig(o, e)
+    {
+        if (void 0 !== e) switch (o)
+        {
             case fb_component_1.UnionHookInteractConfig.ChargeSlashHook:
                 return FbChargeSlashHook_1.FbChargeSlashHook.Create(e);
             case fb_component_1.UnionHookInteractConfig.FixedPointHook:

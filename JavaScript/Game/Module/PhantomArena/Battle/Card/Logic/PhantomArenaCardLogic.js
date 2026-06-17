@@ -1,67 +1,80 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.PhantomArenaCardLogic = void 0;
-const Log_1 = require("../../../../../../Core/Common/Log"),
-    ControllerHolder_1 = require("../../../../../Manager/ControllerHolder"),
-    ModelManager_1 = require("../../../../../Manager/ModelManager"),
-    PhantomArenaSkillInteractFactory_1 = require("../../SkillInteract/PhantomArenaSkillInteractFactory");
-class PhantomArenaCardLogic {
-    constructor(t, e) {
-        this.Card = void 0, this.ViewProxy = void 0, this.SkillBtnClick = () => {
+});
+exports.PhantomArenaCardLogic = void 0;
+const Log_1 = require("../../../../../../Core/Common/Log");
+ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../../../Manager/ModelManager");
+PhantomArenaSkillInteractFactory_1 = require("../../SkillInteract/PhantomArenaSkillInteractFactory");
+class PhantomArenaCardLogic
+{
+    constructor(t, e)
+    {
+        this.Card = void 0;
+        this.ViewProxy = void 0;
+        this.SkillBtnClick = () =>
+        {
             this.gqm()
-        }, this.Card = t, this.ViewProxy = e
+        };
+        this.Card = t;
+        this.ViewProxy = e
     }
-    CheckRecycleSettingConditionFromHead() {
+    CheckRecycleSettingConditionFromHead()
+    {
         return this.OnCheckRecycleSettingConditionFromHead()
     }
-    CheckRecycleSettingConditionFromFunctional() {
+    CheckRecycleSettingConditionFromFunctional()
+    {
         return this.OnCheckRecycleSettingConditionFromFunctional()
     }
-    BeforeStart() {
+    BeforeStart()
+    {
         this.OnBeforeStart()
     }
-    GetComponentsDataList() {
+    GetComponentsDataList()
+    {
         return []
     }
-    Refresh(t) {
-        this.Card.Data = t, this.OnRefresh()
+    Refresh(t)
+    {
+        this.Card.Data = t;
+        this.OnRefresh()
     }
-    SetSelectedState(t) {
+    SetSelectedState(t)
+    {
         this.OnSetSelectedState(t)
     }
-    async RefreshEffect(t) {
+    async RefreshEffect(t)
+    {
         await this.OnRefreshEffect(t)
     }
-    TryFinishCurrentGuide() {
+    TryFinishCurrentGuide()
+    {
         var t = {
             CardId: this.Card.Data.CardId
         };
         this.ViewProxy.GuideManager.TryFinishGuideByType("BvbUseItemCardSkill", t)
     }
-    OnBeforeStart() {}
-    OnRefresh() {}
-    OnSetSelectedState(t) {}
-    async OnRefreshEffect(t) {
+    OnBeforeStart()
+    {}
+    OnRefresh()
+    {}
+    OnSetSelectedState(t)
+    {}
+    async OnRefreshEffect(t)
+    {
         return Promise.resolve()
     }
-    async gqm() {
+    async gqm()
+    {
         var t, e, r;
-        this.Card.Data.HasClickActiveSkill && !this.ViewProxy.InCantDragState() && this.ViewProxy.GuideManager
-            .CheckCanExecuteAndShowFailTips("BvbUseItemCardSkill", this.Card.Data.Index) && (this.ViewProxy
-                ?.GuideManager.TryCacheGuideData("BvbUseItemCardSkill", this.Card.Data.CardId, this.Card.Data
-                    .ClickActiveSkillId), await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController
-                .RequestPhantomBattleCardTargetInfo(this.Card.Data.CardId, this.Card.Data.ClickActiveSkillId, !0, !
-                    0)) && ((t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData
-                    .CardSkillTriggerInfo) ? (this.ViewProxy?.HideCardTips(), Log_1.Log.CheckInfo() && Log_1.Log
-                    .Info("PhantomArena", 10, "执行卡牌技能", ["卡牌配置id", this.Card.Data.ConfigId]), e =
-                    PhantomArenaSkillInteractFactory_1.PhantomArenaSkillInteractFactory.GetSkillInteract(t
-                        .InteractType), r = this.ViewProxy.OwnArea.FunctionalArea.GetCardProxyByIndex(this.Card.Data
-                        .Index), e = await e.Execute(this.ViewProxy, r), r = {
-                        CardId: this.Card.Data.CardId,
-                        BuffType: t.InteractType
-                    }, this.ViewProxy.GuideManager.TryFinishGuideByType("BvbUseItemCardSkill", e, r)) : Log_1.Log
-                .CheckError() && Log_1.Log.Error("PhantomArena", 10, "卡牌技能触发信息不存在"))
+        this.Card.Data.HasClickActiveSkill && !this.ViewProxy.InCantDragState() && this.ViewProxy.GuideManager.CheckCanExecuteAndShowFailTips("BvbUseItemCardSkill"; this.Card.Data.Index) && (this.ViewProxy?.GuideManager.TryCacheGuideData("BvbUseItemCardSkill"; this.Card.Data.CardId; this.Card.Data.ClickActiveSkillId), await ControllerHolder_1.ControllerHolder.PhantomArenaBattleController.RequestPhantomBattleCardTargetInfo(this.Card.Data.CardId; this.Card.Data.ClickActiveSkillId, !0, !0)) && ((t = ModelManager_1.ModelManager.PhantomArenaBattleModel.BuffEffectData.CardSkillTriggerInfo) ? (this.ViewProxy?.HideCardTips(), Log_1.Log.CheckInfo() && Log_1.Log.Info("PhantomArena", 10, "执行卡牌技能", ["卡牌配置id";
+this.Card.Data.ConfigId]); e = PhantomArenaSkillInteractFactory_1.PhantomArenaSkillInteractFactory.GetSkillInteract(t.InteractType); r = this.ViewProxy.OwnArea.FunctionalArea.GetCardProxyByIndex(this.Card.Data.Index); e = await e.Execute(this.ViewProxy, r); r = {
+            CardId: this.Card.Data.CardId,
+            BuffType: t.InteractType
+        }; this.ViewProxy.GuideManager.TryFinishGuideByType("BvbUseItemCardSkill", e, r)) : Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 10, "卡牌技能触发信息不存在"))
     }
 }
 exports.PhantomArenaCardLogic = PhantomArenaCardLogic;

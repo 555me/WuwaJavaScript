@@ -1,43 +1,54 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ActivityTab = void 0;
+});
+exports.ActivityTab = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class ActivityTab {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class ActivityTab
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Type() {
+    get Type()
+    {
         return this.type()
     }
-    get Tag() {
+    get Tag()
+    {
         return this.tag()
     }
-    get Icon() {
+    get Icon()
+    {
         return this.icon()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsActivityTab(t, i) {
-        return (i || new ActivityTab)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsActivityTab(t, i)
+    {
+        return (i || new ActivityTab).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    type() {
+    type()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    tag(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    tag(t)
+    {
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    icon(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    icon(t)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.ActivityTab = ActivityTab;

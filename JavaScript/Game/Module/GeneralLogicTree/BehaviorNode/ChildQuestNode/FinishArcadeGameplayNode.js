@@ -1,35 +1,48 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.FinishArcadeGameplayNode = void 0;
-const IQuest_1 = require("../../../../../UniverseEditor/Interface/IQuest"),
-    EventDefine_1 = require("../../../../Common/Event/EventDefine"),
-    EventSystem_1 = require("../../../../Common/Event/EventSystem"),
-    ChildQuestNodeBase_1 = require("./ChildQuestNodeBase");
-class FinishArcadeGameplayNode extends ChildQuestNodeBase_1.ChildQuestNodeBase {
-    constructor() {
-        super(...arguments), this.l3g = void 0, this.yq = void 0, this._3g = (e, t) => {
+});
+exports.FinishArcadeGameplayNode = void 0;
+const IQuest_1 = require("../../../../../UniverseEditor/Interface/IQuest");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+ChildQuestNodeBase_1 = require("./ChildQuestNodeBase");
+class FinishArcadeGameplayNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.l3g = void 0;
+        this.yq = void 0;
+        this._3g = (e, t) =>
+        {
             void 0 === this.l3g || this.l3g !== e || this.yq && t !== this.yq || this.SubmitNode()
-        }, this.OnAfterSubmit = e => {
-            super.OnAfterSubmit(e), e && (this.l3g = void 0, this.yq = void 0)
+        };
+        this.OnAfterSubmit = e =>
+        {
+            super.OnAfterSubmit(e), e && (this.l3g = void 0; this.yq = void 0)
         }
     }
-    get CorrelativeEntities() {}
-    OnCreate(e) {
-        return !!super.OnCreate(e) && (e = e.Condition)
-            .Type === IQuest_1.EChildQuest.FinishArcadeGameplay && (this.l3g = (e = e)
-                .ArcadeGameplay.Type, this.yq = e.ArcadeGameplay.LevelId, !0)
+    get CorrelativeEntities()
+    {}
+    OnCreate(e)
+    {
+        return !!super.OnCreate(e) && (e = e.Condition).Type === IQuest_1.EChildQuest.FinishArcadeGameplay && (this.l3g = (e = e).ArcadeGameplay.Type; this.yq = e.ArcadeGameplay.LevelId, !0)
     }
-    OnDestroy() {
-        super.OnDestroy(), this.l3g = void 0, this.yq = void 0
+    OnDestroy()
+    {
+        super.OnDestroy();
+        this.l3g = void 0;
+        this.yq = void 0
     }
-    AddEventsOnChildQuestStart() {
-        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName
-            .OnArcadeGameplayFinish, this._3g)
+    AddEventsOnChildQuestStart()
+    {
+        super.AddEventsOnChildQuestStart(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnArcadeGameplayFinish; this._3g)
     }
-    RemoveEventsOnChildQuestEnd() {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnArcadeGameplayFinish, this._3g), super
-            .RemoveEventsOnChildQuestEnd()
+    RemoveEventsOnChildQuestEnd()
+    {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnArcadeGameplayFinish; this._3g), super.RemoveEventsOnChildQuestEnd()
     }
 }
 exports.FinishArcadeGameplayNode = FinishArcadeGameplayNode;

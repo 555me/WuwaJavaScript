@@ -1,210 +1,249 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.TrackMoonEntrust = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt");
-class TrackMoonEntrust {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.TrackMoonEntrust = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+class TrackMoonEntrust
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Title() {
+    get Title()
+    {
         return this.title()
     }
-    get Content() {
+    get Content()
+    {
         return this.content()
     }
-    get UnlockCondition() {
+    get UnlockCondition()
+    {
         return this.unlockcondition()
     }
-    get Guaranteed() {
+    get Guaranteed()
+    {
         return this.guaranteed()
     }
-    get JumpType() {
+    get JumpType()
+    {
         return this.jumptype()
     }
-    get JumpParam() {
+    get JumpParam()
+    {
         return this.jumpparam()
     }
-    get CapacityMap() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.capacitymapLength(), this.capacitymapKey, this
-            .capacitymapValue, this)
+    get CapacityMap()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.capacitymapLength(); this.capacitymapKey; this.capacitymapValue, this)
     }
-    capacitymapKey(t) {
-        return this.capacitymap(t)
-            ?.key()
+    capacitymapKey(t)
+    {
+        return this.capacitymap(t)?.key()
     }
-    capacitymapValue(t) {
-        return this.capacitymap(t)
-            ?.value()
+    capacitymapValue(t)
+    {
+        return this.capacitymap(t)?.value()
     }
-    get Consume() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(), this.consumeKey, this.consumeValue, this)
+    get Consume()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.consumeLength(); this.consumeKey; this.consumeValue, this)
     }
-    consumeKey(t) {
-        return this.consume(t)
-            ?.key()
+    consumeKey(t)
+    {
+        return this.consume(t)?.key()
     }
-    consumeValue(t) {
-        return this.consume(t)
-            ?.value()
+    consumeValue(t)
+    {
+        return this.consume(t)?.value()
     }
-    get Star() {
+    get Star()
+    {
         return this.star()
     }
-    get EntrustType() {
+    get EntrustType()
+    {
         return this.entrusttype()
     }
-    get IdeaSuccRatio() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.ideasuccratioLength(), this.ideasuccratioKey, this
-            .ideasuccratioValue, this)
+    get IdeaSuccRatio()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.ideasuccratioLength(); this.ideasuccratioKey; this.ideasuccratioValue, this)
     }
-    ideasuccratioKey(t) {
-        return this.ideasuccratio(t)
-            ?.key()
+    ideasuccratioKey(t)
+    {
+        return this.ideasuccratio(t)?.key()
     }
-    ideasuccratioValue(t) {
-        return this.ideasuccratio(t)
-            ?.value()
+    ideasuccratioValue(t)
+    {
+        return this.ideasuccratio(t)?.value()
     }
-    get IdeaSuccMul() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.ideasuccmulLength(), this.ideasuccmul, this)
+    get IdeaSuccMul()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.ideasuccmulLength(); this.ideasuccmul, this)
     }
-    get AttributionSuccRatio() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.attributionsuccratioLength(), this.attributionsuccratio,
-            this)
+    get AttributionSuccRatio()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.attributionsuccratioLength(); this.attributionsuccratio, this)
     }
-    get AttributeMaxValue() {
+    get AttributeMaxValue()
+    {
         return this.attributemaxvalue()
     }
-    get InvestLimit() {
+    get InvestLimit()
+    {
         return this.investlimit()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsTrackMoonEntrust(t, i) {
-        return (i || new TrackMoonEntrust)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsTrackMoonEntrust(t, i)
+    {
+        return (i || new TrackMoonEntrust).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    title(t)
+    {
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    content(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    content(t)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    unlockcondition() {
+    unlockcondition()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    guaranteed() {
+    guaranteed()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
-    jumptype() {
+    jumptype()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    jumpparam() {
+    jumpparam()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetCapacitymapAt(t, i) {
+    GetCapacitymapAt(t, i)
+    {
         return this.capacitymap(t)
     }
-    capacitymap(t, i) {
+    capacitymap(t, i)
+    {
         var s = this.J7.__offset(this.z7, 18);
-        return s ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    capacitymapLength() {
+    capacitymapLength()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetConsumeAt(t, i) {
+    GetConsumeAt(t, i)
+    {
         return this.consume(t)
     }
-    consume(t, i) {
+    consume(t, i)
+    {
         var s = this.J7.__offset(this.z7, 20);
-        return s ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    consumeLength() {
+    consumeLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    star() {
+    star()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    entrusttype() {
+    entrusttype()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetIdeasuccratioAt(t, i) {
+    GetIdeasuccratioAt(t, i)
+    {
         return this.ideasuccratio(t)
     }
-    ideasuccratio(t, i) {
+    ideasuccratio(t, i)
+    {
         var s = this.J7.__offset(this.z7, 26);
-        return s ? (i || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t), this.J7) : null
+        return s ? (i || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
-    ideasuccratioLength() {
+    ideasuccratioLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetIdeasuccmulAt(t) {
+    GetIdeasuccmulAt(t)
+    {
         return this.ideasuccmul(t)
     }
-    ideasuccmul(t) {
+    ideasuccmul(t)
+    {
         var i = this.J7.__offset(this.z7, 28);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    ideasuccmulLength() {
+    ideasuccmulLength()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    ideasuccmulArray() {
+    ideasuccmulArray()
+    {
         var t = this.J7.__offset(this.z7, 28);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    GetAttributionsuccratioAt(t) {
+    GetAttributionsuccratioAt(t)
+    {
         return this.attributionsuccratio(t)
     }
-    attributionsuccratio(t) {
+    attributionsuccratio(t)
+    {
         var i = this.J7.__offset(this.z7, 30);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
-    attributionsuccratioLength() {
+    attributionsuccratioLength()
+    {
         var t = this.J7.__offset(this.z7, 30);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    attributionsuccratioArray() {
+    attributionsuccratioArray()
+    {
         var t = this.J7.__offset(this.z7, 30);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    attributemaxvalue() {
+    attributemaxvalue()
+    {
         var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    investlimit() {
+    investlimit()
+    {
         var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

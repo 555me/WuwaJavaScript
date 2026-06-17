@@ -1,18 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ConfigBase = void 0;
-class ConfigBase {
-    Init() {
+});
+exports.ConfigBase = void 0;
+class ConfigBase
+{
+    Init()
+    {
         return this.OnInit()
     }
-    Clear() {
+    Clear()
+    {
         return this.OnClear()
     }
-    OnInit() {
+    OnInit()
+    {
         return !0
     }
-    OnClear() {
+    OnClear()
+    {
         return !0
     }
 }

@@ -1,32 +1,44 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.Stack = void 0;
-class Stack {
-    constructor() {
+});
+exports.Stack = void 0;
+class Stack
+{
+    constructor()
+    {
         this.K7 = []
-    } [Symbol.iterator]() {
+    } [Symbol.iterator]()
+    {
         return this.K7[Symbol.iterator]()
     }
-    get Size() {
+    get Size()
+    {
         return this.K7.length
     }
-    get Empty() {
+    get Empty()
+    {
         return 0 === this.Size
     }
-    Clear() {
+    Clear()
+    {
         this.K7.length = 0
     }
-    Push(t) {
+    Push(t)
+    {
         this.K7.push(t)
     }
-    Peek() {
+    Peek()
+    {
         return 0 < this.Size ? this.K7[this.K7.length - 1] : void 0
     }
-    Pop() {
+    Pop()
+    {
         return this.K7.pop()
     }
-    Delete(t) {
+    Delete(t)
+    {
         t = this.K7.indexOf(t);
         return 0 <= t && (this.K7.splice(t, 1), !0)
     }

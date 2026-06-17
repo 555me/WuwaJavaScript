@@ -1,26 +1,32 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
-const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase"),
-    TsBaseCharacter_1 = require("../Character/TsBaseCharacter"),
-    ControllerHolder_1 = require("../Manager/ControllerHolder");
-class TsAnimNotifyOpenQuickHack extends TsAnimNotifyBase_1.default {
-    constructor() {
-        super(...arguments), this.DeviceId = 0, this.CloseWhenInteractFinish = !0, this
-            .InteractFinishGameplayEventTag = void 0
+const TsAnimNotifyBase_1 = require("./TsAnimNotifyBase");
+TsBaseCharacter_1 = require("../Character/TsBaseCharacter");
+ControllerHolder_1 = require("../Manager/ControllerHolder");
+class TsAnimNotifyOpenQuickHack extends TsAnimNotifyBase_1.default
+{
+    constructor()
+    {
+        super(...arguments);
+        this.DeviceId = 0;
+        this.CloseWhenInteractFinish = !0;
+        this.InteractFinishGameplayEventTag = void 0
     }
-    Constructor() {
+    Constructor()
+    {
         super.Constructor()
     }
-    K2_Notify(e, r) {
-        var e = e.GetOwner(),
-            t = this.DeviceId;
-        return e instanceof TsBaseCharacter_1.default && 0 < t && ControllerHolder_1.ControllerHolder
-            .QuickHackController.OpenQuickHack(t, e.GetEntityIdNoBlueprint(), this.CloseWhenInteractFinish, this
-                .InteractFinishGameplayEventTag), !0
+    K2_Notify(e, r)
+    {
+        var e = e.GetOwner();
+        t = this.DeviceId;
+        return e instanceof TsBaseCharacter_1.default && 0 < t && ControllerHolder_1.ControllerHolder.QuickHackController.OpenQuickHack(t; e.GetEntityIdNoBlueprint(); this.CloseWhenInteractFinish; this.InteractFinishGameplayEventTag), !0
     }
-    GetNotifyName() {
+    GetNotifyName()
+    {
         return "开启快速破解"
     }
 }

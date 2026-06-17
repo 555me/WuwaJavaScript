@@ -1,176 +1,213 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.BrokenRockRing = void 0;
-const GameUtils_1 = require("../../../Game/GameUtils"),
-    DicIntInt_1 = require("./SubType/DicIntInt"),
-    IntArray_1 = require("./SubType/IntArray");
-class BrokenRockRing {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.BrokenRockRing = void 0;
+const GameUtils_1 = require("../../../Game/GameUtils");
+DicIntInt_1 = require("./SubType/DicIntInt");
+IntArray_1 = require("./SubType/IntArray");
+class BrokenRockRing
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get InvalidBox() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.invalidboxLength(), this.invalidbox, this)
+    get InvalidBox()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.invalidboxLength(); this.invalidbox, this)
     }
-    get RandomBox() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.randomboxLength(), this.randombox, this)
+    get RandomBox()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.randomboxLength(); this.randombox, this)
     }
-    get PerfectBox() {
+    get PerfectBox()
+    {
         return this.perfectbox()
     }
-    get BonusRate() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.bonusrateLength(), this.bonusrateKey, this.bonusrateValue,
-            this)
+    get BonusRate()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.bonusrateLength(); this.bonusrateKey; this.bonusrateValue, this)
     }
-    bonusrateKey(t) {
-        return this.bonusrate(t)
-            ?.key()
+    bonusrateKey(t)
+    {
+        return this.bonusrate(t)?.key()
     }
-    bonusrateValue(t) {
-        return this.bonusrate(t)
-            ?.value()
+    bonusrateValue(t)
+    {
+        return this.bonusrate(t)?.value()
     }
-    get GoodScore() {
+    get GoodScore()
+    {
         return this.goodscore()
     }
-    get PerfectScore() {
+    get PerfectScore()
+    {
         return this.perfectscore()
     }
-    get BonusScore() {
+    get BonusScore()
+    {
         return this.bonusscore()
     }
-    get Speed() {
-        return GameUtils_1.GameUtils.ConvertToMap(this.speedLength(), this.speedKey, this.speedValue, this)
+    get Speed()
+    {
+        return GameUtils_1.GameUtils.ConvertToMap(this.speedLength(); this.speedKey; this.speedValue, this)
     }
-    speedKey(t) {
-        return this.speed(t)
-            ?.key()
+    speedKey(t)
+    {
+        return this.speed(t)?.key()
     }
-    speedValue(t) {
-        return this.speed(t)
-            ?.value()
+    speedValue(t)
+    {
+        return this.speed(t)?.value()
     }
-    get ColdTime() {
+    get ColdTime()
+    {
         return this.coldtime()
     }
-    get MultiBoxGroup() {
+    get MultiBoxGroup()
+    {
         return this.multiboxgroup()
     }
-    get Offset() {
-        return GameUtils_1.GameUtils.ConvertToArray(this.offsetLength(), this.offset, this)
+    get Offset()
+    {
+        return GameUtils_1.GameUtils.ConvertToArray(this.offsetLength(); this.offset, this)
     }
-    get IsAnticlockwise() {
+    get IsAnticlockwise()
+    {
         return this.isanticlockwise()
     }
-    __init(t, s) {
-        return this.z7 = t, this.J7 = s, this
+    __init(t, s)
+    {
+        return this.z7 = t;
+        this.J7 = s, this
     }
-    static getRootAsBrokenRockRing(t, s) {
-        return (s || new BrokenRockRing)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsBrokenRockRing(t, s)
+    {
+        return (s || new BrokenRockRing).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    GetInvalidboxAt(t, s) {
+    GetInvalidboxAt(t, s)
+    {
         return this.invalidbox(t)
     }
-    invalidbox(t, s) {
+    invalidbox(t, s)
+    {
         var i = this.J7.__offset(this.z7, 6);
-        return i ? (s || new IntArray_1.IntArray)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new IntArray_1.IntArray).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    invalidboxLength() {
+    invalidboxLength()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    GetRandomboxAt(t) {
+    GetRandomboxAt(t)
+    {
         return this.randombox(t)
     }
-    randombox(t) {
+    randombox(t)
+    {
         var s = this.J7.__offset(this.z7, 8);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    randomboxLength() {
+    randomboxLength()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    randomboxArray() {
+    randomboxArray()
+    {
         var t = this.J7.__offset(this.z7, 8);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    perfectbox() {
+    perfectbox()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetBonusrateAt(t, s) {
+    GetBonusrateAt(t, s)
+    {
         return this.bonusrate(t)
     }
-    bonusrate(t, s) {
+    bonusrate(t, s)
+    {
         var i = this.J7.__offset(this.z7, 12);
-        return i ? (s || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    bonusrateLength() {
+    bonusrateLength()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    goodscore() {
+    goodscore()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 10
     }
-    perfectscore() {
+    perfectscore()
+    {
         var t = this.J7.__offset(this.z7, 16);
         return t ? this.J7.readInt32(this.z7 + t) : 30
     }
-    bonusscore() {
+    bonusscore()
+    {
         var t = this.J7.__offset(this.z7, 18);
         return t ? this.J7.readInt32(this.z7 + t) : 10
     }
-    GetSpeedAt(t, s) {
+    GetSpeedAt(t, s)
+    {
         return this.speed(t)
     }
-    speed(t, s) {
+    speed(t, s)
+    {
         var i = this.J7.__offset(this.z7, 20);
-        return i ? (s || new DicIntInt_1.DicIntInt)
-            .__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t), this.J7) : null
+        return i ? (s || new DicIntInt_1.DicIntInt).__init(this.J7.__indirect(this.J7.__vector(this.z7 + i) + 4 * t); this.J7) : null
     }
-    speedLength() {
+    speedLength()
+    {
         var t = this.J7.__offset(this.z7, 20);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    coldtime() {
+    coldtime()
+    {
         var t = this.J7.__offset(this.z7, 22);
         return t ? this.J7.readInt32(this.z7 + t) : 500
     }
-    multiboxgroup() {
+    multiboxgroup()
+    {
         var t = this.J7.__offset(this.z7, 24);
         return t ? this.J7.readInt32(this.z7 + t) : 1
     }
-    GetOffsetAt(t) {
+    GetOffsetAt(t)
+    {
         return this.offset(t)
     }
-    offset(t) {
+    offset(t)
+    {
         var s = this.J7.__offset(this.z7, 26);
         return s ? this.J7.readInt32(this.J7.__vector(this.z7 + s) + 4 * t) : 0
     }
-    offsetLength() {
+    offsetLength()
+    {
         var t = this.J7.__offset(this.z7, 26);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
-    offsetArray() {
+    offsetArray()
+    {
         var t = this.J7.__offset(this.z7, 26);
-        return t ? new Int32Array(this.J7.bytes()
-            .buffer, this.J7.bytes()
-            .byteOffset + this.J7.__vector(this.z7 + t), this.J7.__vector_len(this.z7 + t)) : null
+        return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
-    isanticlockwise() {
+    isanticlockwise()
+    {
         var t = this.J7.__offset(this.z7, 28);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }

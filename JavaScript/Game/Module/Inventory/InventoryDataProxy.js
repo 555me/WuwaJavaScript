@@ -1,28 +1,40 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.NormalInventoryDataProxy = exports.InventoryDataProxy = void 0;
-class InventoryDataProxy {}
-class NormalInventoryDataProxy extends(exports.InventoryDataProxy = InventoryDataProxy) {
-    constructor(t) {
-        super(), this.jio = t
+});
+exports.NormalInventoryDataProxy = exports.InventoryDataProxy = void 0;
+class InventoryDataProxy
+{}
+class NormalInventoryDataProxy extends(exports.InventoryDataProxy = InventoryDataProxy)
+{
+    constructor(t)
+    {
+        super();
+        this.jio = t
     }
-    GetOpenIdMainTypeConfig() {
+    GetOpenIdMainTypeConfig()
+    {
         return this.jio.GetOpenIdMainTypeConfigBase()
     }
-    GetItemDataBaseByMainType(t) {
+    GetItemDataBaseByMainType(t)
+    {
         return this.jio.GetItemDataBaseByMainTypeBase(t)
     }
-    GetInventoryItemGridCountByMainType(t) {
+    GetInventoryItemGridCountByMainType(t)
+    {
         return this.jio.GetInventoryItemGridCountByMainTypeBase(t)
     }
-    IsNewCommonItem(t, e = 0) {
+    IsNewCommonItem(t; e = 0)
+    {
         return this.jio.IsNewCommonItemBase(t, e)
     }
-    IsCommonItemHasRedDot(t, e = 0) {
+    IsCommonItemHasRedDot(t; e = 0)
+    {
         return this.jio.IsCommonItemHasRedDotBase(t, e)
     }
-    GetItemCountByConfigId(t, e = 0) {
+    GetItemCountByConfigId(t; e = 0)
+    {
         return this.jio.GetItemCountByConfigIdBase(t, e)
     }
 }

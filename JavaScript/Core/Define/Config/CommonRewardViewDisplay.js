@@ -1,66 +1,82 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.CommonRewardViewDisplay = void 0;
+});
+exports.CommonRewardViewDisplay = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class CommonRewardViewDisplay {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class CommonRewardViewDisplay
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Title() {
+    get Title()
+    {
         return this.title()
     }
-    get ContinueText() {
+    get ContinueText()
+    {
         return this.continuetext()
     }
-    get IsItemVisible() {
+    get IsItemVisible()
+    {
         return this.isitemvisible()
     }
-    get IsSuccess() {
+    get IsSuccess()
+    {
         return this.issuccess()
     }
-    get AudioId() {
+    get AudioId()
+    {
         return this.audioid()
     }
-    __init(t, i) {
-        return this.z7 = t, this.J7 = i, this
+    __init(t, i)
+    {
+        return this.z7 = t;
+        this.J7 = i, this
     }
-    static getRootAsCommonRewardViewDisplay(t, i) {
-        return (i || new CommonRewardViewDisplay)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsCommonRewardViewDisplay(t, i)
+    {
+        return (i || new CommonRewardViewDisplay).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    title(t) {
-        var i = this.J7.__offset(this.z7, 6),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    title(t)
+    {
+        var i = this.J7.__offset(this.z7, 6);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    continuetext(t) {
-        var i = this.J7.__offset(this.z7, 8),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    continuetext(t)
+    {
+        var i = this.J7.__offset(this.z7, 8);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    isitemvisible() {
+    isitemvisible()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    issuccess() {
+    issuccess()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return !t || !!this.J7.readInt8(this.z7 + t)
     }
-    audioid(t) {
-        var i = this.J7.__offset(this.z7, 14),
-            i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(i), i
+    audioid(t)
+    {
+        var i = this.J7.__offset(this.z7, 14);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
 }
 exports.CommonRewardViewDisplay = CommonRewardViewDisplay;

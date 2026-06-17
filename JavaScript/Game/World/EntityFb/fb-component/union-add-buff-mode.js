@@ -1,14 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.unionListToUnionAddBuffMode = exports.unionToUnionAddBuffMode = exports.UnionAddBuffMode = void 0;
-const adsorb_add_buff_js_1 = require("../fb-component/adsorb-add-buff.js"),
-    fire_bullet_add_buff_js_1 = require("../fb-component/fire-bullet-add-buff.js"),
-    immediate_add_buff_js_1 = require("../fb-component/immediate-add-buff.js");
+});
+exports.unionListToUnionAddBuffMode = exports.unionToUnionAddBuffMode = exports.UnionAddBuffMode = void 0;
+const adsorb_add_buff_js_1 = require("../fb-component/adsorb-add-buff.js");
+fire_bullet_add_buff_js_1 = require("../fb-component/fire-bullet-add-buff.js");
+immediate_add_buff_js_1 = require("../fb-component/immediate-add-buff.js");
 var UnionAddBuffMode;
 
-function unionToUnionAddBuffMode(d, e) {
-    switch (UnionAddBuffMode[d]) {
+function unionToUnionAddBuffMode(d, e)
+{
+    switch (UnionAddBuffMode[d])
+    {
         case "NONE":
             return;
         case "AdsorbAddBuff":
@@ -22,8 +26,10 @@ function unionToUnionAddBuffMode(d, e) {
     }
 }
 
-function unionListToUnionAddBuffMode(d, e, f) {
-    switch (UnionAddBuffMode[d]) {
+function unionListToUnionAddBuffMode(d, e, f)
+{
+    switch (UnionAddBuffMode[d])
+    {
         case "NONE":
             return;
         case "AdsorbAddBuff":
@@ -35,9 +41,13 @@ function unionListToUnionAddBuffMode(d, e, f) {
         default:
             return
     }
-}! function (d) {
-    d[d.NONE = 0] = "NONE", d[d.AdsorbAddBuff = 1] = "AdsorbAddBuff", d[d.FireBulletAddBuff = 2] = "FireBulletAddBuff",
-        d[d.ImmediateAddBuff = 3] = "ImmediateAddBuff"
-}(UnionAddBuffMode = exports.UnionAddBuffMode || (exports.UnionAddBuffMode = {})), exports.unionToUnionAddBuffMode =
-    unionToUnionAddBuffMode, exports.unionListToUnionAddBuffMode = unionListToUnionAddBuffMode;
+}! function (d)
+{
+    d[d.NONE = 0] = "NONE";
+    d[d.AdsorbAddBuff = 1] = "AdsorbAddBuff";
+    d[d.FireBulletAddBuff = 2] = "FireBulletAddBuff";
+    d[d.ImmediateAddBuff = 3] = "ImmediateAddBuff"
+}(UnionAddBuffMode = exports.UnionAddBuffMode || (exports.UnionAddBuffMode = {}));
+exports.unionToUnionAddBuffMode = unionToUnionAddBuffMode;
+exports.unionListToUnionAddBuffMode = unionListToUnionAddBuffMode;
 //# sourceMappingURL=union-add-buff-mode.js.map

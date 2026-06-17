@@ -1,16 +1,19 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.serverStorageEntryRegistry = exports.SERVER_STORAGE_SAVE_DELAY = void 0;
-const Protocol_1 = require("../../Core/Define/Net/Protocol"),
-    ServerStorageBoolean_1 = require("./Container/ServerStorageBoolean"),
-    ServerStorageLong_1 = require("./Container/ServerStorageLong"),
-    ServerStorageMap_1 = require("./Container/ServerStorageMap"),
-    ServerStorageMapMap_1 = require("./Container/ServerStorageMapMap"),
-    ServerStorageNumber_1 = require("./Container/ServerStorageNumber"),
-    ServerStorageSet_1 = require("./Container/ServerStorageSet"),
-    ServerStorageString_1 = require("./Container/ServerStorageString");
-exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
+});
+exports.serverStorageEntryRegistry = exports.SERVER_STORAGE_SAVE_DELAY = void 0;
+const Protocol_1 = require("../../Core/Define/Net/Protocol");
+ServerStorageBoolean_1 = require("./Container/ServerStorageBoolean");
+ServerStorageLong_1 = require("./Container/ServerStorageLong");
+ServerStorageMap_1 = require("./Container/ServerStorageMap");
+ServerStorageMapMap_1 = require("./Container/ServerStorageMapMap");
+ServerStorageNumber_1 = require("./Container/ServerStorageNumber");
+ServerStorageSet_1 = require("./Container/ServerStorageSet");
+ServerStorageString_1 = require("./Container/ServerStorageString");
+exports.SERVER_STORAGE_SAVE_DELAY = 3e3;
+exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_Default]: ServerStorageBoolean_1.ServerStorageBoolean,
     [Protocol_1.Aki.Protocol.Wjg.XU1]: ServerStorageMapMap_1.ServerStorageMapMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_VisionSkin]: ServerStorageSet_1.ServerStorageSet,
@@ -21,8 +24,7 @@ exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_FlySkinRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_CalabashSkinRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_MailBindNextShowRedDotTime]: ServerStorageLong_1.ServerStorageLong,
-    [Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime]: ServerStorageLong_1
-        .ServerStorageLong,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_RedDotAdventureNewSoundAreaTabLastUpdateTime]: ServerStorageLong_1.ServerStorageLong,
     [Protocol_1.Aki.Protocol.Wjg.Proto_SuitWeaponFirstWearRecord]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_RoleSkinRedDot]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_FirstOpenVisionGroup]: ServerStorageBoolean_1.ServerStorageBoolean,
@@ -38,8 +40,7 @@ exports.SERVER_STORAGE_SAVE_DELAY = 3e3, exports.serverStorageEntryRegistry = {
     [Protocol_1.Aki.Protocol.Wjg.Proto_VisionRecoveryBatchAimTip]: ServerStorageBoolean_1.ServerStorageBoolean,
     [Protocol_1.Aki.Protocol.Wjg.Proto_MotorDiyNewUnlockId]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_MotorDevelopNewUnlockTree]: ServerStorageSet_1.ServerStorageSet,
-    [Protocol_1.Aki.Protocol.Wjg.Proto_PhantomBattleConfigApplyPlanWhenSaved]: ServerStorageBoolean_1
-        .ServerStorageBoolean,
+    [Protocol_1.Aki.Protocol.Wjg.Proto_PhantomBattleConfigApplyPlanWhenSaved]: ServerStorageBoolean_1.ServerStorageBoolean,
     [Protocol_1.Aki.Protocol.Wjg.Proto_FeiXuePreheatSubViewRedDot]: ServerStorageMap_1.ServerStorageMap,
     [Protocol_1.Aki.Protocol.Wjg.Proto_DropCatchRoleClickDetail]: ServerStorageSet_1.ServerStorageSet,
     [Protocol_1.Aki.Protocol.Wjg.Proto_FlagChallengeNewlyUnlockedLevelIds]: ServerStorageSet_1.ServerStorageSet,

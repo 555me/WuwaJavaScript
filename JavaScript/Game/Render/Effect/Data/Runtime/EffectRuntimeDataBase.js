@@ -1,9 +1,12 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
 });
-class EffectRuntimeDataBase {
-    constructor() {
+class EffectRuntimeDataBase
+{
+    constructor()
+    {
         this.SkeletalMeshComp = void 0
     }
 }

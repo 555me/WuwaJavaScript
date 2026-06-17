@@ -1,52 +1,64 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SelectRoleItemPerformance = void 0;
+});
+exports.SelectRoleItemPerformance = void 0;
 const GameUtils_1 = require("../../../Game/GameUtils");
-class SelectRoleItemPerformance {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+class SelectRoleItemPerformance
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get SpineAtlasPath() {
+    get SpineAtlasPath()
+    {
         return this.spineatlaspath()
     }
-    get SpineDataPath() {
+    get SpineDataPath()
+    {
         return this.spinedatapath()
     }
-    get BgPrefabPath() {
+    get BgPrefabPath()
+    {
         return this.bgprefabpath()
     }
-    __init(t, e) {
-        return this.z7 = t, this.J7 = e, this
+    __init(t, e)
+    {
+        return this.z7 = t;
+        this.J7 = e, this
     }
-    static getRootAsSelectRoleItemPerformance(t, e) {
-        return (e || new SelectRoleItemPerformance)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsSelectRoleItemPerformance(t, e)
+    {
+        return (e || new SelectRoleItemPerformance).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    spineatlaspath(t) {
-        var e = this.J7.__offset(this.z7, 6),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    spineatlaspath(t)
+    {
+        var e = this.J7.__offset(this.z7, 6);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    spinedatapath(t) {
-        var e = this.J7.__offset(this.z7, 8),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    spinedatapath(t)
+    {
+        var e = this.J7.__offset(this.z7, 8);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
-    bgprefabpath(t) {
-        var e = this.J7.__offset(this.z7, 10),
-            e = e ? this.J7.__string(this.z7 + e, t) : null;
-        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils
-            .InternalizedString(e), e
+    bgprefabpath(t)
+    {
+        var e = this.J7.__offset(this.z7, 10);
+        e = e ? this.J7.__string(this.z7 + e, t) : null;
+        return "string" == typeof e && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(e), e
     }
 }
 exports.SelectRoleItemPerformance = SelectRoleItemPerformance;

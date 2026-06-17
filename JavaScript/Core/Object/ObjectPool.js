@@ -1,18 +1,25 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.ObjectPool = void 0;
-class ObjectPool {
-    constructor() {
+});
+exports.ObjectPool = void 0;
+class ObjectPool
+{
+    constructor()
+    {
         this.oY = []
     }
-    Spawn(t) {
+    Spawn(t)
+    {
         return this.oY.pop()
     }
-    DeSpawn(t) {
+    DeSpawn(t)
+    {
         this.oY.push(t)
     }
-    IsEmpty() {
+    IsEmpty()
+    {
         return 0 === this.oY.length
     }
 }

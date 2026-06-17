@@ -1,49 +1,66 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RecallFinishState = exports.RecallRequestRewardState = exports.RecallShowRewardState = void 0;
-const ModelManager_1 = require("../../../../../Manager/ModelManager"),
-    ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
-class RecallShowRewardState {
-    constructor(t) {
+});
+exports.RecallFinishState = exports.RecallRequestRewardState = exports.RecallShowRewardState = void 0;
+const ModelManager_1 = require("../../../../../Manager/ModelManager");
+ActivityControllerHolder_1 = require("../../../ActivityControllerHolder");
+class RecallShowRewardState
+{
+    constructor(t)
+    {
         this.EndCallBack = t
     }
-    Transition(t) {}
-    GetNextStatus() {
+    Transition(t)
+    {}
+    GetNextStatus()
+    {
         return 1
     }
-    End() {
+    End()
+    {
         this.EndCallBack(this)
     }
 }
 exports.RecallShowRewardState = RecallShowRewardState;
-class RecallRequestRewardState {
-    constructor(t) {
+class RecallRequestRewardState
+{
+    constructor(t)
+    {
         this.EndCallBack = t
     }
-    Transition(t) {
-        ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward || ActivityControllerHolder_1
-            .ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest()
+    Transition(t)
+    {
+        ModelManager_1.ModelManager.ActivityRegressModel.DisposableReward || ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.RegressDisposableRewardRequest()
     }
-    GetNextStatus() {
+    GetNextStatus()
+    {
         return 2
     }
-    End() {
+    End()
+    {
         this.EndCallBack(this)
     }
 }
 exports.RecallRequestRewardState = RecallRequestRewardState;
-class RecallFinishState {
-    constructor(t) {
+class RecallFinishState
+{
+    constructor(t)
+    {
         this.EndCallBack = t
     }
-    Transition(t) {
-        t.GotoActivityViewAndCloseSelf(), this.End()
+    Transition(t)
+    {
+        t.GotoActivityViewAndCloseSelf();
+        this.End()
     }
-    GetNextStatus() {
+    GetNextStatus()
+    {
         return 3
     }
-    End() {
+    End()
+    {
         this.EndCallBack(this)
     }
 }

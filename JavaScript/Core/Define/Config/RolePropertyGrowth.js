@@ -1,57 +1,76 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.RolePropertyGrowth = void 0;
-class RolePropertyGrowth {
-    constructor() {
-        this.J7 = null, this.z7 = 0
+});
+exports.RolePropertyGrowth = void 0;
+class RolePropertyGrowth
+{
+    constructor()
+    {
+        this.J7 = null;
+        this.z7 = 0
     }
-    get Id() {
+    get Id()
+    {
         return this.id()
     }
-    get Level() {
+    get Level()
+    {
         return this.level()
     }
-    get BreachLevel() {
+    get BreachLevel()
+    {
         return this.breachlevel()
     }
-    get LifeMaxRatio() {
+    get LifeMaxRatio()
+    {
         return this.lifemaxratio()
     }
-    get AtkRatio() {
+    get AtkRatio()
+    {
         return this.atkratio()
     }
-    get DefRatio() {
+    get DefRatio()
+    {
         return this.defratio()
     }
-    __init(t, r) {
-        return this.z7 = t, this.J7 = r, this
+    __init(t, r)
+    {
+        return this.z7 = t;
+        this.J7 = r, this
     }
-    static getRootAsRolePropertyGrowth(t, r) {
-        return (r || new RolePropertyGrowth)
-            .__init(t.readInt32(t.position()) + t.position(), t)
+    static getRootAsRolePropertyGrowth(t, r)
+    {
+        return (r || new RolePropertyGrowth).__init(t.readInt32(t.position()) + t.position(), t)
     }
-    id() {
+    id()
+    {
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    level() {
+    level()
+    {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    breachlevel() {
+    breachlevel()
+    {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifemaxratio() {
+    lifemaxratio()
+    {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    atkratio() {
+    atkratio()
+    {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    defratio() {
+    defratio()
+    {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }

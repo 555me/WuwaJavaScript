@@ -1,23 +1,35 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SurvivorsRogueCardScrollItemBase = void 0;
+});
+exports.SurvivorsRogueCardScrollItemBase = void 0;
 const SurvivorsRogueCardBase_1 = require("./SurvivorsRogueCardBase");
-class SurvivorsRogueCardScrollItemBase extends SurvivorsRogueCardBase_1.SurvivorsRogueCardBase {
-    constructor() {
-        super(...arguments), this.ScrollViewDelegate = void 0, this.GridIndex = 0, this.DisplayIndex = 0
+class SurvivorsRogueCardScrollItemBase extends SurvivorsRogueCardBase_1.SurvivorsRogueCardBase
+{
+    constructor()
+    {
+        super(...arguments);
+        this.ScrollViewDelegate = void 0;
+        this.GridIndex = 0;
+        this.DisplayIndex = 0
     }
-    Clear() {}
-    OnSelected(e) {
+    Clear()
+    {}
+    OnSelected(e)
+    {
         this.SetSelected(!0, e)
     }
-    OnDeselected(e) {
+    OnDeselected(e)
+    {
         this.SetSelected(!1, e)
     }
-    OnForceSelected(e, r) {
+    OnForceSelected(e, r)
+    {
         this.SetSelected(e, r, !0)
     }
-    GetKey(e, r) {
+    GetKey(e, r)
+    {
         return this.GridIndex
     }
 }

@@ -1,13 +1,18 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.SolarSpeedInstanceDungeonViewModel = void 0;
+});
+exports.SolarSpeedInstanceDungeonViewModel = void 0;
 const InstanceDungeonViewModelBase_1 = require("./InstanceDungeonViewModelBase");
-class SolarSpeedInstanceDungeonViewModel extends InstanceDungeonViewModelBase_1.InstanceDungeonViewModelBase {
-    OnCheckNeedOnTimer(e) {
+class SolarSpeedInstanceDungeonViewModel extends InstanceDungeonViewModelBase_1.InstanceDungeonViewModelBase
+{
+    OnCheckNeedOnTimer(e)
+    {
         return this.View.RefreshSolarSpeedInstance(0, !0), !0
     }
-    OnTimerRefreshFunction(e) {
+    OnTimerRefreshFunction(e)
+    {
         this.View.RefreshSolarSpeedInstance(e)
     }
 }

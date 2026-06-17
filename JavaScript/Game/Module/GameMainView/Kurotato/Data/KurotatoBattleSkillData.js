@@ -1,53 +1,74 @@
 "use strict";
-Object.defineProperty(exports, "__esModule", {
+Object.defineProperty(exports, "__esModule",
+{
     value: !0
-}), exports.KurotatoBattleSkillData = void 0;
-const InputEnums_1 = require("../../../../Input/InputEnums"),
-    ModelManager_1 = require("../../../../Manager/ModelManager"),
-    BattleSkillDataBase_1 = require("../../Data/BattleSkillDataBase");
-class KurotatoBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBase {
-    constructor(t) {
-        super(), this.bSo = !0, this.wmo = void 0, this.ESo = void 0, this.SSo = void 0, this.sDe = void 0, this
-            .TSo = void 0, this.LSo = void 0, this.wmo = t
+});
+exports.KurotatoBattleSkillData = void 0;
+const InputEnums_1 = require("../../../../Input/InputEnums");
+ModelManager_1 = require("../../../../Manager/ModelManager");
+BattleSkillDataBase_1 = require("../../Data/BattleSkillDataBase");
+class KurotatoBattleSkillData extends BattleSkillDataBase_1.BattleSkillDataBase
+{
+    constructor(t)
+    {
+        super();
+        this.bSo = !0;
+        this.wmo = void 0;
+        this.ESo = void 0;
+        this.SSo = void 0;
+        this.sDe = void 0;
+        this.TSo = void 0;
+        this.LSo = void 0;
+        this.wmo = t
     }
-    OnInitData() {
+    OnInitData()
+    {
         var t;
-        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity, this.sDe && (t =
-                this.sDe.Entity, this.LSo = t.GetComponent(224), this.TSo = t.GetComponent(45)), this.ESo =
-            this.TSo.GetSkillInfo(this.wmo), this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
+        this.wmo && (this.sDe = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity; this.sDe && (t = this.sDe.Entity; this.LSo = t.GetComponent(224); this.TSo = t.GetComponent(45)); this.ESo = this.TSo.GetSkillInfo(this.wmo); this.SSo = this.LSo?.GetGroupSkillCdInfo(this.wmo))
     }
-    RefreshSkillCd() {
-        if (this.LSo) {
+    RefreshSkillCd()
+    {
+        if (this.LSo)
+        {
             var t = this.GetGroupSkillCdInfo();
             if (!t || t.RemainingCount <= 0) return void(this.bSo = !1)
         }
         this.bSo = !0
     }
-    GetSkillId() {
+    GetSkillId()
+    {
         return this.wmo
     }
-    GetSkillTexturePath() {
+    GetSkillTexturePath()
+    {
         return this.ESo?.SkillIcon?.AssetPathName.toString()
     }
-    GetActionType() {
+    GetActionType()
+    {
         return InputEnums_1.EInputAction.闪避
     }
-    GetButtonType() {
+    GetButtonType()
+    {
         return InputEnums_1.EInputAction.闪避
     }
-    IsEnable() {
+    IsEnable()
+    {
         return this.bSo
     }
-    GetGroupSkillCdInfo() {
+    GetGroupSkillCdInfo()
+    {
         return this.SSo
     }
-    HasCdComponent() {
+    HasCdComponent()
+    {
         return !0
     }
-    GetSkillRemainingCoolDown() {
+    GetSkillRemainingCoolDown()
+    {
         return this.SSo ? this.SSo.CurRemainingCd : 0
     }
-    IsCdVisible() {
+    IsCdVisible()
+    {
         return !0
     }
 }
