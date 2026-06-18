@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopProjectWeaponDevItem = void 0;
@@ -18,17 +17,14 @@ LguiUtil_1 = require("../../../Util/LguiUtil");
 RoleDevelopUtil_1 = require("../RoleDevelopUtil");
 RoleDevelopProjectMaterialItem_1 = require("./RoleDevelopProjectMaterialItem");
 weaponDevelopMaterialTypeToLogSubPageMap = {
-
-[2]: 12,
+    [2]: 12,
     4: 13,
     7: 14
 };
 class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pe = void 0;
         this.jGp = void 0;
@@ -38,29 +34,24 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase
         this.ypm = void 0;
         this.oad = () =>
         {
-
             this.jGp?.();
             this.Pe && ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(this.Pe.GetId(), 2, 10)
         };
         this.y8i = () =>
         {
-
             var e;
             this.Pe && (e = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && 0 < (e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotWeaponGachaIds(e.GetItemId(), !0)).length && UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
         this.Bqe = () => new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem;
         this.WGp = () =>
         {
-
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = t.GetIncId() ?? 0; t = t.GetItemId(), 0 < e ? ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemUid(e, t) : ControllerHolder_1.ControllerHolder.ItemController.OpenItemTipsByItemId(t))
         };
         this.KGp = () =>
         {
-
             var e, t;
             this.Pe && (t = this.Pe.GetDevelopRoleData().GetWeaponInstance()) && (e = ModelManager_1.ModelManager.WeaponSkinModel.GetSkinIdByRoleId(t.GetRoleId()); t = {
-
                 WeaponIncId: t.GetIncId(),
                 WeaponSkinId: e,
                 IsFromRoleRootView: !1
@@ -69,7 +60,6 @@ class RoleDevelopProjectWeaponDevItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIButtonComponent], [2, UE.UIItem], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIVerticalLayout], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIItem]];
         this.BtnBindInfo = [[1;
 this.oad], [11;
@@ -77,20 +67,17 @@ this.y8i]]
     }
     async OnBeforeStartAsync()
     {
-
         this.QGp();
         this.dAn(), await this.Oa1()
     }
     QGp()
     {
-
         this.$Gp = new SmallItemGrid_1.SmallItemGrid;
         this.$Gp.Initialize(this.GetItem(4).GetOwner());
         this.$Gp.BindOnExtendToggleClicked(this.WGp)
     }
     async Oa1()
     {
-
         this.vpm = new ButtonItem_1.ButtonItem, await this.vpm.CreateThenShowByActorAsync(this.GetItem(7).GetOwner());
         this.ypm = new ButtonItem_1.ButtonItem, await this.ypm.CreateThenShowByActorAsync(this.GetItem(8).GetOwner());
         this.vpm.SetFunction(this.KGp);
@@ -98,22 +85,18 @@ this.y8i]]
     }
     dAn()
     {
-
         this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(9); this.Bqe)
     }
     RefreshByData(e)
     {
-
         this.Pe = e;
         this.RefreshWeaponView();
         this.RefreshLayout()
     }
     RefreshWeaponView()
     {
-
         var e, t, i, o, r, s, a;
         this.Pe && (e = this.Pe.GetDevelopRoleData(); r = this.Pe.GetProjectData(); s = e.GetWeaponInstance(); t = this.$Gp; o = e.GetWeaponLevel(); i = this.GetText(6), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); e.GetWeaponName()); t.SetToggleInteractive(void 0 !== s); this.GetItem(12).SetUIActive(void 0 !== s), s ? (a = {
-
             Type: 4,
             ItemConfigId: s.GetItemId(),
             BottomTextId: "Text_LevelShow_Text",
@@ -123,15 +106,12 @@ this.y8i]]
     }
     RefreshLayout()
     {
-
         if (this.Pe)
         {
-
             const i = this.Pe.GetId();
             var e = this.Pe.GetProjectData().GetWeaponDevelopProjectViewItems();
             e.forEach(e =>
             {
-
                 var t = weaponDevelopMaterialTypeToLogSubPageMap[e.GroupItem.Type];
                 t && (e.LogSubPage = t; e.LogRoleId = i; e.LogMainPage = 2)
             });
@@ -140,13 +120,11 @@ this.y8i]]
     }
     OnCommonItemCountAnyChange(e)
     {
-
         this.RefreshWeaponView();
         this.s4e.RefreshWithoutDataSync()
     }
     SetClickSwitchCallback(e)
     {
-
         this.jGp = e
     }
 }

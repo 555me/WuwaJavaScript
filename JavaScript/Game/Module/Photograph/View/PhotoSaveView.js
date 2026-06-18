@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PhotoSaveView = void 0;
@@ -47,10 +46,8 @@ PhotoSaveMarkItem_1 = require("./PhotoSaveMarkItem");
 PhotoShareBtnItem_1 = require("./PhotoShareBtnItem");
 class PhotoSaveView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.jWi = void 0;
         this.WWi = !0;
@@ -74,17 +71,14 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase
         this.p5_ = !1;
         this.YWi = () =>
         {
-
             var e = new PhotoShareBtnItem_1.PhotoShareBtnItem;
             return e.SetClickCallBack(this.JWi), e
         };
         this.JWi = (r, o) =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "点击分享截图按钮");
             this.zWi(!1, (e, t, i) =>
             {
-
                 var h = (0, puerts_1.$ref)(void 0);
                 h = (UE.KuroGameScreenshotBPLibrary.CompressConvertColorsToBitmap(e, t, i, h), (0, puerts_1.$unref)(h));
                 Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图完成，压缩截图结果进行分享", ["width", e], ["height", t], ["ColorSize", i?.Num()], ["bitMapSize", h?.Num()]), ChannelController_1.ChannelController.ShareChannel(r, h; this.$Wi, o)
@@ -92,25 +86,20 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase
         };
         this.ZWi = () =>
         {
-
             var e;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "点击保存截图按钮"), ControllerHolder_1.ControllerHolder.KuroSdkController.CheckPhotoPermission() ? this.zWi(!0; this.eKi; this.DAr; this.MJl) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(169)).FunctionMap.set(1; this.tKi), e.FunctionMap.set(2, () =>
             {
-
                 PhotographController_1.PhotographController.CouldRequestPhotoPermission() ? (LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.RequestPhotoPermissionMinTime, TimeUtil_1.TimeUtil.GetServerTime() + CommonParamById_1.configCommonParamById.GetIntConfig("PermissionRequestsTimeId")), ControllerHolder_1.ControllerHolder.KuroSdkController.RequestPhotoPermission(this.iKi)) : this.tKi()
             }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e))
         };
         this.iKi = e =>
         {
-
             e ? this.zWi(!0; this.eKi; this.DAr) : this.tKi()
         };
         this.tKi = () =>
         {
-
             switch (Info_1.Info.PlatformType)
             {
-
                 case 2:
                     ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("Privilege_album_Android");
                     break;
@@ -123,10 +112,8 @@ class PhotoSaveView extends UiViewBase_1.UiViewBase
         };
         this.eKi = (e, t, i) =>
         {
-
             switch (!this.LAr || e > this.IAr ? (this.IAr = e; this.TAr = t; this.LAr = i) : this.p5_ && (this.LAr = this.C5_; this.IAr = this.f5_; this.TAr = this.g5_), Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "截图完成，截图结果进行保存", ["width", e], ["height", t], ["ColorSize", i?.Num()]), Info_1.Info.PlatformType)
             {
-
                 case 2:
                     var h = (0, puerts_1.$ref)(void 0);
                     h = (UE.KuroGameScreenshotBPLibrary.ConvertColorsToBitmap(this.IAr; this.TAr; this.LAr, h), (0, puerts_1.$unref)(h));
@@ -156,14 +143,12 @@ this.KWi]), Platform_1.Platform.IsCloudGame() || ControllerHolder_1.ControllerHo
         };
         this.MJl = e =>
         {
-
             var t;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "PS Test OnPhotoCompressed");
             8 === Info_1.Info.PlatformType && (t = this.EJl(), UE.GameplayStatics.ExportPngPhotoFromData(e, t))
         };
         this.DAr = e =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Photo", 58, "允许权限后重新截图", ["isGranted", e], ["width";
 this.IAr], ["height";
 this.TAr], ["colorsSize";
@@ -172,41 +157,34 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
         };
         this.Vgt = () =>
         {
-
             this.WWi ? this.oKi() : this.CloseMe()
         };
         this.rKi = () =>
         {
-
             PhotographController_1.PhotographController.UpdateMissionOptionToFinished(!1);
             this.CloseMe()
         };
         this.nKi = e =>
         {
-
             LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotoAndShareShowPlayerName, e);
             this.p5_ = e;
             this.QWi?.SetUiActive(e)
         };
         this.sKi = e =>
         {
-
             PhotographController_1.PhotographController.CheckIfInMission() ? e ? (this.GetItem(7).SetUIActive(!0); this.GetSprite(9).SetUIActive(!0); this.GetSprite(8).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "FindAllConditionsTrue"); this.aKi()) : (this.GetItem(7).SetUIActive(!0); this.GetSprite(9).SetUIActive(!1); this.GetSprite(8).SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalText(this.GetText(10), "FindAllConditionsFalse"); this.hKi()) : (this.GetItem(7).SetUIActive(!1); this.GetSprite(9).SetUIActive(!1); this.GetSprite(8).SetUIActive(!1))
         };
         this.lKi = () =>
         {
-
             var e = !PhotographController_1.PhotographController.CheckIfInEntityCamera() && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.$Wi);
             if (this.GetItem(this.WWi ? 27 : 28).SetUIActive(e), e)
             {
-
                 var [e, t] = [...ShareRewardById_1.configShareRewardById.GetConfig(this.$Wi).Reward][0];
                 e = ConfigManager_1.ConfigManager.InventoryConfig.GetItemConfig(e).IconSmall;
                 const i = this.GetTexture(this.WWi ? 32 : 33);
                 i.SetUIActive(!1);
                 this.SetTextureByPath(e, i, void 0, () =>
                 {
-
                     i.SetUIActive(!0)
                 });
                 this.GetText(this.WWi ? 25 : 26).SetText(String(t))
@@ -215,7 +193,6 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIItem], [2, UE.UIButtonComponent], [3, UE.UISprite], [4, UE.UIItem], [5, UE.UIHorizontalLayout], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UISprite], [9, UE.UISprite], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIText], [17, UE.UIText], [18, UE.UIText], [19, UE.UITexture], [20, UE.UIText], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIText], [26, UE.UIText], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIButtonComponent], [30, UE.UIItem], [31, UE.UIItem], [32, UE.UITexture], [33, UE.UITexture], [34, UE.UIExtendToggle], [35, UE.UIExtendToggle], [36, UE.UIItem], [37, UE.UITexture]];
         this.BtnBindInfo = [[6;
 this.ZWi], [2;
@@ -226,7 +203,6 @@ this.nKi]]
     }
     async OnBeforeStartAsync()
     {
-
         this.GetItem(7)?.SetUIActive(!1);
         var e = this.OpenParam;
         t = (this.WWi = void 0 === e.HandBookPhotoData; this.x4_ = e.PrepareFullScreenShot; this.Q_0 = !0 === e.CaptureFullScene, []);
@@ -238,7 +214,6 @@ this.nKi]]
     }
     async _Ki(e)
     {
-
         var t = 1 === e.length;
         e = (this.XWi = new(t ? GachaShareOnePanel_1.GachaShareOnePanel : GachaShareTenPanel_1.GachaShareTenPanel); this.XWi.OpenParam = t ? e[0] : e, ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t ? "UiItem_ShareInfo" : "UiView_SettlementShare"));
         await this.XWi.OnlyCreateByPathAsync(e; this.GetItem(36));
@@ -246,7 +221,6 @@ this.nKi]]
     }
     async iBn(e)
     {
-
         this.tBn = new FragmentMemoryShareView_1.FragmentMemoryShareView;
         this.tBn.OpenParam = e;
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_MemoryShare");
@@ -255,7 +229,6 @@ this.nKi]]
     }
     async Cyl(e)
     {
-
         this.dyl = new RoleSkinShareView_1.RoleSkinShareView;
         this.dyl.OpenParam = e;
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_ObtainSkinShare");
@@ -264,7 +237,6 @@ this.nKi]]
     }
     async lul(e)
     {
-
         this.aul = new VersionPreheatSharePanel_1.VersionPreheatSharePanel;
         this.aul.OpenParam = e;
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_MemoryShare");
@@ -273,7 +245,6 @@ this.nKi]]
     }
     async n5l(e)
     {
-
         this.o5l = new Spring25SharePanel_1.Spring25SharePanel;
         this.o5l.OpenParam = e;
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("UiItem_MemoryShare");
@@ -282,7 +253,6 @@ this.nKi]]
     }
     uKi()
     {
-
         this.GetItem(14).SetUIActive(!0);
         this.GetItem(15).SetUIActive(!1);
         var e = this.GetItem(13);
@@ -295,7 +265,6 @@ this.nKi]]
     }
     cKi(e)
     {
-
         this.GetItem(14).SetUIActive(!1);
         this.GetItem(15).SetUIActive(!0);
         this.GetItem(7).SetUIActive(!1);
@@ -310,7 +279,6 @@ this.nKi]]
     }
     D4_(e)
     {
-
         var t = this.GetItem(14);
         i = (t.SetUIActive(!0); this.GetItem(15).SetUIActive(!1); this.GetItem(13));
         h = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
@@ -319,12 +287,10 @@ this.nKi]]
     }
     v5_(e)
     {
-
         e ? this.QWi?.SetUiActive(!this.p5_) : this.QWi?.SetUiActive(this.p5_)
     }
     _U_()
     {
-
         this.GetItem(14).SetUIActive(!0);
         this.GetItem(15).SetUIActive(!1);
         var e = this.GetItem(13);
@@ -340,18 +306,15 @@ this.nKi]]
     }
     dKi()
     {
-
         return !BaseConfigController_1.BaseConfigController.GetIosAuditFirstDownloadTip()
     }
     vNn()
     {
-
         var e = ControllerHolder_1.ControllerHolder.PhotographController.CheckHasSpecifiedFeatureForSave();
         this.GetButton(6)?.RootUIComp.SetUIActive(!e)
     }
     mKi()
     {
-
         this.GetItem(31).SetUIActive(!0);
         this.GetButton(29).RootUIComp.SetUIActive(!1);
         this.GetHorizontalLayout(5).RootUIComp.SetUIActive(this.dKi());
@@ -362,7 +325,6 @@ this.nKi]]
     }
     hKi()
     {
-
         this.GetItem(31).SetUIActive(!1);
         this.GetItem(30).SetUIActive(!0);
         this.GetButton(29).RootUIComp.SetUIActive(!0);
@@ -370,36 +332,28 @@ this.nKi]]
     }
     aKi()
     {
-
         this.GetItem(30).SetUIActive(!1);
         this.GetButton(29).RootUIComp.SetUIActive(!1);
         this.GetHorizontalLayout(5).RootUIComp.SetUIActive(!1)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnEntityCameraFinished; this.sKi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.lKi)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnEntityCameraFinished; this.sKi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.lKi)
     }
     OnAfterShow()
     {
-
         !this.Q_0 && this.x4_ ? (this.D4_(!0); this.v5_(!0), TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
-
             this.B4_(!0, () =>
             {
-
                 this.v5_(!1), TimerSystem_1.GameplayTimerSystem.Next(() =>
                 {
-
                     this.B4_(!1, () =>
                     {
-
                         this.D4_(!1);
                         this.CKi()
                     })
@@ -409,7 +363,6 @@ this.nKi]]
     }
     OnBeforeDestroy()
     {
-
         UE.KuroRenderingRuntimeBPPluginBPLibrary.ReleaseGetSceneColorShotBefore();
         this.jWi?.ClearChildren();
         this.jWi = void 0;
@@ -417,7 +370,6 @@ this.nKi]]
     }
     gKi()
     {
-
         var e = this.GetItem(this.WWi ? 11 : 23);
         t = this.GetItem(this.WWi ? 12 : 24);
         e = e.GetPositionInViewPort(!0);
@@ -427,30 +379,25 @@ this.nKi]]
     }
     CKi()
     {
-
         this.UiViewSequence?.PlaySequence("ScreenShot")
     }
     EJl()
     {
-
         var e = TimeUtil_1.TimeUtil.GetServerTime();
         return TimeUtil_1.TimeUtil.DateFormatString2(e) + ".png"
     }
     B4_(h, r)
     {
-
         var e = this.gKi();
         t = UE.WidgetLayoutLibrary.GetViewportSize(GlobalData_1.GlobalData.World);
         e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot("", e[0], e[1], e[2], e[3], !1, t.X, t.Y, 1);
         e && (e.OnTakeScreenshotCapturedDelegate.Clear(), e.OnTakeScreenshotCapturedDelegate.Add((e, t, i) =>
         {
-
             this.p5_ && h || !this.p5_ && !h ? (this.LAr = i; this.IAr = e; this.TAr = t) : (this.C5_ = i; this.f5_ = e; this.g5_ = t), r()
         }), e.TakeScreenshot())
     }
     zWi(e, h, t, i)
     {
-
         var r = this.EJl();
         this.KWi = this.fKi(r);
         const o = UE.BlueprintPathsLibrary.ProjectUserDir() + this.KWi;
@@ -458,39 +405,32 @@ this.nKi]]
         a = this.K_0(s);
         if (this.Q_0 && e)
         {
-
             this.GetRootItem()?.SetUIActive(!1), UE.LGUIBPLibrary.ResetGlobalBlurUIItem(GlobalData_1.GlobalData.GameInstance.GetWorld()), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !0; this.p5_), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !1);
             const n = () =>
             {
-
                 EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhotographViewCaptureMode, !1, !1), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPreparePhotoScreenShot, !0)
             };
             void TimerSystem_1.GameplayTimerSystem.Next(() =>
             {
-
                 this.X_0(o, 0, 0, s.X, s.Y, e, s, a, !0, (e, t, i) =>
                 {
-
                     n(), h(e, t, i)
                 }, t, i) || (Log_1.Log.CheckError() && Log_1.Log.Error("Photo", 71, "延迟场景截图：PrepareTakeScreenshot 返回 undefined"), n(); this.GetRootItem()?.SetUIActive(!0), UiBlurLogic_1.UiBlurLogic.SetNormalUiRenderAfterBlur(this))
             })
         }
         else
         {
-
             r = this.gKi();
             this.X_0(o, r[0], r[1], r[2], r[3], e, s, a, !1, h, t, i)
         }
     }
     X_0(e, t, i, h, r, o, s, a, n, _, l, g)
     {
-
         e = ScreenShotManager_1.ScreenShotManager.PrepareTakeScreenshot(e, t, i, h, r, o, s.X, s.Y, a);
         return !!e && (e.OnTakeScreenshotCapturedDelegate.Add(_), l && e.OnIOSPhotoLibraryAuthorizationCompletedDelegate.Add(l), g && e.OnTakeScreenshotCompressedDelegate.Add(g), n ? e.TakeScreenshotHighRes(a) : e.TakeScreenshot(), !0)
     }
     K_0(e)
     {
-
         var t = (LocalStorage_1.LocalStorage.GetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.PhotographSetupOption) ?? new Map).get(8);
         t = void 0 !== t ? PhotoDropDownById_1.configPhotoDropDownById.GetConfig(t) : void 0;
         let i = t ? Number(t.Param[0]) : 1;
@@ -499,17 +439,14 @@ this.nKi]]
     }
     oKi()
     {
-
         PhotographController_1.PhotographController.CheckIfInEntityCamera() ? (UiManager_1.UiManager.CloseView("PhotoSaveView"), PhotographController_1.PhotographController.ClosePhotograph(!0)) : UiManager_1.UiManager.CloseView("PhotoSaveView")
     }
     fKi(e)
     {
-
         return "" + ModelManager_1.ModelManager.PhotographModel.SavePath + e
     }
     av()
     {
-
         this.IAr = 0;
         this.TAr = 0;
         this.LAr = void 0, UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.Float, !0), UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.Pop, !0), LoadingController_1.LoadingController.UpdateUidViewShow(), UiManager_1.UiManager.IsViewShow("PhotographView") || UiLayer_1.UiLayer.SetLayerActive(UiLayerType_1.ELayerType.HUD, !0), ScreenShotManager_1.ScreenShotManager.ResetScreenShot()

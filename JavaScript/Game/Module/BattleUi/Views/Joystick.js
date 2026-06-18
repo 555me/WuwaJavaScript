@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.Joystick = void 0;
@@ -33,10 +32,8 @@ MASK_AREA_MAX_X = 400;
 MASK_AREA_MAX_Y = 400;
 class Joystick extends BattleChildView_1.BattleChildView
 {
-
     constructor()
     {
-
         super(...arguments);
         this.H_t = void 0;
         this.WalkBgItem = void 0;
@@ -69,18 +66,15 @@ class Joystick extends BattleChildView_1.BattleChildView
         this.u3i = !1;
         this.hut = t =>
         {
-
             this.lut(t) && this.IsDynamicJoystick && this.tut && InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "动态摇杆开始拖动立即响应输入", ["Position";
 this.Y_t]); this._ut(this.Y_t))
         };
         this.uut = t =>
         {
-
             this.lut(t)
         };
         this.cut = t =>
         {
-
             this.JoystickTouchId = t.pointerID;
             var t = t.GetLocalPointInPlane();
             this.Y_t.X = t.X;
@@ -96,23 +90,19 @@ this.Y_t]);
         };
         this.mut = () =>
         {
-
             this.dut()
         };
         this.OnDynamicChanged = t =>
         {
-
             this.V7g(!0)
         };
         this.UTa = () =>
         {
-
             this.UpdateJoystickVisible()
         }
     }
     Initialize(t)
     {
-
         super.Initialize(t);
         this.ParentUiItem = t;
         this.H_t = this.GetRootActor().GetComponentByClass(UE.UIDraggableComponent.StaticClass());
@@ -130,7 +120,6 @@ this.Y_t]);
     }
     ShowBattleVisibleChildView()
     {
-
         var t, i;
         this.SetVisible(0, !0);
         this.SetActive(!0);
@@ -140,13 +129,11 @@ this.Y_t]);
     }
     HideBattleVisibleChildView()
     {
-
         this.SetVisible(0, !1);
         this.SetActive(!1)
     }
     Reset()
     {
-
         this.R$e = void 0;
         this.K_t = void 0;
         this.tut = !1;
@@ -156,55 +143,44 @@ this.Y_t]);
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UISprite], [1, UE.UISprite], [2, UE.UISprite], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem]]
     }
     Ore()
     {
-
         var t;
         this.u3i || (this.u3i = !0, (t = this.H_t).OnPointerDownCallBack.Bind(t =>
         {
-
             this.cut(t)
         }), t.OnPointerBeginDragCallBack.Bind(t =>
         {
-
             this.hut(t)
         }), t.OnPointerDragCallBack.Bind(t =>
         {
-
             this.uut(t)
         }), t.OnPointerEndDragCallBack.Bind(t =>
         {
-
             this.mut()
         }), t.OnPointerUpCallBack.Bind(t =>
         {
-
             this.mut()
         }), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.AddCallback(12; this.UTa))
     }
     kre()
     {
-
         var t;
         this.u3i && (this.u3i = !1, (t = this.H_t).OnPointerDownCallBack.Unbind(), t.OnPointerBeginDragCallBack.Unbind(), t.OnPointerDragCallBack.Unbind(), t.OnPointerEndDragCallBack.Unbind(), t.OnPointerUpCallBack.Unbind(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetJoystickMode; this.OnDynamicChanged), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetMotorcycleJoystickMode; this.OnDynamicChanged), ModelManager_1.ModelManager.BattleUiModel.ChildViewData.RemoveCallback(12; this.UTa))
     }
     Tick(t)
     {
-
         this.JoystickTouchId < 0 || (this.gut(); this.eut ? this.tut && (InputDistributeController_1.InputDistributeController.IsAllowFightMoveInput() ? (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "手指滑动摇杆", ["Position";
 this.Y_t]); this._ut(this.Y_t)) : (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "手指滑动摇杆时不允许战斗输入,摇杆置回原点"); this._ut(this.J_t))) : this.dut())
     }
     gut()
     {
-
         Time_1.Time.Now < this.aut || (this.aut = Time_1.Time.Now + CHECK_IN_TOUCH_INTERVAL; this.eut = this.R$e.IsInTouch(this.JoystickTouchId))
     }
     lut(t)
     {
-
         return !!this.eut && (t.pointerID !== this.JoystickTouchId ? (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "JoystickDrag No CurTouchId", ["";
 this.JoystickTouchId]), !1) : (t = t.GetLocalPointInPlane(); this.Y_t.X = t.X; this.Y_t.Y = t.Y; this.RTa(), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "JoystickDrag", ["";
 this.JoystickTouchId], ["";
@@ -212,7 +188,6 @@ this.Y_t]), !0))
     }
     _ut(t; i = !0)
     {
-
         t.Subtraction(this.J_t; this.TargetVector);
         this.TargetVector.IsNearlyZero(.001) && this.TargetVector.Reset();
         this.SetHandleOffset(this.TargetVector);
@@ -220,25 +195,21 @@ this.Y_t]), !0))
     }
     RTa()
     {
-
         var t;
         this.DTa && (this.Q_t.Set(Math.min(this.Y_t.X, MASK_AREA_MAX_X), Math.min(this.Y_t.Y, MASK_AREA_MAX_Y)); t = this.Q_t.ToUeVector2D(); this.TTa.SetAnchorOffset(t))
     }
     SaveDodgeStartInfo(t)
     {
-
         this.rut = TimeUtil_1.TimeUtil.GetServerTimeStamp();
         this.nut = t
     }
     TryDodge(t)
     {
-
         var i = TimeUtil_1.TimeUtil.GetServerTimeStamp();
         i - this.rut > this.out ? this.rut = i : (this.rut = i; this.nut.Subtraction(t; this.TargetVector); this.nut = t; this.TargetVector.Size() < this.iut || (this.SetInputAxis(this.TargetVector, !0), InputController_1.InputController.InputAction(InputEnums_1.EInputAction.闪避, 1), InputController_1.InputController.InputAction(InputEnums_1.EInputAction.闪避, 2)))
     }
     dut()
     {
-
         this._ut(this.J_t, !1);
         this.JoystickTouchId = -1;
         this.eut = !1;
@@ -248,11 +219,9 @@ this.Y_t]), !0))
     }
     GetRotatorMoveArrow(s)
     {
-
         var e = s.SizeSquared();
         if (!(e <= 0))
         {
-
             this.$_t.DeepCopy(s);
             this.$_t.Normalize();
             let t = this.$_t.X * JOYSTICK_RADIU;
@@ -267,18 +236,15 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
     }
     SetHandleOffset(t)
     {
-
         t = this.GetRotatorMoveArrow(t);
         t && (this.WalkBgItem.SetUIRelativeRotation(t); this.RunBgItem.SetUIRelativeRotation(t))
     }
     SetInputAxis(t, i)
     {
-
         this.JoystickVisible && i && !t.Equality(Vector_1.Vector.ZeroVectorProxy) ? this.SetNormalInputAxis(t) : (i ? this.OnStandInTouch() : this.OnStand(), ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "[CharacterInput]摇杆移回原位，开始进行调用InputController输入逻辑"), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveRight, 0), InputController_1.InputController.InputAxis(InputEnums_1.EInputAxis.MoveForward, 0))
     }
     SetNormalInputAxis(t)
     {
-
         this.Q_t.X = t.X / JOYSTICK_RADIU;
         this.Q_t.Y = t.Y / JOYSTICK_RADIU, 1 < this.Q_t.SizeSquared() && this.Q_t.Normalize();
         var t = this.Q_t.X;
@@ -287,27 +253,22 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
     }
     OnWalk()
     {
-
         2 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "控制角色行走"); this.WalkBgItem.SetUIActive(!0); this.RunBgItem.SetUIActive(!1); this.CurrentJoystickType = 2)
     }
     OnRun()
     {
-
         3 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "控制角色奔跑"); this.WalkBgItem.SetUIActive(!1); this.RunBgItem.SetUIActive(!0); this.CurrentJoystickType = 3)
     }
     OnStand()
     {
-
         0 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "松开摇杆时控制角色站立"); this.K_t.SetUIActive(!this.IsDynamicJoystick), 1 !== this.CurrentJoystickType && (this.WalkBgItem.SetUIActive(!1); this.RunBgItem.SetUIActive(!1)); this.CurrentJoystickType = 0)
     }
     OnStandInTouch()
     {
-
         1 !== this.CurrentJoystickType && (ModelManager_1.ModelManager.BattleUiModel.IsOpenJoystickLog && Log_1.Log.CheckInfo() && Log_1.Log.Info("Battle", 10, "按下摇杆时控制角色站立"); this.K_t.SetUIActive(!0), 0 !== this.CurrentJoystickType && (this.WalkBgItem.SetUIActive(!1); this.RunBgItem.SetUIActive(!1)); this.CurrentJoystickType = 1)
     }
     V7g(t = !1)
     {
-
         var i = ModelManager_1.ModelManager.BattleUiModel.MotorcycleData;
         let s = !1;
         s = (i.IsDriving && i.GetIsRoundJoystick() ? i : ModelManager_1.ModelManager.BattleUiModel).GetIsDynamicJoystick();
@@ -315,18 +276,15 @@ this.$_t], ["resultOffsetX", t], ["resultOffsetY", i]);
     }
     UpdateJoystickVisible()
     {
-
         this.JoystickVisible = ModelManager_1.ModelManager.BattleUiModel?.ChildViewData?.GetChildVisible(12) ?? !1;
         this.ITa?.SetUIActive(this.JoystickVisible)
     }
     SetVisible(t, i)
     {
-
         ModelManager_1.ModelManager.BattleUiModel.ChildViewData.SetChildVisible(t, 12, i)
     }
     SetEnable(t)
     {
-
         this.SetActive(t), t && this.V7g(!0)
     }
     SetForbidMove(t)

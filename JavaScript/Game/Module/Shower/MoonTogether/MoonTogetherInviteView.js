@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MoonTogetherInviteView = void 0;
@@ -25,10 +24,8 @@ LoopScrollView_1 = require("../../Util/ScrollView/LoopScrollView");
 MoonTogetherRoleItem_1 = require("./MoonTogetherRoleItem");
 class MoonTogetherInviteView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.paf = void 0;
@@ -37,23 +34,19 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase
         this.zo_ = 0;
         this.l7i = e =>
         {
-
             "MoonTogetherInviteView" === e.ViewName && TimerSystem_1.TimerSystem.Next(() =>
             {
-
                 this.B9p()
             })
         };
         this.I2i = () =>
         {
-
             var e = new MotorcycleTogetherRoleItem_1.MotorcycleTogetherRoleItem;
             return e.OnClickToggleCallBack = this.tbl;
             e.IsToggleSelectOn = this.yaf, e
         };
         this.tbl = (e, t, i) =>
         {
-
             this.Flo.DeselectCurrentGridProxy(), e ? (this.zo_ = t; this.Flo.SelectGridProxy(i, !1), ModelManager_1.ModelManager.MoonTogetherModel.InviteRole(t)) : (this.zo_ = 0, ModelManager_1.ModelManager.MoonTogetherModel.InviteRole(0));
             this.Flo.RefreshAllGridProxies();
             this.Saf()
@@ -61,23 +54,19 @@ class MoonTogetherInviteView extends UiViewBase_1.UiViewBase
         this.yaf = e => this.zo_ === e;
         this.vaf = e =>
         {
-
             this.HLu(e)
         };
         this.DSi = () =>
         {
-
             ModelManager_1.ModelManager.MoonTogetherModel.IsInMoonTogether || 0 < ModelManager_1.ModelManager.MoonTogetherModel.CurInviteRoleId ? UiManager_1.UiManager.CloseAndOpenView("MoonTogetherInviteView", "MoonTogetherMainView") : this.CloseMe()
         };
         this.uTp = () =>
         {
-
             ModelManager_1.ModelManager.MoonTogetherModel.SendAndSave(), UiManager_1.UiManager.CloseAndOpenView("MoonTogetherInviteView", "MoonTogetherMainView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UILoopScrollViewComponent], [4, UE.UIItem], [5, UE.UIButtonComponent], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIText]];
         this.BtnBindInfo = [[5;
 this.DSi], [6;
@@ -85,17 +74,14 @@ this.uTp]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished; this.l7i)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnUiBlendInTimeCameraFinished; this.l7i)
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.GetItem(0);
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem, await this.lqe?.CreateThenShowByActorAsync(e.GetOwner());
         this.lqe?.SetCloseCallBack(this.DSi);
@@ -108,7 +94,6 @@ this.uTp]]
     }
     B9p()
     {
-
         let e = 0;
         this.OpenParam ? (e = this.OpenParam[0]; ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId = e) : e = ModelManager_1.ModelManager.MoonTogetherModel.HandleEntityId;
         var t;
@@ -118,11 +103,9 @@ this.uTp]]
     }
     fA_()
     {
-
         var e;
         t = [...ConfigManager_1.ConfigManager.MoonTogetherConfig?.GetRoleAreaList() ?? []].sort((e, t) =>
         {
-
             var i = ModelManager_1.ModelManager.MoonTogetherModel.IsLinkageRegion(e.Id) ? 0 : 1;
             o = ModelManager_1.ModelManager.MoonTogetherModel.IsLinkageRegion(t.Id) ? 0 : 1;
             return i != o ? i - o : e.SortId - t.SortId
@@ -135,14 +118,12 @@ this.uTp]]
     }
     HLu(e)
     {
-
         var t;
         i = ModelManager_1.ModelManager.RoleModel.GetRoleList();
         const o = [];
         for (const n of i) ModelManager_1.ModelManager.RoleModel.IsMainRole(n.GetRoleId()) || (t = ConfigManager_1.ConfigManager.MoonTogetherConfig?.GetVehicleRidingRolesById(n.GetRoleId())) && t.RegionId === e && o.push(n);
         o.sort((e, t) =>
         {
-
             var i = e.GetFavorData().GetFavorLevel();
             o = t.GetFavorData().GetFavorLevel();
             return i !== o ? o - i : e.GetRoleId() - t.GetRoleId()
@@ -151,7 +132,6 @@ this.uTp]]
         r = (this.GetItem(2).SetUIActive(!i); this.GetLoopScrollViewComponent(3));
         r.RootUIComp.SetUIActive(i), i && (r.StopMovement(); this.Flo.RefreshByData(o, !1, () =>
         {
-
             var e;
             this.zo_ <= 0 || (e = o.findIndex(e => e.GetRoleId() === this.zo_)) < 0 ? (this.Flo.ScrollToGridIndex(0); this.tbl(!1, 0, 0)) : (this.Flo.ScrollToGridIndexLater(e); this.Flo.DeselectCurrentGridProxy(); this.Flo.SelectGridProxy(e, !1); this.tbl(!0; this.zo_, e), Info_1.Info.IsInGamepad() && (e = this.Flo.UnsafeGetGridProxy(e)?.GetToggleRootItem()) && UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0))
         }, !0));
@@ -159,7 +139,6 @@ this.uTp]]
     }
     Saf()
     {
-
         var e = 0 !== this.zo_;
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(8), e ? "MoonTogether_Invite" : "MoonTogether_Solo");
         this.x3_?.RefreshRoleInfo(this.zo_)

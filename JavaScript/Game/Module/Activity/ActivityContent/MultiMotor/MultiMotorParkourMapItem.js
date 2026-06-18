@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MultiMotorParkourMapItem = void 0;
@@ -16,10 +15,8 @@ MotorParkourPlayerMarkItem_1 = require("../MotorParkour/View/Item/Map/MotorParko
 numberToComponent = [7, 5, 6];
 class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.LevelData = e;
         this.nbf = void 0;
@@ -31,13 +28,11 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
         this.T_0 = 0;
         this.Qze = () =>
         {
-
             var t;
             r = ModelManager_1.ModelManager.OnlineModel.GetTeamList();
             let o = 0;
             for (let e = 0; e < numberToComponent.length; e++)
             {
-
                 const i = e + 1;
                 i !== this.T_0 && (t = r.find(e => e.PlayerNumber === i), o < this.u10.length && (this.u10[o].PlayerId = t?.PlayerId ?? 0), o++)
             }
@@ -45,12 +40,10 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [7, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [1, UE.UI2DLineRaw], [2, UE.UI2DLineRaw]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Wzu.Set(this.LevelData.UiOffset[0]; this.LevelData.UiOffset[1]);
         this.Qzu.Set(this.LevelData.CenterOffset[0]; this.LevelData.CenterOffset[1]);
         this.GetItem(0).SetAnchorOffset(this.Wzu.ToUeVector2D());
@@ -61,7 +54,6 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
         this.T_0 = i;
         for (let e = 0; e < numberToComponent.length; e++)
         {
-
             const M = e + 1;
             var s, a;
             n = this.GetItem(numberToComponent[e]);
@@ -74,12 +66,10 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
     }
     OnBeforeDestroy()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshOnlineTeamList; this.Qze)
     }
     DrawMapPathLine()
     {
-
         ModelManager_1.ModelManager.MotorParkourMapModel.InitSplinePoints(this.LevelData.SplineId; this.LevelData.MapScale; this.Qzu; this.LevelData.SplineStartIndex; this.LevelData.SplineEndIndex);
         var e = ModelManager_1.ModelManager.MotorParkourMapModel.SplinePoints;
         this.GetUiLineRaw(1)?.SetPoints(e);
@@ -87,7 +77,6 @@ class MultiMotorParkourMapItem extends UiPanelBase_1.UiPanelBase
     }
     UpdatePlayerPosition()
     {
-
         this.nbf?.UpdatePosition(this.LevelData.MapScale; this.Qzu);
         for (const t of this.u10) t.UpdateOthersPosition(this.LevelData.MapScale; this.Qzu);
         var e = ModelManager_1.ModelManager.MotorParkourMapModel.GetPathTakenSplinePoints();

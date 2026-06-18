@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, e, o, s)
 {
-
     var i;
     r = arguments.length;
     n = r < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, o) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, e, o, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ActivityLockConditionClickLogData = exports.ActivityViewJumpClickLogData = exports.ActivityTabViewOpenLogData = exports.ActivityViewOpenLogData = exports.ExploreToolGeneralUseLogData = exports.FollowShooterUseLogData = exports.ScanSkillUseLogData = exports.ManipulateSkillUseLogData = exports.HookSkillUseLogData = exports.ExploreToolItemUseLogData = exports.ExploreToolEquipLogData = exports.ExploreToolSwitchLogData = exports.ExploreToolUseLogData = exports.ExploreToolAssemblyLogData = exports.SettingMenuLogData = exports.PlayFlowLogData = exports.DefaultFilterLogEvent = exports.SettingMenuLogEvent = exports.PhotographerLogData = exports.AdviceWatchLogData = exports.QuestDiscoverLogData = exports.ReconvProcessLink = exports.LoginProcessLink = exports.DeathRecord = exports.ElevatorUsedRecord = exports.TriggerBuffDamageRecord = exports.InstMonsterSkillReportLog = exports.InstReactionLogRecord = exports.InstRoleSkillReportLog = exports.InstMonsterStateRecord = exports.InstRoleStateRecord = exports.InstFightEndRecord = exports.InstFightStartRecord = exports.ReactionRecord = exports.ReactionLogRecord = exports.MonsterSkillRecord = exports.MonsterSkillReportLog = exports.RoleSkillRecord = exports.RoleSkillReportLog = exports.MonsterStateRecord = exports.RoleStateRecord = exports.BattleEndLogData = exports.MonsterInfoLogData = exports.TeamCharacterLogData = exports.BattleStartLogData = exports.HangUpTimeLogData = exports.AssemblyLogData = exports.PlayerCommonLogData = exports.CommonLogData = exports.PresetProperties = void 0;
@@ -30,13 +28,10 @@ EVENT_ID_REGISTRY = new Map;
 
 function CheckEventIdUnique(...s)
 {
-
     return function (t)
     {
-
         for (const o of s)
         {
-
             var e = EVENT_ID_REGISTRY.get(o);
             e && 0 < e.length ? (Log_1.Log.CheckWarn() && Log_1.Log.Warn("LogReport", 10, "检测到LogReport事件id重复", ["事件id", o], ["已有事件名", e], ["新增事件名", t.name]), e.push(t.name)) : EVENT_ID_REGISTRY.set(o, [t.name])
         }
@@ -45,10 +40,8 @@ function CheckEventIdUnique(...s)
 }
 class PresetProperties extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.system_language = "";
         this.os_version = "";
@@ -60,10 +53,8 @@ class PresetProperties extends Json_1.JsonObjBase
 exports.PresetProperties = PresetProperties;
 class CommonLogData extends Json_1.JsonObjBase
 {
-
     constructor()
     {
-
         super();
         this.event_id = "";
         this.event_uuid = "";
@@ -75,10 +66,8 @@ class CommonLogData extends Json_1.JsonObjBase
 }
 class PlayerCommonLogData extends(exports.CommonLogData = CommonLogData)
 {
-
     constructor()
     {
-
         super();
         this.player_id = "";
         this.unique_id = "";
@@ -94,10 +83,8 @@ class PlayerCommonLogData extends(exports.CommonLogData = CommonLogData)
 exports.PlayerCommonLogData = PlayerCommonLogData;
 class AssemblyLogData
 {
-
     constructor()
     {
-
         this.SendTimePeriod = 0;
         this.SendTimeAccumulate = 0
     }
@@ -105,10 +92,8 @@ class AssemblyLogData
 exports.AssemblyLogData = AssemblyLogData;
 let HangUpTimeLogData = class HangUpTimeLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super();
         this.f_hang_up_time = "";
         this.event_id = "7"
@@ -116,10 +101,8 @@ let HangUpTimeLogData = class HangUpTimeLogData extends PlayerCommonLogData
 };
 BattleStartLogData = (HangUpTimeLogData = __decorate([CheckEventIdUnique("7")], HangUpTimeLogData); exports.HangUpTimeLogData = HangUpTimeLogData, class BattleStartLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "102704";
         this.i_area_id = 0;
@@ -138,10 +121,8 @@ class TeamCharacterLogData
 exports.TeamCharacterLogData = TeamCharacterLogData;
 class MonsterInfoLogData
 {
-
     constructor(t)
     {
-
         this.pbdata_id = 0;
         this.config_type = 0, t && (this.pbdata_id = t.pbdata_id; this.config_type = t.config_type)
     }
@@ -149,10 +130,8 @@ class MonsterInfoLogData
 exports.MonsterInfoLogData = MonsterInfoLogData;
 let BattleEndLogData = class BattleEndLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "102705";
         this.i_area_id = 0;
@@ -196,10 +175,8 @@ let BattleEndLogData = class BattleEndLogData extends PlayerCommonLogData
 };
 RoleStateRecord = (BattleEndLogData = __decorate([CheckEventIdUnique("102705")], BattleEndLogData); exports.BattleEndLogData = BattleEndLogData, class RoleStateRecord extends PlayerCommonLogData
 {
-
     constructor(t)
     {
-
         super();
         this.event_id = "102700";
         this.s_battle_id = "";
@@ -251,10 +228,8 @@ RoleStateRecord = (BattleEndLogData = __decorate([CheckEventIdUnique("102705")],
 });
 MonsterStateRecord = (RoleStateRecord = __decorate([CheckEventIdUnique("102700")], RoleStateRecord); exports.RoleStateRecord = RoleStateRecord, class MonsterStateRecord extends PlayerCommonLogData
 {
-
     constructor(t, e)
     {
-
         super();
         this.event_id = "102701";
         this.s_battle_id = "";
@@ -293,10 +268,8 @@ MonsterStateRecord = (RoleStateRecord = __decorate([CheckEventIdUnique("102700")
 });
 RoleSkillReportLog = (MonsterStateRecord = __decorate([CheckEventIdUnique("102701")], MonsterStateRecord); exports.MonsterStateRecord = MonsterStateRecord, class RoleSkillReportLog extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "102702";
         this.s_battle_id = "";
@@ -310,10 +283,8 @@ RoleSkillReportLog = __decorate([CheckEventIdUnique("102702")], RoleSkillReportL
 exports.RoleSkillReportLog = RoleSkillReportLog;
 class RoleSkillRecord extends Json_1.JsonObjBase
 {
-
     constructor(t)
     {
-
         super();
         this.skill_id = 0;
         this.use_count = 0;
@@ -328,10 +299,8 @@ class RoleSkillRecord extends Json_1.JsonObjBase
 exports.RoleSkillRecord = RoleSkillRecord;
 let MonsterSkillReportLog = class MonsterSkillReportLog extends PlayerCommonLogData
 {
-
     constructor(t, e)
     {
-
         super();
         this.event_id = "102803";
         this.s_battle_id = "";
@@ -347,10 +316,8 @@ MonsterSkillReportLog = __decorate([CheckEventIdUnique("102803")], MonsterSkillR
 exports.MonsterSkillReportLog = MonsterSkillReportLog;
 class MonsterSkillRecord extends Json_1.JsonObjBase
 {
-
     constructor(t)
     {
-
         super();
         this.skill_id = 0;
         this.use_count = 0;
@@ -366,10 +333,8 @@ class MonsterSkillRecord extends Json_1.JsonObjBase
 exports.MonsterSkillRecord = MonsterSkillRecord;
 let ReactionLogRecord = class ReactionLogRecord extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "102703";
         this.s_battle_id = "";
@@ -380,10 +345,8 @@ ReactionLogRecord = __decorate([CheckEventIdUnique("102703")], ReactionLogRecord
 exports.ReactionLogRecord = ReactionLogRecord;
 class ReactionRecord extends Json_1.JsonObjBase
 {
-
     constructor(t, e)
     {
-
         super();
         this.role_id = 0;
         this.reaction = 0;
@@ -396,10 +359,8 @@ class ReactionRecord extends Json_1.JsonObjBase
 exports.ReactionRecord = ReactionRecord;
 let InstFightStartRecord = class InstFightStartRecord extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "102800";
         this.i_inst_id = 0;
@@ -410,17 +371,14 @@ let InstFightStartRecord = class InstFightStartRecord extends PlayerCommonLogDat
     }
     Clear()
     {
-
         this.i_start_time = 0;
         this.i_area_index = 0
     }
 };
 InstFightEndRecord = (InstFightStartRecord = __decorate([CheckEventIdUnique("102800")], InstFightStartRecord); exports.InstFightStartRecord = InstFightStartRecord, class InstFightEndRecord extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super();
         this.event_id = "102801";
         this.i_inst_id = 0;
@@ -475,7 +433,6 @@ InstFightEndRecord = (InstFightStartRecord = __decorate([CheckEventIdUnique("102
     }
     Clear()
     {
-
         this.i_inst_id = 0;
         this.s_fight_roles = "";
         this.s_fight_id = "";
@@ -509,10 +466,8 @@ InstFightEndRecord = (InstFightStartRecord = __decorate([CheckEventIdUnique("102
 });
 InstRoleStateRecord = (InstFightEndRecord = __decorate([CheckEventIdUnique("102801")], InstFightEndRecord); exports.InstFightEndRecord = InstFightEndRecord, class InstRoleStateRecord extends RoleStateRecord
 {
-
     constructor(t, e, o)
     {
-
         super(t);
         this.event_id = "102804";
         this.i_inst_id = 0;
@@ -523,10 +478,8 @@ InstRoleStateRecord = (InstFightEndRecord = __decorate([CheckEventIdUnique("1028
 });
 InstMonsterStateRecord = (InstRoleStateRecord = __decorate([CheckEventIdUnique("102804")], InstRoleStateRecord); exports.InstRoleStateRecord = InstRoleStateRecord, class InstMonsterStateRecord extends MonsterStateRecord
 {
-
     constructor(t, e, o, s)
     {
-
         super(t, e);
         this.event_id = "102805";
         this.i_inst_id = 0;
@@ -537,10 +490,8 @@ InstMonsterStateRecord = (InstRoleStateRecord = __decorate([CheckEventIdUnique("
 });
 InstRoleSkillReportLog = (InstMonsterStateRecord = __decorate([CheckEventIdUnique("102805")], InstMonsterStateRecord); exports.InstMonsterStateRecord = InstMonsterStateRecord, class InstRoleSkillReportLog extends RoleSkillReportLog
 {
-
     constructor(t, e)
     {
-
         super();
         this.event_id = "102806";
         this.i_inst_id = 0;
@@ -551,10 +502,8 @@ InstRoleSkillReportLog = (InstMonsterStateRecord = __decorate([CheckEventIdUniqu
 });
 InstReactionLogRecord = (InstRoleSkillReportLog = __decorate([CheckEventIdUnique("102806")], InstRoleSkillReportLog); exports.InstRoleSkillReportLog = InstRoleSkillReportLog, class InstReactionLogRecord extends ReactionLogRecord
 {
-
     constructor(t, e)
     {
-
         super();
         this.event_id = "102807";
         this.i_inst_id = 0;
@@ -565,10 +514,8 @@ InstReactionLogRecord = (InstRoleSkillReportLog = __decorate([CheckEventIdUnique
 });
 InstMonsterSkillReportLog = (InstReactionLogRecord = __decorate([CheckEventIdUnique("102807")], InstReactionLogRecord); exports.InstReactionLogRecord = InstReactionLogRecord, class InstMonsterSkillReportLog extends MonsterSkillReportLog
 {
-
     constructor(t, e, o, s)
     {
-
         super(t, e);
         this.event_id = "102808";
         this.i_inst_id = 0;
@@ -579,10 +526,8 @@ InstMonsterSkillReportLog = (InstReactionLogRecord = __decorate([CheckEventIdUni
 });
 TriggerBuffDamageRecord = (InstMonsterSkillReportLog = __decorate([CheckEventIdUnique("102808")], InstMonsterSkillReportLog); exports.InstMonsterSkillReportLog = InstMonsterSkillReportLog, class TriggerBuffDamageRecord extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "6";
         this.i_area_id = "";
@@ -596,10 +541,8 @@ TriggerBuffDamageRecord = (InstMonsterSkillReportLog = __decorate([CheckEventIdU
 });
 ElevatorUsedRecord = (TriggerBuffDamageRecord = __decorate([CheckEventIdUnique("6")], TriggerBuffDamageRecord); exports.TriggerBuffDamageRecord = TriggerBuffDamageRecord, class ElevatorUsedRecord extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "11";
         this.i_area_id = "";
@@ -612,10 +555,8 @@ ElevatorUsedRecord = (TriggerBuffDamageRecord = __decorate([CheckEventIdUnique("
 });
 DeathRecord = (ElevatorUsedRecord = __decorate([CheckEventIdUnique("11")], ElevatorUsedRecord); exports.ElevatorUsedRecord = ElevatorUsedRecord, class DeathRecord extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "102706";
         this.i_area_id = 0;
@@ -629,10 +570,8 @@ DeathRecord = (ElevatorUsedRecord = __decorate([CheckEventIdUnique("11")], Eleva
 });
 LoginProcessLink = (DeathRecord = __decorate([CheckEventIdUnique("102706")], DeathRecord); exports.DeathRecord = DeathRecord, class LoginProcessLink extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "18000";
         this.s_trace_id = "";
@@ -658,10 +597,8 @@ LoginProcessLink = (DeathRecord = __decorate([CheckEventIdUnique("102706")], Dea
 });
 ReconvProcessLink = (LoginProcessLink = __decorate([CheckEventIdUnique("18000")], LoginProcessLink); exports.LoginProcessLink = LoginProcessLink, class ReconvProcessLink extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "18001";
         this.s_trace_id = "";
@@ -678,10 +615,8 @@ ReconvProcessLink = (LoginProcessLink = __decorate([CheckEventIdUnique("18000")]
 });
 QuestDiscoverLogData = (ReconvProcessLink = __decorate([CheckEventIdUnique("18001")], ReconvProcessLink); exports.ReconvProcessLink = ReconvProcessLink, class QuestDiscoverLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1007";
         this.i_quest_id = 0;
@@ -696,10 +631,8 @@ QuestDiscoverLogData = (ReconvProcessLink = __decorate([CheckEventIdUnique("1800
 });
 AdviceWatchLogData = (QuestDiscoverLogData = __decorate([CheckEventIdUnique("1007")], QuestDiscoverLogData); exports.QuestDiscoverLogData = QuestDiscoverLogData, class AdviceWatchLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1008";
         this.l_advice_id = " ";
@@ -716,10 +649,8 @@ AdviceWatchLogData = (QuestDiscoverLogData = __decorate([CheckEventIdUnique("100
 });
 PhotographerLogData = (AdviceWatchLogData = __decorate([CheckEventIdUnique("1008")], AdviceWatchLogData); exports.AdviceWatchLogData = AdviceWatchLogData, class PhotographerLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.i_area_id = 0;
         this.i_father_area_id = 0;
@@ -738,10 +669,8 @@ PhotographerLogData = (AdviceWatchLogData = __decorate([CheckEventIdUnique("1008
 });
 SettingMenuLogEvent = (PhotographerLogData = __decorate([CheckEventIdUnique("1009")], PhotographerLogData); exports.PhotographerLogData = PhotographerLogData, class SettingMenuLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1017";
         this.i_image_quality = 0;
@@ -797,20 +726,16 @@ SettingMenuLogEvent = (PhotographerLogData = __decorate([CheckEventIdUnique("100
 });
 DefaultFilterLogEvent = (SettingMenuLogEvent = __decorate([CheckEventIdUnique("1017")], SettingMenuLogEvent); exports.SettingMenuLogEvent = SettingMenuLogEvent, class DefaultFilterLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1805"
     }
 });
 PlayFlowLogData = (DefaultFilterLogEvent = __decorate([CheckEventIdUnique("1805")], DefaultFilterLogEvent); exports.DefaultFilterLogEvent = DefaultFilterLogEvent, class PlayFlowLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1010";
         this.i_bubble_type = 0;
@@ -832,16 +757,13 @@ class SettingMenuLogData extends PlayerCommonLogData
 exports.SettingMenuLogData = SettingMenuLogData;
 class ExploreToolAssemblyLogData extends AssemblyLogData
 {
-
     constructor(t)
     {
-
         super();
         this.AssemblyId = "";
         this.AssemblyLogData = new ExploreToolUseLogData;
         this.SetLogDataToAssembly = t =>
         {
-
             this.AssemblyLogData.o_report.push(t)
         };
         var e = CommonParamById_1.configCommonParamById.GetIntConfig("LogReportPeriod_ExploreTool");
@@ -851,22 +773,18 @@ class ExploreToolAssemblyLogData extends AssemblyLogData
     }
     CheckIsSend()
     {
-
         return 0 !== this.AssemblyLogData.o_report.length
     }
     AfterSend()
     {
-
         this.AssemblyLogData.o_report.length = 0
     }
 }
 exports.ExploreToolAssemblyLogData = ExploreToolAssemblyLogData;
 let ExploreToolUseLogData = class ExploreToolUseLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1026";
         this.i_tool_id = "";
@@ -875,10 +793,8 @@ let ExploreToolUseLogData = class ExploreToolUseLogData extends PlayerCommonLogD
 };
 ExploreToolSwitchLogData = (ExploreToolUseLogData = __decorate([CheckEventIdUnique("1026")], ExploreToolUseLogData); exports.ExploreToolUseLogData = ExploreToolUseLogData, class ExploreToolSwitchLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1011";
         this.i_explore_tool_id = 0;
@@ -887,10 +803,8 @@ ExploreToolSwitchLogData = (ExploreToolUseLogData = __decorate([CheckEventIdUniq
 });
 ExploreToolEquipLogData = (ExploreToolSwitchLogData = __decorate([CheckEventIdUnique("1011")], ExploreToolSwitchLogData); exports.ExploreToolSwitchLogData = ExploreToolSwitchLogData, class ExploreToolEquipLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1018";
         this.i_explore_tool_id = 0;
@@ -902,10 +816,8 @@ ExploreToolEquipLogData = (ExploreToolSwitchLogData = __decorate([CheckEventIdUn
 });
 ExploreToolItemUseLogData = (ExploreToolEquipLogData = __decorate([CheckEventIdUnique("1018")], ExploreToolEquipLogData); exports.ExploreToolEquipLogData = ExploreToolEquipLogData, class ExploreToolItemUseLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1015";
         this.i_father_area_id = 0;
@@ -918,10 +830,8 @@ ExploreToolItemUseLogData = (ExploreToolEquipLogData = __decorate([CheckEventIdU
 });
 HookSkillUseLogData = (ExploreToolItemUseLogData = __decorate([CheckEventIdUnique("1015")], ExploreToolItemUseLogData); exports.ExploreToolItemUseLogData = ExploreToolItemUseLogData, class HookSkillUseLogData
 {
-
     constructor()
     {
-
         this.event_id = "1012";
         this.i_father_area_id = 0;
         this.i_area_id = 0;
@@ -933,10 +843,8 @@ HookSkillUseLogData = (ExploreToolItemUseLogData = __decorate([CheckEventIdUniqu
 });
 ManipulateSkillUseLogData = (HookSkillUseLogData = __decorate([CheckEventIdUnique("1012")], HookSkillUseLogData); exports.HookSkillUseLogData = HookSkillUseLogData, class ManipulateSkillUseLogData
 {
-
     constructor()
     {
-
         this.event_id = "1013";
         this.i_father_area_id = 0;
         this.i_area_id = 0;
@@ -948,10 +856,8 @@ ManipulateSkillUseLogData = (HookSkillUseLogData = __decorate([CheckEventIdUniqu
 });
 ScanSkillUseLogData = (ManipulateSkillUseLogData = __decorate([CheckEventIdUnique("1013")], ManipulateSkillUseLogData); exports.ManipulateSkillUseLogData = ManipulateSkillUseLogData, class ScanSkillUseLogData
 {
-
     constructor()
     {
-
         this.event_id = "1014";
         this.i_father_area_id = 0;
         this.i_area_id = 0;
@@ -963,10 +869,8 @@ ScanSkillUseLogData = (ManipulateSkillUseLogData = __decorate([CheckEventIdUniqu
 });
 FollowShooterUseLogData = (ScanSkillUseLogData = __decorate([CheckEventIdUnique("1014")], ScanSkillUseLogData); exports.ScanSkillUseLogData = ScanSkillUseLogData, class FollowShooterUseLogData
 {
-
     constructor()
     {
-
         this.event_id = "1025";
         this.i_father_area_id = 0;
         this.i_area_id = 0;
@@ -980,10 +884,8 @@ FollowShooterUseLogData = __decorate([CheckEventIdUnique("1025")], FollowShooter
 exports.FollowShooterUseLogData = FollowShooterUseLogData;
 class ExploreToolGeneralUseLogData
 {
-
     constructor()
     {
-
         this.event_id = "";
         this.i_father_area_id = 0;
         this.i_area_id = 0;
@@ -997,10 +899,8 @@ class ExploreToolGeneralUseLogData
 exports.ExploreToolGeneralUseLogData = ExploreToolGeneralUseLogData;
 let ActivityViewOpenLogData = class ActivityViewOpenLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1019";
         this.i_open_way = 0
@@ -1008,10 +908,8 @@ let ActivityViewOpenLogData = class ActivityViewOpenLogData extends PlayerCommon
 };
 ActivityTabViewOpenLogData = (ActivityViewOpenLogData = __decorate([CheckEventIdUnique("1019")], ActivityViewOpenLogData); exports.ActivityViewOpenLogData = ActivityViewOpenLogData, class ActivityTabViewOpenLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1020";
         this.i_activity_id = 0;
@@ -1023,10 +921,8 @@ ActivityTabViewOpenLogData = (ActivityViewOpenLogData = __decorate([CheckEventId
 });
 ActivityViewJumpClickLogData = (ActivityTabViewOpenLogData = __decorate([CheckEventIdUnique("1020")], ActivityTabViewOpenLogData); exports.ActivityTabViewOpenLogData = ActivityTabViewOpenLogData, class ActivityViewJumpClickLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1021";
         this.i_activity_id = 0;
@@ -1036,10 +932,8 @@ ActivityViewJumpClickLogData = (ActivityTabViewOpenLogData = __decorate([CheckEv
 });
 ActivityLockConditionClickLogData = (ActivityViewJumpClickLogData = __decorate([CheckEventIdUnique("1021")], ActivityViewJumpClickLogData); exports.ActivityViewJumpClickLogData = ActivityViewJumpClickLogData, class ActivityLockConditionClickLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1029";
         this.i_activity_id = 0;
@@ -1048,10 +942,8 @@ ActivityLockConditionClickLogData = (ActivityViewJumpClickLogData = __decorate([
 });
 WeeklyChallengeGoToClickLogData = (ActivityLockConditionClickLogData = __decorate([CheckEventIdUnique("1029")], ActivityLockConditionClickLogData); exports.ActivityLockConditionClickLogData = ActivityLockConditionClickLogData, class WeeklyChallengeGoToClickLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1031";
         this.i_activity_id = 0;
@@ -1061,10 +953,8 @@ WeeklyChallengeGoToClickLogData = (ActivityLockConditionClickLogData = __decorat
 });
 ActivityRecallLogData = (WeeklyChallengeGoToClickLogData = __decorate([CheckEventIdUnique("1031")], WeeklyChallengeGoToClickLogData); exports.WeeklyChallengeGoToClickLogData = WeeklyChallengeGoToClickLogData, class ActivityRecallLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.i_activity_id = 0;
         this.i_activity_type = 0;
@@ -1077,10 +967,8 @@ ActivityRecallLogData = (WeeklyChallengeGoToClickLogData = __decorate([CheckEven
 });
 ActivityRegressLogData = (ActivityRecallLogData = __decorate([CheckEventIdUnique("1023", "1024")], ActivityRecallLogData); exports.ActivityRecallLogData = ActivityRecallLogData, class ActivityRegressLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.i_activity_id = 0;
         this.i_grade_id = 0;
@@ -1089,10 +977,8 @@ ActivityRegressLogData = (ActivityRecallLogData = __decorate([CheckEventIdUnique
 });
 ActivityPreheatLogData = (ActivityRegressLogData = __decorate([CheckEventIdUnique("1060", "1061")], ActivityRegressLogData); exports.ActivityRegressLogData = ActivityRegressLogData, class ActivityPreheatLogData extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1030";
         this.i_activity_id = 0;
@@ -1103,10 +989,8 @@ ActivityPreheatLogData = (ActivityRegressLogData = __decorate([CheckEventIdUniqu
 });
 StartSdkPayEvent = (ActivityPreheatLogData = __decorate([CheckEventIdUnique("1030")], ActivityPreheatLogData); exports.ActivityPreheatLogData = ActivityPreheatLogData, class StartSdkPayEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1040";
         this.s_sdk_pay_order = "";
@@ -1115,10 +999,8 @@ StartSdkPayEvent = (ActivityPreheatLogData = __decorate([CheckEventIdUnique("103
 });
 SuccessSdkPayEvent = (StartSdkPayEvent = __decorate([CheckEventIdUnique("1040")], StartSdkPayEvent); exports.StartSdkPayEvent = StartSdkPayEvent, class SuccessSdkPayEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1041";
         this.s_sdk_pay_order = ""
@@ -1126,10 +1008,8 @@ SuccessSdkPayEvent = (StartSdkPayEvent = __decorate([CheckEventIdUnique("1040")]
 });
 FailSdkPayEvent = (SuccessSdkPayEvent = __decorate([CheckEventIdUnique("1041")], SuccessSdkPayEvent); exports.SuccessSdkPayEvent = SuccessSdkPayEvent, class FailSdkPayEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1042";
         this.s_sdk_pay_order = "";
@@ -1138,10 +1018,8 @@ FailSdkPayEvent = (SuccessSdkPayEvent = __decorate([CheckEventIdUnique("1041")],
 });
 SdkPayGetServerBillEvent = (FailSdkPayEvent = __decorate([CheckEventIdUnique("1042")], FailSdkPayEvent); exports.FailSdkPayEvent = FailSdkPayEvent, class SdkPayGetServerBillEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1043";
         this.s_sdk_pay_order = ""
@@ -1149,10 +1027,8 @@ SdkPayGetServerBillEvent = (FailSdkPayEvent = __decorate([CheckEventIdUnique("10
 });
 GamepadActiveEvent = (SdkPayGetServerBillEvent = __decorate([CheckEventIdUnique("1043")], SdkPayGetServerBillEvent); exports.SdkPayGetServerBillEvent = SdkPayGetServerBillEvent, class GamepadActiveEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1050";
         this.i_gamepad_count = 0;
@@ -1161,10 +1037,8 @@ GamepadActiveEvent = (SdkPayGetServerBillEvent = __decorate([CheckEventIdUnique(
 });
 MailBindClickEvent = (GamepadActiveEvent = __decorate([CheckEventIdUnique("1050")], GamepadActiveEvent); exports.GamepadActiveEvent = GamepadActiveEvent, class MailBindClickEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1051";
         this.i_language = 0;
@@ -1173,10 +1047,8 @@ MailBindClickEvent = (GamepadActiveEvent = __decorate([CheckEventIdUnique("1050"
 });
 MailBindJumpToWebViewEvent = (MailBindClickEvent = __decorate([CheckEventIdUnique("1051")], MailBindClickEvent); exports.MailBindClickEvent = MailBindClickEvent, class MailBindJumpToWebViewEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1052";
         this.i_language = 0
@@ -1184,10 +1056,8 @@ MailBindJumpToWebViewEvent = (MailBindClickEvent = __decorate([CheckEventIdUniqu
 });
 ShareEvent = (MailBindJumpToWebViewEvent = __decorate([CheckEventIdUnique("1052")], MailBindJumpToWebViewEvent); exports.MailBindJumpToWebViewEvent = MailBindJumpToWebViewEvent, class ShareEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1053";
         this.i_share_channel = 0;
@@ -1197,10 +1067,8 @@ ShareEvent = (MailBindJumpToWebViewEvent = __decorate([CheckEventIdUnique("1052"
 });
 SdkStartReview = (ShareEvent = __decorate([CheckEventIdUnique("1053")], ShareEvent); exports.ShareEvent = ShareEvent, class SdkStartReview extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1044";
         this.s_channel = "";
@@ -1209,10 +1077,8 @@ SdkStartReview = (ShareEvent = __decorate([CheckEventIdUnique("1053")], ShareEve
 });
 LinkageSwitchModuleEvent = (SdkStartReview = __decorate([CheckEventIdUnique("1044")], SdkStartReview); exports.SdkStartReview = SdkStartReview, class LinkageSwitchModuleEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1058";
         this.i_activity_id = 0;
@@ -1223,10 +1089,8 @@ LinkageSwitchModuleEvent = (SdkStartReview = __decorate([CheckEventIdUnique("104
 });
 LinkageClickGoEvent = (LinkageSwitchModuleEvent = __decorate([CheckEventIdUnique("1058")], LinkageSwitchModuleEvent); exports.LinkageSwitchModuleEvent = LinkageSwitchModuleEvent, class LinkageClickGoEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1059";
         this.i_activity_id = 0;
@@ -1236,10 +1100,8 @@ LinkageClickGoEvent = (LinkageSwitchModuleEvent = __decorate([CheckEventIdUnique
 });
 BirthdaySelectRoleEvent = (LinkageClickGoEvent = __decorate([CheckEventIdUnique("1059")], LinkageClickGoEvent); exports.LinkageClickGoEvent = LinkageClickGoEvent, class BirthdaySelectRoleEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1062";
         this.i_role_id = 0;
@@ -1251,10 +1113,8 @@ BirthdaySelectRoleEvent = (LinkageClickGoEvent = __decorate([CheckEventIdUnique(
 });
 BirthdayRepeatEnterEvent = (BirthdaySelectRoleEvent = __decorate([CheckEventIdUnique("1062")], BirthdaySelectRoleEvent); exports.BirthdaySelectRoleEvent = BirthdaySelectRoleEvent, class BirthdayRepeatEnterEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1063";
         this.i_item_id = 0;
@@ -1264,10 +1124,8 @@ BirthdayRepeatEnterEvent = (BirthdaySelectRoleEvent = __decorate([CheckEventIdUn
 });
 PreDownloadEntranceRecord = (BirthdayRepeatEnterEvent = __decorate([CheckEventIdUnique("1063")], BirthdayRepeatEnterEvent); exports.BirthdayRepeatEnterEvent = BirthdayRepeatEnterEvent, class PreDownloadEntranceRecord extends PlayerCommonLogData
 {
-
     constructor(t)
     {
-
         super();
         this.event_id = "1054";
         this.i_entrance_id = 0;
@@ -1276,10 +1134,8 @@ PreDownloadEntranceRecord = (BirthdayRepeatEnterEvent = __decorate([CheckEventId
 });
 PreDownloadDownloadModeSwitchRecord = (PreDownloadEntranceRecord = __decorate([CheckEventIdUnique("1054")], PreDownloadEntranceRecord); exports.PreDownloadEntranceRecord = PreDownloadEntranceRecord, class PreDownloadDownloadModeSwitchRecord extends PlayerCommonLogData
 {
-
     constructor(t)
     {
-
         super();
         this.event_id = "1055";
         this.i_download_mode = 0;
@@ -1288,10 +1144,8 @@ PreDownloadDownloadModeSwitchRecord = (PreDownloadEntranceRecord = __decorate([C
 });
 PreDownloadPauseRecord = (PreDownloadDownloadModeSwitchRecord = __decorate([CheckEventIdUnique("1055")], PreDownloadDownloadModeSwitchRecord); exports.PreDownloadDownloadModeSwitchRecord = PreDownloadDownloadModeSwitchRecord, class PreDownloadPauseRecord extends PlayerCommonLogData
 {
-
     constructor(t)
     {
-
         super();
         this.event_id = "1056";
         this.i_pause_reason = 0;
@@ -1300,10 +1154,8 @@ PreDownloadPauseRecord = (PreDownloadDownloadModeSwitchRecord = __decorate([Chec
 });
 PreDownloadDownloadModeSuccessRecord = (PreDownloadPauseRecord = __decorate([CheckEventIdUnique("1056")], PreDownloadPauseRecord); exports.PreDownloadPauseRecord = PreDownloadPauseRecord, class PreDownloadDownloadModeSuccessRecord extends PlayerCommonLogData
 {
-
     constructor(t)
     {
-
         super();
         this.event_id = "1057";
         this.i_download_mode = 0;
@@ -1312,10 +1164,8 @@ PreDownloadDownloadModeSuccessRecord = (PreDownloadPauseRecord = __decorate([Che
 });
 PreDownloadDownloadNoSpaceBeforeStartRecord = (PreDownloadDownloadModeSuccessRecord = __decorate([CheckEventIdUnique("1057")], PreDownloadDownloadModeSuccessRecord); exports.PreDownloadDownloadModeSuccessRecord = PreDownloadDownloadModeSuccessRecord, class PreDownloadDownloadNoSpaceBeforeStartRecord extends PlayerCommonLogData
 {
-
     constructor(t)
     {
-
         super();
         this.event_id = "1708";
         this.i_required_space = 0;
@@ -1324,10 +1174,8 @@ PreDownloadDownloadNoSpaceBeforeStartRecord = (PreDownloadDownloadModeSuccessRec
 });
 CiacconaEnterMainViewLogEvent = (PreDownloadDownloadNoSpaceBeforeStartRecord = __decorate([CheckEventIdUnique("1708")], PreDownloadDownloadNoSpaceBeforeStartRecord); exports.PreDownloadDownloadNoSpaceBeforeStartRecord = PreDownloadDownloadNoSpaceBeforeStartRecord, class CiacconaEnterMainViewLogEvent extends PlayerCommonLogData
 {
-
     constructor(t)
     {
-
         super();
         this.event_id = "156003";
         this.i_trigger_type = 0;
@@ -1336,10 +1184,8 @@ CiacconaEnterMainViewLogEvent = (PreDownloadDownloadNoSpaceBeforeStartRecord = _
 });
 DownloadVideoResLogData = (CiacconaEnterMainViewLogEvent = __decorate([CheckEventIdUnique("156003")], CiacconaEnterMainViewLogEvent); exports.CiacconaEnterMainViewLogEvent = CiacconaEnterMainViewLogEvent, class DownloadVideoResLogData extends CommonLogData
 {
-
     constructor()
     {
-
         super();
         this.event_id = "1701";
         this.i_task_id = 0;
@@ -1354,10 +1200,8 @@ DownloadVideoResLogData = (CiacconaEnterMainViewLogEvent = __decorate([CheckEven
 });
 DownloadVideoResNotEnoughSpaceLogData = (DownloadVideoResLogData = __decorate([CheckEventIdUnique("1701")], DownloadVideoResLogData); exports.DownloadVideoResLogData = DownloadVideoResLogData, class DownloadVideoResNotEnoughSpaceLogData extends CommonLogData
 {
-
     constructor()
     {
-
         super();
         this.event_id = "1702";
         this.i_popup_type = 0;
@@ -1368,10 +1212,8 @@ DownloadVideoResNotEnoughSpaceLogData = (DownloadVideoResLogData = __decorate([C
 });
 SubPackageKeySubPackageLogEvent = (DownloadVideoResNotEnoughSpaceLogData = __decorate([CheckEventIdUnique("1702")], DownloadVideoResNotEnoughSpaceLogData); exports.DownloadVideoResNotEnoughSpaceLogData = DownloadVideoResNotEnoughSpaceLogData, class SubPackageKeySubPackageLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1705";
         this.i_download_time = 0;
@@ -1381,10 +1223,8 @@ SubPackageKeySubPackageLogEvent = (DownloadVideoResNotEnoughSpaceLogData = __dec
 });
 SubPackageDownLoadLogEvent = (SubPackageKeySubPackageLogEvent = __decorate([CheckEventIdUnique("1705")], SubPackageKeySubPackageLogEvent); exports.SubPackageKeySubPackageLogEvent = SubPackageKeySubPackageLogEvent, class SubPackageDownLoadLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1706";
         this.s_suit_name = "";
@@ -1400,10 +1240,8 @@ SubPackageDownLoadLogEvent = (SubPackageKeySubPackageLogEvent = __decorate([Chec
 });
 SubPackageOutOfSpaceLogEvent = (SubPackageDownLoadLogEvent = __decorate([CheckEventIdUnique("1706")], SubPackageDownLoadLogEvent); exports.SubPackageDownLoadLogEvent = SubPackageDownLoadLogEvent, class SubPackageOutOfSpaceLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1707";
         this.s_suit_name = "";
@@ -1416,10 +1254,8 @@ SubPackageOutOfSpaceLogEvent = (SubPackageDownLoadLogEvent = __decorate([CheckEv
 });
 SubPackageClearSpaceLogEvent = (SubPackageOutOfSpaceLogEvent = __decorate([CheckEventIdUnique("1707")], SubPackageOutOfSpaceLogEvent); exports.SubPackageOutOfSpaceLogEvent = SubPackageOutOfSpaceLogEvent, class SubPackageClearSpaceLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1710";
         this.i_task_id = 0;
@@ -1429,10 +1265,8 @@ SubPackageClearSpaceLogEvent = (SubPackageOutOfSpaceLogEvent = __decorate([Check
 });
 SubPackageClearSpaceFinishLogEvent = (SubPackageClearSpaceLogEvent = __decorate([CheckEventIdUnique("1710")], SubPackageClearSpaceLogEvent); exports.SubPackageClearSpaceLogEvent = SubPackageClearSpaceLogEvent, class SubPackageClearSpaceFinishLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1711";
         this.i_task_id = 0;
@@ -1445,10 +1279,8 @@ SubPackageClearSpaceFinishLogEvent = __decorate([CheckEventIdUnique("1711")], Su
 exports.SubPackageClearSpaceFinishLogEvent = SubPackageClearSpaceFinishLogEvent;
 class InitialMobileResCleanUpViewLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1712";
         this.i_remaining_space = 0;
@@ -1461,10 +1293,8 @@ class InitialMobileResCleanUpViewLogEvent extends CommonLogData
 exports.InitialMobileResCleanUpViewLogEvent = InitialMobileResCleanUpViewLogEvent;
 let MobileResCleanUpLogEventContentData = class MobileResCleanUpLogEventContentData
 {
-
     constructor()
     {
-
         this.Id = 0;
         this.Type = 0
     }
@@ -1473,10 +1303,8 @@ MobileResCleanUpLogEventContentData = __decorate([CheckEventIdUnique("1712")], M
 exports.MobileResCleanUpLogEventContentData = MobileResCleanUpLogEventContentData;
 class MobileResCleanUpLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1713";
         this.i_required_space = 0;
@@ -1490,10 +1318,8 @@ class MobileResCleanUpLogEvent extends CommonLogData
 exports.MobileResCleanUpLogEvent = MobileResCleanUpLogEvent;
 let MobileResCleanUpFinishLogEvent = class MobileResCleanUpFinishLogEvent extends CommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1714";
         this.s_trace_id = "";
@@ -1503,40 +1329,32 @@ let MobileResCleanUpFinishLogEvent = class MobileResCleanUpFinishLogEvent extend
 };
 GameInformationClickLogEvent = (MobileResCleanUpFinishLogEvent = __decorate([CheckEventIdUnique("1713")], MobileResCleanUpFinishLogEvent); exports.MobileResCleanUpFinishLogEvent = MobileResCleanUpFinishLogEvent, class GameInformationClickLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "69001"
     }
 });
 NoticeClickLogEvent = (GameInformationClickLogEvent = __decorate([CheckEventIdUnique("1714"), CheckEventIdUnique("69001")], GameInformationClickLogEvent); exports.GameInformationClickLogEvent = GameInformationClickLogEvent, class NoticeClickLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "69002"
     }
 });
 GachaRecordClickLogEvent = (NoticeClickLogEvent = __decorate([CheckEventIdUnique("69002")], NoticeClickLogEvent); exports.NoticeClickLogEvent = NoticeClickLogEvent, class GachaRecordClickLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "69003"
     }
 });
 PhantomArenaDeckUpdateEvent = (GachaRecordClickLogEvent = __decorate([CheckEventIdUnique("69003")], GachaRecordClickLogEvent); exports.GachaRecordClickLogEvent = GachaRecordClickLogEvent, class PhantomArenaDeckUpdateEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1703";
         this.i_activity_id = 0;
@@ -1552,10 +1370,8 @@ PhantomArenaDeckUpdateEvent = (GachaRecordClickLogEvent = __decorate([CheckEvent
 });
 EnterViewWithTermsEvent = (PhantomArenaDeckUpdateEvent = __decorate([CheckEventIdUnique("1703")], PhantomArenaDeckUpdateEvent); exports.PhantomArenaDeckUpdateEvent = PhantomArenaDeckUpdateEvent, class EnterViewWithTermsEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1067";
         this.i_scene = 0
@@ -1563,10 +1379,8 @@ EnterViewWithTermsEvent = (PhantomArenaDeckUpdateEvent = __decorate([CheckEventI
 });
 ClickTermExplanationEvent = (EnterViewWithTermsEvent = __decorate([CheckEventIdUnique("1067")], EnterViewWithTermsEvent); exports.EnterViewWithTermsEvent = EnterViewWithTermsEvent, class ClickTermExplanationEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1068";
         this.i_scene = 0
@@ -1574,10 +1388,8 @@ ClickTermExplanationEvent = (EnterViewWithTermsEvent = __decorate([CheckEventIdU
 });
 LifePointDrawLogEvent = (ClickTermExplanationEvent = __decorate([CheckEventIdUnique("1068")], ClickTermExplanationEvent); exports.ClickTermExplanationEvent = ClickTermExplanationEvent, class LifePointDrawLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1704";
         this.i_config_id = 0;
@@ -1589,10 +1401,8 @@ LifePointDrawLogEvent = (ClickTermExplanationEvent = __decorate([CheckEventIdUni
 });
 TetrisStartLogEvent = (LifePointDrawLogEvent = __decorate([CheckEventIdUnique("1704")], LifePointDrawLogEvent); exports.LifePointDrawLogEvent = LifePointDrawLogEvent, class TetrisStartLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1913";
         this.i_activity_id = 0;
@@ -1604,10 +1414,8 @@ TetrisStartLogEvent = (LifePointDrawLogEvent = __decorate([CheckEventIdUnique("1
 });
 TetrisResultLogEvent = (TetrisStartLogEvent = __decorate([CheckEventIdUnique("1913")], TetrisStartLogEvent); exports.TetrisStartLogEvent = TetrisStartLogEvent, class TetrisResultLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1914";
         this.i_activity_id = 0;
@@ -1637,10 +1445,8 @@ TetrisResultLogEvent = (TetrisStartLogEvent = __decorate([CheckEventIdUnique("19
 });
 TetrisRoundLogEvent = (TetrisResultLogEvent = __decorate([CheckEventIdUnique("1914")], TetrisResultLogEvent); exports.TetrisResultLogEvent = TetrisResultLogEvent, class TetrisRoundLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1915";
         this.i_activity_id = 0;
@@ -1680,10 +1486,8 @@ TetrisRoundLogEvent = (TetrisResultLogEvent = __decorate([CheckEventIdUnique("19
 });
 KingShipLogEvent = (TetrisRoundLogEvent = __decorate([CheckEventIdUnique("1915")], TetrisRoundLogEvent); exports.TetrisRoundLogEvent = TetrisRoundLogEvent, class KingShipLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1801";
         this.i_step_id = 0
@@ -1691,10 +1495,8 @@ KingShipLogEvent = (TetrisRoundLogEvent = __decorate([CheckEventIdUnique("1915")
 });
 ShipTowerSwitch = (KingShipLogEvent = __decorate([CheckEventIdUnique("1801")], KingShipLogEvent); exports.KingShipLogEvent = KingShipLogEvent, class ShipTowerSwitch extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1802";
         this.i_inst_id = 0
@@ -1702,10 +1504,8 @@ ShipTowerSwitch = (KingShipLogEvent = __decorate([CheckEventIdUnique("1801")], K
 });
 HoldHandEnterLogEvent = (ShipTowerSwitch = __decorate([CheckEventIdUnique("1802")], ShipTowerSwitch); exports.ShipTowerSwitch = ShipTowerSwitch, class HoldHandEnterLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "160301";
         this.reason = ""
@@ -1713,10 +1513,8 @@ HoldHandEnterLogEvent = (ShipTowerSwitch = __decorate([CheckEventIdUnique("1802"
 });
 HoldHandExitLogEvent = (HoldHandEnterLogEvent = __decorate([CheckEventIdUnique("160301")], HoldHandEnterLogEvent); exports.HoldHandEnterLogEvent = HoldHandEnterLogEvent, class HoldHandExitLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "160302";
         this.reason = ""
@@ -1724,20 +1522,16 @@ HoldHandExitLogEvent = (HoldHandEnterLogEvent = __decorate([CheckEventIdUnique("
 });
 HoldHandSitDownLogEvent = (HoldHandExitLogEvent = __decorate([CheckEventIdUnique("160302")], HoldHandExitLogEvent); exports.HoldHandExitLogEvent = HoldHandExitLogEvent, class HoldHandSitDownLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "160303"
     }
 });
 MotorSkillLogEvent = (HoldHandSitDownLogEvent = __decorate([CheckEventIdUnique("160303")], HoldHandSitDownLogEvent); exports.HoldHandSitDownLogEvent = HoldHandSitDownLogEvent, class MotorSkillLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "2000";
         this.i_skill_id = ""
@@ -1745,10 +1539,8 @@ MotorSkillLogEvent = (HoldHandSitDownLogEvent = __decorate([CheckEventIdUnique("
 });
 MotorFirstSightLogEvent = (MotorSkillLogEvent = __decorate([CheckEventIdUnique("2000")], MotorSkillLogEvent); exports.MotorSkillLogEvent = MotorSkillLogEvent, class MotorFirstSightLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "2001";
         this.i_view_switching = 0
@@ -1756,10 +1548,8 @@ MotorFirstSightLogEvent = (MotorSkillLogEvent = __decorate([CheckEventIdUnique("
 });
 MotorDriftLogEvent = (MotorFirstSightLogEvent = __decorate([CheckEventIdUnique("2001")], MotorFirstSightLogEvent); exports.MotorFirstSightLogEvent = MotorFirstSightLogEvent, class MotorDriftLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "2002";
         this.i_drift_distance = 0;
@@ -1768,10 +1558,8 @@ MotorDriftLogEvent = (MotorFirstSightLogEvent = __decorate([CheckEventIdUnique("
 });
 MotorSummonGetOnLogEvent = (MotorDriftLogEvent = __decorate([CheckEventIdUnique("2002")], MotorDriftLogEvent); exports.MotorDriftLogEvent = MotorDriftLogEvent, class MotorSummonGetOnLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "2003";
         this.pos_x = 0;
@@ -1782,20 +1570,16 @@ MotorSummonGetOnLogEvent = (MotorDriftLogEvent = __decorate([CheckEventIdUnique(
 });
 AutoShowParallelDownloadConfirmBox = (MotorSummonGetOnLogEvent = __decorate([CheckEventIdUnique("2003")], MotorSummonGetOnLogEvent); exports.MotorSummonGetOnLogEvent = MotorSummonGetOnLogEvent, class AutoShowParallelDownloadConfirmBox extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1851"
     }
 });
 ParallelDownloadConfirmBoxOperation = (AutoShowParallelDownloadConfirmBox = __decorate([CheckEventIdUnique("1851")], AutoShowParallelDownloadConfirmBox); exports.AutoShowParallelDownloadConfirmBox = AutoShowParallelDownloadConfirmBox, class ParallelDownloadConfirmBoxOperation extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1852";
         this.i_type = 0
@@ -1803,10 +1587,8 @@ ParallelDownloadConfirmBoxOperation = (AutoShowParallelDownloadConfirmBox = __de
 });
 UiInteractSpaceKeyLogEvent = (ParallelDownloadConfirmBoxOperation = __decorate([CheckEventIdUnique("1852")], ParallelDownloadConfirmBoxOperation); exports.ParallelDownloadConfirmBoxOperation = ParallelDownloadConfirmBoxOperation, class UiInteractSpaceKeyLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1806";
         this.i_type = 0;
@@ -1815,10 +1597,8 @@ UiInteractSpaceKeyLogEvent = (ParallelDownloadConfirmBoxOperation = __decorate([
 });
 UiInteractRouletteLogEvent = (UiInteractSpaceKeyLogEvent = __decorate([CheckEventIdUnique("1806")], UiInteractSpaceKeyLogEvent); exports.UiInteractSpaceKeyLogEvent = UiInteractSpaceKeyLogEvent, class UiInteractRouletteLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1808";
         this.i_old_count = 0;
@@ -1830,10 +1610,8 @@ UiInteractRouletteLogEvent = (UiInteractSpaceKeyLogEvent = __decorate([CheckEven
 });
 UiInteractChatLogEvent = (UiInteractRouletteLogEvent = __decorate([CheckEventIdUnique("1808")], UiInteractRouletteLogEvent); exports.UiInteractRouletteLogEvent = UiInteractRouletteLogEvent, class UiInteractChatLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1809";
         this.i_old_count = 0;
@@ -1845,10 +1623,8 @@ UiInteractChatLogEvent = (UiInteractRouletteLogEvent = __decorate([CheckEventIdU
 });
 RoleDevLogEvent = (UiInteractChatLogEvent = __decorate([CheckEventIdUnique("1809")], UiInteractChatLogEvent); exports.UiInteractChatLogEvent = UiInteractChatLogEvent, class RoleDevLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1807";
         this.i_role_id = 0;
@@ -1860,10 +1636,8 @@ RoleDevLogEvent = (UiInteractChatLogEvent = __decorate([CheckEventIdUnique("1809
 });
 RoleDevelopSkillRecommendClickLogEvent = (RoleDevLogEvent = __decorate([CheckEventIdUnique("1807")], RoleDevLogEvent); exports.RoleDevLogEvent = RoleDevLogEvent, class RoleDevelopSkillRecommendClickLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1919";
         this.i_role_id = 0;
@@ -1872,30 +1646,24 @@ RoleDevelopSkillRecommendClickLogEvent = (RoleDevLogEvent = __decorate([CheckEve
 });
 RoleSkillTreeLogEvent = (RoleDevelopSkillRecommendClickLogEvent = __decorate([CheckEventIdUnique("1919")], RoleDevelopSkillRecommendClickLogEvent); exports.RoleDevelopSkillRecommendClickLogEvent = RoleDevelopSkillRecommendClickLogEvent, class RoleSkillTreeLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1900"
     }
 });
 RoleSkillInputLogEvent = (RoleSkillTreeLogEvent = __decorate([CheckEventIdUnique("1900")], RoleSkillTreeLogEvent); exports.RoleSkillTreeLogEvent = RoleSkillTreeLogEvent, class RoleSkillInputLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1901"
     }
 });
 FightPhotoTakePhotoLogEvent = (RoleSkillInputLogEvent = __decorate([CheckEventIdUnique("1901")], RoleSkillInputLogEvent); exports.RoleSkillInputLogEvent = RoleSkillInputLogEvent, class FightPhotoTakePhotoLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1803";
         this.inst_id = 0;
@@ -1908,10 +1676,8 @@ FightPhotoTakePhotoLogEvent = (RoleSkillInputLogEvent = __decorate([CheckEventId
 });
 FightPhotoTimeDilationLogEvent = (FightPhotoTakePhotoLogEvent = __decorate([CheckEventIdUnique("1803")], FightPhotoTakePhotoLogEvent); exports.FightPhotoTakePhotoLogEvent = FightPhotoTakePhotoLogEvent, class FightPhotoTimeDilationLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1804";
         this.inst_id = 0;
@@ -1921,30 +1687,24 @@ FightPhotoTimeDilationLogEvent = (FightPhotoTakePhotoLogEvent = __decorate([Chec
 });
 QuestViewEnterLogEvent = (FightPhotoTimeDilationLogEvent = __decorate([CheckEventIdUnique("1804")], FightPhotoTimeDilationLogEvent); exports.FightPhotoTimeDilationLogEvent = FightPhotoTimeDilationLogEvent, class QuestViewEnterLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1910"
     }
 });
 QuestTreeEnterLogEvent = (QuestViewEnterLogEvent = __decorate([CheckEventIdUnique("1910")], QuestViewEnterLogEvent); exports.QuestViewEnterLogEvent = QuestViewEnterLogEvent, class QuestTreeEnterLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1911"
     }
 });
 QuestTreeClickLogEvent = (QuestTreeEnterLogEvent = __decorate([CheckEventIdUnique("1911")], QuestTreeEnterLogEvent); exports.QuestTreeEnterLogEvent = QuestTreeEnterLogEvent, class QuestTreeClickLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1912";
         this.i_chapter_id = 0;
@@ -1955,10 +1715,8 @@ QuestTreeClickLogEvent = (QuestTreeEnterLogEvent = __decorate([CheckEventIdUniqu
 });
 QuestTreeJumpLogEvent = (QuestTreeClickLogEvent = __decorate([CheckEventIdUnique("1912")], QuestTreeClickLogEvent); exports.QuestTreeClickLogEvent = QuestTreeClickLogEvent, class QuestTreeJumpLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1918";
         this.i_chapter_id = 0;
@@ -1970,10 +1728,8 @@ QuestTreeJumpLogEvent = (QuestTreeClickLogEvent = __decorate([CheckEventIdUnique
 });
 QuestTreeClickAcceptableLogEvent = (QuestTreeJumpLogEvent = __decorate([CheckEventIdUnique("1918")], QuestTreeJumpLogEvent); exports.QuestTreeJumpLogEvent = QuestTreeJumpLogEvent, class QuestTreeClickAcceptableLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1917";
         this.i_chapter_id = 0
@@ -1981,10 +1737,8 @@ QuestTreeClickAcceptableLogEvent = (QuestTreeJumpLogEvent = __decorate([CheckEve
 });
 CustomServiceLogEvent = (QuestTreeClickAcceptableLogEvent = __decorate([CheckEventIdUnique("1917")], QuestTreeClickAcceptableLogEvent); exports.QuestTreeClickAcceptableLogEvent = QuestTreeClickAcceptableLogEvent, class CustomServiceLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1810";
         this.s_trace_id = "";
@@ -1993,10 +1747,8 @@ CustomServiceLogEvent = (QuestTreeClickAcceptableLogEvent = __decorate([CheckEve
 });
 ActivityPreWarmOpenLogEvent = (CustomServiceLogEvent = __decorate([CheckEventIdUnique("1810")], CustomServiceLogEvent); exports.CustomServiceLogEvent = CustomServiceLogEvent, class ActivityPreWarmOpenLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1811";
         this.i_activity_id = 0;
@@ -2005,10 +1757,8 @@ ActivityPreWarmOpenLogEvent = (CustomServiceLogEvent = __decorate([CheckEventIdU
 });
 ActivityPreWarmStayLogEvent = (ActivityPreWarmOpenLogEvent = __decorate([CheckEventIdUnique("1811")], ActivityPreWarmOpenLogEvent); exports.ActivityPreWarmOpenLogEvent = ActivityPreWarmOpenLogEvent, class ActivityPreWarmStayLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1812";
         this.i_activity_id = 0;
@@ -2018,10 +1768,8 @@ ActivityPreWarmStayLogEvent = (ActivityPreWarmOpenLogEvent = __decorate([CheckEv
 });
 NextVersionContentLogEvent = (ActivityPreWarmStayLogEvent = __decorate([CheckEventIdUnique("1812")], ActivityPreWarmStayLogEvent); exports.ActivityPreWarmStayLogEvent = ActivityPreWarmStayLogEvent, class NextVersionContentLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1813";
         this.i_activity_id = 0;
@@ -2031,10 +1779,8 @@ NextVersionContentLogEvent = (ActivityPreWarmStayLogEvent = __decorate([CheckEve
 });
 ArtemisLevelUnlockLogEvent = (NextVersionContentLogEvent = __decorate([CheckEventIdUnique("1813")], NextVersionContentLogEvent); exports.NextVersionContentLogEvent = NextVersionContentLogEvent, class ArtemisLevelUnlockLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1814";
         this.i_id = 0
@@ -2042,10 +1788,8 @@ ArtemisLevelUnlockLogEvent = (NextVersionContentLogEvent = __decorate([CheckEven
 });
 OnOpenPhoneViewLogEvent = (ArtemisLevelUnlockLogEvent = __decorate([CheckEventIdUnique("1814")], ArtemisLevelUnlockLogEvent); exports.ArtemisLevelUnlockLogEvent = ArtemisLevelUnlockLogEvent, class OnOpenPhoneViewLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1815";
         this.i_open_way = 0;
@@ -2054,10 +1798,8 @@ OnOpenPhoneViewLogEvent = (ArtemisLevelUnlockLogEvent = __decorate([CheckEventId
 });
 OnSelectShortMessageLogEvent = (OnOpenPhoneViewLogEvent = __decorate([CheckEventIdUnique("1815")], OnOpenPhoneViewLogEvent); exports.OnOpenPhoneViewLogEvent = OnOpenPhoneViewLogEvent, class OnSelectShortMessageLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1816";
         this.i_id = 0;
@@ -2069,10 +1811,8 @@ OnSelectShortMessageLogEvent = (OnOpenPhoneViewLogEvent = __decorate([CheckEvent
 });
 OnJumpInShortMessageLogEvent = (OnSelectShortMessageLogEvent = __decorate([CheckEventIdUnique("1816")], OnSelectShortMessageLogEvent); exports.OnSelectShortMessageLogEvent = OnSelectShortMessageLogEvent, class OnJumpInShortMessageLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1817";
         this.i_id = 0;
@@ -2085,10 +1825,8 @@ OnJumpInShortMessageLogEvent = (OnSelectShortMessageLogEvent = __decorate([Check
 });
 OnClickActivityCategorytab = (OnJumpInShortMessageLogEvent = __decorate([CheckEventIdUnique("1817")], OnJumpInShortMessageLogEvent); exports.OnJumpInShortMessageLogEvent = OnJumpInShortMessageLogEvent, class OnClickActivityCategorytab extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1818";
         this.i_type = 0;
@@ -2097,10 +1835,8 @@ OnClickActivityCategorytab = (OnJumpInShortMessageLogEvent = __decorate([CheckEv
 });
 PhonographPlayLogEvent = (OnClickActivityCategorytab = __decorate([CheckEventIdUnique("1818")], OnClickActivityCategorytab); exports.OnClickActivityCategorytab = OnClickActivityCategorytab, class PhonographPlayLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "101701";
         this.i_item_id = 0;
@@ -2109,10 +1845,8 @@ PhonographPlayLogEvent = (OnClickActivityCategorytab = __decorate([CheckEventIdU
 });
 MotorcycleMusicPlayLogEvent = (PhonographPlayLogEvent = __decorate([CheckEventIdUnique("101701")], PhonographPlayLogEvent); exports.PhonographPlayLogEvent = PhonographPlayLogEvent, class MotorcycleMusicPlayLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "101702";
         this.i_item_id = 0;
@@ -2121,10 +1855,8 @@ MotorcycleMusicPlayLogEvent = (PhonographPlayLogEvent = __decorate([CheckEventId
 });
 ExploreEntityLogEvent = (MotorcycleMusicPlayLogEvent = __decorate([CheckEventIdUnique("101702")], MotorcycleMusicPlayLogEvent); exports.MotorcycleMusicPlayLogEvent = MotorcycleMusicPlayLogEvent, class ExploreEntityLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1172";
         this.i_config_id = 0;
@@ -2141,10 +1873,8 @@ ExploreEntityLogEvent = (MotorcycleMusicPlayLogEvent = __decorate([CheckEventIdU
 });
 FindSunSpiritStartLogEvent = (ExploreEntityLogEvent = __decorate([CheckEventIdUnique("1172")], ExploreEntityLogEvent); exports.ExploreEntityLogEvent = ExploreEntityLogEvent, class FindSunSpiritStartLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1819";
         this.i_config_id = 0;
@@ -2155,10 +1885,8 @@ FindSunSpiritStartLogEvent = (ExploreEntityLogEvent = __decorate([CheckEventIdUn
 });
 FindSunSpiritFinishLogEvent = (FindSunSpiritStartLogEvent = __decorate([CheckEventIdUnique("1819")], FindSunSpiritStartLogEvent); exports.FindSunSpiritStartLogEvent = FindSunSpiritStartLogEvent, class FindSunSpiritFinishLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1820";
         this.i_config_id = 0;
@@ -2170,10 +1898,8 @@ FindSunSpiritFinishLogEvent = (FindSunSpiritStartLogEvent = __decorate([CheckEve
 });
 OnClickAddCurrencyLogEvent = (FindSunSpiritFinishLogEvent = __decorate([CheckEventIdUnique("1820")], FindSunSpiritFinishLogEvent); exports.FindSunSpiritFinishLogEvent = FindSunSpiritFinishLogEvent, class OnClickAddCurrencyLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1821";
         this.i_id = 0
@@ -2181,10 +1907,8 @@ OnClickAddCurrencyLogEvent = (FindSunSpiritFinishLogEvent = __decorate([CheckEve
 });
 OnClickGachaScrollLogEvent = (OnClickAddCurrencyLogEvent = __decorate([CheckEventIdUnique("1821")], OnClickAddCurrencyLogEvent); exports.OnClickAddCurrencyLogEvent = OnClickAddCurrencyLogEvent, class OnClickGachaScrollLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1822";
         this.i_gacha_id = 0
@@ -2192,10 +1916,8 @@ OnClickGachaScrollLogEvent = (OnClickAddCurrencyLogEvent = __decorate([CheckEven
 });
 OnClickGachaOperationLogEvent = (OnClickGachaScrollLogEvent = __decorate([CheckEventIdUnique("1822")], OnClickGachaScrollLogEvent); exports.OnClickGachaScrollLogEvent = OnClickGachaScrollLogEvent, class OnClickGachaOperationLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1823";
         this.i_gacha_id = 0;
@@ -2204,10 +1926,8 @@ OnClickGachaOperationLogEvent = (OnClickGachaScrollLogEvent = __decorate([CheckE
 });
 OnClickGachaTryRoleLogEvent = (OnClickGachaOperationLogEvent = __decorate([CheckEventIdUnique("1823")], OnClickGachaOperationLogEvent); exports.OnClickGachaOperationLogEvent = OnClickGachaOperationLogEvent, class OnClickGachaTryRoleLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1824";
         this.i_gacha_id = 0;
@@ -2216,10 +1936,8 @@ OnClickGachaTryRoleLogEvent = (OnClickGachaOperationLogEvent = __decorate([Check
 });
 OnClickFunctionViewButtonLogEvent = (OnClickGachaTryRoleLogEvent = __decorate([CheckEventIdUnique("1824")], OnClickGachaTryRoleLogEvent); exports.OnClickGachaTryRoleLogEvent = OnClickGachaTryRoleLogEvent, class OnClickFunctionViewButtonLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1825";
         this.i_id = 0
@@ -2227,10 +1945,8 @@ OnClickFunctionViewButtonLogEvent = (OnClickGachaTryRoleLogEvent = __decorate([C
 });
 OnClickPayShopTabLogEvent = (OnClickFunctionViewButtonLogEvent = __decorate([CheckEventIdUnique("1825")], OnClickFunctionViewButtonLogEvent); exports.OnClickFunctionViewButtonLogEvent = OnClickFunctionViewButtonLogEvent, class OnClickPayShopTabLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1826";
         this.i_shop_id = 0;
@@ -2239,10 +1955,8 @@ OnClickPayShopTabLogEvent = (OnClickFunctionViewButtonLogEvent = __decorate([Che
 });
 OnClickRecommendSkinButtonLogEvent = (OnClickPayShopTabLogEvent = __decorate([CheckEventIdUnique("1826")], OnClickPayShopTabLogEvent); exports.OnClickPayShopTabLogEvent = OnClickPayShopTabLogEvent, class OnClickRecommendSkinButtonLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1827";
         this.i_operation_type = 0;
@@ -2251,10 +1965,8 @@ OnClickRecommendSkinButtonLogEvent = (OnClickPayShopTabLogEvent = __decorate([Ch
 });
 OnOpenGiftPackageDetailsViewLogEvent = (OnClickRecommendSkinButtonLogEvent = __decorate([CheckEventIdUnique("1827")], OnClickRecommendSkinButtonLogEvent); exports.OnClickRecommendSkinButtonLogEvent = OnClickRecommendSkinButtonLogEvent, class OnOpenGiftPackageDetailsViewLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1828";
         this.i_id = 0;
@@ -2265,10 +1977,8 @@ OnOpenGiftPackageDetailsViewLogEvent = (OnClickRecommendSkinButtonLogEvent = __d
 });
 OnClickPayShopItemLogEvent = (OnOpenGiftPackageDetailsViewLogEvent = __decorate([CheckEventIdUnique("1828")], OnOpenGiftPackageDetailsViewLogEvent); exports.OnOpenGiftPackageDetailsViewLogEvent = OnOpenGiftPackageDetailsViewLogEvent, class OnClickPayShopItemLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1829";
         this.i_id = 0;
@@ -2278,10 +1988,8 @@ OnClickPayShopItemLogEvent = (OnOpenGiftPackageDetailsViewLogEvent = __decorate(
 });
 OnClickRechargeItemLogEvent = (OnClickPayShopItemLogEvent = __decorate([CheckEventIdUnique("1829")], OnClickPayShopItemLogEvent); exports.OnClickPayShopItemLogEvent = OnClickPayShopItemLogEvent, class OnClickRechargeItemLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1830";
         this.i_id = 0;
@@ -2290,10 +1998,8 @@ OnClickRechargeItemLogEvent = (OnClickPayShopItemLogEvent = __decorate([CheckEve
 });
 OnClickBattlePassTabViewLogEvent = (OnClickRechargeItemLogEvent = __decorate([CheckEventIdUnique("1830")], OnClickRechargeItemLogEvent); exports.OnClickRechargeItemLogEvent = OnClickRechargeItemLogEvent, class OnClickBattlePassTabViewLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1831";
         this.i_tabIndex = 0
@@ -2301,10 +2007,8 @@ OnClickBattlePassTabViewLogEvent = (OnClickRechargeItemLogEvent = __decorate([Ch
 });
 OnBattlePassOperationLogEvent = (OnClickBattlePassTabViewLogEvent = __decorate([CheckEventIdUnique("1831")], OnClickBattlePassTabViewLogEvent); exports.OnClickBattlePassTabViewLogEvent = OnClickBattlePassTabViewLogEvent, class OnBattlePassOperationLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1832";
         this.i_operation_type = 0
@@ -2312,10 +2016,8 @@ OnBattlePassOperationLogEvent = (OnClickBattlePassTabViewLogEvent = __decorate([
 });
 DrinksGameplayInviteLogEvent = (OnBattlePassOperationLogEvent = __decorate([CheckEventIdUnique("1832")], OnBattlePassOperationLogEvent); exports.OnBattlePassOperationLogEvent = OnBattlePassOperationLogEvent, class DrinksGameplayInviteLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1833";
         this.i_activity_id = 0;
@@ -2327,10 +2029,8 @@ DrinksGameplayInviteLogEvent = (OnBattlePassOperationLogEvent = __decorate([Chec
 });
 DrinksGameplayResultLogEvent = (DrinksGameplayInviteLogEvent = __decorate([CheckEventIdUnique("1833")], DrinksGameplayInviteLogEvent); exports.DrinksGameplayInviteLogEvent = DrinksGameplayInviteLogEvent, class DrinksGameplayResultLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1834";
         this.i_activity_id = 0;
@@ -2353,10 +2053,8 @@ DrinksGameplayResultLogEvent = (DrinksGameplayInviteLogEvent = __decorate([Check
 });
 FurnitureDesignLogEvent = (DrinksGameplayResultLogEvent = __decorate([CheckEventIdUnique("1834")], DrinksGameplayResultLogEvent); exports.DrinksGameplayResultLogEvent = DrinksGameplayResultLogEvent, class FurnitureDesignLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1835";
         this.i_area_id = 0;
@@ -2373,10 +2071,8 @@ FurnitureDesignLogEvent = __decorate([CheckEventIdUnique("1835")], FurnitureDesi
 exports.FurnitureDesignLogEvent = FurnitureDesignLogEvent;
 class FurniturePlaceLogData
 {
-
     constructor()
     {
-
         this.i_slot_id = 0;
         this.i_sub_slot_index = 0;
         this.i_furniture_id = 0
@@ -2385,10 +2081,8 @@ class FurniturePlaceLogData
 exports.FurniturePlaceLogData = FurniturePlaceLogData;
 class FurniturePlaceDiffLogData
 {
-
     constructor()
     {
-
         this.i_slot_id = 0;
         this.i_sub_slot_index = 0;
         this.i_new_furniture_id = 0;
@@ -2398,10 +2092,8 @@ class FurniturePlaceDiffLogData
 exports.FurniturePlaceDiffLogData = FurniturePlaceDiffLogData;
 class PhantomDiscardPlanPlanLogData
 {
-
     constructor()
     {
-
         this.i_cost = 0;
         this.s_setting = [];
         this.i_type = 0
@@ -2410,10 +2102,8 @@ class PhantomDiscardPlanPlanLogData
 exports.PhantomDiscardPlanPlanLogData = PhantomDiscardPlanPlanLogData;
 let FurnitureSaveLogEvent = class FurnitureSaveLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1836";
         this.i_area_id = 0;
@@ -2428,10 +2118,8 @@ let FurnitureSaveLogEvent = class FurnitureSaveLogEvent extends PlayerCommonLogD
 };
 GuessJokerExitSaveReport = (FurnitureSaveLogEvent = __decorate([CheckEventIdUnique("1836")], FurnitureSaveLogEvent); exports.FurnitureSaveLogEvent = FurnitureSaveLogEvent, class GuessJokerExitSaveReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1837";
         this.i_level_id = 0;
@@ -2443,10 +2131,8 @@ GuessJokerExitSaveReport = (FurnitureSaveLogEvent = __decorate([CheckEventIdUniq
 });
 PeriodicActivityRedAppearReport = (GuessJokerExitSaveReport = __decorate([CheckEventIdUnique("1837")], GuessJokerExitSaveReport); exports.GuessJokerExitSaveReport = GuessJokerExitSaveReport, class PeriodicActivityRedAppearReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1838";
         this.i_activity_id = 0;
@@ -2455,10 +2141,8 @@ PeriodicActivityRedAppearReport = (GuessJokerExitSaveReport = __decorate([CheckE
 });
 PeriodicActivityRedClearReport = (PeriodicActivityRedAppearReport = __decorate([CheckEventIdUnique("1838")], PeriodicActivityRedAppearReport); exports.PeriodicActivityRedAppearReport = PeriodicActivityRedAppearReport, class PeriodicActivityRedClearReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1839";
         this.i_activity_id = 0;
@@ -2469,10 +2153,8 @@ PeriodicActivityRedClearReport = (PeriodicActivityRedAppearReport = __decorate([
 });
 PeriodicActivityRewardAppearReport = (PeriodicActivityRedClearReport = __decorate([CheckEventIdUnique("1839")], PeriodicActivityRedClearReport); exports.PeriodicActivityRedClearReport = PeriodicActivityRedClearReport, class PeriodicActivityRewardAppearReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1840";
         this.i_activity_id = 0;
@@ -2482,10 +2164,8 @@ PeriodicActivityRewardAppearReport = (PeriodicActivityRedClearReport = __decorat
 });
 PeriodicActivityRewardClearReport = (PeriodicActivityRewardAppearReport = __decorate([CheckEventIdUnique("1840")], PeriodicActivityRewardAppearReport); exports.PeriodicActivityRewardAppearReport = PeriodicActivityRewardAppearReport, class PeriodicActivityRewardClearReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1841";
         this.i_activity_id = 0;
@@ -2496,10 +2176,8 @@ PeriodicActivityRewardClearReport = (PeriodicActivityRewardAppearReport = __deco
 });
 PhantomDiscardPlanRecycleReport = (PeriodicActivityRewardClearReport = __decorate([CheckEventIdUnique("1841")], PeriodicActivityRewardClearReport); exports.PeriodicActivityRewardClearReport = PeriodicActivityRewardClearReport, class PhantomDiscardPlanRecycleReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1842";
         this.i_type = 0;
@@ -2508,10 +2186,8 @@ PhantomDiscardPlanRecycleReport = (PeriodicActivityRewardClearReport = __decorat
 });
 PhantomDiscardPlanSmartDiscardReport = (PhantomDiscardPlanRecycleReport = __decorate([CheckEventIdUnique("1842")], PhantomDiscardPlanRecycleReport); exports.PhantomDiscardPlanRecycleReport = PhantomDiscardPlanRecycleReport, class PhantomDiscardPlanSmartDiscardReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1843";
         this.i_type = 0
@@ -2519,10 +2195,8 @@ PhantomDiscardPlanSmartDiscardReport = (PhantomDiscardPlanRecycleReport = __deco
 });
 PhantomDiscardPlanSmartDiscardConfirmReport = (PhantomDiscardPlanSmartDiscardReport = __decorate([CheckEventIdUnique("1843")], PhantomDiscardPlanSmartDiscardReport); exports.PhantomDiscardPlanSmartDiscardReport = PhantomDiscardPlanSmartDiscardReport, class PhantomDiscardPlanSmartDiscardConfirmReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1844";
         this.i_type = 0
@@ -2530,10 +2204,8 @@ PhantomDiscardPlanSmartDiscardConfirmReport = (PhantomDiscardPlanSmartDiscardRep
 });
 PhantomDiscardLockPlanReport = (PhantomDiscardPlanSmartDiscardConfirmReport = __decorate([CheckEventIdUnique("1844")], PhantomDiscardPlanSmartDiscardConfirmReport); exports.PhantomDiscardPlanSmartDiscardConfirmReport = PhantomDiscardPlanSmartDiscardConfirmReport, class PhantomDiscardLockPlanReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1845";
         this.i_suit_id = 0;
@@ -2545,10 +2217,8 @@ PhantomDiscardLockPlanReport = (PhantomDiscardPlanSmartDiscardConfirmReport = __
 });
 PhantomDiscardPlanAutoDiscardFiveReport = (PhantomDiscardLockPlanReport = __decorate([CheckEventIdUnique("1845")], PhantomDiscardLockPlanReport); exports.PhantomDiscardLockPlanReport = PhantomDiscardLockPlanReport, class PhantomDiscardPlanAutoDiscardFiveReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1846";
         this.i_type = 0
@@ -2556,10 +2226,8 @@ PhantomDiscardPlanAutoDiscardFiveReport = (PhantomDiscardLockPlanReport = __deco
 });
 PhantomDiscardPlanShareReport = (PhantomDiscardPlanAutoDiscardFiveReport = __decorate([CheckEventIdUnique("1846")], PhantomDiscardPlanAutoDiscardFiveReport); exports.PhantomDiscardPlanAutoDiscardFiveReport = PhantomDiscardPlanAutoDiscardFiveReport, class PhantomDiscardPlanShareReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1847";
         this.i_type = 0;
@@ -2569,10 +2237,8 @@ PhantomDiscardPlanShareReport = (PhantomDiscardPlanAutoDiscardFiveReport = __dec
 });
 DropCatchGameplayStartReport = (PhantomDiscardPlanShareReport = __decorate([CheckEventIdUnique("1847")], PhantomDiscardPlanShareReport); exports.PhantomDiscardPlanShareReport = PhantomDiscardPlanShareReport, class DropCatchGameplayStartReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1848";
         this.i_activity_id = 0;
@@ -2583,10 +2249,8 @@ DropCatchGameplayStartReport = (PhantomDiscardPlanShareReport = __decorate([Chec
 });
 DropCatchGameplayEndReport = (DropCatchGameplayStartReport = __decorate([CheckEventIdUnique("1848")], DropCatchGameplayStartReport); exports.DropCatchGameplayStartReport = DropCatchGameplayStartReport, class DropCatchGameplayEndReport extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1849";
         this.i_activity_id = 0;
@@ -2604,10 +2268,8 @@ DropCatchGameplayEndReport = (DropCatchGameplayStartReport = __decorate([CheckEv
 });
 TetrisGameTriggerLogEvent = (DropCatchGameplayEndReport = __decorate([CheckEventIdUnique("1849")], DropCatchGameplayEndReport); exports.DropCatchGameplayEndReport = DropCatchGameplayEndReport, class TetrisGameTriggerLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1850";
         this.i_config_id = 0
@@ -2615,10 +2277,8 @@ TetrisGameTriggerLogEvent = (DropCatchGameplayEndReport = __decorate([CheckEvent
 });
 TetrisGameFinishLogEvent = (TetrisGameTriggerLogEvent = __decorate([CheckEventIdUnique("1850")], TetrisGameTriggerLogEvent); exports.TetrisGameTriggerLogEvent = TetrisGameTriggerLogEvent, class TetrisGameFinishLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1853";
         this.i_config_id = 0;
@@ -2628,10 +2288,8 @@ TetrisGameFinishLogEvent = (TetrisGameTriggerLogEvent = __decorate([CheckEventId
 });
 GolemHackingStartEvent = (TetrisGameFinishLogEvent = __decorate([CheckEventIdUnique("1853")], TetrisGameFinishLogEvent); exports.TetrisGameFinishLogEvent = TetrisGameFinishLogEvent, class GolemHackingStartEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1921";
         this.i_id = 0;
@@ -2642,10 +2300,8 @@ GolemHackingStartEvent = (TetrisGameFinishLogEvent = __decorate([CheckEventIdUni
 });
 GolemHackingEndEvent = (GolemHackingStartEvent = __decorate([CheckEventIdUnique("1921")], GolemHackingStartEvent); exports.GolemHackingStartEvent = GolemHackingStartEvent, class GolemHackingEndEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1922";
         this.i_id = 0;
@@ -2662,10 +2318,8 @@ GolemHackingEndEvent = (GolemHackingStartEvent = __decorate([CheckEventIdUnique(
 });
 SplashScreenLogEvent = (GolemHackingEndEvent = __decorate([CheckEventIdUnique("1922")], GolemHackingEndEvent); exports.GolemHackingEndEvent = GolemHackingEndEvent, class SplashScreenLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1916";
         this.i_id = 0
@@ -2673,10 +2327,8 @@ SplashScreenLogEvent = (GolemHackingEndEvent = __decorate([CheckEventIdUnique("1
 });
 SheriffQuestLogEvent = (SplashScreenLogEvent = __decorate([CheckEventIdUnique("1916")], SplashScreenLogEvent); exports.SplashScreenLogEvent = SplashScreenLogEvent, class SheriffQuestLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1919";
         this.i_area_id = 0;
@@ -2686,10 +2338,8 @@ SheriffQuestLogEvent = (SplashScreenLogEvent = __decorate([CheckEventIdUnique("1
 });
 SheriffReasoningCompleteEvent = (SheriffQuestLogEvent = __decorate([CheckEventIdUnique("1919")], SheriffQuestLogEvent); exports.SheriffQuestLogEvent = SheriffQuestLogEvent, class SheriffReasoningCompleteEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1920";
         this.i_quest_id = 0;
@@ -2700,10 +2350,8 @@ SheriffReasoningCompleteEvent = (SheriffQuestLogEvent = __decorate([CheckEventId
 });
 AreaTerminalOpenActivityLogEvent = (SheriffReasoningCompleteEvent = __decorate([CheckEventIdUnique("1920")], SheriffReasoningCompleteEvent); exports.SheriffReasoningCompleteEvent = SheriffReasoningCompleteEvent, class AreaTerminalOpenActivityLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1923";
         this.i_id = 0;
@@ -2712,10 +2360,8 @@ AreaTerminalOpenActivityLogEvent = (SheriffReasoningCompleteEvent = __decorate([
 });
 AreaTerminalActivitySkipLogEvent = (AreaTerminalOpenActivityLogEvent = __decorate([CheckEventIdUnique("1923")], AreaTerminalOpenActivityLogEvent); exports.AreaTerminalOpenActivityLogEvent = AreaTerminalOpenActivityLogEvent, class AreaTerminalActivitySkipLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1924";
         this.i_id = 0;
@@ -2724,10 +2370,8 @@ AreaTerminalActivitySkipLogEvent = (AreaTerminalOpenActivityLogEvent = __decorat
 });
 AreaTerminalOpenLogEvent = (AreaTerminalActivitySkipLogEvent = __decorate([CheckEventIdUnique("1924")], AreaTerminalActivitySkipLogEvent); exports.AreaTerminalActivitySkipLogEvent = AreaTerminalActivitySkipLogEvent, class AreaTerminalOpenLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1925";
         this.i_type = 0
@@ -2735,10 +2379,8 @@ AreaTerminalOpenLogEvent = (AreaTerminalActivitySkipLogEvent = __decorate([Check
 });
 AreaTerminalOpenSettingsLogEvent = (AreaTerminalOpenLogEvent = __decorate([CheckEventIdUnique("1925")], AreaTerminalOpenLogEvent); exports.AreaTerminalOpenLogEvent = AreaTerminalOpenLogEvent, class AreaTerminalOpenSettingsLogEvent extends PlayerCommonLogData
 {
-
     constructor()
     {
-
         super(...arguments);
         this.event_id = "1926"
     }

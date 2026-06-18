@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotPhotoSetup = void 0;
@@ -13,24 +12,19 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotPhotoSetup extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RedDotPhotoSetup, EventDefine_1.EEventName.OnServerStorageInfoInited]
     }
     OnGetParentName()
     {
-
         return "FunctionPhotograph"
     }
     OnCheck()
     {
-
         var e = ConfigManager_1.ConfigManager.PhotographConfig?.GetAllPhotoSetupConfig();
         if (e && 0 !== e.length)
         {
-
             var o = ModelManager_1.ModelManager.ServerStorageModel.Get(Protocol_1.Aki.Protocol.Wjg.Proto_Photography);
             r = Info_1.Info.IsPs5Platform();
             for (const n of e)

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuickHackBaseOnScreenTargetSelector = void 0;
@@ -12,10 +11,8 @@ ModelManager_1 = require("../../../Manager/ModelManager");
 QuickHackTargetSelector_1 = require("./QuickHackTargetSelector");
 class QuickHackBaseOnScreenTargetSelector extends QuickHackTargetSelector_1.QuickHackTargetSelector
 {
-
     constructor()
     {
-
         super(...arguments);
         this.EntityTypeQuery = 192;
         this.TargetHackType = 0;
@@ -30,13 +27,11 @@ class QuickHackBaseOnScreenTargetSelector extends QuickHackTargetSelector_1.Quic
     }
     Init(t, e)
     {
-
         super.Init(t, e);
         this.OnInit()
     }
     Clear()
     {
-
         this.XGC.length = 0;
         this.YGC.clear();
         this.NIp = void 0;
@@ -45,14 +40,11 @@ class QuickHackBaseOnScreenTargetSelector extends QuickHackTargetSelector_1.Quic
     }
     UpdateTargetInfo(t)
     {
-
         this.NIp || (this.NIp = {
-
             HackType: void 0,
             Targets: this.YGC
         });
         this.FIp || (this.FIp = {
-
             TargetIdToIndexMap: new Map,
             Targets: [],
             SignedScreenDistSquaredList: [],
@@ -74,9 +66,7 @@ class QuickHackBaseOnScreenTargetSelector extends QuickHackTargetSelector_1.Quic
     }
     GetLockTargetInfo()
     {
-
         return this.NIp || (this.NIp = {
-
             HackType: void 0,
             Targets: this.YGC
         });
@@ -84,9 +74,7 @@ class QuickHackBaseOnScreenTargetSelector extends QuickHackTargetSelector_1.Quic
     }
     GetOnScreenTargetInfo()
     {
-
         return this.FIp || (this.FIp = {
-
             TargetIdToIndexMap: new Map,
             Targets: [],
             SignedScreenDistSquaredList: [],
@@ -96,7 +84,6 @@ class QuickHackBaseOnScreenTargetSelector extends QuickHackTargetSelector_1.Quic
     }
     OnExecuteExtraEffect(t)
     {
-
         0 === t && (this.jIp = !0)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiModel = void 0;
@@ -47,10 +46,8 @@ MissionViewRuleConfig_1 = require("./Views/BattleChildViewPanel/MissionViewRuleC
 HeadStateCommonParam_1 = require("./Views/HeadState/HeadStateCommonParam");
 class BattleUiModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pXe = new Map;
         this.vXe = void 0;
@@ -122,27 +119,22 @@ class BattleUiModel extends ModelBase_1.ModelBase
         this.qXe = void 0;
         this.GXe = () =>
         {
-
             this.kxm ? (this.kxm = !1; this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, BattleUiModel.jXe)) : (this.wXe = void 0; this.BXe && (this.NXe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiCurRoleDataChangedNextTick; this.bXe; this.qXe); this.BXe = !1; this.bXe = void 0; this.qXe = void 0))
         };
         this.WHa = 1;
         this.JZe = (t, e) =>
         {
-
             this.TreeIncIdHandle === t && (this.TreeIncIdHandle = void 0; this.TreeHandle = void 0)
         };
         this.eet = t =>
         {
-
             var e;
             0 === t.DataSource && (e = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.Id)) && e.GetSilentAreaShowInfo() && (this.TreeIncIdHandle = t.Id; this.TreeHandle = e)
         };
         this.HQe = t =>
         {
-
             if (this._$1)
             {
-
                 var e, i;
                 s = [];
                 for ([e, i] of this._$1) i && 0 === i.DataSource && i.Id === t && s.push(e);
@@ -151,7 +143,6 @@ class BattleUiModel extends ModelBase_1.ModelBase
         };
         this.glg = (t, e) =>
         {
-
             0 === t && this.MotorcycleData?.SetNeedCacheUi(e)
         };
         this.opm = new MissionViewRuleConfig_1.DefaultTrackingRule;
@@ -164,7 +155,6 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     OnInit()
     {
-
         this.HeadStateCommonParam = new HeadStateCommonParam_1.HeadStateCommonParam;
         this.HeadStateCommonParam.Init();
         this.TXe = new Array;
@@ -214,22 +204,18 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     async Preload()
     {
-
         return this.UXe || (await this.SpecialEnergyBarData.Preload(); this.UXe = !0), !0
     }
     GetHeadStateHpColor(t)
     {
-
         return this.LXe.get(t)
     }
     GetPropertyColor(t)
     {
-
         return this.TXe[t]
     }
     OnLeaveLevel()
     {
-
         return this.UXe = !1;
         this.FormationData.OnLeaveLevel();
         this.SpecialEnergyBarData.OnLeaveLevel();
@@ -245,7 +231,6 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.OXe();
         this.kXe();
         this.ClearAllLevelUpCacheData();
@@ -284,23 +269,18 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     OnWorldDone()
     {
-
         this.ExploreModeData?.UpdateDungeonState()
     }
     TryBroadcastRoleLevelUpData(t, e, i)
     {
-
         UiManager_1.UiManager.IsViewShow("BattleView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFormationPlayLevelUp, t, e, i) : this.AddLevelUpCacheData(t, e, i)
     }
     TryBroadcastCacheRoleLevelUpData()
     {
-
         if (UiManager_1.UiManager.IsViewShow("BattleView"))
         {
-
             for (const s of this.MXe)
             {
-
                 var t = s.ConfigId;
                 e = s.Exp;
                 i = s.Level;
@@ -311,48 +291,39 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     AddLevelUpCacheData(t, e, i)
     {
-
         t = new LevelUpCacheData_1.LevelUpCacheData(t, e, i);
         this.MXe.push(t)
     }
     ClearAllLevelUpCacheData()
     {
-
         this.MXe.length = 0
     }
     TryBroadcastRevive(t)
     {
-
         UiManager_1.UiManager.IsViewShow("BattleView") ? EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFormationPlayRevive, [t]) : this.AddReviveEntityIdList(t)
     }
     TryBroadcastCacheRevive()
     {
-
         UiManager_1.UiManager.IsViewShow("BattleView") && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnFormationPlayRevive; this.EXe); this.ClearReviveEntityIdList())
     }
     AddReviveEntityIdList(t)
     {
-
         this.EXe.push(t)
     }
     ClearReviveEntityIdList()
     {
-
         this.EXe.length = 0
     }
     GetIsBossStateVisible()
     {
-
         return this.SXe
     }
     GetFullScreenEffect(t)
     {
-
         return this.IXe.get(t)
     }
     AddFullScreenEffect(t, e)
     {
-
         let i = void 0;
         i = void 0 === e ? this.yXe-- : e;
         e = this.GetFullScreenEffect(i);
@@ -360,23 +331,19 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     RemoveFullScreenEffect(t)
     {
-
         t && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnRemoveFullScreenEffect, t); t = t.UniqueId; this.IXe.delete(t))
     }
     RemoveFullScreenEffectByUniqueId(t)
     {
-
         t = this.IXe.get(t);
         this.RemoveFullScreenEffect(t)
     }
     ClearFullScreenEffect()
     {
-
         this.IXe.clear(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnClearFullScreenEffect)
     }
     UpdateViewPortSize()
     {
-
         Global_1.Global.CharacterController.GetViewportSize(this.DXe; this.RXe);
         var t = (0, puerts_1.$unref)(this.DXe);
         e = (0, puerts_1.$unref)(this.RXe);
@@ -385,17 +352,14 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     GetRoleData(t)
     {
-
         return this.pXe.get(t)
     }
     GetCurRoleData()
     {
-
         return this.vXe
     }
     OnChangeRole(t, e)
     {
-
         let i = !1;
         for (const s of this.pXe.values()) t === s.EntityHandle ? (s.OnChangeRole(!0); this.vXe = s; i = !0) : s.OnChangeRole(!1);
         i || (this.vXe = this.FXe(t, !0));
@@ -408,158 +372,130 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     OnFormationLoaded()
     {
-
         this.FormationPanelData.UpdateFormationPanelData();
         this.HXe();
         this.ClearFullScreenEffect(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiAllRoleDataChanged)
     }
     OnAddEntity(t)
     {
-
         this.MergeHeadStateData.OnAddEntity(t)
     }
     OnRemoveEntity(t)
     {
-
         var e = this.pXe.get(t.Id);
         e && (this.pXe.delete(t.Id), e.Clear(); this.vXe === e && (this.vXe = void 0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiRemoveRoleData, t.Entity));
         this.MergeHeadStateData.OnRemoveEntity(t)
     }
     HXe()
     {
-
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         for (const s of ModelManager_1.ModelManager.SceneTeamModel.GetTeamEntities()) s === t ? this.vXe = this.FXe(s, !0) : this.FXe(s, !1);
         var e = this.FormationPanelData?.PositionItemMap?.values();
         if (e)
             for (const a of e)
             {
-
                 var i = ModelManager_1.ModelManager.CreatureModel.GetEntity(a.CreatureDataId);
                 i?.Valid && this.FXe(i, !1, !1)
             }
     }
     FXe(t, e; i = !0)
     {
-
         let s = this.pXe.get(t.Id);
         return s ? i && s.IsCurEntity !== e && s.OnChangeRole(e) : ((s = new BattleUiRoleData_1.BattleUiRoleData).Init(t, e); this.pXe.set(t.Id, s)), s
     }
     kXe()
     {
-
         for (const t of this.pXe.values()) t.Clear();
         this.pXe.clear()
     }
     VXe()
     {
-
         this.wXe || (this.wXe = TimerSystem_1.TimerSystem.Next(this.GXe, BattleUiModel.jXe))
     }
     OXe()
     {
-
         this.wXe || (TimerSystem_1.TimerSystem.Has(this.wXe) && TimerSystem_1.TimerSystem.Remove(this.wXe); this.wXe = void 0; this.kxm = !1; this.BXe = !1; this.bXe = void 0; this.qXe = void 0)
     }
     NXe()
     {
-
         var t = ModelManager_1.ModelManager.BattleUiModel.GetCurRoleData();
         t?.RoleBattleViewInfo ? (this.ChildViewData.SetChildVisible(3, 4, t.RoleBattleViewInfo.MiniMapVisible); this.ChildViewData.SetChildVisible(3, 3, t.RoleBattleViewInfo.TopButtonVisible); this.ChildViewData.SetChildVisible(3, 2, t.RoleBattleViewInfo.HomeButtonVisible); this.ChildViewData.SetChildVisible(3, 11, t.RoleBattleViewInfo.RoleStateVisible); this.ChildViewData.SetChildVisible(3, 6, t.RoleBattleViewInfo.ChatVisible); this.ChildViewData.SetChildVisible(3, 7, t.RoleBattleViewInfo.FormationVisible); this.ChildViewData.SetChildVisible(3, 8, t.RoleBattleViewInfo.FormationVisible); this.ChildViewData.SetChildVisible(3, 10, 1 !== t.RoleBattleViewInfo.JoystickType)) : (this.ChildViewData.SetChildVisible(3, 4, !0); this.ChildViewData.SetChildVisible(3, 3, !0); this.ChildViewData.SetChildVisible(3, 2, !0); this.ChildViewData.SetChildVisible(3, 11, !0); this.ChildViewData.SetChildVisible(3, 6, !0); this.ChildViewData.SetChildVisible(3, 7, !0); this.ChildViewData.SetChildVisible(3, 8, !0); this.ChildViewData.SetChildVisible(3, 10, !0))
     }
     SetIsDynamicJoystick(t)
     {
-
         this.AXe = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSetJoystickMode, t)
     }
     GetIsDynamicJoystick()
     {
-
         return this.AXe
     }
     SetIsAutoSwitchSkillButtonMode(t)
     {
-
         this.PXe = t;
         this.ExploreModeData?.SetAutoSwitch(t)
     }
     GetIsAutoSwitchSkillButtonMode()
     {
-
         return this.PXe
     }
     SetExecutionInteractEnable(t)
     {
-
         this.xXe = t, ModelManager_1.ModelManager.SkillButtonUiModel?.GamepadData?.SwitchInteractData.SetInteractExist(t, 1), InputDistributeController_1.InputDistributeController.RefreshInputTag()
     }
     ExistBattleInteract()
     {
-
         return this.xXe
     }
     get ChatScrollViewVisible()
     {
-
         return this.VKa
     }
     set ChatScrollViewVisible(t)
     {
-
         this.VKa !== t && (this.VKa = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiChatScrollViewVisibleChanged))
     }
     IsEnableChangeInputControllerOnMobile()
     {
-
         return !ModelManager_1.ModelManager.PanelQteModel.IsInQte
     }
     SetBattleUiAlpha(t)
     {
-
         this.WHa !== t && (this.WHa = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiAlphaChanged, t))
     }
     GetBattleUiAlpha()
     {
-
         return this.WHa
     }
     ShowTypeChange(t, e)
     {
-
         this.PureModeData?.ShowTypeChange(t, e);
         this.MotorcycleData?.ShowTypeChange(t, e)
     }
     GetAllMissionViewData()
     {
-
         return this._$1
     }
     GetMissionViewData(t)
     {
-
         return this._$1?.get(t)
     }
     ClearMissionViewData()
     {
-
         if (this._$1)
             for (var [t] of this._$1) this.SetMissionViewData(t, void 0)
     }
     SetMissionViewData(t, e)
     {
-
         var i, s;
         this._$1 ? e ? (this._$1.set(t, e); 0 === e.DataSource && (i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e.Id)) && (i.IsPendingDestroy = !0)) : ((i = this._$1.get(t)) && 0 === i.DataSource && (s = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(i.Id)) && (s.IsPendingDestroy = !1, ModelManager_1.ModelManager.GeneralLogicTreeModel.TryToRemovePendingDestroy(i.Id)); this._$1.delete(t)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 18, "BattleUiModel.SetMissionViewData 失败, MissionViewData还未初始化", ["viewType", t], ["showData", e])
     }
     spm(t)
     {
-
         var e;
         void 0 === t ? this.opm = this.apm() : (e = this.GetRuleById(t)) ? this.opm = e : (Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "设置追踪显示规则失败，规则id不存在", ["ruleId", t]); this.opm = this.apm())
     }
     apm()
     {
-
         let t = this.npm;
         e = this.npm.Priority;
         for (const i of MissionViewRuleConfig_1.specialDungeonRules) i.Enabled && i.Priority > e && (e = i.Priority; t = i);
@@ -567,38 +503,31 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     GetRuleById(t)
     {
-
         for (const e of this.GetAllRule())
             if (e.Id === t)
             {
-
                 if (e.Enabled) return e;
                 Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "追踪显示规则未激活", ["ruleId", t])
             }
     }
     GetAllRule()
     {
-
         return [this.npm, ...MissionViewRuleConfig_1.specialDungeonRules]
     }
     CheckAndUpdateRule()
     {
-
         this.opm = this.apm()
     }
     SafeSwitchMissionRule(t; e = !1)
     {
-
         var i;
         s = t ? this.GetRuleById(t) : this.apm();
         s ? s.Id === this.opm.Id ? Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "追踪显示规则相同，无需更新", ["ruleId", t]) : (i = this.GetAllMissionViewData(); this.spm(s.Id), e && this.hpm(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("BattleUiSet", 78, "追踪显示规则不存在", ["ruleId", t])
     }
     hpm(t)
     {
-
         if (t && 0 !== t.size)
         {
-
             var e, i, s;
             a = new Map;
             o = new Map;
@@ -609,70 +538,57 @@ class BattleUiModel extends ModelBase_1.ModelBase
     }
     CheckMissionViewItem(t, e)
     {
-
         return this.opm.CustomTypeCheck(t, e)
     }
     SortMissionViewItem(t)
     {
-
         this.opm.SortShowData(t)
     }
     AddGuest(t)
     {
-
         this.GuestId = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGuest)
     }
     RemoveGuest(t)
     {
-
         0 !== this.GuestId && (this.GuestId !== t ? Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "GuestId不匹配，移除失败", ["guestId", t], ["curGuestId";
 this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGuest)))
     }
     InitHeadIconEnergyBarConfig()
     {
-
         var t = ConfigManager_1.ConfigManager.BattleUiConfig.GetAllHeadIconEnergyBarConfig();
         if (t)
             for (const e of t) this.Hn1.set(e.Id, e)
     }
     GetHeadIconEnergyBarConfig(t)
     {
-
         return this.Hn1.get(t)
     }
     GetTagIdJoystickStaticVisible()
     {
-
         return this.gH1
     }
     SetTagIdJoystickStaticVisible(t)
     {
-
         this.gH1 = t
     }
     GetTagIdMoveCursorVisible()
     {
-
         return this.CH1
     }
     SetTagIdMoveCursorVisible(t)
     {
-
         this.CH1 = t
     }
     GetRoleSpecialState(t)
     {
-
         return this.pJ1.get(t) ?? !1
     }
     RefreshRoleSpecialState(t)
     {
-
         var e = this.vXe?.SpecialStateMap.get(t) ?? !1;
         i = this.pJ1.get(t) ?? !1;
         if (e !== i) switch (this.pJ1.set(t, e), t)
         {
-
             case 0:
                 e ? UiManager_1.UiManager.OpenView("RailSlideView") : UiManager_1.UiManager.CloseView("RailSlideView");
                 break;
@@ -693,7 +609,6 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
     }
     RefreshAllRoleSpecialState()
     {
-
         for (var [t, e] of this.pJ1) e && this.RefreshRoleSpecialState(t);
         var i = this.vXe?.SpecialStateMap;
         if (i)
@@ -701,20 +616,16 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
     }
     SetTimeDilationSkillButtonEnable(t)
     {
-
         this.o2d = t, ControllerHolder_1.ControllerHolder.BattleUiControl?.UpdateTimeDilationSkillButtonState()
     }
     IsTimeDilationSkillButtonEnable()
     {
-
         return this.o2d
     }
     SetTimeDilationState(t)
     {
-
         switch (this.CurrentTimeDilationSkillState = t; this.CurrentTimeDilationSkillState)
         {
-
             case 0:
                 ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(1);
                 break;
@@ -722,7 +633,6 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
                 ModelManager_1.ModelManager.PhotographModel.SetPhotographTimeDilation(ModelManager_1.ModelManager.BattleUiModel.TimeDilationSkillRatio), TimerSystem_1.TimerSystem.Has(this.n2d) && TimerSystem_1.TimerSystem.Remove(this.n2d);
                 this.n2d = TimerSystem_1.TimerSystem.Delay(() =>
                 {
-
                     this.SetTimeDilationState(2)
                 }; this.TimeDilationSkillMaxTime * TimeUtil_1.TimeUtil.InverseMillisecond, void 0, void 0, !1);
                 break;
@@ -731,7 +641,6 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
                 this.TimeDilationCoolDownStartTime = Time_1.Time.WorldTime * TimeUtil_1.TimeUtil.Millisecond;
                 this.n2d = TimerSystem_1.TimerSystem.Delay(() =>
                 {
-
                     this.SetTimeDilationState(0)
                 }; this.TimeDilationSkillCdTime * TimeUtil_1.TimeUtil.InverseMillisecond)
         }
@@ -739,47 +648,39 @@ this.GuestId]) : (this.GuestId = 0, EventSystem_1.EventSystem.Emit(EventDefine_1
     }
     Test()
     {
-
         this.ChildViewData = new BattleUiChildViewData_1.BattleUiChildViewData;
         this.ChildViewData.Init()
     }
     UpdateBossStateArea(t, e)
     {
-
         var i;
         this.BossStateAreaList[t] !== e && (i = this.GetBossStateAreaType(); this.BossStateAreaList[t] = e, i !== (t = this.GetBossStateAreaType())) && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiBossStateAreaChanged, i, t)
     }
     GetBossStateAreaType()
     {
-
         for (let t = 0; t < 3; t++)
             if (this.BossStateAreaList[t]) return t;
         return 3
     }
     GetCount(t)
     {
-
         return this._jd.get(t) ?? 0
     }
     SetCount(t, e)
     {
-
         this._jd.set(t, e)
     }
     TestAwait()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test10");
         this.TestAsync().then(() =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test11")
         }, () =>
         {}), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test12")
     }
     async TestAsync()
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test20"), await this.TestAsyncInner(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Test", 17, "Test21")
     }
     async TestAsyncInner()

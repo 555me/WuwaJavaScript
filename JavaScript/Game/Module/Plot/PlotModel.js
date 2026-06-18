@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotModel = exports.PlotConfig = exports.COLOR_BLACK = exports.COLOR_WHITE = exports.INVALID_NUM = exports.INTERLUDE_FADE_OUT = exports.INTERLUDE_FADE_IN = void 0;
@@ -49,7 +48,6 @@ AUDIO_STATE_NOT_PLOT = "none";
 PLOT_END_AUDIO_EVENT = "plot_controller_end_plot";
 CAN_SKIP = !0;
 audioStatePlotLevel = {
-
     LevelA: "level_a",
     LevelB: "level_b",
     LevelC: "level_c",
@@ -58,23 +56,19 @@ audioStatePlotLevel = {
     ControlEntity: "level_d"
 };
 audioStateOverrideAudioLevel = {
-
-[IAction_1.EOverrideAudioLevel.LevelA]: "level_a",
+    [IAction_1.EOverrideAudioLevel.LevelA]: "level_a",
     [IAction_1.EOverrideAudioLevel.LevelB]: "level_b",
     [IAction_1.EOverrideAudioLevel.LevelC]: "level_c",
     [IAction_1.EOverrideAudioLevel.LevelD]: "level_d"
 };
 skinMap = {
-
     Default: 1e3,
     Uniform: 2e3
 };
 class PlotConfig
 {
-
     constructor()
     {
-
         this.DisableInput = !1;
         this.CanSkip = !1;
         this.CanSkipDebug = !1;
@@ -100,30 +94,24 @@ class PlotConfig
     }
     get IsAutoPlay()
     {
-
         return 0 !== this.AutoPlayState
     }
     set IsAutoPlay(t)
     {
-
         this.AutoPlayState = t ? 1 : 0
     }
     get IsAutoPlayCache()
     {
-
         return 0 !== this.AutoPlayStateCache
     }
     set IsAutoPlayCache(t)
     {
-
         this.AutoPlayStateCache = t ? 1 : 0
     }
     SetMode(t; e = !1)
     {
-
         switch (this.SkipHiddenBlackScreenAtEnd = t.DisableAutoFadeOut; this.IsGmPlayPlotOnce && (this.IsGmPlayPlotOnce = !1; this.SkipHiddenBlackScreenAtEnd = !1), t.Mode)
         {
-
             case "LevelA":
                 this.oRC(t);
                 break;
@@ -145,7 +133,6 @@ class PlotConfig
         }
         if (this.lRC(t), t.SubtitleStyle) switch (this.SubtitleStyleType = t.SubtitleStyle.Type, t.SubtitleStyle.Type)
         {
-
             case IAction_1.ESubtitleStyle.LevelA:
                 this.SubtitleLevel = "LevelA";
                 break;
@@ -159,10 +146,8 @@ class PlotConfig
     }
     GetPlotViewNameByMode(t)
     {
-
         if (!t.Mp4Mode) switch (t.Mode)
         {
-
             case "LevelA":
             case "LevelB":
                 return "PlotSubtitleView";
@@ -180,12 +165,10 @@ class PlotConfig
     }
     lRC(t)
     {
-
         this.PlotViewName = this.GetPlotViewNameByMode(t)
     }
     oRC(t)
     {
-
         this.CameraMode = 0;
         this.CanInteractive = !1;
         var e = ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq;
@@ -200,7 +183,6 @@ class PlotConfig
     }
     nRC(t)
     {
-
         this.CameraMode = 0;
         this.CanInteractive = !0;
         var e = ModelManager_1.ModelManager.PlotModel.IsTeleportTransitionSeq;
@@ -215,7 +197,6 @@ class PlotConfig
     }
     sRC(t; e = !1)
     {
-
         void 0 === t.UseFlowCamera ? this.CameraMode = 2 : this.CameraMode = t.UseFlowCamera ? 2 : 1;
         this.CanInteractive = !0;
         this.CanSkip = CAN_SKIP && !t.NoSkip || this.CanSkipDebug;
@@ -230,7 +211,6 @@ class PlotConfig
     }
     aRC(t)
     {
-
         this.CameraMode = 1;
         this.CanInteractive = !1;
         this.CanSkip = !1;
@@ -245,7 +225,6 @@ class PlotConfig
     }
     hRC(t)
     {
-
         this.CameraMode = 1;
         this.CanInteractive = !1;
         this.CanSkip = !1;
@@ -259,7 +238,6 @@ class PlotConfig
     }
     yYp(t)
     {
-
         this.CameraMode = 1;
         this.CanInteractive = !1;
         this.CanSkip = !1;
@@ -275,10 +253,8 @@ class PlotConfig
 exports.PlotConfig = PlotConfig;
 class PlotModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsInPlot = !1;
         this.IsInInteraction = !1;
@@ -352,23 +328,19 @@ class PlotModel extends ModelBase_1.ModelBase
         this.IsTeleportTransitionSeq = !1;
         this.OnShowCenterTextFinished = () =>
         {
-
             this.PlayFlow = void 0, ModelManager_1.ModelManager.TeleportModel.TeleportContext?.CgTeleportCompleted && (ModelManager_1.ModelManager.TeleportModel.TeleportContext.CgTeleportCompleted.SetResult(!0), Log_1.Log.CheckInfo()) && Log_1.Log.Info("Teleport", 45, "ModelManager.TeleportModel!.CgTeleportCompleted!.SetResult(true)")
         }
     }
     get ShouldShowDebugInfoOnView()
     {
-
         return this.o$C && !Info_1.Info.IsBuildShipping
     }
     set ShouldShowDebugInfoOnView(t)
     {
-
         this.o$C = t
     }
     OnInit()
     {
-
         return this.PlotConfig.IsAutoPlay = !0;
         this.IsInPlot = !1;
         this.IsInInteraction = !1;
@@ -383,7 +355,6 @@ class PlotModel extends ModelBase_1.ModelBase
     }
     OnClear()
     {
-
         return this.PlotTextReplacer.Clear();
         this.PlotWeather.Clear();
         this.SeamlessLockState = !1;
@@ -391,10 +362,8 @@ class PlotModel extends ModelBase_1.ModelBase
     }
     CheckCanPlayNow(t)
     {
-
         if (t.StateActions)
         {
-
             if (!this.IsInPlot) return !0;
             ("Prompt" === this.PlotConfig.PlotLevel || "Prompt" !== t.PlotLevel) && this.PendingPlot(t) ? "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel || (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "打断当前DE级剧情", ["Level";
 this.PlotConfig.PlotLevel], ["FlowIncId";
@@ -408,48 +377,39 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
     }
     c3d(t)
     {
-
         var e, i;
         t.BlockAudio && (t = PlotAudioById_1.configPlotAudioById.GetConfig(t.BlockAudio); e = ExternalSourceSettingById_1.configExternalSourceSettingById.GetConfig(t.ExternalSourceSetting); t = PlotAudioModel_1.PlotAudioModel.GetExternalSourcesMediaName(t); i = (0, AudioSystem_1.parseAudioEventPath)(e.SubtitleEvent), AudioSystem_1.AudioSystem.PostEvent(i, void 0,
         {
-
             ExternalSourceName: e.SubtitleSrc,
             ExternalSourceMediaName: t
         }))
     }
     IsInHighLevelPlot()
     {
-
         return this.IsInPlot && "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel
     }
     IsInOverLevel(t)
     {
-
         var e = this.MapPlotLevelSort.get(this.PlotConfig.PlotLevel);
         t = this.MapPlotLevelSort.get(t);
         return void 0 !== e && void 0 !== t && e < t
     }
     IsInSequencePlot()
     {
-
         return this.IsInPlot && ("LevelA" === this.PlotConfig.PlotLevel || "LevelB" === this.PlotConfig.PlotLevel)
     }
     IsUseNewSubtitleOption()
     {
-
         return 0 < GameSettingsManager_1.GameSettingsManager.GetCurrentValueSafely(GameSettingsDefine_1.EFunction.SubTitleOption)
     }
     IsUsingNewLevelBStyle()
     {
-
         return this.PlotConfig.SubtitleStyleType === IAction_1.ESubtitleStyle.NewLevelB && this.IsUseNewSubtitleOption()
     }
     PendingPlot(e)
     {
-
         for (let t = this.PlotPendingList.length - 1; 0 <= t; t--)
         {
-
             var i = this.PlotPendingList[t];
             if ("Prompt" !== i.PlotLevel && "Prompt" === e.PlotLevel) return !1;
             if ("LevelD" !== i.PlotLevel && "Prompt" !== i.PlotLevel) break;
@@ -459,7 +419,6 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
     }
     SetPendingPlotState(t, e, i, o)
     {
-
         for (const r of this.PlotPendingList)
             if (r.FlowIncId === t) return r.IsBackground = i;
         r.IsBreakdown = e;
@@ -468,36 +427,29 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
     }
     CenterTextTransition(t, e)
     {
-
         this.FYi === t ? e && e() : (this.FYi = t) ? LevelLoadingController_1.LevelLoadingController.OpenLoading(10, 3, "Plot_CenterTextTransition", () =>
         {
-
             ControllerHolder_1.ControllerHolder.PlotController.ClearUi(), UiManager_1.UiManager.OpenViewByPlot("PlotTransitionView", void 0, e)
         }, .5) : UiManager_1.UiManager.CloseView("PlotTransitionView", () =>
         {
-
             LevelLoadingController_1.LevelLoadingController.CloseLoading(10, "Plot_CenterTextTransition", e, .5)
         })
     }
     ShowTalkCenterText(t, e)
     {
-
         t ? (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidTalk); this.CenterText.AudioId = t.PlayVoice ? t.TidTalk : ""; this.CenterText.Config = t.CenterTextConfig; this.CenterText.AutoClose = !0; this.CenterText.TalkAkEvent = t.TalkAkEvent; this.CenterText.TalkEndAkEvent = t.TalkEndAkEvent; this.CenterText.UniversalTone = t.UniversalTone; this.CenterText.Callback = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.UpdatePlotCenterText)) : e()
     }
     ShowCenterText(t, e)
     {
-
         t && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText); this.CenterText.AudioId = ""; this.CenterText.Config = t; this.CenterText.AutoClose = !0; this.CenterText.Callback = e, ControllerHolder_1.ControllerHolder.PlotController.HandleShowCenterText(!1))
     }
     ShowCenterTextForTeleport()
     {
-
         var t;
         this.PlayFlow && (t = ControllerHolder_1.ControllerHolder.PlotController.GetTalkItemsOfCenterTextForTeleport()) && t.TidCenterText && (this.CenterText.Text = PublicUtil_1.PublicUtil.GetFlowConfigLocalText(t.TidCenterText); this.CenterText.Config = t; this.CenterText.Callback = this.OnShowCenterTextFinished, ControllerHolder_1.ControllerHolder.PlotController.HandleShowCenterText(!1))
     }
     ApplyPlotConfig(t = !1)
     {
-
         this.HYi();
         this.jYi();
         this.WYi(t);
@@ -506,27 +458,22 @@ this.PlotResult.StateId]); this.IsServerNotify ? ControllerHolder_1.ControllerHo
     }
     SetRender(t)
     {
-
         this.HasSetRender !== t && ((this.HasSetRender = t) ? GameSettingsDeviceRender_1.GameSettingsDeviceRender.SetSequenceFrameRateLimit() : GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancleSequenceFrameRateLimit())
     }
     SetInPlotGameBudget(t)
     {
-
         this.HasSetGameBudget !== t && (this.HasSetGameBudget = t, GameBudgetInterfaceController_1.GameBudgetInterfaceController.SetPlotMode(t))
     }
     jYi()
     {
-
         this.PlotTimeOfDay.OnPlotStart(this.PlotConfig.PauseTime)
     }
     IsInTemplate()
     {
-
         return this.PlotTemplate.IsInTemplate
     }
     FinishTemplate()
     {
-
         this.PlotTemplate.IsInTemplate && (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "没有配置关闭模板，已做保底处理，请策划修改", ["FlowListName";
 this.PlotResult.FlowListName], ["FlowId";
 this.PlotResult.FlowId], ["PlotState";
@@ -534,57 +481,46 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     SetTemplatePlayerTransform(t)
     {
-
         this.PlotTemplate.IsInTemplate && this.PlotTemplate.SetTemplatePlayerTransform(t)
     }
     StartPlotTemplate(t, e, i)
     {
-
         this.PlotTemplate.StartTemplateNew(t, e, i)
     }
     SetPlotTemplate(t, e)
     {
-
         this.PlotTemplate.SetTemplateNew(t).finally(e)
     }
     EndPlotTemplate(t, e)
     {
-
         this.PlotTemplate.EndTemplateNew(t).finally(e)
     }
     SetActorName(t)
     {
-
         this.PlotTemplate.IsInTemplate && this.PlotTemplate.SetActorName(t)
     }
     PlayCameraAnim(t)
     {
-
         this.PlotTemplate.IsInTemplate && 3 === this.PlotConfig.CameraMode && this.PlotTemplate.PlayCameraAnimCompatible(t)
     }
     HYi()
     {
-
         var t, e;
         "LevelD" !== this.PlotConfig.PlotLevel && "Prompt" !== this.PlotConfig.PlotLevel && Global_1.Global.BaseCharacter && (t = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(45), (e = Global_1.Global.BaseCharacter.CharacterActorComponent?.Entity.GetComponent(330)) && (e.CanSkillInterrupt = !1), t?.Valid && t.StopAllSkills("PlotModel.StopMainCharacterSkill"), e) && (e.CanSkillInterrupt = !0)
     }
     KYi()
     {
-
         InputDistributeController_1.InputDistributeController.RefreshInputTag()
     }
     SwitchCameraMode(t)
     {
-
         this.PlotConfig.CameraMode = t;
         this.WYi()
     }
     WYi(t = !1)
     {
-
         if (GlobalData_1.GlobalData.World) switch (this.PlotConfig.CameraMode)
         {
-
             case 0:
                 var e = CameraController_1.CameraController.SequenceCamera.GetComponent(10);
                 e?.GetIsInCinematic() && !e?.GetIfNeedWaitInPlot() && e.StopSequence();
@@ -602,37 +538,31 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     QYi()
     {
-
         "LevelD" === this.PlotConfig.PlotLevel || "Prompt" === this.PlotConfig.PlotLevel ? this.ResetAudioState() : this.kYi = !0;
         this.PlotConfig.OverrideAudioLevel ? AudioSystem_1.AudioSystem.SetState(AUDIO_STATE_PLOT_LEVEL_GROUP, audioStateOverrideAudioLevel[this.PlotConfig.OverrideAudioLevel]) : this.PlotConfig.PlotLevel && AudioSystem_1.AudioSystem.SetState(AUDIO_STATE_PLOT_LEVEL_GROUP, audioStatePlotLevel[this.PlotConfig.PlotLevel])
     }
     ResetAudioState()
     {
-
         this.kYi && (this.kYi = !1), AudioSystem_1.AudioSystem.SetState(AUDIO_STATE_PLOT_LEVEL_GROUP, AUDIO_STATE_NOT_PLOT), AudioSystem_1.AudioSystem.PostEvent(PLOT_END_AUDIO_EVENT)
     }
     MarkGrayOption(t, e)
     {
-
         this.GrayOptionMap.has(t) || this.GrayOptionMap.set(t, new Set);
         t = this.GrayOptionMap.get(t);
         t.has(e) || t.add(e)
     }
     IsOptionGray(t, e)
     {
-
         return !!this.GrayOptionMap.has(t) && !!this.GrayOptionMap.get(t).has(e)
     }
     CheckOptionCondition(t, e, i)
     {
-
         if (t.HiddenOption) return !1;
         if (!t.PreCondition) return !0;
         let o = !1;
         var r = 13 === this.CurContext?.Type ? this.CurContext.FinalContext : this.CurContext;
         switch (t.PreCondition.Type)
         {
-
             case "PreOption":
                 o = this.YYi(t, i);
                 break;
@@ -647,11 +577,9 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     YYi(t, e)
     {
-
         let i = !0;
         for (const r of t.PreCondition.PreOptions)
         {
-
             var o = this.GrayOptionMap.get(e.Id);
             i = i && !!o && o.has(r)
         }
@@ -659,51 +587,42 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     GetOptionIndex(t, e)
     {
-
         return (this.CurShowTalk?.TalkItems.find(t => t.Id === e))?.Options?.indexOf(t) ?? -1
     }
     SaveCharacterLockOn()
     {
-
         var t;
         this.JYi() && (t = Global_1.Global.BaseCharacter.GetEntityIdNoBlueprint(), (EntitySystem_1.EntitySystem.Get(t)?.GetComponent(220))?.HasTag(-1150819426)) && (this.GYi = !0)
     }
     RevertCharacterLockOn()
     {
-
         this.GYi && (this.GYi = !1; this.JYi()?.EnterLockDirection())
     }
     JYi()
     {
-
         var t = Global_1.Global.BaseCharacter?.GetEntityIdNoBlueprint();
         if (t)
         {
-
             t = EntitySystem_1.EntitySystem.Get(t)?.GetComponent(36);
             if (t?.Valid) return t
         }
     }
     ClearContext()
     {
-
         this.CurContext?.Release();
         this.CurContext = void 0
     }
     HandlePlayMontage(t)
     {
-
         this.qYi || (this.qYi = new PlotMontage_1.PlotMontage);
         this.qYi.StartPlayMontage(t)
     }
     FinishMontage()
     {
-
         this.qYi && this.qYi.StopAllMontage()
     }
     InitPlotTemplate()
     {
-
         this.NYi = new Map;
         let t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.FlowTemplateCameraConfigPath);
         PublicUtil_1.PublicUtil.IsUseTempData() || (t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.FlowTemplateCameraConfigPath));
@@ -713,7 +632,6 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     InitMontageConfig()
     {
-
         this.jZ = new Map;
         let t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.MontageConfigPath);
         PublicUtil_1.PublicUtil.IsUseTempData() || (t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.MontageConfigPath));
@@ -723,18 +641,14 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     GetMontageConfig(t; e = !1)
     {
-
         let i = t;
         if (e && 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() && (i += 1), PublicUtil_1.PublicUtil.UseDbConfig())
         {
-
             if (this.jZ || (this.jZ = new Map), !this.jZ.get(i))
             {
-
                 t = ConfigManager_1.ConfigManager.PlotMontageConfig.GetPlotMontageConfig(i);
                 if (!t) return;
                 e = {
-
                     Id: t.Id,
                     ActionMontage: t.ActionMontage,
                     ExpressionMontage: t.ExpressionMontage,
@@ -748,7 +662,6 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     QZ()
     {
-
         this.WZ = new Map;
         let t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.AbpMontageConfigPath);
         PublicUtil_1.PublicUtil.IsUseTempData() || (t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.AbpMontageConfigPath));
@@ -758,17 +671,14 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     GetAbpMontageConfig(t; e = !1)
     {
-
         e = e && 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
         if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.WZ || this.QZ();
         i = this.WZ.get(t), e && i && (i.ActionMontage = i.MaleVariant ?? ""), i;
         if (this.WZ || (this.WZ = new Map), !this.WZ.get(t))
         {
-
             var i = ConfigManager_1.ConfigManager.PlotMontageConfig.GetPlotAbpMontageConfig(t);
             if (!i) return;
             e = {
-
                 Id: i.Id,
                 ActionMontage: e ? i.MaleVariant : i.Montage,
                 ExpressionMontage: "",
@@ -783,7 +693,6 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     Rmu()
     {
-
         this.bmu = new Map;
         let t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.AbpStateConfigPath);
         PublicUtil_1.PublicUtil.IsUseTempData() || (t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.AbpStateConfigPath));
@@ -793,17 +702,13 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     GetAbpStateConfig(t)
     {
-
         if (PublicUtil_1.PublicUtil.UseDbConfig())
         {
-
             if (this.bmu || (this.bmu = new Map), !this.bmu.get(t))
             {
-
                 var e = ConfigManager_1.ConfigManager.PlotMontageConfig.GetAbpStateConfig(t);
                 if (!e) return;
                 e = {
-
                     Abp: e.Abp,
                     State1: e.State1,
                     State2: e.State2
@@ -816,7 +721,6 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     zYi()
     {
-
         this.OYi = new Map;
         let t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfig.AbpOverlayMontageConfigPath);
         PublicUtil_1.PublicUtil.IsUseTempData() || (t = (0, PublicUtil_1.getConfigPath)(IGlobal_1.globalConfigTemp.AbpOverlayMontageConfigPath));
@@ -826,17 +730,14 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     GetOverlayAbpMontageConfig(t; e = !1)
     {
-
         e = e && 1 === ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender();
         if (!PublicUtil_1.PublicUtil.UseDbConfig()) return this.OYi || this.zYi();
         i = this.OYi.get(t), e && i && (i.ActionMontage = i.MaleVariant ?? ""), i;
         if (this.OYi || (this.OYi = new Map), !this.OYi.get(t))
         {
-
             var i = ConfigManager_1.ConfigManager.PlotMontageConfig.GetOverlayAbpMontageConfig(t);
             if (!i) return;
             e = {
-
                 Id: i.Id,
                 ActionMontage: e ? i.MaleVariant : i.Montage,
                 ExpressionMontage: "",
@@ -848,17 +749,13 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     GetPlotTemplateConfig(t)
     {
-
         if (PublicUtil_1.PublicUtil.UseDbConfig())
         {
-
             if (this.NYi || (this.NYi = new Map), !this.NYi.get(t))
             {
-
                 var e = ConfigManager_1.ConfigManager.CameraTemplateConfig.GetCameraTemplateConfig(t);
                 if (!e) return;
                 e = {
-
                     Id: e.Id,
                     Name: e.Name,
                     Amount: e.Amount,
@@ -876,12 +773,10 @@ this.PlotResult.StateId]); this.PlotTemplate.EndTemplateNew())
     }
     UpdateLastViewControl()
     {
-
         this.rHu = this.CanControlView
     }
     GetLastViewControl()
     {
-
         return this.rHu
     }
 }

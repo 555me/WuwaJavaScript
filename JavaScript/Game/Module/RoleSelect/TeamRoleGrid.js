@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TeamRoleGrid = void 0;
@@ -13,17 +12,14 @@ TowerData_1 = require("../TowerDetailUi/TowerData");
 TeamRoleGridBase_1 = require("./TeamRoleGridBase");
 class TeamRoleGrid extends TeamRoleGridBase_1.TeamRoleGridBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsHighlightIndex = void 0;
         this.IsShowGray = void 0
     }
     OnRefresh(a, e, o)
     {
-
         var r = a.GetLevelData();
         l = a.GetDataId();
         t = ModelManager_1.ModelManager.EditFormationModel;
@@ -35,7 +31,6 @@ class TeamRoleGrid extends TeamRoleGridBase_1.TeamRoleGridBase
         s = !1;
         if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId)
         {
-
             var g = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId);
             let e = g.RecommendRole;
             M = e.includes(a.GetRoleId());
@@ -44,19 +39,16 @@ class TeamRoleGrid extends TeamRoleGridBase_1.TeamRoleGridBase
         }
         var g = ModelManager_1.ModelManager.MowingTowerModel.OtherHalfAreaRoleList?.includes(l ?? -1) ?
         {
-
             BelongTo: 1 - ModelManager_1.ModelManager.MowingTowerModel.CurrentOptionArea
         } : void 0;
         _ = (this.IsShowGray?.(a.GetDataId()) ?? !1) && d;
         let h = void 0;
         ModelManager_1.ModelManager.TowerModel.IsOpenFloorFormation() && !_ && (T = ModelManager_1.ModelManager.TowerModel.GetRoleRemainCost(l, ModelManager_1.ModelManager.TowerModel.CurrentSelectDifficulties); h = {
-
             Cost: T,
             Color: T >= TowerData_1.HIGH_COST ? TowerData_1.highColor : TowerData_1.lowColor
         });
         var T = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInCurrentGamePlay(l);
         n = {
-
             Type: 2,
             ItemConfigId: l,
             SkinId: a.GetRoleSkinId(),
@@ -82,22 +74,18 @@ class TeamRoleGrid extends TeamRoleGridBase_1.TeamRoleGridBase
     }
     OnForceSelected()
     {
-
         this.SetSelected(!0, !0)
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
     SetAddLevelComponent(e, a)
     {
-
         var o = this.Data.GetLevelData().GetLevel();
         o = Math.max(o, e);
         e = this.RefreshComponent(RoguelikeSelectRoleView_1.RogueAddLevelComponent, !0, o);

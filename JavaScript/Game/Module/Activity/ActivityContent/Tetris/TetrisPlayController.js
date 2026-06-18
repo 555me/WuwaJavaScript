@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TetrisPlayController = void 0;
@@ -22,10 +21,8 @@ TetrisPlayData_1 = require("./TetrisPlayData");
 TetrisUtils_1 = require("./TetrisUtils");
 class TetrisPlayController
 {
-
     constructor()
     {
-
         this.meC = new TetrisPlayData_1.TetrisBoardData;
         this.feC = new TetrisPlayData_1.TetrisScoreData;
         this.geC = new TetrisPlayData_1.TetrisGemData;
@@ -56,7 +53,6 @@ class TetrisPlayController
     }
     InitLevel(t)
     {
-
         this.hkC = Date.now();
         this.Xhp();
         this.lkC = 0;
@@ -71,12 +67,10 @@ class TetrisPlayController
     }
     SetUseDialogWinOnly(t)
     {
-
         this.xrp = t
     }
     ResetLevel(t)
     {
-
         this.hkC = Date.now();
         this.Xhp();
         this.lkC = 0;
@@ -96,7 +90,6 @@ class TetrisPlayController
     }
     ClearCallBack()
     {
-
         this.OnDataUpdate = void 0;
         this.OnRefillHandShapes = void 0;
         this.OnPlaceAnimation = void 0;
@@ -107,27 +100,22 @@ class TetrisPlayController
     }
     gAf(t)
     {
-
         this.CurrentLevelConfig = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetLevelConfig(t)
     }
     GetCurrentConfig()
     {
-
         return this.CurrentLevelConfig
     }
     GetGameMode()
     {
-
         return TetrisUtils_1.TetrisUtils.CheckLevelMode(this.CurrentLevelConfig)
     }
     GetCurrentTarget()
     {
-
         return this.CurrentLevelConfig.TargetResults[this.CurrentDifficulty].MapIntInt
     }
     GetCurrentTargetRecord()
     {
-
         var t, i;
         e = {};
         for ([t, i] of this.GetCurrentTarget()) e[t.toString()] = i;
@@ -135,23 +123,19 @@ class TetrisPlayController
     }
     OnPlayerDropShape(t, i, e)
     {
-
         var r, s;
         this.IsGameOver || this.KbC || (r = this.HandShapes[t]) && this.CanPlaceShape(r.Offsets, i, e) && (this.PlaceShape(r, i, e); this.lkC++; s = r.Offsets.length; this.HandShapes[t] = void 0; this.veC(s); this.f3C(); this.NotifyUi(); t = r.Offsets.map(t => (
         {
-
             Row: i + t.Row,
             Column: e + t.Column
         })); this.OnPlaceAnimation?.(t, () =>
         {
-
             this.UpdateGameState();
             this.CurrentRoundIndex++
         }))
     }
     veC(t)
     {
-
         var i = this.CheckAndClear();
         e = this.IsBoardEmpty();
         r = this.Calculate(i.Lines, e; this.CurrentRoundIndex);
@@ -159,25 +143,21 @@ class TetrisPlayController
         const s = new Map;
         if (0 < i.CollectedGems.length && i.CollectedGems.forEach(t =>
             {
-
                 this.geC.AddGem(t, 1);
                 var i = s.get(t) ?? 0;
                 s.set(t, i + 1)
             }), 0 < i.Lines && this.OnCombo)
         {
-
             var o, h;
             n = this.feC.GetComboCount();
             a = i.ClearedRows.length + i.ClearedCols.length;
             l = [];
             for ([o, h] of s) l.push(
             {
-
                 GemId: o,
                 GetGemCount: h
             });
             a = {
-
                 ClearedLines: a,
                 IsBoardEmpty: e,
                 ComboCount: n,
@@ -191,15 +171,12 @@ class TetrisPlayController
         }
         if ((0 < i.ClearedPositions.length || 0 < i.SealChangePositions.length) && this.OnRemoveAnimation)
         {
-
             this.KbC = !0;
             const _ = e && void 0 !== this.OnCleanAnimation;
             this.OnRemoveAnimation(i.ClearedPositions, i.SealChangePositions, i.ClearedRows, i.ClearedCols, _, () =>
             {
-
                 _ ? this.OnCleanAnimation?.(() =>
                 {
-
                     this.KbC = !1
                 }) : this.KbC = !1
             })
@@ -207,17 +184,14 @@ class TetrisPlayController
     }
     UpdateGameState()
     {
-
         this.SeC() ? (this.IsGameOver = !0; this.OnGameWin(); this.SendResultLogData(1)) : this.EeC() && (this.IsGameOver = !0; this.IeC())
     }
     f3C()
     {
-
         this.HandShapes.every(t => void 0 === t) && (this.pQu++; this.RefillHandShapes(); this.OnRefillHandShapes?.())
     }
     RefillHandShapes()
     {
-
         this.HandShapes = this.GenerateBlocks(this.CurrentLevelConfig.BlockNum);
         var t = this.ckC(this.HandShapes);
         "" === this._kC && (this._kC = t);
@@ -227,9 +201,7 @@ class TetrisPlayController
     }
     UpC()
     {
-
         this.DpC = {
-
             BoardCells: this.meC.CloneCells(),
             HandShapes: this.xpC(),
             ScoreSnapshot: this.feC.CreateSnapshot(),
@@ -241,16 +213,12 @@ class TetrisPlayController
     }
     xpC()
     {
-
         return this.HandShapes.map(t =>
         {
-
             if (void 0 !== t) return {
-
                 ConfigId: t.ConfigId,
                 Offsets: t.Offsets.map(t => (
                 {
-
                     Row: t.Row,
                     Column: t.Column
                 })),
@@ -263,16 +231,13 @@ class TetrisPlayController
     }
     SeC()
     {
-
         if (this.CurrentLevelConfig && !this.xrp)
         {
-
             var t, i;
             e = this.GetGameMode();
             if (1 === e) return this.GetCurrentScore() >= this.GetCurrentTarget().get(0);
             if (2 === e)
             {
-
                 for ([t, i] of this.GetCurrentTarget())
                     if (this.geC.GetGem(t) < i) return !1;
                 return !0
@@ -282,7 +247,6 @@ class TetrisPlayController
     }
     EeC()
     {
-
         for (const e of this.HandShapes)
             if (void 0 !== e)
                 for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
@@ -292,36 +256,29 @@ class TetrisPlayController
     }
     NotifyUi(t = !1; i = !1)
     {
-
         this.OnDataUpdate && this.OnDataUpdate(t, i)
     }
     GetGridModel()
     {
-
         return this.meC
     }
     GetHandShapes()
     {
-
         return this.HandShapes
     }
     IeC()
     {
-
         this.BpC() ? this.kpC() : (this.C3C(); this.OnLoseBoardAnimation?.(() =>
         {
-
             this.hFg++;
             3 === this.GetGameMode() ? UiManager_1.UiManager.OpenView("TetrisTipsEndLessEndView"; this.feC.GetScore()) : UiManager_1.UiManager.OpenView("TetrisTipsLoseView")
         }))
     }
     C3C()
     {
-
         for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
             {
-
                 var e = this.meC.Cells[i][t];
                 e.Reset();
                 e.ColorId = 7
@@ -329,23 +286,19 @@ class TetrisPlayController
     }
     OnLoseReset()
     {
-
         this.pbg();
         this.DoResetTetris()
     }
     OnGameWin()
     {
-
         this.DoOnGameWin(this.GenRequestMsg())
     }
     OnGameWinQuickComplete()
     {
-
         this.DoOnGameWin(this.GenRequestMsgWithTargetResult())
     }
     DoOnGameWin(t)
     {
-
         const i = this.CurrentLevelConfig.Id;
         e = TetrisUtils_1.TetrisUtils.IsHardLevel(this.CurrentLevelConfig);
         r = TetrisUtils_1.TetrisUtils.IsEggLevel(this.CurrentLevelConfig);
@@ -353,53 +306,42 @@ class TetrisPlayController
         o = s ? void 0 : t;
         UiManager_1.UiManager.OpenView("TetrisTipsWinView", () =>
         {
-
             s || void 0 === o ? ((e || r) && UiManager_1.UiManager.CloseView("TetrisLevelDetailView"), UiManager_1.UiManager.CloseView("TetrisPlayView")) : ActivityTetrisController_1.ActivityTetrisController.SendCompleteRequest(o, () =>
             {
-
                 ActivityTetrisController_1.ActivityTetrisController.GetTetrisData()?.UpdateChallengeState(i, Protocol_1.Aki.Protocol.HlC.Proto_TetrisFinished)
             })
         })
     }
     BpC()
     {
-
         var t;
         return !(!this.CurrentLevelConfig || (t = this.CurrentLevelConfig.TakeBackCnt; this.ApC >= t) || !this.DpC)
     }
     kpC()
     {
-
         var t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(472);
         t.FunctionMap.set(1, () =>
         {
-
             this.hFg++;
             3 === this.GetGameMode() ? UiManager_1.UiManager.OpenView("TetrisTipsEndLessEndView"; this.feC.GetScore()) : UiManager_1.UiManager.OpenView("TetrisTipsLoseView")
         }), t.FunctionMap.set(2, () =>
         {
-
             this.DoTakeBack()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
     }
     DoTakeBack()
     {
-
         var t;
         this.DpC && (this.ApC++; t = this.GetCurrentScore(); this.meC.RestoreFromSnapshot(this.DpC.BoardCells); this.HandShapes = this.OpC(this.DpC.HandShapes); this.feC.RestoreFromSnapshot(this.DpC.ScoreSnapshot); this.geC.RestoreFromSnapshot(this.DpC.GemSnapshot); this.CurrentRoundIndex = this.DpC.CurrentRoundIndex; this.pQu = this.DpC.CurrentStageIndex ?? this.pQu; this.lkC = this.DpC.PlaceCount; this.IsGameOver = !1, t !== this.GetCurrentScore() && this.Brp(); this.NotifyUi(!1, !0))
     }
     OpC(t)
     {
-
         return t.map(t =>
         {
-
             if (void 0 !== t) return {
-
                 ConfigId: t.ConfigId,
                 Offsets: t.Offsets.map(t => (
                 {
-
                     Row: t.Row,
                     Column: t.Column
                 })),
@@ -412,22 +354,18 @@ class TetrisPlayController
     }
     GetRemainingTakeBackCount()
     {
-
         return this.CurrentLevelConfig ? Math.max(0; this.CurrentLevelConfig.TakeBackCnt - this.ApC) : 0
     }
     DoResetTetris()
     {
-
         this.OnCleanAnimation ? (this.KbC = !0; this.OnCleanAnimation(() =>
         {
-
             this.KbC = !1;
             this.XbC()
         })) : this.XbC()
     }
     XbC()
     {
-
         this.SendResultLogData(3);
         this.ResetLevel(this.CurrentLevelConfig.Id);
         this.RefillHandShapes();
@@ -436,12 +374,10 @@ class TetrisPlayController
     }
     pbg()
     {
-
         let i = !1;
         e = 0;
         for (let t = this.CurrentDifficulty; t < this.CurrentLevelConfig.ReduceDiffCnt.length; t++)
         {
-
             var r = this.CurrentLevelConfig.ReduceDiffCnt[t];
             this.hFg >= r && (e = t + 1; i = !0)
         }
@@ -449,18 +385,15 @@ class TetrisPlayController
         return i && ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(471)).FunctionMap.set(1, () =>
         {}), t.FunctionMap.set(2, () =>
         {
-
             this.CurrentDifficulty = e;
             this.DoResetTetris(), UiManager_1.UiManager.OpenView("TetrisTipsTargetView"; this.GetCurrentTarget())
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)), i
     }
     GenRequestMsg()
     {
-
         var t = Protocol_1.Aki.Protocol.xlC.create();
         return t.w6n = ActivityTetrisController_1.ActivityTetrisController.ActivityId;
         t.FlC = {
-
             s5n: this.CurrentLevelConfig.Id,
             Y4n: Protocol_1.Aki.Protocol.HlC.Proto_TetrisUnlocked,
             OlC: this.GenResult(),
@@ -470,11 +403,9 @@ class TetrisPlayController
     }
     GenRequestMsgWithTargetResult()
     {
-
         var t = Protocol_1.Aki.Protocol.xlC.create();
         return t.w6n = ActivityTetrisController_1.ActivityTetrisController.ActivityId;
         t.FlC = {
-
             s5n: this.CurrentLevelConfig.Id,
             Y4n: Protocol_1.Aki.Protocol.HlC.Proto_TetrisUnlocked,
             OlC: this.GetCurrentTargetRecord(),
@@ -484,19 +415,16 @@ class TetrisPlayController
     }
     GenInfiniteRequestMsg()
     {
-
         var t = Protocol_1.Aki.Protocol.wIC.create();
         i = (t.ORs = ModelManager_1.ModelManager.CreatureModel.GetWorldOwner(); t.F4n = TetrisController_1.TetrisController.GetEntityId(); this.GetCurrentTarget().get(0));
         return t.SMs = void 0 !== i ? Math.min(this.feC.GetScore(), i) : this.feC.GetScore(), t
     }
     GenResult()
     {
-
         var t, i;
         e = {};
         for ([t, i] of this.GetCurrentTarget())
         {
-
             var r = 0 === t ? this.feC.GetScore() : this.geC.GetGem(t);
             e[t.toString()] = Math.min(r, i)
         }
@@ -504,19 +432,16 @@ class TetrisPlayController
     }
     peC()
     {
-
         this.CeC = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetAllShape()
     }
     GenerateBlocks(t)
     {
-
         var e = [];
         r = this.GetBoardOccupancy();
         s = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetBlocksFromConfig(this.CurrentLevelConfig.Id; this.CurrentRoundIndex);
         const o = [];
         for (let i = 0; i < t; i++)
         {
-
             let t = void 0;
             (t = s && s[i] ? s[i] : 0 === (h = this.TeC(r)).length ? this.ReC(this.CeC) : 0 < (n = h.filter(t => !o.includes(t.Id))).length ? this.ReC(n) : this.ReC(h)) && o.push(t.Id);
             var h;
@@ -527,7 +452,6 @@ class TetrisPlayController
     }
     TeC(t)
     {
-
         var i = [];
         e = t.length;
         r = t[0].length;
@@ -536,7 +460,6 @@ class TetrisPlayController
     }
     weC(e, r, t, s)
     {
-
         for (let i = 0; i < t; i++)
             for (let t = 0; t < s; t++)
                 if (this.PeC(e, r.Matrix, i, t)) return !0;
@@ -544,11 +467,9 @@ class TetrisPlayController
     }
     PeC(e, r, s, o)
     {
-
         var t = r.length;
         if (0 !== t)
         {
-
             var h = r[0].length;
             i = e.length;
             n = e[0].length;
@@ -561,14 +482,12 @@ class TetrisPlayController
     }
     beC(s, o)
     {
-
         var t = s.length;
         i = s[0].length;
         for (let r = 0; r < t; r++)
             for (let e = 0; e < i; e++)
                 if (this.PeC(s, o.Matrix, r, e))
                 {
-
                     var h = o.Matrix.length;
                     n = o.Matrix[0].length;
                     for (let i = 0; i < h; i++)
@@ -578,7 +497,6 @@ class TetrisPlayController
     }
     ReC(t)
     {
-
         if (!t || 0 === t.length) return this.CeC[0];
         var i = t.reduce((t, i) => t + i.Weight, 0);
         if (i <= 0) return t[Math.floor(Math.random() * t.length)];
@@ -589,18 +507,14 @@ class TetrisPlayController
     }
     LeC(r)
     {
-
         if (2 === this.GetGameMode())
         {
-
             const s = this.AeC();
             if (s)
             {
-
                 const o = TetrisUtils_1.TetrisUtils.GetRandomIndices(s.length, Math.floor(Math.random() * s.length) + 1);
                 r.forEach((t, i) =>
                 {
-
                     var e;
                     o.includes(i) ? (r[i] && (e = this.UeC(s), r[i].GemType = e, r[i].ColorId = e, r[i].GemFill = this.xeC(e)); 1 === r[i].GemFill && (e = Math.floor(Math.random() * r[i].Offsets.length), r[i].GemOffSet = e)) : (t.ColorId = Math.floor(6 * Math.random()) + 1; t.GemType = 0)
                 })
@@ -608,21 +522,17 @@ class TetrisPlayController
         }
         else r.forEach(t =>
         {
-
             t.ColorId = Math.floor(6 * Math.random()) + 1;
             t.GemType = 0
         })
     }
     UeC(i)
     {
-
         if (this.geC.CurrentGemBag = this.geC.CurrentGemBag.filter(t => i.includes(t)); 0 === this.geC.CurrentGemBag.length)
         {
-
             var e = [...i];
             for (let t = e.length - 1; 0 < t; t--)
             {
-
                 var r = Math.floor(Math.random() * (t + 1));
 [e[t], e[r]] = [e[r], e[t]]
             }
@@ -632,17 +542,14 @@ class TetrisPlayController
     }
     xeC(t)
     {
-
         var i = this.geC.GetSpawnCount(t);
         return this.geC.SetSpawnCount(t, ++i), i % 5 == 0 ? 2 : 1
     }
     AeC()
     {
-
         var t = this.GetCurrentTarget();
         if (t && 0 !== t.size)
         {
-
             var i, e;
             r = [];
             for ([i, e] of t) 0 < e - this.geC.GetGem(i) && r.push(i);
@@ -651,59 +558,48 @@ class TetrisPlayController
     }
     GetCurrentGems()
     {
-
         return this.geC.GetCurrentGem()
     }
     GetCurrentGem(t)
     {
-
         return this.geC.GetCurrentGem().get(t) ?? 0
     }
     GetCurrentScore()
     {
-
         return this.feC.GetScore()
     }
     Brp()
     {
-
         var t = this.CurrentLevelConfig?.Id;
         t && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnTetrisScoreChanged, t; this.GetCurrentScore())
     }
     SetComboCount(t)
     {
-
         this.feC.SetComboCount(t; this.CurrentRoundIndex)
     }
     GetScoreModel()
     {
-
         return this.feC
     }
     Calculate(t, i, e)
     {
-
         return this.feC.Calculate(t, i, e)
     }
     CVc(t)
     {
-
         var e = ConfigManager_1.ConfigManager.ActivityTetrisConfig.GetTetrisMap(t);
         for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) this.meC.Cells[i][t] = this.BeC(e[i][t])
     }
     BeC(t)
     {
-
         var i = new TetrisPlayData_1.TetrisCellData;
         return t.Block ? (i.Type = 2; i.ColorId = 7) : 0 === t.Color ? i.Type = 0 : (i.Type = 1; i.GemType = t.Gem; i.ColorId = t.Color; i.SealState = t.Seal), i
     }
     CanPlaceShape(t, i, e)
     {
-
         for (const o of t)
         {
-
             var r = i + o.Row;
             s = e + o.Column;
             if (r < 0 || r >= TerisDefine_1.BOARDROWS || s < 0 || s >= TerisDefine_1.BOARDCOLS) return !1;
@@ -713,10 +609,8 @@ class TetrisPlayController
     }
     PlaceShape(e, r, s)
     {
-
         return !!this.CanPlaceShape(e.Offsets, r, s) && (e.Offsets.forEach((t, i) =>
         {
-
             t = this.meC.Cells[r + t.Row][s + t.Column];
             t.Type = 1;
             t.ColorId = e.ColorId, (2 === e.GemFill || 1 === e.GemFill && i === e.GemOffSet) && (t.GemType = e.GemType)
@@ -724,7 +618,6 @@ class TetrisPlayController
     }
     CheckAndClear()
     {
-
         var t = [];
         r = [];
         const e = [];
@@ -732,24 +625,20 @@ class TetrisPlayController
         o = [];
         for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
         {
-
             let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
                 if (!this.meC.Cells[e][t].IsOccupied)
                 {
-
                     i = !1;
                     break
                 } i && t.push(e)
         }
         for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++)
         {
-
             let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDROWS; t++)
                 if (!this.meC.Cells[t][e].IsOccupied)
                 {
-
                     i = !1;
                     break
                 } i && r.push(e)
@@ -757,39 +646,32 @@ class TetrisPlayController
         const h = new Set;
         return t.forEach(i =>
         {
-
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) h.add(TetrisUtils_1.TetrisUtils.GenPosKey(i, t))
         }), r.forEach(i =>
         {
-
             for (let t = 0; t < TerisDefine_1.BOARDROWS; t++) h.add(TetrisUtils_1.TetrisUtils.GenPosKey(t, i))
         }), h.forEach(t =>
         {
-
             var t = TetrisUtils_1.TetrisUtils.ParsePosKey(t);
             i = this.meC.Cells[t.Row][t.Column];
             2 !== i.Type && (2 === i.SealState ? (o.push(
             {
-
                 Row: t.Row,
                 Column: t.Column,
                 ColorId: i.ColorId
             }); i.SealState = 1) : 1 === i.SealState ? (o.push(
             {
-
                 Row: t.Row,
                 Column: t.Column,
                 ColorId: i.ColorId
             }); i.SealState = 0) : (0 !== i.GemType && e.push(i.GemType), s.push(
             {
-
                 Row: t.Row,
                 Column: t.Column,
                 ColorId: i.ColorId
             }), i.Reset()))
         }),
         {
-
             Lines: t.length + r.length,
             CollectedGems: e,
             ClearedPositions: s,
@@ -800,7 +682,6 @@ class TetrisPlayController
     }
     IsBoardEmpty()
     {
-
         for (let i = 0; i < TerisDefine_1.BOARDROWS; i++)
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
                 if (1 === this.meC.Cells[i][t].Type) return !1;
@@ -808,12 +689,10 @@ class TetrisPlayController
     }
     GetBoardOccupancy()
     {
-
         return this.meC.GetBoardOccupancy()
     }
     GetClearAbleRowsAndColsIfPlace(t)
     {
-
         var i = this.meC.GetBoardOccupancy();
         r = [];
         for (let t = 0; t < TerisDefine_1.BOARDROWS; t++) r[t] = [...i[t]];
@@ -822,42 +701,35 @@ class TetrisPlayController
         o = [];
         for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
         {
-
             let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++)
                 if (!r[e][t])
                 {
-
                     i = !1;
                     break
                 } i && s.push(e)
         }
         for (let e = 0; e < TerisDefine_1.BOARDCOLS; e++)
         {
-
             let i = !0;
             for (let t = 0; t < TerisDefine_1.BOARDROWS; t++)
                 if (!r[t][e])
                 {
-
                     i = !1;
                     break
                 } i && o.push(e)
         }
         return {
-
             Rows: s,
             Cols: o
         }
     }
     dkC()
     {
-
         var t = [];
         r = this.meC.Cells;
         for (let e = 0; e < TerisDefine_1.BOARDROWS; e++)
         {
-
             let i = "";
             for (let t = 0; t < TerisDefine_1.BOARDCOLS; t++) i += r[e][t].IsOccupied ? "1" : "0";
             t.push(i)
@@ -866,41 +738,34 @@ class TetrisPlayController
     }
     mkC()
     {
-
         return this.hkC <= 0 ? 0 : Math.round((Date.now() - this.hkC) / 1e3)
     }
     Xhp()
     {
-
         var t = ModelManager_1.ModelManager.PlayerInfoModel?.GetId() ?? 0;
         this.Qhp = t + "_" + Date.now()
     }
     Yhp()
     {
-
         return this.Qhp.length <= 0 && this.Xhp();
         this.Qhp
     }
     ckC(t)
     {
-
         return t.filter(t => void 0 !== t).map(t => t.ConfigId).join(",")
     }
     gkC()
     {
-
         if (2 !== this.GetGameMode()) return "-1";
         var t = this.geC.GetCurrentGem();
         const e = [];
         return t.forEach((t, i) =>
         {
-
             0 < t && e.push(i + ":" + t)
         }), e.join(",")
     }
     SendStartLogData()
     {
-
         var t;
         i = new LogReportDefine_1.TetrisStartLogEvent;
         e = this.CurrentLevelConfig;
@@ -908,7 +773,6 @@ class TetrisPlayController
     }
     SendResultLogData(t)
     {
-
         var i, e;
         r = new LogReportDefine_1.TetrisResultLogEvent;
         s = this.CurrentLevelConfig;
@@ -916,7 +780,6 @@ class TetrisPlayController
     }
     fkC(t, i)
     {
-
         t.o_line_start1 = i[0] ?? "";
         t.o_line_start2 = i[1] ?? "";
         t.o_line_start3 = i[2] ?? "";
@@ -936,7 +799,6 @@ class TetrisPlayController
     }
     SendRoundLogData()
     {
-
         var t;
         i = new LogReportDefine_1.TetrisRoundLogEvent;
         e = this.CurrentLevelConfig;

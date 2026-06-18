@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelConditionCenter = void 0;
@@ -243,27 +242,22 @@ LevelConditionWorldMapGuide_1 = require("./LevelConditionWorldMapGuide");
 E_LGC = LevelGeneralDefine_1.ELevelGeneralCondition;
 class LevelConditionCenter
 {
-
     static StartMusicBeatCounter(e)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 79, "[音乐节拍] 音乐节拍开始计数", ["MusicEventType", e]);
         this.Lgd.set(e, 0)
     }
     static AddMusicBeatCounter(e)
     {
-
         var i = this.Lgd.get(e);
         void 0 === i ? Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 79, "[音乐节拍] 添加音乐节拍计数失败, 音乐类型计数器不存在", ["EMusicEventType", e]) : (LevelConditionCenter.MusicBeatLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 79, "[音乐节拍] 音乐节拍增加计数", ["MusicEventType", e], ["BeatCount", i + 1]); this.Lgd.set(e, i + 1))
     }
     static GetMusicBeatCounter(e)
     {
-
         return this.Lgd.get(e)
     }
     static RegistConditions()
     {
-
         this.$Te(E_LGC.DistanceLess, LevelConditionDistanceLess_1.LevelConditionDistanceLess);
         this.$Te(E_LGC.SelfTagCheck, LevelConditionSelfTagCheck_1.LevelConditionSelfTagCheck);
         this.$Te(E_LGC.ItemCheck, LevelConditionItemCheck_1.LevelConditionItemCheck);
@@ -584,57 +578,46 @@ class LevelConditionCenter
     }
     static $Te(e, i, n)
     {
-
         this.JTe.set(e,
         {
-
             LevelCondition: new i,
             EventNames: n || []
         })
     }
     static YTe(e, i)
     {
-
         this.zTe.set(e, new i)
     }
     static GetCondition(e)
     {
-
         if (this.JTe.has(e)) return this.JTe.get(e).LevelCondition
     }
     static GetCodeCondition(e)
     {
-
         return this.zTe.get(e)
     }
     static GetConditionEventNames(e)
     {
-
         return this.JTe.has(e) ? this.JTe.get(e).EventNames : []
     }
     static GetConditionExParams(e)
     {
-
         return this.ZTe.get(e)
     }
     static SetConditionExParams(e, i)
     {
-
         this.ZTe.set(e, i)
     }
     static GmDebugMonitor(e)
     {
-
         this.eLe = e ? new Map : void 0
     }
     static GmDebugCheckCondition(e)
     {
-
         return !!this.eLe && !!this.eLe.has(e) && (this.eLe.get(e) ?? !1)
     }
     static GmDebugConditionResultCache(e, i)
     {
-
         this.eLe && this.eLe.set(e, i)
     }
 }(exports.LevelConditionCenter = LevelConditionCenter).JTe = new Map;

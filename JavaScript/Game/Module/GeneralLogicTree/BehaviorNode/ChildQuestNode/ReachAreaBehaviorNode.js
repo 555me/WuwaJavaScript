@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ReachAreaBehaviorNode = void 0;
@@ -27,10 +26,8 @@ MIN_FACTOR = 200;
 MAX_FACTOR = 1e3;
 class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.l$t = void 0;
         this._$t = -0;
@@ -53,7 +50,6 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
         this.IRe = void 0;
         this.OnTick = () =>
         {
-
             this.IRe = void 0;
             var e = this.DoTaskAndGetNewInterval();
             this.IRe = TimerSystem_1.GameplayTimerSystem.Delay(this.OnTick, e)
@@ -63,7 +59,6 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     {}
     OnCreate(e)
     {
-
         if (!super.OnCreate(e)) return !1;
         e = e.Condition;
         if (e.Type !== IQuest_1.EChildQuest.ReachArea) return !1;
@@ -77,19 +72,16 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
         t = e.RangeEntities;
         if (this.OJa = void 0 !== t && 0 < t.length; this.OJa)
         {
-
             this.vFu = [];
             for (const l of t) this.vFu.push(l)
         }
         if (i)
         {
-
             this._$t = e.Range;
             var r = (0, IComponent_1.getComponent)(i.ComponentsData, "RangeComponent");
             s = (this.m$t = r.Shape.Type, i.Transform.Pos);
             switch (r.Shape.Type)
             {
-
                 case "Sphere":
                     var h = r.Shape.Center;
                     this.l$t = Vector_1.Vector.Create(s.X + (h?.X ?? 0), s.Y + (h?.Y ?? 0), s.Z + (h?.Z ?? 0));
@@ -121,12 +113,10 @@ class ReachAreaBehaviorNode extends ChildQuestNodeBase_1.ChildQuestNodeBase
     }
     OnDestroy()
     {
-
         super.OnDestroy()
     }
     OnStart(e)
     {
-
         super.OnStart(e);
         this.IRe = TimerSystem_1.GameplayTimerSystem.Delay(this.OnTick, MIN_INTERVAL), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(GeneralLogicTreeUtil_1.GENERAL_LOGIC_TREE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 72, "ReachAreaBehaviorNode.OnStart", ["PbDataId";
 this.wDe], ["NodeId";
@@ -134,12 +124,10 @@ this.NodeId])
     }
     OnEnd(e)
     {
-
         this.IRe && (TimerSystem_1.GameplayTimerSystem.Remove(this.IRe); this.IRe = void 0)
     }
     DoTaskAndGetNewInterval()
     {
-
         var e;
         return this.wY++;
         this.Blackboard?.DungeonId !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.Id || ModelManager_1.ModelManager.TeleportModel.IsTeleport || this.Submitting || !this.Blackboard.IsTracking && this.wY % 2 != 0 || ModelManager_1.ModelManager.SceneTeamModel.IsAllDid() || this.OJa ? MAX_INTERVAL : (e = this.M$t(), 0 < ModelManager_1.ModelManager.SundryModel.GetModuleDebugLevel(GeneralLogicTreeUtil_1.GENERAL_LOGIC_TREE_DEBUG_KEY) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("GeneralLogicTree", 72, "ReachAreaBehaviorNode.CheckReached", ["DistAndSpeedFactor", e], ["PbDataId";
@@ -148,10 +136,8 @@ this.NodeId]), 1 < e ? MathUtils_1.MathUtils.RangeClamp(e, MIN_FACTOR, MAX_FACTO
     }
     M$t()
     {
-
         if (this.a$t && 0 < this.a$t.length)
         {
-
             if (!SceneTeamController_1.SceneTeamController.IsMatchRoleOption(this.a$t)) return MathUtils_1.MathUtils.LargeNumber
         }
         else if (ModelManager_1.ModelManager.SceneTeamModel.IsPhantomTeam) return MathUtils_1.MathUtils.LargeNumber;
@@ -165,7 +151,6 @@ this.NodeId]), 1 < e ? MathUtils_1.MathUtils.RangeClamp(e, MIN_FACTOR, MAX_FACTO
         let s = MathUtils_1.MathUtils.LargeNumber;
         switch (this.m$t)
         {
-
             case "Sphere":
                 this.l$t && (s = Vector_1.Vector.Distance(this.c$t; this.l$t) - this._$t);
                 break;
@@ -180,17 +165,14 @@ this.NodeId]), 1 < e ? MathUtils_1.MathUtils.RangeClamp(e, MIN_FACTOR, MAX_FACTO
     }
     CheckCanSubmitAboutFocusMode()
     {
-
         return this.BtType !== Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest || !ModelManager_1.ModelManager.QuestNewModel.CheckNeedBanQuestPushByFocusMode(this.Blackboard.TreeConfigId) || !!ModelManager_1.ModelManager.LevelLoadingModel.CheckLoadingPerformExist(3) || !ControllerHolder_1.ControllerHolder.InputController.IsAllMoveEnable()
     }
     GetTargetPosition()
     {
-
         return this.l$t
     }
     GetRangePbDataIds()
     {
-
         var e = [];
         if (this.vFu)
             for (const t of this.vFu) e.push(t);
@@ -198,10 +180,8 @@ this.NodeId]), 1 < e ? MathUtils_1.MathUtils.RangeClamp(e, MIN_FACTOR, MAX_FACTO
     }
     DrawRange(e, t, i)
     {
-
         switch (this.m$t)
         {
-
             case "Sphere":
                 this.l$t && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World; this.l$t.ToUeVector(); this._$t, i, e, t);
                 break;

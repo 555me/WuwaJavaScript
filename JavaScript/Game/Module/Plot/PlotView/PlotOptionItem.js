@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotOptionItem = void 0;
@@ -33,10 +32,8 @@ PlotView_1 = require("./PlotView");
 PlotViewHud_1 = require("./PlotViewHud");
 class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor(t)
     {
-
         super();
         this.$_i = void 0;
         this.fzi = 0;
@@ -54,35 +51,28 @@ class PlotOptionItem extends GridProxyAbstract_1.GridProxyAbstract
         this.Qtt = void 0;
         this.lqt = () =>
         {
-
             !Info_1.Info.IsInTouch() && this.yzi instanceof PlotViewHud_1.PlotViewHud && this.qqo()
         };
         this.Lke = () =>
         {
-
             var t;
             return !this.$_i.IsPlayingReleaseSequence && (t = this.$_i.GetToggleItem().GetToggleState(), !this.aui || 1 !== t)
         };
         this._ui = () =>
         {
-
             this.tui && this.tui(this)
         };
         this.uui = () =>
         {
-
             this.iui && this.iui(this)
         };
         this.OptionClick = (t = 0) =>
         {
-
             var i;
             this.IsOptionConditionSatisfied() ? ModelManager_1.ModelManager.PlotModel.OptionEnable ? (ModelManager_1.ModelManager.PlotModel.OptionEnable = !1; this.aui = !0; this.$_i.PlayReleaseSequence().then(() =>
             {
-
                 switch (this.Option?.OnClick?.(); this.$_i.SetRaycastTarget(!1); this.fzi)
                 {
-
                     case 0:
                         this.vzi ? (ControllerHolder_1.ControllerHolder.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type); this.vzi.SecondConfirmHandle = TsInteractionUtils_1.TsInteractionUtils.HandleInteractionSecondConfirm(this.Mzi; this.vzi; this.Eom)) : ControllerHolder_1.ControllerHolder.PlotController.EndInteraction();
                         break;
@@ -96,7 +86,6 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
         };
         this.Eom = (t, i, e) =>
         {
-
             ControllerHolder_1.ControllerHolder.PlotController.EndInteraction("Flow" === this.Mzi.Type.Type);
             this.vzi.SecondConfirmHandle === t && InteractConfirmController_1.InteractConfirmController.CheckHandleValid(t) && i && e && TsInteractionUtils_1.TsInteractionUtils.HandleInteractionOptionNew(this.Mzi; this.vzi);
             this.vzi.SecondConfirmHandle = 0
@@ -105,40 +94,32 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]], !Info_1.Info.IsInTouch() && this.yzi instanceof PlotViewHud_1.PlotViewHud && this.ComponentRegisterInfos.push([2, UE.UIItem])
     }
     async OnBeforeStartAsync()
     {
-
         var t = this.GetItem(0);
         this.$_i = new ToggleActionItem_1.ToggleActionItem, await this.$_i.CreateThenShowByActorAsync(t.GetOwner()), !Info_1.Info.IsInTouch() && this.yzi instanceof PlotViewHud_1.PlotViewHud && (this.Qtt = new InputMultiKeyItem_1.InputMultiKeyItem; t = this.GetItem(2)) && await this.Qtt?.CreateByActorAsync(t.GetOwner())
     }
     qqo()
     {
-
         Info_1.Info.IsInGamepad() ? 0 === this.OptionIndex ? this.Qtt?.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: InputMappingsDefine_1.actionMappings.D级限时选项_1
         }) : 1 === this.OptionIndex && this.Qtt?.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: InputMappingsDefine_1.actionMappings.D级限时选项_2
         }) : 0 === this.OptionIndex ? this.Qtt?.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: InputMappingsDefine_1.actionMappings.切换角色1
         }) : 1 === this.OptionIndex && this.Qtt?.RefreshByActionOrAxis(
         {
-
             ActionOrAxisName: InputMappingsDefine_1.actionMappings.切换角色2
         });
         this.Qtt?.Show()
     }
     OnStart()
     {
-
         this.aui = !1;
         this.$_i.SetFunction(this.OptionClick);
         this.$_i.GetToggleItem().OnUndeterminedClicked.Add(this.OptionClick);
@@ -147,45 +128,37 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     OnBeforeDestroy()
     {
-
         this.Tzi();
         this.$_i.Destroy(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt)
     }
     Izi()
     {
-
         var t = this.$_i.GetToggleItem();
         t.OnHover.Add(this._ui), t.OnUnHover.Add(this.uui)
     }
     Tzi()
     {
-
         var t = this.$_i.GetToggleItem();
         t.OnHover.Clear(), t.OnUnHover.Clear()
     }
     BindOnHover(t)
     {
-
         this.tui = t
     }
     BindOnUnHover(t)
     {
-
         this.iui = t
     }
     SetSelectedDisplay(t)
     {
-
         if (this.GetItem(1).SetUIActive(t), (!t || !InputDevice_1.InputDevice.IsInTouch()) && this.$_i)
         {
-
             const i = this.$_i.GetToggleItem();
             if (i)
                 if (t) i.SetToggleState(0, !1);
             i.SetToggleState(1, !1);
             else if (this.CheckToggleGray())
             {
-
                 const i = this.$_i.GetToggleItem();
                 void i.SetToggleState(2)
             }
@@ -194,7 +167,6 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     SetupSubtitleOption(t, i)
     {
-
         this.fzi = 1;
         this.Option = t;
         this.pzi = t.Config.TidTalkOption;
@@ -207,7 +179,6 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     SetupInteractiveOption(t, i)
     {
-
         this.fzi = 0;
         this.Mzi = t;
         this.vzi = i;
@@ -217,7 +188,6 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     SetupLeaveOption(t)
     {
-
         this.Szi = !0;
         this.fzi = 0;
         this.Mzi = void 0;
@@ -226,30 +196,24 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     fui()
     {
-
         let i = void 0;
         switch (this.fzi)
         {
-
             case 0:
             {
-
                 if (!this.Mzi)
                 {
-
                     var e = this.IsLeaveItem() ? "Leave" : "Dialog";
                     i = this.Dzi(e);
                     break
                 }
                 if (this.IsTask())
                 {
-
                     var s = this.Mzi.Context;
                     if (!s) break;
                     let t = void 0;
                     switch (s.Type)
                     {
-
                         case 2:
                             t = s.QuestId;
                             break;
@@ -276,10 +240,8 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     wlg()
     {
-
         if (this.Option)
         {
-
             let t = !1;
             let i = 1;
             (t = this.Option.Config.ChangeIcon && ((e = this.Option.Config.ChangeIcon.ChangeWhenMatchConditions) && (t = t || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e, void 0)); this.Option.Config.ChangeIcon.ChangeWhenSelectedInCurrentTalk) ? t || ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi; this.OptionIndex) : t) ? i = this.Option.Config.ChangeIcon.Icon: this.Option.Config.Icon && (i = this.Option.Config.Icon);
@@ -289,7 +251,6 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     Lzi(t, i)
     {
-
         let e = i;
         1 === this.fzi && (e = ModelManager_1.ModelManager.PlotModel.PlotTextReplacer.Replace(e));
         this.$_i.SetToggleTexture(t);
@@ -297,19 +258,16 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     Dzi(t)
     {
-
         t = GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("EInteractIcon." + t) ?? GlobalConfigFromCsvByName_1.configGlobalConfigFromCsvByName.GetConfig("EInteractDefaultIcon." + t);
         return void 0 === t ? "" : t.Value
     }
     IsTask()
     {
-
         var t = this.Mzi?.Context;
         return !!t && (2 === t.Type || 6 === t.Type && t.BtType === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest)
     }
     IsOpenSystemBoard()
     {
-
         if ("Actions" === this.Mzi?.Type?.Type)
             for (const t of (this.Mzi?.Type).Actions)
                 if ("OpenSystemBoard" === t.Name) return !0;
@@ -317,22 +275,18 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     IsLeaveItem()
     {
-
         return this.Szi
     }
     IsOptionConditionSatisfied()
     {
-
         return !(this.Mzi && !this.Mzi.ConditionCheck || this.Option && !this.Option.ConditionCheck)
     }
     CheckToggleGray()
     {
-
         return !this.Szi && (this.Mzi ? !this.Mzi.ConditionCheck : !this.Option?.ConditionCheck || !!this.Option?.Config.ReadMarkEnabled && !this.Option.Config.ChangeIcon && ModelManager_1.ModelManager.PlotModel.IsOptionGray(this.Ezi; this.OptionIndex))
     }
     Refresh(t, i, e)
     {
-
         this.Mzi = void 0;
         this.Option = void 0, t ? t instanceof LevelGameplayActionsDefine_1.CommonInteractOption ? this.Rzi(t) : this.Uzi(t) : this.Azi();
         this.aui = !1;
@@ -341,28 +295,23 @@ this.Ezi]) : (i = this.Mzi?.LockTips?.TidHintText ?? this.Option?.Config.OptionL
     }
     Rzi(t)
     {
-
         this.yzi instanceof PlotView_1.PlotView && (this.SetupInteractiveOption(t; this.yzi.InteractController); this.SetActive(!0))
     }
     Azi()
     {
-
         var t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(TextById_1.configTextById.GetConfig("Leave").TextContent);
         this.SetupLeaveOption(t)
     }
     Uzi(t)
     {
-
         this.SetupSubtitleOption(t; this.yzi.CurrentSubtitle.Id)
     }
     GetToggleItem()
     {
-
         return this.$_i?.GetToggleItem()
     }
     GetDisplayCharLength()
     {
-
         return this.$_i?.GetToggleText().GetDisplayCharLength() ?? 0
     }
 }

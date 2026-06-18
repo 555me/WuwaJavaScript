@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CombinationAxisHandle = void 0;
@@ -16,10 +15,8 @@ InputDistributeDefine_1 = require("../Ui/InputDistribute/InputDistributeDefine")
 InputMappingsDefine_1 = require("../Ui/InputDistribute/InputMappingsDefine");
 class CombinationAxisHandle
 {
-
     constructor()
     {
-
         this.Hde = void 0;
         this.PressMainKeyTimeStamp = 0;
         this.Jde = void 0;
@@ -29,22 +26,18 @@ class CombinationAxisHandle
     }
     Clear()
     {
-
         this.Jde = void 0
     }
     PressAnyKey(t)
     {
-
         this.Hde ? 0 < this.n$g.size && this.n$g.add(t) : InputSettingsManager_1.InputSettingsManager.IsCombinationAxisMainKey(t) ? this.Xde(t) : this.n$g.add(t)
     }
     ReleaseAnyKey(t)
     {
-
         this.Hde === t ? this.Yde() : this.n$g.delete(t)
     }
     Xde(t)
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("InputSettings", 10, "[Input]按下组合Axis主键", ["MainKeyName", t]);
         this.Hde = t;
         this.PressMainKeyTimeStamp = TimeUtil_1.TimeUtil.GetServerTimeStamp();
@@ -52,11 +45,9 @@ class CombinationAxisHandle
     }
     Yde()
     {
-
         for (const i of this.Jde.values())
             for (const e of i)
             {
-
                 var t = e.GetAxisName();
                 ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(t, 0)
             }
@@ -66,27 +57,22 @@ class CombinationAxisHandle
     }
     Tick(t)
     {
-
         if (0 < this.n$g.size) this.InCombinationAxis = !1;
         else if (this.Jde)
             if (this.Jde.size <= 0) this.InCombinationAxis = !1;
             else
             {
-
                 let t = !1;
                 var i = Global_1.Global.CharacterController;
                 if (Info_1.Info.AxisInputOptimize)
                 {
-
                     this.M7a.clear();
                     for (var [e, n] of this.Jde)
                     {
-
                         var s = InputSettings_1.InputSettings.GetUeKey(e);
                         r = i.GetInputAnalogKeyState(s);
                         for (const g of n)
                         {
-
                             var o;
                             a = g.GetAxisName();
                             a && !this.M7a.has(a) && (0 !== r && this.M7a.add(a); o = r * g.GetSourceAxisValue(e); t = t || Math.abs(o) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(a, o))
@@ -96,12 +82,10 @@ class CombinationAxisHandle
                 else
                     for (var [u, h] of this.Jde)
                     {
-
                         var p = InputSettings_1.InputSettings.GetUeKey(u);
                         _ = i.GetInputAnalogKeyState(p);
                         for (const I of h)
                         {
-
                             var l = I.GetAxisName();
                             f = _ * I.GetSourceAxisValue(u);
                             t = t || Math.abs(f) > InputDistributeDefine_1.AXIS_TOLERANCE, ControllerHolder_1.ControllerHolder.InputDistributeController.InputAxis(l, f)
@@ -113,14 +97,11 @@ class CombinationAxisHandle
     }
     CheckCombinationAxis(t)
     {
-
         if (this.Hde && this.InCombinationAxis)
         {
-
             var i = InputSettingsManager_1.InputSettingsManager.GetAxisBinding(t);
             if (i)
             {
-
                 var e = [];
                 i.GetKeyNameList(e);
                 for (const n of e)
@@ -131,12 +112,10 @@ class CombinationAxisHandle
     }
     Bu0(t, i)
     {
-
         t = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByKeyName(t, i);
         if (t)
             for (const n of t)
             {
-
                 var e = n.GetAxisName();
                 if (e && ControllerHolder_1.ControllerHolder.InputDistributeController.HasAxisBind(e)) return !0
             }
@@ -144,7 +123,6 @@ class CombinationAxisHandle
     }
     Du0(t, i)
     {
-
         t = InputSettingsManager_1.InputSettingsManager.GetCombinationAxisBindingByKeyName(t, i);
         if (t)
             for (const e of t)

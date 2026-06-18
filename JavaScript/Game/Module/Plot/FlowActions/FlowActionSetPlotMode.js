@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionSetPlotMode = void 0;
@@ -28,10 +27,8 @@ DEFAULT_FADE_DURATION = .5;
 SAFE_DISTANCE_SQAURED = 3e3;
 class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Y$i = !1;
         this.J$i = void 0;
@@ -42,13 +39,11 @@ class FlowActionSetPlotMode extends FlowActionBase_1.FlowActionBase
         this.Fnp = void 0;
         this.tYi = e =>
         {
-
             ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && this.Z$i < GUARANTEED_WAIT_TIME ? this.Z$i += e : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "C级剧情等待交互转身-结束", ["waitTime";
 this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z$i); this.Z$i = 0; this.z$i = -1; this.J$i.SetResult(); this.J$i = void 0)
         };
         this.Ilt = () =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情前保底传送 -结束");
             var e = this.w9s;
             this.w9s = void 0;
@@ -57,7 +52,6 @@ this.Z$i]), ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.z
     }
     OnExecute()
     {
-
         this.Y$i = this.Context.HasAdjustCamera;
         var e = this.ActionInfo.Params;
         ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i);
@@ -70,18 +64,15 @@ this.b9s();
 this.tJ();
 this.Vwp(e)], Promise.all(e).finally(() =>
         {
-
             this.FinishExecute(!0)
         }))
     }
     async Vwp(e)
     {
-
         var t = this.nYi();
         i = ModelManager_1.ModelManager.SequenceModel.SkipUiWaiting;
         e = (e.FilmModeConfig?.IsAdaptFilmAspectRatio && (ModelManager_1.ModelManager.PlotModel.HasEnterMovieMode = !0, await t; e = ControllerHolder_1.ControllerHolder.MovieModeController.EnterMovieMode(
         {
-
             BlendTime: 0,
             IsBanAdaptation: !GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation)
         }), i || await e); this.oYi());
@@ -89,14 +80,11 @@ this.Vwp(e)], Promise.all(e).finally(() =>
     }
     async tJ()
     {
-
         if (!ModelManager_1.ModelManager.PlotModel.HasLoadEventType)
         {
-
             const e = new CustomPromise_1.CustomPromise;
             ResourceSystem_1.ResourceSystem.LoadTypeAsync("BP_KuroMasterSeqEvent_C", () =>
             {
-
                 ModelManager_1.ModelManager.PlotModel.HasLoadEventType = !0;
                 e.SetResult()
             }), await e.Promise
@@ -104,30 +92,24 @@ this.Vwp(e)], Promise.all(e).finally(() =>
     }
     async A31()
     {
-
         await this.rYi(), ModelManager_1.ModelManager.PlotModel.PlotConfig.ShouldSwitchMainRole && (await ModelManager_1.ModelManager.SceneTeamModel.LoadTeamPromise?.Promise, ControllerHolder_1.ControllerHolder.PlotController.RequestChangeRole())
     }
     async oYi()
     {
-
         const t = new CustomPromise_1.CustomPromise;
         ControllerHolder_1.ControllerHolder.PlotController.OpenCurrentPlotView(e =>
         {
-
             e || ControllerHolder_1.ControllerHolder.FlowController.LogError("剧情打开界面失败");
             t.SetResult()
         }; this.Context.UiParam; this.Context.FlowIncId), await t.Promise, await this.SOu()
     }
     async SOu()
     {
-
         const i = new Array;
         if (this.Fnp)
         {
-
             for (const e of this.Fnp) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(e, UE.BP_SequenceData_C; e =>
             {
-
                 if (e?.GeneratedData?.PreloadUiArray)
                     for (const t of (0, ObjectUtils_1.ueArrayToArray)(e.GeneratedData.PreloadUiArray)) i.push(t)
             });
@@ -136,19 +118,15 @@ this.Vwp(e)], Promise.all(e).finally(() =>
         }
         0 !== i.length && await ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PrePreloadOpenBackgroundUi", async e =>
         {
-
             await e.PrePreloadOpenBackgroundUi(i)
         })
     }
     async nYi()
     {
-
         var e;
         this.eYi && (ModelManager_1.ModelManager.PlotModel.IsFadeIn = !0, await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(0, 3, "FlowActionSetPlotMode_WaitFadeIn", void 0 !== this.eYi?.Ease?.Duration ? this.eYi.Ease.Duration : DEFAULT_FADE_DURATION; this.eYi.ScreenType); e = {
-
             ActionInfo:
             {
-
                 Name: "FadeInScreen",
                 Params: this.eYi
             }
@@ -156,28 +134,23 @@ this.Vwp(e)], Promise.all(e).finally(() =>
     }
     async rYi()
     {
-
         "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && ModelManager_1.ModelManager.InteractionModel.IsInteractionTurning && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "C级剧情等待交互转身-开始"); this.J$i = new CustomPromise_1.CustomPromise; this.Z$i = 0; this.z$i = ControllerHolder_1.ControllerHolder.PlotController.AddTick(this.tYi), await this.J$i.Promise)
     }
     async b9s()
     {
-
         var e, t;
         ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() || (e = Global_1.Global.BaseCharacter?.CharacterActorComponent?.ActorLocationProxy; this.Context?.Pos ? (t = Vector_1.Vector.Dist(e; this.Context.Pos), Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情坐标检查", ["dist", t], ["cur", e], ["target";
 this.Context.Pos]), t > SAFE_DISTANCE_SQAURED && (Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "剧情前保底传送 -开始"); this.w9s = new CustomPromise_1.CustomPromise, FlowNetworks_1.FlowNetworks.RequestSafeTeleport(this.Context.FlowIncId; e =>
         {
-
             e ? EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt) : this.w9s.SetResult()
         }), await this.w9s.Promise)) : Log_1.Log.CheckInfo() && Log_1.Log.Info("Plot", 26, "无剧情保底坐标点", ["curPos", e]))
     }
     OnInterruptExecute()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.TeleportComplete; this.Ilt) && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.TeleportComplete; this.Ilt); this.Ilt())
     }
     OnBackgroundExecute()
     {
-
         var e = this.ActionInfo.Params;
         ModelManager_1.ModelManager.PlotModel.PlotConfig.SetMode(e), ModelManager_1.ModelManager.PlotModel.ApplyPlotConfig(this.Y$i);
         ModelManager_1.ModelManager.PlotModel.IsFadeIn = void 0 !== e.FastFadeIn;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FlowActionPlaySequenceData = void 0;
@@ -16,56 +15,45 @@ FlowNetworks_1 = require("../Flow/FlowNetworks");
 FlowActionBase_1 = require("./FlowActionBase");
 class FlowActionPlaySequenceData extends FlowActionBase_1.FlowActionBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.owt = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "PlaySequenceData Seq开始播放允许跳过"), ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!0)
         };
         this.Mxe = () =>
         {
-
             ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotSequencePlay; this.owt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay; this.owt);
             this.FinishExecute(!0)
         }
     }
     OnExecute()
     {
-
         var e;
         t = this.ActionInfo.Params;
         StringUtils_1.StringUtils.IsEmpty(t.Path) ? (ControllerHolder_1.ControllerHolder.FlowController.LogError("SequenceData路径为空"); this.FinishExecute(!0)) : ("LevelA" === (e = ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel) || "ControlEntity" === e ? ModelManager_1.ModelManager.SequenceModel.Type = 0 : "LevelB" === e && (ModelManager_1.ModelManager.SequenceModel.Type = 1); this.Context.IsBackground ? ControllerHolder_1.ControllerHolder.SequenceController.LoadData(t, () =>
         {
-
             this.Q$i().finally(() =>
             {
-
                 this.FinishExecute(!0)
             })
         }) : (EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.PlotSequencePlay; this.owt), ControllerHolder_1.ControllerHolder.SequenceController.Play(t, []; this.Mxe, "ControlEntity" !== e, !0; this.Context.IsWaitRenderData, 1, !1, "ControlEntity" === e)))
     }
     OnInterruptExecute()
     {
-
         ControllerHolder_1.ControllerHolder.FlowController.EnableSkip(!1), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.PlotSequencePlay; this.owt) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlotSequencePlay; this.owt);
         this.Q$i().finally(() =>
         {
-
             this.FinishExecute(!0)
         })
     }
     OnBackgroundExecute()
     {
-
         this.OnExecute()
     }
     async Q$i()
     {
-
         var e = ModelManager_1.ModelManager.SequenceModel.IsFadeEnd.length - 1;
         e = (ModelManager_1.ModelManager.PlotModel.IsFadeIn = 0 <= e && ModelManager_1.ModelManager.SequenceModel.IsFadeEnd[e], ModelManager_1.ModelManager.SequenceModel.CurFinalPos.length - 1);
         t = 0 <= e ? ModelManager_1.ModelManager.SequenceModel.CurFinalPos[e] : void 0;

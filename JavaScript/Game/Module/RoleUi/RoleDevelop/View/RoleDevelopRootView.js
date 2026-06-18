@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopRootView = void 0;
@@ -35,10 +34,8 @@ RoleDevelopProjectWeaponPanel_1 = require("./RoleDevelopProjectWeaponPanel");
 RoleDevelopTagItem_1 = require("./RoleDevelopTagItem");
 class RoleDevelopRootView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.OpenParam = void 0;
         this.oOp = void 0;
@@ -61,43 +58,36 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
         this.yil = void 0;
         this.dV1 = () =>
         {
-
             this.CloseMe()
         };
         this.gOp = () =>
         {
-
             var e = new RoleDevelopHotRoleGridItem_1.RoleDevelopHotRoleGridItem;
             return e.BindOnExtendToggleStateChanged(this.fOp), e.BindOnCanExecuteChange(this.COp), e
         };
         this.pOp = () =>
         {
-
             var e = new RoleDevelopGridItem_1.RoleDevelopGridItem;
             return e.BindOnExtendToggleStateChanged(this.vOp), e.BindOnCanExecuteChange(this.yOp), e
         };
         this.vOp = e =>
         {
-
             this.e9p(e.Data)
         };
         this.yOp = (e, t, i) => !!this.aOp || e.GetId() !== this.sOp?.GetId();
         this.fOp = e =>
         {
-
             this.t9p(e.Data)
         };
         this.COp = (e, t, i) => !this.aOp || e.GetId() !== this.sOp?.GetId();
         this.MOp = () =>
         {
-
             var e = new RoleDevelopCategoryItem_1.RoleDevelopCategoryItem;
             return e.SetToggleCallback(this.EOp);
             e.SetCanExecuteCallback(this.IOp), e
         };
         this.EOp = e =>
         {
-
             this._Op.DeselectCurrentGridProxy();
             this._Op.SelectGridProxyByKey(e.CategoryType);
             this.lOp = e.CategoryType;
@@ -107,31 +97,26 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
         this.IOp = e => e.CategoryType !== this.lOp;
         this.Z4d = () =>
         {
-
             var e = this.sOp.GetId();
             e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === e ? 0 : e;
             ControllerHolder_1.ControllerHolder.RoleController.RequestUpdateDevelopTarget(e, 2)
         };
         this.S9d = () =>
         {
-
             this.eVd();
             this.tFe.RefreshWithoutDataSync();
             this.nOp.RefreshWithoutDataSync()
         };
         this.To_ = () =>
         {
-
             this.X10 = !0
         };
         this.qdi = e =>
         {
-
             void 0 !== this.lOp && (this.cOp.get(this.lOp).OnCommonItemCountAnyChange(e); this.TKp())
         };
         this.TOp = (e, t, i) =>
         {
-
             var s = e;
             this.m0o = s;
             const o = new Map;
@@ -139,12 +124,10 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
             const r = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId;
             this.uOp.sort((e, t) =>
             {
-
                 e = e.GetId();
                 t = t.GetId();
                 if (0 < r)
                 {
-
                     if (e === r) return -1;
                     if (t === r) return 1
                 }
@@ -155,27 +138,23 @@ class RoleDevelopRootView extends UiViewBase_1.UiViewBase
         };
         this.ROp = () =>
         {
-
             void 0 === this.sOp && (this.sOp = this.uOp[0]);
             var e = this.sOp.GetId();
             this.gYp(e) && (this.tFe.SelectGridProxyByKey(e); this.e9p(this.sOp))
         };
         this.LOp = () =>
         {
-
             var e = this.sOp.GetId();
             this.gYp(e) || (this.nOp.SelectGridProxyByKey(e, !0); this.t9p(this.sOp))
         };
         this.wOp = () =>
         {
-
             var e = this.sOp.GetId();
             RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(e) ? ControllerHolder_1.ControllerHolder.ChannelController.OpenGameIntroduction() : ControllerHolder_1.ControllerHolder.ChannelController.OpenGameIntroductionByRoleId(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIGridLayout], [2, UE.UIGridLayout], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UITexture], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIItem], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UIItem], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIItem], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIExtendToggle], [23, UE.UIButtonComponent], [24, UE.UIScrollViewWithScrollbarComponent]];
         this.BtnBindInfo = [[22;
 this.Z4d], [23;
@@ -183,7 +162,6 @@ this.wOp]]
     }
     async OnBeforeStartAsync()
     {
-
         this.Fq(), RoleController_1.RoleController.RequestRoleDevelopVisionRecommendData(), await RoleController_1.RoleController.RequestRoleDevelopDependentData(), await this.bOp(), await this.POp(), await this.UOp();
         this.AOp(), await this.DOp();
         this.xOp();
@@ -191,7 +169,6 @@ this.wOp]]
     }
     OnStart()
     {
-
         this.GetButton(23).RootUIComp.SetUIActive(!0);
         this.kOp();
         this.qOp();
@@ -199,30 +176,25 @@ this.wOp]]
     }
     OnHandleLoadScene()
     {
-
         var e;
         UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor() || (e = ModelManager_1.ModelManager.RoleModel.GetCurSelectMainRoleId(); this.yil = new RoleViewViewModel_1.RoleViewViewModel(e, !0); this.yil.HandleLoadScene())
     }
     OnHandleReleaseScene()
     {
-
         this.w_0()
     }
     w_0()
     {
-
         this.yil && this.yil.HandleReleaseScene();
         this.yil = void 0
     }
     OnBeforeDestroy()
     {
-
         this.w_0();
         this.FOp(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RoleDevTargetRoleIdChange; this.S9d), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCommonItemCountAnyChange; this.qdi), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActiveRole; this.To_)
     }
     OnBeforeShow()
     {
-
         this.OOp();
         this.X10 && (this.uOp = ModelManager_1.ModelManager.RoleDevelopModel.GetNormalRoleDevelopData(); this.m0o = []; this.kOp(); this.qOp());
         this.X10 = !1;
@@ -231,12 +203,10 @@ this.wOp]]
     }
     OnBeforeHide()
     {
-
         this.MHp = !0
     }
     Fq()
     {
-
         this.uOp = ModelManager_1.ModelManager.RoleDevelopModel.GetNormalRoleDevelopData();
         var e = ModelManager_1.ModelManager.RoleDevelopModel.GetAllHotRoleDevelopData();
         const t = this.OpenParam?.RoleId;
@@ -244,34 +214,28 @@ this.wOp]]
     }
     BOp()
     {
-
         this.adi = new FilterSortEntrance_1.FilterSortEntrance(this.GetItem(4); this.TOp)
     }
     async bOp()
     {
-
         this.oOp = new PopupCaptionItem_1.PopupCaptionItem;
         this.oOp.SetCloseCallBack(this.dV1), await this.oOp.CreateThenShowByActorAsync(this.GetItem(0).GetOwner());
         this.oOp.SetTitleByTextIdAndArgNew("RoleProject_Name")
     }
     async POp()
     {
-
         this.hOp = new RoleDevelopTagItem_1.RoleDevelopTagItem, await this.hOp.CreateThenShowByActorAsync(this.GetItem(8).GetOwner())
     }
     async UOp()
     {
-
         this.aho = new CommonSelectItem_1.CommonElementItem, await this.aho.CreateThenShowByActorAsync(this.GetItem(10).GetOwner())
     }
     AOp()
     {
-
         this._Op = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(11); this.MOp)
     }
     async DOp()
     {
-
         var e = new RoleDevelopProjectRolePanel_1.RoleDevelopProjectRolePanel;
         t = this.GetItem(13);
         i = this.GetItem(14);
@@ -291,33 +255,27 @@ this.wOp]]
     }
     xOp()
     {
-
         var e = this.GetItem(3).GetOwner();
         this.nOp = new GenericLayout_1.GenericLayout(this.GetGridLayout(1); this.gOp, e);
         this.tFe = new GenericLayout_1.GenericLayout(this.GetGridLayout(2); this.pOp, e)
     }
     FOp()
     {
-
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
         e && (e = e.Model, UiModelUtil_1.UiModelUtil.StopFade(e), UiModelUtil_1.UiModelUtil.SetDitherEffect(e, 1), UiModelUtil_1.UiModelUtil.SetVisible(e, !0))
     }
     OOp()
     {
-
         var e = UiSceneManager_1.UiSceneManager.GetRoleSystemRoleActor();
         e && (e = e.Model, UiModelUtil_1.UiModelUtil.StopFade(e), UiModelUtil_1.UiModelUtil.SetDitherEffect(e, 0), UiModelUtil_1.UiModelUtil.SetVisible(e, !1))
     }
     kOp()
     {
-
         var e = this.uOp;
         if (this.m0o.length <= 0)
         {
-
             for (const i of e)
             {
-
                 var t = i.GetId();
                 let e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(t);
                 e = e || new RoleInstance_1.RoleInstance(t);
@@ -329,40 +287,33 @@ this.wOp]]
     }
     qOp()
     {
-
         var e = ModelManager_1.ModelManager.RoleDevelopModel.GetAllHotRoleDevelopData(!0);
         e.length <= 0 ? this.nOp.SetActive(!1) : (this.nOp.SetActive(!0); this.nOp.RefreshByData(e; this.LOp, !0))
     }
     GOp()
     {
-
         var e = [...RoleDevelopDefine_1.roleDevelopCategoryConfig];
         void 0 === this.lOp && (this.lOp = this.OpenParam?.CategoryType ?? 1);
         this._Op.RefreshByData(e, () =>
         {
-
             this._Op.SelectGridProxyByKey(this.lOp, !0)
         })
     }
     SOp()
     {
-
         var e;
         this.sOp && (e = this.sOp.GetDevelopRoleData(); this.GetText(6).SetText(e.GetName()); this.SetTextureByPath(e.GetRoleSmallIconPath(); this.GetTexture(5)); this.aho.Refresh(e.GetElementId(), !1, 0); this.hOp.RefreshByData(this.sOp.GetHotRoleTag()); this.NOp(); this.eVd())
     }
     NOp()
     {
-
         var e, t;
         i = this.GetText(9);
         !this.sOp || 0 === (t = this.sOp.GetDevelopRoleData().GetKeyProperty()) ? i.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevProjectConfig(this.sOp.GetId()); t = ConfigManager_1.ConfigManager.RoleDevConfig.GetPropertyIndexConfigByIndex(t); i.SetUIActive(!0); e = 1 === e.PropertyValue[0] ? e.PropertyValue[1].toString() : (e.PropertyValue[1] / 100).toFixed(1) + "%"; t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Name) + " " + e; t = StringUtils_1.StringUtils.Format(MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RoleProject_TargetProperty"), t); i.SetText(t))
     }
     OGp(e = !1)
     {
-
         if (this.sOp && void 0 !== this.lOp)
         {
-
             for (var [t, i] of this.dOp) i.SetUIActive(t === this.lOp);
             for (var [s, o] of this.mOp) o.SetUIActive(s === this.lOp);
             for (const h of this.cOp.values()) h.RefreshView(this.sOp, e);
@@ -372,7 +323,6 @@ this.wOp]]
     }
     eVd()
     {
-
         var e = this.sOp.GetId();
         t = this.GetExtendToggle(22);
         e = (t.RootUIComp.SetUIActive(!0); ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId === e ? 1 : 0);
@@ -380,12 +330,10 @@ this.wOp]]
     }
     TKp()
     {
-
         var e = this._Op.GetLayoutItemList();
         t = this.sOp.GetProjectData();
         for (const o of e)
         {
-
             var i = o.CategoryType;
             s = t.IsShowUpgradeHint(i);
             i = t.IsShowFinishHint(i);
@@ -394,7 +342,6 @@ this.wOp]]
     }
     t9p(e)
     {
-
         this.tFe.DeselectCurrentGridProxy();
         this.nOp.DeselectCurrentGridProxy();
         this.nOp.SelectGridProxyByKey(e.GetId());
@@ -407,7 +354,6 @@ this.wOp]]
     }
     e9p(e)
     {
-
         this.tFe.DeselectCurrentGridProxy();
         this.nOp.DeselectCurrentGridProxy();
         this.tFe.SelectGridProxyByKey(e.GetId());
@@ -420,7 +366,6 @@ this.wOp]]
     }
     gYp(e)
     {
-
         return !RoleDevelopUtil_1.RoleDevelopUtil.IsAnyProspectRole(e)
     }
 }

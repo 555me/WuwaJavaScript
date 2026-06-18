@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SettlementCamera = void 0;
@@ -46,10 +45,8 @@ DEBUG_DRAW_SEGMENTS = 12;
 THICKNESS = 5;
 class YawRange
 {
-
     constructor(t, i)
     {
-
         this.Min = 0;
         this.Max = 0;
         this.Min = t;
@@ -58,10 +55,8 @@ class YawRange
 }
 class SettlementCamera
 {
-
     constructor()
     {
-
         this.Hh = void 0;
         this.Ime = MIN_CAMERA_DISTANCE;
         this.Fse = void 0;
@@ -96,7 +91,6 @@ class SettlementCamera
     }
     Init(t)
     {
-
         this.Hh = t;
         this.Fse = UE.NewObject(UE.TraceSphereElement.StaticClass());
         this.Fse.bIsSingle = !1;
@@ -105,78 +99,15 @@ class SettlementCamera
     }
     E5l(t)
     {
-
         t = DataTableUtil_1.DataTableUtil.GetDataTableRowFromName(23, t);
-        t && t.CameraModifier ? (this.Tme = t; this.Lme = t.CameraModifier; this.Dme = this.Lme.Settings.ArmLength; this.Dme < MIN_CAMERA_DISTANCE && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】臂长配置过小:${
-
-this.Dme
-},将自动修正为:` + MIN_CAMERA_DISTANCE); this.Dme = MIN_CAMERA_DISTANCE); this.Rme = this.Tme.MinRandomPitch, (this.Rme > PTICH_MAX || this.Rme < PITCH_MIN) && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】最小Pitch配置不正确:${
-
-this.Rme
-},合理区间为(${
-
-PITCH_MIN
-},${
-
-PTICH_MAX
-}),将自动修正为:` + TARGET_PITCH_MIN); this.Rme = TARGET_PITCH_MIN); this.Ume = this.Tme.MaxRandomPitch, (this.Ume > PTICH_MAX || this.Ume < PITCH_MIN) && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】最大Pitch配置不正确:${
-
-this.Ume
-},合理区间为(${
-
-PITCH_MIN
-},${
-
-PTICH_MAX
-}),将自动修正为:` + TARGET_PITCH_MAX); this.Ume = TARGET_PITCH_MAX); this.Ame = this.Tme.TopAdditionZ; this.Ame < TRACE_TOP_ADDITION_Z && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】探测合法值上限叠加值过小:${
-
-this.Ame
-},将自动修正为:` + TRACE_TOP_ADDITION_Z); this.Ame = TRACE_TOP_ADDITION_Z); this.Pme = this.Tme.BottomAdditionZ; this.Pme < TRACE_BOTTOM_ADDITION_Z && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】探测合法值下限叠加值过小:${
-
-this.Pme
-},将自动修正为:` + TRACE_BOTTOM_ADDITION_Z); this.Pme = TRACE_BOTTOM_ADDITION_Z); this.xme = this.Tme.LeftMinYawRange; this.wme = this.Tme.LeftMaxYawRange; this.xme < LEFT_YAW_RANGE_MIN && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】左侧Yaw区间合法值最小值过小:${
-
-this.xme
-},将自动修正为:` + LEFT_YAW_RANGE_MIN); this.xme = LEFT_YAW_RANGE_MIN); this.wme > LEFT_YAW_RANGE_MAX && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】左侧Yaw区间合法值最大值过大:${
-
-this.wme
-},将自动修正为:` + LEFT_YAW_RANGE_MAX); this.wme = LEFT_YAW_RANGE_MAX); this.wme < this.xme && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】左侧Yaw区间合法值最小值大于最大值,最小值:${
-
-this.xme
-},最大值:${
-
-this.wme
-},将自动修正为,最小值:${
-
-LEFT_YAW_RANGE_MIN
-},最大值:` + LEFT_YAW_RANGE_MAX); this.xme = LEFT_YAW_RANGE_MIN; this.wme = LEFT_YAW_RANGE_MAX); this.Bme = this.Tme.RightMinYawRange; this.bme = this.Tme.RightMaxYawRange; this.Bme < RIGHT_YAW_RANGE_MIN && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】右侧Yaw区间合法值最小值过小:${
-
-this.Bme
-},将自动修正为:` + RIGHT_YAW_RANGE_MIN); this.Bme = RIGHT_YAW_RANGE_MIN); this.bme > RIGHT_YAW_RANGE_MAX && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】右侧Yaw区间合法值最大值过大:${
-
-this.bme
-},将自动修正为:` + RIGHT_YAW_RANGE_MAX); this.bme = RIGHT_YAW_RANGE_MAX); this.bme < this.Bme && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】右侧Yaw区间合法值最小值大于最大值,最小值:${
-
-this.Bme
-},最大值:${
-
-this.bme
-},将自动修正为,最小值:${
-
-RIGHT_YAW_RANGE_MIN
-},最大值:` + RIGHT_YAW_RANGE_MAX); this.Bme = RIGHT_YAW_RANGE_MIN; this.bme = RIGHT_YAW_RANGE_MAX); this.qme = this.Tme.MinValidYawRange; this.qme < MIN_VALID_YAW_RANGE && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】最小合法区间过小:${
-
-this.qme
-},将自动修正为:` + MIN_VALID_YAW_RANGE); this.qme = MIN_VALID_YAW_RANGE), StringUtils_1.StringUtils.IsEmpty(this.Lme.Settings.ModifySettingsAdditional.Name) && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "【结算镜头】没有配置CameraModifier名称，将自动修正为 SettlementCamera"); this.Lme.Settings.ModifySettingsAdditional.Name = "SettlementCamera"); this.xea.DeepCopy(this.Tme.CharacterOffset)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "无结算镜头配置数据")
+        t && t.CameraModifier ? (this.Tme = t; this.Lme = t.CameraModifier; this.Dme = this.Lme.Settings.ArmLength; this.Dme < MIN_CAMERA_DISTANCE && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】臂长配置过小:${this.Dme},将自动修正为:` + MIN_CAMERA_DISTANCE); this.Dme = MIN_CAMERA_DISTANCE); this.Rme = this.Tme.MinRandomPitch, (this.Rme > PTICH_MAX || this.Rme < PITCH_MIN) && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】最小Pitch配置不正确:${this.Rme},合理区间为(${PITCH_MIN},${PTICH_MAX}),将自动修正为:` + TARGET_PITCH_MIN); this.Rme = TARGET_PITCH_MIN); this.Ume = this.Tme.MaxRandomPitch, (this.Ume > PTICH_MAX || this.Ume < PITCH_MIN) && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】最大Pitch配置不正确:${this.Ume},合理区间为(${PITCH_MIN},${PTICH_MAX}),将自动修正为:` + TARGET_PITCH_MAX); this.Ume = TARGET_PITCH_MAX); this.Ame = this.Tme.TopAdditionZ; this.Ame < TRACE_TOP_ADDITION_Z && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】探测合法值上限叠加值过小:${this.Ame},将自动修正为:` + TRACE_TOP_ADDITION_Z); this.Ame = TRACE_TOP_ADDITION_Z); this.Pme = this.Tme.BottomAdditionZ; this.Pme < TRACE_BOTTOM_ADDITION_Z && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】探测合法值下限叠加值过小:${this.Pme},将自动修正为:` + TRACE_BOTTOM_ADDITION_Z); this.Pme = TRACE_BOTTOM_ADDITION_Z); this.xme = this.Tme.LeftMinYawRange; this.wme = this.Tme.LeftMaxYawRange; this.xme < LEFT_YAW_RANGE_MIN && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】左侧Yaw区间合法值最小值过小:${this.xme},将自动修正为:` + LEFT_YAW_RANGE_MIN); this.xme = LEFT_YAW_RANGE_MIN); this.wme > LEFT_YAW_RANGE_MAX && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】左侧Yaw区间合法值最大值过大:${this.wme},将自动修正为:` + LEFT_YAW_RANGE_MAX); this.wme = LEFT_YAW_RANGE_MAX); this.wme < this.xme && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】左侧Yaw区间合法值最小值大于最大值,最小值:${this.xme},最大值:${this.wme},将自动修正为,最小值:${LEFT_YAW_RANGE_MIN},最大值:` + LEFT_YAW_RANGE_MAX); this.xme = LEFT_YAW_RANGE_MIN; this.wme = LEFT_YAW_RANGE_MAX); this.Bme = this.Tme.RightMinYawRange; this.bme = this.Tme.RightMaxYawRange; this.Bme < RIGHT_YAW_RANGE_MIN && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】右侧Yaw区间合法值最小值过小:${this.Bme},将自动修正为:` + RIGHT_YAW_RANGE_MIN); this.Bme = RIGHT_YAW_RANGE_MIN); this.bme > RIGHT_YAW_RANGE_MAX && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】右侧Yaw区间合法值最大值过大:${this.bme},将自动修正为:` + RIGHT_YAW_RANGE_MAX); this.bme = RIGHT_YAW_RANGE_MAX); this.bme < this.Bme && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】右侧Yaw区间合法值最小值大于最大值,最小值:${this.Bme},最大值:${this.bme},将自动修正为,最小值:${RIGHT_YAW_RANGE_MIN},最大值:` + RIGHT_YAW_RANGE_MAX); this.Bme = RIGHT_YAW_RANGE_MIN; this.bme = RIGHT_YAW_RANGE_MAX); this.qme = this.Tme.MinValidYawRange; this.qme < MIN_VALID_YAW_RANGE && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, `【结算镜头】最小合法区间过小:${this.qme},将自动修正为:` + MIN_VALID_YAW_RANGE); this.qme = MIN_VALID_YAW_RANGE), StringUtils_1.StringUtils.IsEmpty(this.Lme.Settings.ModifySettingsAdditional.Name) && (Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "【结算镜头】没有配置CameraModifier名称，将自动修正为 SettlementCamera"); this.Lme.Settings.ModifySettingsAdditional.Name = "SettlementCamera"); this.xea.DeepCopy(this.Tme.CharacterOffset)) : Log_1.Log.CheckError() && Log_1.Log.Error("Camera", 57, "无结算镜头配置数据")
     }
     PlaySettlementCamera(t)
     {
-
         ControllerHolder_1.ControllerHolder.CameraController.IsSequenceCameraInCinematic() || this.Hh.ContainsTag(banSettlementCamera) || (this.E5l(t); this.Tme && this.Tme.CameraModifier && (this.Gme = this.Hh.PlayerRotatorInGravity.Yaw; this.Nme = this.Hh.PlayerLocation; this.Ime = Math.max(this.Hh.FinalCameraDistance; this.Dme); this.Fse.bTraceComplex = !1; this.Fse.HitResult?.Clear(); this.Fse.WorldContextObject = GlobalData_1.GlobalData.World; this.Fse.Radius = this.Ime; this.Fse.ActorsToIgnore.Add(this.Hh.Character); this.Fse.SetTraceTypeQuery(QueryTypeDefine_1.KuroTraceTypeQuery.Camera); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.Pawn); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnMonster); this.Fse.AddObjectTypeQuery(QueryTypeDefine_1.KuroObjectTypeQuery.PawnPlayer), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.Fse; this.Hh.PlayerLocation), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.Fse; this.Hh.PlayerLocation), TraceElementCommon_1.TraceElementCommon.SphereTrace(this.Fse, PROFILE_KEY); this.UpdateRotator(this.Fse.HitResult); this.PlaySettlementCameraInternal(), (t = GlobalData_1.GlobalData.BpEventManager)?.IsValid()) && t.当触发结算镜头时.Broadcast())
     }
     UpdateRotator(t)
     {
-
         this.Jme(t);
         this.zme(t);
         this.Zme();
@@ -184,7 +115,6 @@ this.qme
     }
     UpdateFinalRotator()
     {
-
         this.Qme.length = 0;
         for (const i of this.Wme) i.Max - i.Min > this.qme && this.Qme.push(i);
         for (const s of this.Kme) s.Max - s.Min > this.qme && this.Qme.push(s);
@@ -193,7 +123,6 @@ this.qme
     }
     PlaySettlementCameraInternal()
     {
-
         ControllerHolder_1.ControllerHolder.CameraController.StopAllCameraShakes();
         this.Ome.SubtractionEqual(this.Hh.PlayerRotatorInGravity);
         this.Lme.Settings.ArmRotation = new UE.Rotator(this.Ome.Pitch; this.Ome.Yaw; this.Ome.Roll);
@@ -204,22 +133,18 @@ this.qme
     }
     IsPlayingSettlementCamera()
     {
-
         return !!this.Hh.CameraModifyController.IsModified && !!this.Lme && this.Hh.CameraModifyController.ModifySettings.Name === this.Lme.Settings.ModifySettingsAdditional.Name
     }
     Jme(i)
     {
-
         if (this.kme.clear(); this.Fme.clear(); this.Vme.clear(), i)
         {
-
             var s = i.GetHitCount();
             h = this.Hh.PlayerLocationInGravity.Z + this.Ame;
             _ = this.Hh.PlayerLocationInGravity.Z - this.Pme;
             for (let t = 0; t < s;
                 ++t)
             {
-
                 var e, a;
                 r = i.Actors.Get(t);
                 r && (e = i.Components?.Get(t)) && (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.Fse.HitResult, t; this.Lz), (a = CameraUtility_1.CameraUtility.GetZnInGravity(this.Lz)) < _ || h < a || (e instanceof UE.StaticMeshComponent ? (!this.kme.has(r) || (a = this.kme.get(r), TraceElementCommon_1.TraceElementCommon.GetImpactPoint(this.Fse.HitResult, a; this.Tz); a = Vector_1.Vector.DistSquared(this.Lz; this.Hh.PlayerLocation), Vector_1.Vector.DistSquared(this.Tz; this.Hh.PlayerLocation) < a)) && this.kme.set(r, t) : e instanceof UE.ShapeComponent && this.ede(e) > MIN_SHAPE_RADUIS && (this.Fme.has(r) ? this.Fme.get(r).push(t) : this.Fme.set(r, [t]))))
@@ -228,25 +153,20 @@ this.qme
     }
     tde(t, i)
     {
-
         return i.GetLocalBounds(void 0; this.Hme), [(0, puerts_1.$unref)(this.Hme).X * t.GetScale3D().X, (0, puerts_1.$unref)(this.Hme).Y * t.GetScale3D().Y]
     }
     zme(_)
     {
-
         this.jme.length = 0;
         for (var [t, i] of this.kme)
         {
-
             var s = _.Components?.Get(i);
             s && (TraceElementCommon_1.TraceElementCommon.GetImpactPoint(_, i; this.Lz); this.jme.push(this.ide(t.D_GetTransform(), s; this.Lz)))
         }
         for (var [, h] of this.Fme)
         {
-
             h.sort((t, i) =>
             {
-
                 var s = _.Components?.Get(t);
                 h = _.Components?.Get(i);
                 return h ? s ? (s = this.ode(s, t); this.ode(h, i) - s) : 1 : -1
@@ -254,7 +174,6 @@ this.qme
             for (let t = 0; t < h.length && t < MAX_CACHE_CAPSULE_COUNT;
                 ++t)
             {
-
                 var e = _.Components?.Get(h[t]);
                 e && this.jme.push(this.rde(e, h[t]))
             }
@@ -262,7 +181,6 @@ this.qme
     }
     rde(t, i)
     {
-
         let s = 0;
         this.Lz.DeepCopy(t.D_K2_GetComponentLocation());
         var h = this.Ime;
@@ -273,7 +191,6 @@ this.qme
     }
     ide(t, i, s)
     {
-
         var h = t.InverseTransformPositionNoScale(this.Nme.ToUeVector());
         s = t.InverseTransformPositionNoScale(s.ToUeVector());
         _ = this.Ime, [i, e] = this.tde(t, i);
@@ -290,14 +207,12 @@ this.qme
     }
     Zme()
     {
-
         this.Wme.length = 0;
         this.Kme.length = 0;
         this.Wme.push(new YawRange(this.xme; this.wme));
         this.Kme.push(new YawRange(this.Bme; this.bme));
         for (const N of this.jme)
         {
-
             var t = MathCommon_1.MathCommon.WrapAngle(N.Max - this.Gme);
             i = MathCommon_1.MathCommon.WrapAngle(N.Min - this.Gme);
             let s = 0;
@@ -314,7 +229,6 @@ this.qme
             for (let i = this.Wme.length - 1; 0 <= i;
                 --i)
             {
-
                 let t = !0;
                 var E, n;
                 C = this.Wme[i];
@@ -323,7 +237,6 @@ this.qme
             for (let i = this.Kme.length - 1; 0 <= i;
                 --i)
             {
-
                 let t = !0;
                 var I, l;
                 R = this.Kme[i];
@@ -333,36 +246,30 @@ this.qme
     }
     ode(t, i)
     {
-
         return this.Vme.has(i) || this.Vme.set(i; this.ede(t));
         this.Vme.get(i)
     }
     ede(t)
     {
-
         return t ? t instanceof UE.CapsuleComponent ? t.CapsuleRadius : t instanceof UE.BoxComponent ? Math.max(t.BoxExtent.X, t.BoxExtent.Y) : t instanceof UE.SphereComponent ? t.SphereRadius : 0 : 0
     }
     sde(t)
     {
-
         return this.Lz.Set(t.X, t.Y, t.Z);
         this.nde(this.Lz)
     }
     nde(t)
     {
-
         return t.Subtraction(this.Nme; this.Lz);
         this.Hh.IsInNormalGravityMode() ? this.Lz.HeadingAngle() * MathUtils_1.MathUtils.RadToDeg : (CameraUtility_1.CameraUtility.GetVectorInGravity(this.Lz; this.Lz); this.Lz.Rotation(this.Gue), MathUtils_1.MathUtils.WrapAngle(this.Gue.Yaw))
     }
     Pea()
     {
-
         var t = this.Hh.Character.CharacterActorComponent.ActorTransform.TransformPositionNoScale(this.xea.ToUeVector());
         UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, t, DEBUG_DRAW_RADIUS, DEBUG_DRAW_SEGMENTS, void 0, DEBUG_DRAW_DURATION)
     }
     Clear()
     {
-
         this.Fse && (this.Fse.Dispose(); this.Fse = void 0);
         this.Hh = void 0;
         this.kme.clear();

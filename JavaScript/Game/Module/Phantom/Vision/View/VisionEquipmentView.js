@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VisionEquipmentView = void 0;
@@ -50,10 +49,8 @@ ANIMATIONTIME = 300;
 INVALIDINDEX = 999;
 class VisionEquipmentView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Z6i = 10;
         this.T9i = void 0;
@@ -113,115 +110,95 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         this.xQu = void 0;
         this.JTt = i =>
         {
-
             "ContrastSwitch" === i && this.GetItem(11).SetUIActive(this.o7i)
         };
         this.Vcm = () =>
         {
-
             this.Z9i = 0;
             this.vpt?.TryClearData();
             this.h8e.GetSelectedIndex() !== this.Z9i && this.h8e.SetSelectedIndex(this.Z9i)
         };
         this.$o_ = () =>
         {
-
             var i;
             this.Ife && ((i = ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom) && (this.Z9i = this.i7i.indexOf(i.FetterGroupId), -1 === this.Z9i && (this.Z9i = 0); this.OnClickVisionAndRefreshVisionView(0); this.vpt.SelectSingleById(i.MonsterId); this.h8e.GetSelectedIndex() !== this.Z9i) ? this.h8e.SetSelectedIndex(this.Z9i) : this.a7i())
         };
         this.C8e = i =>
         {
-
             var t;
             this.Z9i = i;
             this.Ife && (this.a7i(); i = ModelManager_1.ModelManager.VisionRecommendModel.CurrentMainPhantom) && (t = this.i7i[this.Z9i], i.FetterGroupId !== t) && this.Ko_.ClearSelectMainPhantom(!1)
         };
         this.g8e = i =>
         {
-
             return Number(i)
         };
         this.m8e = i =>
         {
-
             i = new VisionEquipmentDropDownItem_1.VisionEquipmentDropDownItem(i);
             return i.SetRoleId(this.dFe), i
         };
         this.c8e = i => new VisionEquipmentDropDownTitleItem_1.VisionEquipmentDropDownTitleItem(i);
         this.fqe = (i, t) =>
         {
-
             i = new CostTabItem_1.CostTabItem(i);
             return i.Init(), i
         };
         this.pqe = i =>
         {
-
             this.O5t = this.t7i[i];
             this.Ko_.ChangeCost(this.O5t; this.dFe)
         };
         this.h7i = i =>
         {
-
             ModelManager_1.ModelManager.PhantomBattleModel.SaveIfSimpleState(1, !i)
         };
         this.Cpt = () =>
         {
-
             var i = {
-
                 UniqueId: this.B9i?.GetUniqueId()
             };
             UiManager_1.UiManager.OpenView("VisionSkinView", i)
         };
         this.l7i = i =>
         {
-
             "VisionEquipmentView" === i.ToHandleData.ViewName && this.IsShowOrShowing && !this.n7i && (this.n7i = !0; this._7i(this.B9i?.GetUniqueId() ?? 0))
         };
         this.zqn = i =>
         {
-
             i && (i = this.N9i; this.N9i = 0; this._7i(i, !1))
         };
         this.u7i = () =>
         {
-
             const i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
             this.c7i(this.B9i; this.b9i, () =>
             {
-
                 ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomPutOnRequest(this.B9i.GetUniqueId(); i.GetRoleId(); this.b9i)
             })
         };
         this.m7i = () =>
         {
-
             var i = new VisionIntensifyView_1.VisionIntensifyViewPassData;
             i.UniqueId = this.B9i.GetUniqueId();
             i.RoleId = this.dFe, UiManager_1.UiManager.OpenView("VisionIntensifyView", i)
         };
         this.Osa = () =>
         {
-
             this.Gsa = this.N9i;
             this.CHi(), CalabashController_1.CalabashController.JumpToCalabashRootView("VisionRecoveryTabView")
         };
         this.Hl_ = () =>
         {
-
             this.H8i && this.ctc();
             1 === this.GetExtendToggle(34).GetToggleState() ? this.Ko_.Show() : this.Ko_.Hide()
         };
         this.d7i = () =>
         {
-
             1 === this.GetExtendToggle(34).GetToggleState() && (this.GetExtendToggle(34).SetToggleState(0); this.Ko_.Hide());
             this.ctc()
         };
         this.sGe = () =>
         {
-
             var i = new VisionMediumItemGrid_1.VisionMediumItemGrid;
             return i.Source = this.D_C;
             i.RoleId = this.dFe;
@@ -233,12 +210,10 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.f7i = i =>
         {
-
             i.CheckSelectedState(this.B9i) && (this.LoopScrollView.DeselectCurrentGridProxy(); this.LoopScrollView.SelectGridProxy(i.GridIndex, !1))
         };
         this.p7i = (i, t) =>
         {
-
             this.M7i();
             this.rut = 0;
             this.F9i = 0;
@@ -258,7 +233,6 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.v7i = (i, t) =>
         {
-
             this.M7i();
             this.GetLoopScrollViewComponent(6).SetEnable(!0);
             this.$9i?.ClearStayingItem();
@@ -268,7 +242,6 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.y7i = () =>
         {
-
             var i, t;
             this.rut += Time_1.Time.DeltaTime;
             this.H9i && this.$9i.TickCheckDrag();
@@ -276,7 +249,6 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.L7i = () =>
         {
-
             var i = LguiEventSystemManager_1.LguiEventSystemManager.IsPressComponentIsValid(0);
             t = LguiEventSystemManager_1.LguiEventSystemManager.IsNowTriggerPressed(0);
             s = this.$9i.GetStayingItem();
@@ -284,7 +256,6 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.g7i = (i, t) =>
         {
-
             this.R7i(i);
             this.LoopScrollView.DeselectCurrentGridProxy();
             this.LoopScrollView.SelectGridProxy(t);
@@ -296,11 +267,9 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.TryEquip = (i, t, s) =>
         {
-
             var e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
             switch (i ? ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipState(e.GetRoleId(), t; i.GetUniqueId()) : 1)
             {
-
                 case 0:
                     if (-1 === t) return;
                     this.x7i(t);
@@ -312,12 +281,10 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.OnClickFailVision = i =>
         {
-
             this.I7i()
         };
         this.OnClickVisionAndRefreshVisionView = i =>
         {
-
             this.GetItem(15).SetRaycastTarget(!1);
             this.B7i(i);
             this.b7i(!1, !1);
@@ -328,7 +295,6 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.Og = i =>
         {
-
             this.G7i();
             this.q7i();
             this.P7i();
@@ -336,29 +302,24 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.O7i = () =>
         {
-
             this.LoopScrollView.DeselectCurrentGridProxy(), 0 < this.w9i.length ? (this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!0); this.LoopScrollView.RefreshAllGridProxies()) : this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!1)
         };
         this.I3a = () =>
         {
-
             this.LoopScrollView.RefreshAllGridProxies()
         };
         this.F7i = () =>
         {
-
             this.LoopScrollView.DeselectCurrentGridProxy(), 0 < this.w9i.length ? (this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!0); this.LoopScrollView.ReloadData(this.w9i)) : this.GetLoopScrollViewComponent(6).RootUIComp.SetUIActive(!1);
             this.WTt()
         };
         this.G7i = () =>
         {
-
             var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
             t = ModelManager_1.ModelManager.PhantomBattleModel.GetCurrentViewShowPhantomList(i);
             s = this.x9i.length;
             for (let i = 0; i < s; i++)
             {
-
                 var e = t.length > i ? t[i] : void 0;
                 this.x9i[i].UpdateItem(e, void 0);
                 this.X9i[i].Refresh(e, !1)
@@ -367,7 +328,6 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.OnBeginDrag = i =>
         {
-
             var t = this.X9i.length;
             for (let i = 0; i < t; i++) this.X9i[i].StartDragState();
             for (let i = 0; i < t; i++) ModelManager_1.ModelManager.PhantomBattleModel.CheckIfCurrentDragIndex(this.X9i[i].GetCurrentIndex()) && this.X9i[i].SetDragItemHierarchyMax();
@@ -376,14 +336,12 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.OnPointerDownCallBack = i =>
         {
-
             this.GetItem(15).SetRaycastTarget(!0);
             var t = this.X9i.length;
             for (let i = 0; i < t; i++) this.X9i[i].StartClickCheckTimer()
         };
         this.H7i = () =>
         {
-
             this.Uqe += Time_1.Time.DeltaTime;
             let i = this.Uqe / ANIMATIONTIME;
             1 <= i && (i = 1);
@@ -391,22 +349,18 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.OnEquipError = () =>
         {
-
             this.I7i()
         };
         this.OnPhantomEquip = () =>
         {
-
             this.C7i()
         };
         this.OnVisionFilterMonster = () =>
         {
-
             this.K7i()
         };
         this.Q7i = (i, t) =>
         {
-
             this.W7i();
             this.Uqe = 0;
             this.k9i = INVALIDINDEX;
@@ -417,29 +371,24 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
             const s = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
             this.c7i(t, i, () =>
             {
-
                 ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomPutOnRequest(t.GetUniqueId(); s.GetRoleId(), i)
             })
         };
         this.OnDragEndCallBack = (i, t) =>
         {
-
             if (t.length < 1) this.I7i(), AudioSystem_1.AudioSystem.PostEvent("ui_vision_item_drop");
             else
             {
-
                 const s = VisionCommonDragItem_1.VisionCommonDragItem.GetOverlapIndex(i, t);
                 if (-1 === s) this.I7i();
                 else
                 {
-
                     -1 === i.GetCurrentIndex() && this.I7i();
                     const e = i.GetCurrentIndex();
                     h = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
                     r = -1 !== e;
                     this.c7i(i.GetCurrentData(), s, () =>
                     {
-
                         this.X7i(e, !0);
                         this.X7i(s, !0);
                         this.$7i(e, !0);
@@ -450,12 +399,10 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.Y7i = (i, t, s) =>
         {
-
             this.k9i = INVALIDINDEX, 0 <= i && (this.X9i[i].SetActive(!0); this.x9i[i].SetAniLightState(!1)), s && -1 !== i ? (UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !0); this.J7i(); this.Uqe = 0; s = this.X9i[t].GetAnimationTargetPos(); this.X9i[i].SetDragComponentToTargetPositionParam(s); s = this.X9i[i].GetAnimationTargetPos(); this.X9i[t].SetDragComponentToTargetPositionParam(s); this.A9i = i; this.P9i = t; this.X7i(this.A9i, !0); this.X7i(this.P9i, !0); this.$7i(this.A9i, !0); this.$7i(this.P9i, !0); this.L9i = TickSystem_1.TickSystem.Add(this.J_, "RoleVisionAnimation", 0, !0, void 0, !0).Id) : (this.X7i(i, !1); this.X7i(t, !1); this.$7i(i, !1); this.$7i(t, !1); this.z7i(); this.B7i(t); this.b7i(!0, !1, !1); this.x9i[t].GetCurrentData() && this.Z7i(t), 0 <= i ? AudioSystem_1.AudioSystem.PostEvent("ui_vision_equip_off") : AudioSystem_1.AudioSystem.PostEvent("ui_vision_equip_on"))
         };
         this.J_ = () =>
         {
-
             this.Uqe += Time_1.Time.DeltaTime;
             let i = this.Uqe / ANIMATIONTIME;
             1 <= i && (i = 1);
@@ -464,22 +411,18 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
         };
         this.Awe = () =>
         {
-
             this.CloseMe()
         };
         this.tHi = void 0;
         this.Qvt = (i, t, s) =>
         {
-
             if (0 === s && !t && this.C_m()) this.Ko_.ClearSelectMainPhantom(!1);
             else
             {
-
                 var e = i;
                 const h = new Array;
                 e.forEach(i =>
                 {
-
                     h.push(ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i.Id))
                 });
                 this.w9i = h;
@@ -492,7 +435,6 @@ class VisionEquipmentView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIText], [6, UE.UILoopScrollViewComponent], [7, UE.UIItem], [8, UE.UIItem], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIItem], [16, UE.UIItem], [15, UE.UIItem], [17, UE.UIVerticalLayout], [18, UE.UIItem], [19, UE.UISprite], [20, UE.UIItem], [21, UE.UIExtendToggle], [22, UE.UIItem], [23, UE.UIItem], [24, UE.UIItem], [25, UE.UIItem], [26, UE.UIItem], [27, UE.UIButtonComponent], [28, UE.UIItem], [29, UE.UIButtonComponent], [30, UE.UIText], [31, UE.UIItem], [32, UE.UIButtonComponent], [33, UE.UIItem], [34, UE.UIExtendToggle], [35, UE.UIItem]];
         this.BtnBindInfo = [[21;
 this.h7i], [27;
@@ -503,17 +445,14 @@ this.Hl_]]
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomPersonalSkillActive; this.F7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquipError; this.OnEquipError), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquip; this.OnPhantomEquip), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos; this.Y7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VisionFilterMonster; this.OnVisionFilterMonster), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayCameraAnimationFinish; this.l7i), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.VisionSkinViewClose; this.zqn)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomPersonalSkillActive; this.F7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnItemFuncValueChange; this.I3a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquipError; this.OnEquipError), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquip; this.OnPhantomEquip), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PhantomEquipWithSourceAndTargetPos; this.Y7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VisionFilterMonster; this.OnVisionFilterMonster), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayCameraAnimationFinish; this.l7i), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.VisionSkinViewClose; this.zqn)
     }
     OnStart()
     {
-
         this.Qh_();
         this.n7i = !1;
         this.GetItem(15).SetUIActive(!0);
@@ -522,7 +461,6 @@ this.Hl_]]
         this.vpt = new FilterEntrance_1.FilterEntrance(this.GetItem(12); this.Qvt);
         this.vpt.OnBtnClearClickCallback = () =>
         {
-
             this.Ko_.ClearSelectMainPhantom()
         };
         this.Mpt = new SortEntrance_1.SortEntrance(this.GetItem(13); this.Qvt);
@@ -553,18 +491,15 @@ this.Hl_]]
     }
     Qh_()
     {
-
         this.xQu = this.RootActor?.GetComponentByClass(UE.TsUiBlur_C.StaticClass());
         this.xQu.SetEnableUiBlur(!1)
     }
     OnHandlePostLoadScene(i)
     {
-
         this.Gsa <= 0 || (ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(this.Gsa) ? ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(this.Gsa) && (this._7i(this.Gsa); this.tHi?.Model) && PhantomBattleController_1.PhantomBattleController.SetMeshTransform(this.tHi) : this.B9i = void 0)
     }
     async OnBeforeStartAsync()
     {
-
         var i = this.OpenParam;
         i = (this.dFe = i.RoleId; this.cGd = i.SelectIndex, i.Source && (this.D_C = i.Source); this.q9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(10)), await this.q9i.Init(); this.G9i = new VisionDetailComponent_1.VisionDetailComponent(this.GetItem(11)), await this.G9i.Init(), await this.hHi(); this.Ko_ = new VisionEquipmentRecommendItem_1.VisionEquipmentRecommendItem; this.GetItem(33));
         await this.Ko_.CreateByActorAsync(i.GetOwner());
@@ -574,7 +509,6 @@ this.Hl_]]
     }
     oHi()
     {
-
         this.q9i.GetDetailUnderComponent().SetRightButtonClick(this.m7i);
         this.q9i.GetDetailUnderComponent().SetLeftButtonClick(this.u7i);
         this.q9i.SetActive(!1);
@@ -583,10 +517,8 @@ this.Hl_]]
     }
     async hHi()
     {
-
         for (let i = 0; i <= 4; i++)
         {
-
             var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
             t = new RoleVisionDragHeadItem_1.RoleVisionDragHeadItem(this.GetItem(i), 0 + i, t, !1, !1; this.D_C);
             this.x9i.push(t)
@@ -597,7 +529,6 @@ this.Hl_]]
         this.GetItem(16).SetUIActive(!1), await Promise.all([...this.x9i.map(async i => i.Init())]);
         this.x9i.forEach(i =>
         {
-
             var t = new VisionCommonDragItem_1.VisionCommonDragItem(i.GetRootItem(); i.GetDragComponent(); this.GetItem(15); i.GetCurrentIndex());
             this.X9i.push(t);
             t.SetOnDragAnimationStartFunction(i.OnDragItemDragBegin);
@@ -610,7 +541,6 @@ this.Hl_]]
         });
         this.X9i.forEach(i =>
         {
-
             i.SetOnClickCallBack(this.OnClickVisionAndRefreshVisionView);
             i.SetOnClickFailCallBack(this.OnClickFailVision);
             i.SetDragCheckItem(this.X9i);
@@ -623,18 +553,15 @@ this.Hl_]]
     }
     aHi()
     {
-
         const h = ModelManager_1.ModelManager.VisionRecommendModel.GetRoleFetterRecommendInfo(this.dFe);
         var i = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray();
         this.uZf.clear(), i.forEach(i =>
         {
-
             this.i7i.push(i.Id);
             this.uZf.set(i.Id, i.SortId)
         });
         this.i7i.sort((t, s) =>
         {
-
             var i = h.find(i => i.GetRecommendFetterGroupId() === t);
             e = h.find(i => i.GetRecommendFetterGroupId() === s);
             return i && !e ? -1 : !i && e ? 1 : i && e ? (i = i.GetUsage(); e.GetUsage() - i) : this.uZf.get(s) - this.uZf.get(t)
@@ -646,11 +573,9 @@ this.Hl_]]
     }
     sHi()
     {
-
         var t = new Array;
         for (let i = 23; i <= 26; i++)
         {
-
             var s = this.GetItem(i);
             t.push(s)
         }
@@ -660,7 +585,6 @@ this.Hl_]]
         var e = i.GetAttachUIChildren().Num();
         for (let t = 0; t < e; t++)
         {
-
             let i = t;
             1 < t && (i += 1);
             this.t7i.push(i)
@@ -669,7 +593,6 @@ this.Hl_]]
     }
     rHi()
     {
-
         0 <= this.cGd ? (this.b9i = this.cGd; ModelManager_1.ModelManager.PhantomBattleModel.CurrentEquipmentSelectIndex = this.cGd) : this.b9i = ModelManager_1.ModelManager.PhantomBattleModel.CurrentEquipmentSelectIndex;
         var i = ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectUniqueId;
         t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(i);
@@ -677,41 +600,34 @@ this.Hl_]]
     }
     lHi()
     {
-
         0 < this.r7i && (RedDotController_1.RedDotController.UnBindGivenUi("IdentifyTab"; this.GetItem(28); this.r7i); this.r7i = 0)
     }
     _Hi()
     {
-
         this.lHi();
         this.B9i && (this.r7i = this.B9i.GetUniqueId(), RedDotController_1.RedDotController.BindRedDot("IdentifyTab"; this.GetItem(28), void 0; this.r7i))
     }
     nHi()
     {
-
         this.Og(this.B9i);
         this._7i(this.B9i?.GetUniqueId() ?? 0);
         this.uHi()
     }
     S7i(i)
     {
-
         this.GetItem(18).SetAlpha(i);
         this.J9i = i
     }
     E7i(i)
     {
-
         this.GetItem(18).SetUIActive(i)
     }
     c7i(i, t, s)
     {
-
         this.cHi(i, t) ? this.TryEquip(i, t, s) : this.I7i()
     }
     cHi(i, t)
     {
-
         var s = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(i.GetUniqueId());
         e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         h = ModelManager_1.ModelManager.PhantomBattleModel;
@@ -720,14 +636,12 @@ this.Hl_]]
         r = h.GetRoleCurrentPhantomCost(e.GetRoleId());
         if (s && s !== e.GetRoleId())
         {
-
             var h = h.GetRoleCurrentPhantomCost(s) - i.GetCost() + t;
             n = r - t + i.GetCost();
             if (h > this.mHi() || n > this.mHi()) return this.dHi(), !1
         }
         else
         {
-
             if (s && s === e.GetRoleId()) return !0;
             if (r - t + i.GetCost() > this.mHi()) return this.dHi(), !1
         }
@@ -735,21 +649,17 @@ this.Hl_]]
     }
     dHi()
     {
-
         var i;
         this.mHi() < ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionReachableCostMax() ? ((i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(157)).FunctionMap.set(1, () =>
         {
-
             this.CHi(), UiManager_1.UiManager.OpenView("CalabashRootView", void 0; i =>
             {
-
                 i && (UiManager_1.UiManager.CloseView("VisionEquipmentView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.PhantomCostInsufficient))
             })
         }); i.IsEscViewTriggerCallBack = !1, ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i)) : (i = new ConfirmBoxDefine_1.ConfirmBoxDataNew(158), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(i))
     }
     q7i()
     {
-
         var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         let t = ModelManager_1.ModelManager.PhantomBattleModel.GetRoleCurrentPhantomCost(i.GetRoleId());
         var s = ModelManager_1.ModelManager.PhantomBattleModel?.GetRoleIndexPhantomId(i.GetRoleId(); this.b9i);
@@ -760,22 +670,13 @@ this.Hl_]]
         let h = "";
         r = "";
         t > this.mHi() ? (h = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionCostColorAlert(); r = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionCostColorFull(); this.s7i || (this.O9i.PlaySequencePurely("CostBlink"); this.s7i = !0)) : (r = t === this.mHi() ? (h = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionCostColorFull(), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionCostColorFull()) : (h = ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionCostColorBase(), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionCostColorBase()); this.O9i.StopSequenceByKey("CostBlink", !1, !0); this.s7i = !1);
-        this.GetText(5).SetText(StringUtils_1.StringUtils.Format("/{
-
-                0
-            }
-            ";
-            this.mHi().toString()));
-    this.GetText(30).SetText(StringUtils_1.StringUtils.Format("{
-
-            0
-        }
-        ",t.toString()));
-        this.GetText(30).SetColor(UE.Color.FromHex(h)); this.GetText(5).SetColor(UE.Color.FromHex(r))
+        this.GetText(5).SetText(StringUtils_1.StringUtils.Format("/{0}"; this.mHi().toString()));
+        this.GetText(30).SetText(StringUtils_1.StringUtils.Format("{0}", t.toString()));
+        this.GetText(30).SetColor(UE.Color.FromHex(h));
+        this.GetText(5).SetColor(UE.Color.FromHex(r))
     }
     ctc()
     {
-
         this.H8i = !this.H8i;
         var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         i = ModelManager_1.ModelManager.PhantomBattleModel.GetRoleIndexPhantomId(i.GetRoleId(); this.b9i);
@@ -786,26 +687,22 @@ this.Hl_]]
     }
     XUC(i)
     {
-
         this.xQu?.SetEnableUiBlur(i)
     }
     C7i()
     {
-
         const i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         var t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipByIndex(i.GetRoleId(); this.b9i);
         t = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t);
         if (t) this.G9i.Update(t; this.dFe; this.O5t, !0);
         else
         {
-
             const i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
             0 === ModelManager_1.ModelManager.PhantomBattleModel.GetRoleIndexPhantomId(i.GetRoleId(); this.b9i) && this.o7i && (this.O9i.PlaySequencePurely("ContrastSwitch", !1, !0); this.o7i = !1; this.H8i = !1)
         }
     }
     R7i(i)
     {
-
         this.B9i = i;
         this.gHi();
         this.q7i();
@@ -813,12 +710,10 @@ this.Hl_]]
     }
     M7i()
     {
-
         this.D9i !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.D9i); this.D9i = TickSystem_1.TickSystem.InvalidId)
     }
     T7i()
     {
-
         var i = LguiEventSystemManager_1.LguiEventSystemManager.GetPointerEventDataPosition(0);
         i = Vector2D_1.Vector2D.Create(i.X, i.Y);
         t = (i.FromUeVector2D(UiLayer_1.UiLayer.UiRootItem.GetCanvasScaler().ConvertPositionFromViewportToLGUICanvas(i.ToUeVector2D(!0))), ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetX() * ConfigManager_1.ConfigManager.PhantomBattleConfig.GetVisionScrollerOffsetXDir());
@@ -829,56 +724,46 @@ this.Hl_]]
     }
     fHi()
     {
-
         this.K9i !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.K9i); this.K9i = TickSystem_1.TickSystem.InvalidId)
     }
     D7i()
     {
-
         this.U9i !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.U9i); this.U9i = TickSystem_1.TickSystem.InvalidId)
     }
     x7i(i)
     {
-
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         ControllerHolder_1.ControllerHolder.PhantomBattleController.SendPhantomPutOnRequest(0; t.GetRoleId(), i, i)
     }
     w7i(i, t, s)
     {
-
         var i = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipRole(i.GetUniqueId());
         e = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         i && i !== e.GetRoleId() ? (e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(31); i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(i); e.SetTextArgs(i.GetName()), e.FunctionMap.set(1, () =>
         {
-
             ControllerHolder_1.ControllerHolder.ConfirmBoxController.CloseConfirmBoxView()
         }), e.FunctionMap.set(2, () =>
         {
-
             s()
         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(e)) : s()
     }
     B7i(i)
     {
-
         this.b9i !== i && (this.b9i = i; ModelManager_1.ModelManager.PhantomBattleModel.CurrentEquipmentSelectIndex = i)
     }
     b7i(i = !1; t = !0; s = !0)
     {
-
         this.pHi(t, s);
         this.vHi(i)
     }
     pHi(i = !0; t = !0)
     {
-
         var s = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         s = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipByIndex(s.GetRoleId(); this.b9i);
         0 !== s ? (this.N7i(s, t); s = this.A7i(this.b9i); this.R7i(s)) : i && (this.R7i(this.A7i(this.b9i)); this.LoopScrollView.ResetGridController(); this.N7i(this.B9i?.GetUniqueId() ?? 0, t))
     }
     vHi(i = !1)
     {
-
         this.U7i(this.B9i);
         this.V7i();
         this.C7i();
@@ -889,19 +774,16 @@ this.Hl_]]
     }
     MHi()
     {
-
         var t = this.x9i.length;
         for (let i = 0; i < t; i++) this.x9i[i].SetToggleState(0, !1, !0)
     }
     uHi()
     {
-
         var t = this.x9i.length;
         for (let i = 0; i < t; i++) this.x9i[i].SetToggleState(this.b9i === i ? 1 : 0)
     }
     A7i(i)
     {
-
         var t = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         t = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipByIndex(t.GetRoleId(), i);
         let s = ModelManager_1.ModelManager.PhantomBattleModel.GetPhantomBattleData(t);
@@ -909,21 +791,17 @@ this.Hl_]]
     }
     U7i(i; t = 0)
     {
-
         i ? (this.q9i.SetActive(!0); this.q9i.Update(i; this.dFe; this.O5t, !1)) : this.q9i.SetActive(!1)
     }
     N7i(i; t = !0)
     {
-
         this.LoopScrollView.DeselectCurrentGridProxy();
         let s = !1;
         e = 0;
         for (const h of this.w9i)
         {
-
             if (h.GetUniqueId() === i)
             {
-
                 s = !0;
                 break
             }
@@ -933,7 +811,6 @@ this.Hl_]]
     }
     OnBeforeShow()
     {
-
         var i;
         ModelManager_1.ModelManager.PhantomBattleModel?.AddNeedCameraFocusMethodDisableViewCount(), UiSceneUtils_1.UiSceneUtils.SetSceneFloorReflection(!0, !0), 0 < this.N9i && !UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() && (i = this.N9i; this.N9i = 0; this._7i(i, !1)), ModelManager_1.ModelManager.PhantomBattleModel.ClearCurrentDragIndex();
         this.U7i(this.B9i);
@@ -946,12 +823,10 @@ this.Hl_]]
     }
     K7i()
     {
-
         ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter && (ModelManager_1.ModelManager.PhantomBattleModel.CurrentSelectedFetter = void 0)
     }
     a7i()
     {
-
         var i = this.i7i[this.Z9i];
         i = ModelManager_1.ModelManager.PhantomBattleModel.GetVisionSortUseDataList(i; this.O5t);
         t = (this.vpt.UpdateDataWithConfig(this.Z6i, 3, i; this.dFe.toString(); this.dFe); this.vpt.GetUniqueIdByGroupId(this.Z6i));
@@ -960,34 +835,27 @@ this.Hl_]]
     }
     OnAfterShow()
     {
-
         this.X9i.forEach(i =>
         {
-
             i.SetScrollViewItem(this.GetLoopScrollViewComponent(6).RootUIComp)
         })
     }
     OnAfterHide()
     {
-
         this.I7i(), UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), UiLayer_1.UiLayer.SetShowMaskLayer("OnEquipVision", !1)
     }
     _7i(i; t = !1)
     {
-
         var s;
         this.n7i && (s = ControllerHolder_1.ControllerHolder.PhantomBattleController.GetPhantomItemDataByUniqueId(i)) && this.N9i !== s.GetUniqueId() && (this.SHi(), ControllerHolder_1.ControllerHolder.PhantomBattleController.SetMeshShow(s.GetConfigId(!0), () =>
         {
-
             this.EHi(t)
         }; this.tHi); this.N9i = i)
     }
     EHi(s = !1)
     {
-
         if (this.tHi)
         {
-
             var e = this.tHi.Model;
             let i = void 0;
             t = void 0;
@@ -996,12 +864,10 @@ this.Hl_]]
     }
     gHi()
     {
-
         var i = ModelManager_1.ModelManager.RoleModel.GetRoleInstanceById(this.dFe);
         let t = "";
         switch (this.B9i ? ControllerHolder_1.ControllerHolder.PhantomBattleController.GetEquipState(i.GetRoleId(); this.b9i; this.B9i.GetUniqueId()) : 1)
         {
-
             case 0:
                 t = "PhantomTakeOff";
                 break;
@@ -1015,13 +881,11 @@ this.Hl_]]
     }
     V7i()
     {
-
         var t = this.x9i.length;
         for (let i = 0; i < t; i++) i === this.b9i ? this.x9i[i].SetSelected() : this.x9i[i].SetUnSelected()
     }
     async j7i(i)
     {
-
         this.P9i = i;
         this.X7i(this.A9i, !1);
         this.X7i(this.P9i, !1), await this.yHi(i);
@@ -1032,7 +896,6 @@ this.Hl_]]
     }
     async yHi(i)
     {
-
         this.X9i[i].SetToTargetParentAndSetStretch(this.x9i[this.P9i].GetRootItem());
         this.X9i[this.P9i].SetToTargetParentAndSetStretch(this.x9i[i].GetRootItem());
         this.X9i[i].DoCeaseSequence();
@@ -1040,51 +903,42 @@ this.Hl_]]
     }
     W7i()
     {
-
         this.R9i !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.R9i); this.R9i = TickSystem_1.TickSystem.InvalidId)
     }
     async I7i(i = !0)
     {
-
         i && this.k9i !== INVALIDINDEX && -1 !== this.k9i && (this.W7i(), UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !0); this.Uqe = 0; this.T9i = new CustomPromise_1.CustomPromise; i = this.X9i[this.k9i].GetAnimationTargetPos(); this.X9i[this.k9i].SetDragComponentToTargetPositionParam(i); this.R9i = TickSystem_1.TickSystem.Add(this.H7i, "OnFailAnimationTick", 0, !0, void 0, !0).Id; this.X7i(this.k9i, !0), await this.T9i.Promise, UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1); this.k9i = INVALIDINDEX);
         this.X9i.forEach(i =>
         {
-
             i.ResetPosition();
             i.SetActive(!0)
         });
         this.x9i.forEach(i =>
         {
-
             i.ResetPosition()
         });
         this.GetItem(15).SetRaycastTarget(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("UiCommon", 27, "this.GetItem(EComponent.DragPanel)!.SetRaycastTar")
     }
     X7i(i, t)
     {
-
         0 <= i && this.X9i[i].SetMovingState(t)
     }
     $7i(i, t)
     {
-
         0 <= i && this.x9i[i].SetAnimationState(t)
     }
     WTt()
     {
-
         var i = this.w9i.length;
         this.GetItem(35).SetUIActive(0 === i)
     }
     async Z7i(i)
     {
-
         return UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !0);
         this.X9i[i].DoCeaseSequence(), await this.X9i[i].GetCeaseAnimationPromise()?.Promise, UiLayer_1.UiLayer.SetShowMaskLayer("playBackToStartPositionAnimation", !1), Promise.resolve()
     }
     async eHi()
     {
-
         this.x9i[this.P9i].GetRootItem().SetAsFirstHierarchy();
         this.X9i[this.A9i].SetToNormalParent();
         this.X7i(this.A9i, !1);
@@ -1097,7 +951,6 @@ this.Hl_]]
     }
     z7i()
     {
-
         this.O7i();
         this.G7i();
         this.C7i();
@@ -1107,43 +960,36 @@ this.Hl_]]
     }
     J7i()
     {
-
         this.L9i !== TickSystem_1.TickSystem.InvalidId && (TickSystem_1.TickSystem.Remove(this.L9i); this.L9i = TickSystem_1.TickSystem.InvalidId)
     }
     mHi()
     {
-
         return ModelManager_1.ModelManager.PhantomBattleModel.GetMaxCost()
     }
     SHi()
     {
-
         UiSceneManager_1.UiSceneManager.HasVisionSkeletalHandle() || UiSceneManager_1.UiSceneManager.InitVisionSkeletalHandle();
         this.tHi = UiSceneManager_1.UiSceneManager.GetVisionSkeletalHandle()
     }
     CHi()
     {
-
         UiSceneManager_1.UiSceneManager.DestroyVisionSkeletalHandle();
         this.tHi = void 0;
         this.N9i = 0
     }
     OnBeforeHide()
     {
-
         ModelManager_1.ModelManager.PhantomBattleModel?.ReduceNeedCameraFocusMethodDisableViewCount();
         this.Ko_.Hide();
         this.GetExtendToggle(34)?.SetToggleState(0)
     }
     OnBeforePlayCloseSequence()
     {
-
         this.CHi();
         this.GetExtendToggle(34)?.SetToggleState(0)
     }
     OnBeforeDestroy()
     {
-
         this.CHi();
         this.tHi = void 0;
         this.fHi();
@@ -1158,7 +1004,6 @@ this.Hl_]]
     }
     C_m()
     {
-
         var i = this.vpt.GetSelectRuleDataMap();
         t = ModelManager_1.ModelManager.VisionRecommendModel?.CurrentMainPhantom?.MonsterId;
         let s = !1;
@@ -1166,19 +1011,15 @@ this.Hl_]]
     }
     iHi(s, i, e)
     {
-
         if (0 < s?.length)
         {
-
             let t = 0;
             if (1 !== e || i)
             {
-
                 var h = s.length;
                 for (let i = 0; i < h; i++)
                     if (s[i].Id === this.B9i?.GetUniqueId())
                     {
-
                         t = this.B9i?.GetUniqueId();
                         break
                     } 0 === t && (t = s[0].Id)
@@ -1196,22 +1037,18 @@ this.Hl_]]
     }
     GetGuideUiItemAndUiItemForShowEx(i)
     {
-
         var t = this.w9i;
         if (0 !== t.length)
             if (2 !== i.length) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "声骸聚焦引导extraParam配置错误");
             else
             {
-
                 if ("txt" === i[0])
                 {
-
                     var s = this.q9i?.GetTxtItemByIndex(Number(i[1]));
                     if (s) return [s, s]
                 }
                 if ("item" === i[0])
                 {
-
                     const e = Number(i[1]);
                     return e ? (s = t.findIndex(i => i.GetMonsterId(!0) === e); this.LoopScrollView.ScrollToGridIndex(s), [t = this.LoopScrollView.GetGrid(s), t]) : void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "声骸聚焦引导extraParam字段配置错误", ["configParams", i]))
                 }
@@ -1219,7 +1056,6 @@ this.Hl_]]
     }
     P7i()
     {
-
         var i = this.B9i?.GetMonsterId();
         (i = i && ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListByMonsterId(i)) ? (i = 1 < i.length; this.GetButton(27).RootUIComp.SetUIActive(i); i = ModelManager_1.ModelManager.PhantomBattleModel.GetMonsterSkinListHasNew(this.B9i.GetConfigId()); this.GetItem(31).SetUIActive(i)) : this.GetButton(27).RootUIComp.SetUIActive(!1)
     }

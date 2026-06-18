@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GolemHackingLevelDetailView = void 0;
@@ -26,10 +25,8 @@ LogReportDefine_1 = require("../../../LogReport/LogReportDefine");
 GolemHackingGameDefine_1 = require("../GolemHackingGameDefine");
 class GolemHackingLevelDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsInitShow = !0;
         this.CaptionItem = void 0;
@@ -43,23 +40,19 @@ class GolemHackingLevelDetailView extends UiViewBase_1.UiViewBase
         this.UNe = void 0;
         this.emu = () =>
         {
-
             var e = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid;
             return e.ShowReceivedCallBack = this._kp, e
         };
         this._kp = e =>
         {
-
             return ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().GetLevelInfo(this.CurLevelId).State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished
         };
         this.yXu = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().CheckIfInOpenTime() ? ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.OpenGameplayView(this.CurLevelConfigId; this.G2n, !1; this.c10) : ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(new Set, !0)
         };
         this.c10 = () =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen = !0;
             var e = TimeUtil_1.TimeUtil.GetServerTime();
             t = (ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.ActivityOpenTime = e; ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheLevelId = this.CurLevelId; ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheHardMode = this.IsHardMode, new LogReportDefine_1.GolemHackingStartEvent);
@@ -71,13 +64,11 @@ class GolemHackingLevelDetailView extends UiViewBase_1.UiViewBase
         };
         this.v6e = () =>
         {
-
             var e;
             this.NeedRefreshAfterPlay && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGolemHackingLevelStateUpdate); this.IsHardMode ? (ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CacheRewardFocus = !0; this.CloseMe()) : (e = this.EasyItem.RefreshState(); this.HardItem.RefreshState(); this.EasyItem.SetSelected(!e); this.HardItem.SetSelected(e), e && this.HardItem.SetFocusGamepad()))
         };
         this.EXu = (e, t) =>
         {
-
             this.IsHardMode = t;
             var i = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().GetLevelInfo(e);
             i = (this.NeedRefreshAfterPlay = i.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackUnlocked; i.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackLocked);
@@ -91,33 +82,27 @@ class GolemHackingLevelDetailView extends UiViewBase_1.UiViewBase
         };
         this.G2n = e =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen = !1, ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData().CheckIfInOpenTime() && e && ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.RequestGolemCrackUpdate(this.CurLevelId)
         };
         this.g3e = e =>
         {
-
             ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.CloseActivityView(e)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIText], [4, UE.UIText], [5, UE.UIText], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIItem], [10, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.yXu]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.OpenParam;
         t = (this.CaptionItem = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.CaptionItem.SetCloseCallBack(() =>
         {
-
             this.CloseMe()
         }); this.CaptionItem.SetHelpCallBack(() =>
         {
-
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(GolemHackingGameDefine_1.GOLEM_HACKING_HELP_ID)
         }), []);
         i = (this.EasyItem = new GolemHackingLevelDetailToggle(e.LevelGroup[0]); this.EasyItem.OnClickedCallback = this.EXu, t.push(this.EasyItem.CreateThenShowByActorAsync(this.GetItem(1).GetOwner())); this.HardItem = new GolemHackingLevelDetailToggleHard(e.LevelGroup[1]); this.HardItem.OnClickedCallback = this.EXu, t.push(this.HardItem.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())); this.GetItem(7));
@@ -126,24 +111,20 @@ this.yXu]]
     }
     OnBeforeShow()
     {
-
         var e = this.EasyItem.RefreshState();
         this.HardItem.RefreshState();
         this.NeedRefreshAfterPlay ? (this.EasyItem.SetSelected(!e); this.HardItem.SetSelected(e), e && this.HardItem.SetFocusGamepad()) : this.IsInitShow && (this.IsInitShow = !1; this.EasyItem.SetSelected(!0); this.HardItem.SetSelected(!1)), 0 !== this.CurLevelId && this.EXu(this.CurLevelId; this.IsHardMode)
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnCloseRewardView; this.v6e), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnActivityClose; this.g3e)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnCloseRewardView; this.v6e), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnActivityClose; this.g3e)
     }
     DoAnimLogic()
     {
-
         this.SequencePlayer?.IsPlayingSequence("Switch_ToRed") && this.SequencePlayer?.StopSequenceByKey("Switch_ToRed");
         this.SequencePlayer?.IsPlayingSequence("Switch_ToBlue") && this.SequencePlayer?.StopSequenceByKey("Switch_ToBlue");
         var e = this.IsHardMode ? "Switch_ToRed" : "Switch_ToBlue";
@@ -153,54 +134,44 @@ this.yXu]]
 exports.GolemHackingLevelDetailView = GolemHackingLevelDetailView;
 class GolemHackingLevelDetailToggle extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.LevelId = e;
         this.OnClickedCallback = void 0;
         this.IsHard = !1;
         this.Yai = e =>
         {
-
             1 === e && this.OnClickedCallback && this.OnClickedCallback(this.LevelId; this.IsHard)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIItem]]
     }
     OnStart()
     {
-
         this.GetExtendToggle(0)?.OnStateChange.Add(this.Yai)
     }
     OnBeforeDestroy()
     {
-
         this.GetExtendToggle(0)?.CanExecuteChange.Unbind();
         this.GetExtendToggle(0)?.OnStateChange.Clear()
     }
     SetSelected(e)
     {
-
         this.GetExtendToggle(0)?.SetToggleState(e ? 1 : 0, !0)
     }
     SetFocusGamepad()
     {
-
         const e = this.GetExtendToggle(0).RootUIComp;
         Info_1.Info.IsInGamepad() && TimerSystem_1.TimerSystem.Next(() =>
         {
-
             ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(e, !0)
         })
     }
     RefreshState(e = 0)
     {
-
         var t = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData();
         t = (this.GetItem(2)?.SetUIActive(t.CheckLevelRedDot(this.LevelId)); t.GetLevelInfo(this.LevelId));
         t = t.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished;
@@ -209,21 +180,17 @@ class GolemHackingLevelDetailToggle extends UiPanelBase_1.UiPanelBase
 }
 class GolemHackingLevelDetailToggleHard extends GolemHackingLevelDetailToggle
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsHard = !0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIExtendToggle], [1, UE.UIItem], [2, UE.UIItem], [3, UE.UIItem]]
     }
     RefreshState(e = 0)
     {
-
         var t = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.GetActivityData();
         t = (this.GetItem(3)?.SetUIActive(t.CheckLevelRedDot(this.LevelId)); t.GetLevelInfo(this.LevelId));
         i = t.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished;

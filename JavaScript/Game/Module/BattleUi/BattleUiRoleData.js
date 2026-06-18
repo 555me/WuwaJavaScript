@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BattleUiRoleData = void 0;
@@ -22,10 +21,8 @@ BattleUiSpecialRoleDataLuPa_1 = require("./SpecialRoleData/BattleUiSpecialRoleDa
 specialRoleDataClassMap = new Map([[1207, BattleUiSpecialRoleDataLuPa_1.BattleUiSpecialRoleDataLuPa], [1608, BattleUiSpecialRoleDataFuLuoLuo_1.BattleUiSpecialRoleDataFuLuoLuo], [1210, BattleUiSpecialRoleDataAiMiSi_1.BattleUiSpecialRoleDataAiMiSi], [1109, BattleUiSpecialRoleDataLuoSeLa_1.BattleUiSpecialRoleDataLuoSeLa]]);
 class BattleUiRoleData
 {
-
     constructor()
     {
-
         this.IsCurEntity = !1;
         this.EntityHandle = void 0;
         this.AttributeComponent = void 0;
@@ -59,89 +56,72 @@ class BattleUiRoleData
         this.oUg = void 0;
         this.o$e = (t, i, e) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiElementEnergyChanged; this.EntityHandle.Id)
         };
         this.Trc = (t, i, e) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyChanged; this.EntityHandle.Id)
         };
         this.r$e = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiElementHideTagChanged; this.EntityHandle.Id, t, i)
         };
         this.n$e = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiDeadTagChanged; this.EntityHandle.Id, t, i)
         };
         this.s$e = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiQteEnableTagChanged; this.EntityHandle.Id, t, i)
         };
         this.a$e = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiQteCdTagChanged; this.EntityHandle.Id, t, i)
         };
         this.h$e = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiUseQteTagChanged; this.EntityHandle.Id, t, i)
         };
         this.l$e = (t, i) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiConcertoEnableTagChanged; this.EntityHandle.Id, t, i)
         };
         this.wGa = (t, i) =>
         {
-
             i && ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(0)
         };
         this.NQ_ = (t, i) =>
         {
-
             i && ControllerHolder_1.ControllerHolder.HudUnitController.TryCreateHud(6)
         };
         this.vJ1 = (t, i) =>
         {
-
             t = BattleUiRoleData.SpecialStateTagMap.get(t);
             void 0 !== t && (this.SpecialStateMap.set(t, i); this.IsCurEntity) && ModelManager_1.ModelManager.BattleUiModel.RefreshRoleSpecialState(t)
         };
         this._$e = (t, i) =>
         {
-
             this.IsCurEntity && t !== i && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnAimStateChanged)
         };
         this.u$e = t =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiShieldChanged; this.EntityHandle.Id)
         };
         this.qoa = () =>
         {
-
             this.Goa()
         };
         this.hXe = (t, i, e) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiHealthChanged; this.EntityHandle.Id)
         };
         this.m2 = (t, i, e) =>
         {
-
             EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiLevelChanged; this.EntityHandle.Id)
         }
     }
     Init(t, i)
     {
-
         this.EntityHandle = t;
         this.IsCurEntity = i;
         this.AttributeComponent = t.Entity.GetComponent(185);
@@ -167,13 +147,11 @@ class BattleUiRoleData
     }
     OnChangeRole(t)
     {
-
         this.IsCurEntity = t;
         this.oUg?.OnChangeRole(t)
     }
     Clear()
     {
-
         this.m$e();
         this.oUg && (this.oUg.Clear(); this.oUg = void 0);
         this.IsCurEntity && (this.SpecialStateMap.clear(), ModelManager_1.ModelManager.BattleUiModel?.RefreshAllRoleSpecialState());
@@ -202,7 +180,6 @@ class BattleUiRoleData
     }
     c$e()
     {
-
         for (const i of BattleUiRoleData.HideElementTagList) this.ListenForTagSignificantChanged(i; this.r$e);
         this.ListenForTagSignificantChanged(1008164187; this.n$e);
         this.ListenForTagSignificantChanged(166024319; this.s$e);
@@ -218,7 +195,6 @@ class BattleUiRoleData
     }
     m$e()
     {
-
         for (const i of this.i$e) i?.EndTask();
         var t;
         this.i$e.length = 0;
@@ -227,42 +203,35 @@ class BattleUiRoleData
     }
     ListenForTagSignificantChanged(t, i; e = !1)
     {
-
         e && this.GameplayTagComponent?.HasTag(t) && i(t, !0);
         e = this.GameplayTagComponent.ListenForTagAddOrRemove(t, i);
         e && this.i$e.push(e)
     }
     Goa()
     {
-
         var t = this.RoleQteComponent?.GetQteTagData()?.NoTag.TagId ?? 0;
         t !== this.QteCdTagId && (this.boa && (this.boa.EndTask(); this.boa = void 0); this.QteCdTagId = t; this.QteCdTagId) && (this.boa = this.GameplayTagComponent.ListenForTagAddOrRemove(t; this.a$e))
     }
     GetTopButtonVisible()
     {
-
         return !this.RoleBattleViewInfo || this.RoleBattleViewInfo.TopButtonVisible
     }
     GetElementAttributePercent()
     {
-
         var t, i;
         return !this.RoleElementComponent || (t = this.RoleElementComponent.RoleElementEnergy, (i = this.RoleElementComponent.RoleElementEnergyMax) <= 0) ? 0 : t / i
     }
     IsPhantom()
     {
-
         return 2 === this.RoleConfig?.RoleType
     }
     CanUseUltraSkill()
     {
-
         var t, i;
         return this.CheckEnergyTag ? this.HasEnergyTag : !!(t = this.AttributeComponent) && (i = t.GetCurrentValue(EAttributeId.Proto_Energy); t.GetCurrentValue(EAttributeId.Proto_EnergyMax) <= i)
     }
     SetHasEnergyTag(t)
     {
-
         this.HasEnergyTag !== t && (this.HasEnergyTag = t, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BattleUiEnergyChanged; this.EntityHandle.Id))
     }
 }(exports.BattleUiRoleData = BattleUiRoleData).HideElementTagList = [-1623647531, 666997186, -1987078323, -1751370752, 1522720219, 33752370];

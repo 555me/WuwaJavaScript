@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const puerts_1 = require("puerts");
@@ -21,10 +20,8 @@ DEFAULT_MAX_EXECUTION_TIME = 1e4;
 CURRENT_PLAYER = "_currentPlayer";
 class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MoveState = 0;
         this.NavigationOn = !1;
@@ -58,7 +55,6 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default
     }
     Constructor()
     {
-
         super.Constructor();
         this.IsInitTsVariables = !1;
         this.TsMoveState = 0;
@@ -81,17 +77,14 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default
     }
     InitTsVariables()
     {
-
         this.IsInitTsVariables && !GlobalData_1.GlobalData.IsPlayInEditor || (this.IsInitTsVariables = !0; this.TsMoveState = this.MoveState; this.TsNavigationOn = this.NavigationOn; this.TsBlackboardKeyActor = this.BlackboardKeyActor; this.TsEndDistance = this.EndDistance; this.TsTurnSpeed = this.TurnSpeed; this.TsFixPeriod = this.FixPeriod; this.TsWalkOff = this.WalkOff; this.TsUseBounds = this.UseBounds; this.TsFixFacingWhenEnableRVO = this.FixFacingWhenEnableRVO; this.SelectedTargetLocation = Vector_1.Vector.Create(); this.CacheVector = Vector_1.Vector.Create(); this.CacheVector2 = Vector_1.Vector.Create())
     }
     ReceiveExecuteAI(i, t)
     {
-
         this.InitTsVariables();
         var s = i.AiController;
         if (s)
         {
-
             this.ExecuteTimeStamp = Time_1.Time.WorldTime;
             var e = s.CharActorComp;
             this.TsWalkOff || e.Entity.GetComponent(50)?.SetWalkOffLedgeRecord(!1);
@@ -100,7 +93,6 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default
             var h = EntitySystem_1.EntitySystem.Get(t);
             if (t && h?.Valid)
             {
-
                 this.SelectedTargetLocation.DeepCopy(AiContollerLibrary_1.AiControllerLibrary.GetLocationFromEntity(h));
                 this.TsUseBounds ? (h = h?.GetComponent(1))?.Valid && (h = h.Owner) && h?.IsValid() && (r = (0, puerts_1.$ref)(void 0), h.D_GetActorBounds(!0, void 0, r, !0); h = (0, puerts_1.$unref)(r).Size(); this.TsEndDistance = h) : this.TsEndDistance = this.EndDistance + e.ScaledRadius;
                 var r = e.MoveComp?.CharacterMovement?.MovementMode;
@@ -108,7 +100,6 @@ class TsTaskMoveToActor extends TsTaskAbortImmediatelyBase_1.default
                 o = s.CharAiDesignComp?.Entity.GetComponent(188);
                 if (o?.Valid && h) switch (this.TsMoveState)
                 {
-
                     case 1:
                         o.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
                         break;
@@ -133,18 +124,15 @@ i.GetClass().GetName()]);
     }
     ReceiveTickAI(i, t, s)
     {
-
         if (i instanceof TsAiController_1.default)
             if (Time_1.Time.WorldTime > this.ExecuteTimeStamp + this.MaxExecuteTime) this.Finish(!1);
             else
             {
-
                 var e = i.AiController;
                 h = e.CharActorComp;
                 r = h.ActorLocationProxy;
                 if (Time_1.Time.WorldTime > this.NextCheckTime)
                 {
-
                     var o = ControllerHolder_1.ControllerHolder.BlackboardController.GetEntityIdByEntity(e.CharAiDesignComp.Entity.Id; this.TsBlackboardKeyActor);
                     a = EntitySystem_1.EntitySystem.Get(o);
                     if (!o || !a?.Valid) return void this.Finish(!1);
@@ -153,7 +141,6 @@ i.GetClass().GetName()]);
                 }
                 if (this.FoundPath)
                 {
-
                     this.CacheVector.DeepCopy(this.SelectedTargetLocation);
                     this.CacheVector.Subtraction(r; this.CacheVector2);
                     a = this.CacheVector2.Size();
@@ -165,7 +152,6 @@ i.GetClass().GetName()]);
                     if ((!this.TsNavigationOn || this.CurrentNavigationIndex === this.NavigationPath.length - 1 || this.EndDistanceAllPoints) && a < this.TsEndDistance) this.Finish(!0);
                     else
                     {
-
                         i < NAVIGATION_COMPLETE_DISTANCE + h.ScaledRadius && this.CurrentNavigationIndex++;
                         this.TsFixFacingWhenEnableRVO && h.MoveComp?.CharacterMovement?.bUseRVOAvoidance ? h.Entity.GetComponent(126)?.EnableFixFacingForVelocityOneFrame(!0; this.TsTurnSpeed) : AiContollerLibrary_1.AiControllerLibrary.TurnToTarget(h, t; this.TsTurnSpeed), o.DivisionEqual(i);
                         h.SetInputDirect(o, !0);
@@ -173,7 +159,6 @@ i.GetClass().GetName()]);
                         r = h.MoveComp?.CharacterMovement?.MovementMode;
                         if (l?.Valid && (1 === r || 2 === r)) switch (this.TsMoveState)
                         {
-
                             case 1:
                                 l.SetMoveState(CharacterUnifiedStateTypes_1.ECharMoveState.Walk);
                                 break;
@@ -191,12 +176,10 @@ i.GetClass().GetName()]);
     }
     FindNewPath(t, i)
     {
-
         this.TsNavigationOn ? (this.NavigationPath || (this.NavigationPath = new Array); this.FoundPath = AiContollerLibrary_1.AiControllerLibrary.NavigationFindPath(t, i; this.SelectedTargetLocation.ToUeVector(); this.NavigationPath); this.CurrentNavigationIndex = 1) : this.FoundPath = !0
     }
     OnClear()
     {
-
         this.AIOwner instanceof TsAiController_1.default && (AiContollerLibrary_1.AiControllerLibrary.ClearInput(this.AIOwner); this.TsWalkOff || this.AIOwner.AiController.CharActorComp.Entity.GetComponent(50)?.SetWalkOffLedgeRecord(!0))
     }
 }

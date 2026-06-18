@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CloudGameManager = void 0;
@@ -24,123 +23,80 @@ ResetTimeController_1 = require("../World/Controller/ResetTimeController");
 ControllerHolder_1 = require("./ControllerHolder");
 class CloudGameManager
 {
-
     static get IsCloudGame()
     {
-
         return Platform_1.Platform.IsCloudGame()
     }
     static get IsWebPlatform()
     {
-
         return CloudGameManager.nF1
     }
     static get CloudGameTraceId()
     {
-
         return CloudGameManager.FLc?.TraceId ?? StringUtils_1.EMPTY_STRING
     }
     static set CloudUserInfo(e)
     {
-
         CloudGameManager.FLc = e, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "设置云游戏userInfo", ["userInfo", e])
     }
     static get CloudUserInfo()
     {
-
         return CloudGameManager.FLc
     }
     static GetCloudGameLoginInfo()
     {
-
         return CloudGameManager.FLc.LoginInfo
     }
     static get CloudGamePadInfo()
     {
-
         return CloudGameManager.ju_
     }
     static get CloudGameDpi()
     {
-
         return CloudGameManager.Hu_
     }
     static get DeviceScreenWidth()
     {
-
         return CloudGameManager.Wu_
     }
     static get DeviceScreenHeight()
     {
-
         return CloudGameManager.Qu_
     }
     static get ScreenWidth()
     {
-
         return CloudGameManager.OD_
     }
     static get ScreenHeight()
     {
-
         return CloudGameManager.GD_
     }
     static Init()
     {
-
         var e = ue_1.KismetSystemLibrary.GetCommandLine();
         this.NLc = e.includes(CloudGameManagerLauncher_1.CLOUD_GAME_REBOOT_CMD), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "云游戏初始化", ["IsReboot";
 this.NLc]), CloudGameManager.IsCloudGame && (ue_1.PerfSightHelper.PostEvent(601, "1"); e = new ue_1.KuroCloudGameWrapper, (CloudGameManager.KuroCloudGameWrapper = e).CloudGameOnReceiveDataDelegate.Bind(CloudGameManager.bBn), e.CloudGameOnReceiveDataWithKeyDelegate.Bind(CloudGameManager.qBn), e.CloudGameOnChangeResolutionDelegate.Bind(CloudGameManager.Ku_), CloudGameManager.BindFunction("OnGamePadDeviceChange", CloudGameManager.OnGamePadDeviceChange), CloudGameManagerLauncher_1.CloudGameManagerLauncher.IsPreLaunch ? (CloudGameManager.BindFunction("OnCloudGameLoginPreLaunch", CloudGameManager.OnUserLoginPreLaunch), CloudGameManager.BindFunction("SetIsWebPlatform", CloudGameManager.OnSetWebPlatform)) : (this.ParseCommandLine(), CloudGameManager.BindFunction("OnCloudGameLogin", CloudGameManager.OnUserLogin)); this.$u_())
     }
     static VLc(e)
     {
-
         "Android" === (Platform_1.Platform.CloudGamePlatform = e) || "IOS" === e ? Info_1.Info.SwitchInputControllerType(5, "InitCloudGame Mobile") : "Mac" !== e && "Windows" !== e || Info_1.Info.SwitchInputControllerType(1, "InitCloudGame Desktop"), CloudGameManager.TryRequestGamePadDevice()
     }
     static $u_()
     {
-
         ue_1.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.LoadingRangeScale 0.4"), ue_1.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "wp.Runtime.OverrideGridLoadingRanges=Grid_StaticMesh_3m=50;
-            Grid_StaticMesh_6m = 80 ")
-        }
-        static BindFunction(e, a)
-        {
-
-            CloudGameManager.GBn.set(e, a)
-        }
-        static UnBindFunction(e)
-        {
-
-            CloudGameManager.GBn.delete(e)
-        }
-        static SendData(e)
-        {
-
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "SendData", ["data", e]), ue_1.KuroCloudGameWrapper.SendDataToPipeBinary(e)
-        }
-        static SendDataByKey(e, a)
-        {
-
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "SendDataByKey", ["key", e], ["data", a]), ue_1.KuroCloudGameWrapper.SendDataToPipeBinaryWithKey(e, a)
-        }
-        static TryRequestGamePadDevice()
-        {
-
-            CloudGameManager.IsCloudGame && CloudGameManager.SendData("RequestGamePadDevice")
-        }
-        static ExitGame(e)
-        {
-
-            e = {
-
-                Content: e
-            };
-            e = Json_1.Json.Encode(e);
-            CloudGameManager.SendDataByKey("ExitGame", e)
+            Grid_StaticMesh_6m = 80 ")}static BindFunction(e,a){CloudGameManager.GBn.set(e,a)}static UnBindFunction(e){CloudGameManager.GBn.delete(e)}static SendData(e){Log_1.Log.CheckInfo()&&Log_1.Log.Info("
+            CloudGame ",16,"
+            SendData ",["
+            data ",e]),ue_1.KuroCloudGameWrapper.SendDataToPipeBinary(e)}static SendDataByKey(e,a){Log_1.Log.CheckInfo()&&Log_1.Log.Info("
+            CloudGame ",16,"
+            SendDataByKey ",["
+            key ",e],["
+            data ",a]),ue_1.KuroCloudGameWrapper.SendDataToPipeBinaryWithKey(e,a)}static TryRequestGamePadDevice(){CloudGameManager.IsCloudGame&&CloudGameManager.SendData("
+            RequestGamePadDevice ")}static ExitGame(e){e={Content:e};
+            e = Json_1.Json.Encode(e); CloudGameManager.SendDataByKey("ExitGame", e)
         }
         static ParseCommandLine()
         {
-
             var e = ue_1.KismetSystemLibrary.GetCommandLine();
             a = CloudGameDefine_1.cloudGameDeviceRegex.exec(e);
             a = (a && (CloudGameManager.Xu_ = a[1]), CloudGameDefine_1.cloudGameDpiRegex.exec(e));
@@ -151,26 +107,22 @@ this.NLc]), CloudGameManager.IsCloudGame && (ue_1.PerfSightHelper.PostEvent(601,
         }
         static jLc()
         {
-
             void 0 === this.HLc && (this.HLc = new CustomPromise_1.CustomPromise), ue_1.KuroStaticLibrary.SaveStringToFile("OnWaitingForUser"; this.$Lc), LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("GameProcedureOnStart"), CloudGameManager.SendData("RequestLoginPreLaunch"), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnWaitingForUser save file", ["WaitingForDbFlagFilePath";
 this.$Lc])
         }
         static async WaitForUser()
         {
-
             if (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser"), !this.NLc) return void 0 === this.HLc && (this.HLc = new CustomPromise_1.CustomPromise; this.jLc()), Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser Waiting……");
             this.HLc.Promise;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "WaitForUser skip cause reboot")
         }
         static RequestRefreshLogin()
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 81, "RequestRefreshLogin");
             CloudGameManager.Gu0 = !0, void 0 === CloudGameManager.HLc && (CloudGameManager.HLc = new CustomPromise_1.CustomPromise), CloudGameManager.SendData("RequestLoginPreLaunch")
         }
         static GetCloudGameSafeZone()
         {
-
             if (!CloudGameManager.IsCloudGame) return CloudGameDefine_1.defaultDeviceMargin;
             let e = CloudGameDefine_1.defaultDeviceMargin;
             return void 0 === (e = CloudGameDefine_1.deviceMarginMap.has(CloudGameManager.Xu_) ? CloudGameDefine_1.deviceMarginMap.get(CloudGameManager.Xu_) : e) || e.length < 4 ? CloudGameDefine_1.defaultDeviceMargin : (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "设置UiSafeZone", ["left", e[0]], ["top", e[2]], ["right", e[1]], ["bottom", e[3]]), e)
@@ -194,40 +146,33 @@ this.$Lc])
     CloudGameManager.sRr = void 0;
     CloudGameManager.bBn = e =>
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnReceiveData:", ["key", e]);
         var a = CloudGameManager.GBn.get(e);
         a ? a(e) : Log_1.Log.CheckError() && Log_1.Log.Error("CloudGame", 16, "OnReceiveData: 函数未绑定", ["key", e])
     };
     CloudGameManager.qBn = (e, a) =>
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnReceiveDataWithKey:", ["key", e], ["data", a]);
         var o = CloudGameManager.GBn.get(e);
         o ? o(a) : Log_1.Log.CheckError() && Log_1.Log.Error("CloudGame", 16, "OnReceiveDataWithKey: 函数未绑定", ["key", e], ["data", a])
     };
     CloudGameManager.Ku_ = (e, a) =>
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnResolutionChange:", ["width", e], ["height", a]), ue_1.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.SetRes " + e + "x" + a + "w")
     };
     CloudGameManager.OnGamePadDeviceChange = e =>
     {
-
         var e = Json_1.Json.Decode(e);
         a = 1 === e.IsConnectPad;
         _a.ju_ = a ? e : void 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ControllerConnectChange, a, e.ProductId, e.VendorId)
     };
     CloudGameManager.OnUserLogin = e =>
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLogin", ["loginInfoJson", e]);
         var e = Json_1.Json.Decode(e);
         void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("CloudGame", 16, "OnUserLogin error, userInfo parse fail") : (e = {
-
             LoginInfo:
             {
-
                 LoginCode: e.LoginCode,
                 Uid: e.Uid,
                 UserName: e.UserName,
@@ -239,13 +184,11 @@ this.$Lc])
             Dpi: 0,
             DeviceResolution:
             {
-
                 Width: 0,
                 Height: 0
             },
             ScreenResolution:
             {
-
                 Width: 0,
                 Height: 0
             },
@@ -255,21 +198,17 @@ this.$Lc])
     };
     CloudGameManager.OnSetWebPlatform = e =>
     {
-
         CloudGameManager.nF1 = "1" == e, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnSetWebPlatform", ["IsWeb", e])
     };
     CloudGameManager.OnUserLoginPreLaunch = e =>
     {
-
         if (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch 1", ["loginInfoJson", e]), void 0 === CloudGameManager.HLc) Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch error, not waiting");
         else
         {
-
             e = Json_1.Json.Decode(e);
             if (void 0 === e) Log_1.Log.CheckError() && Log_1.Log.Error("CloudGame", 16, "OnUserLoginPreLaunch error, userInfo parse fail");
             else
             {
-
                 CloudGameManager.CloudUserInfo = e, _a.VLc(e.Platform);
                 CloudGameManager.Xu_ = e.Device;
                 CloudGameManager.Hu_ = e.Dpi;
@@ -282,12 +221,10 @@ this.$Lc])
                 CloudGameManager.HLc = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 81, "OnUserLoginPreLaunch RefreshLogin Done");
                 else
                 {
-
                     ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.$Lc) && (Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch delete file", ["WaitingForDbFlagFilePath", CloudGameManager.$Lc]), ue_1.KuroLauncherLibrary.DeleteFile(CloudGameManager.$Lc)), ResetTimeController_1.ResetTimeController.ResetTime(), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "GameProcedureOnStart");
                     let a = 0;
                     CloudGameManager.sRr = TimerSystem_1.GameplayTimerSystem.Forever(() =>
                     {
-
                         a++, Log_1.Log.CheckInfo() && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch Wait DB replaced", ["tryTimes", a]);
                         var e = ue_1.BlueprintPathsLibrary.FileExists(CloudGameManager.Eh1);
                         (e || 10 <= a) && (CloudGameManager.sRr && (TimerSystem_1.GameplayTimerSystem.Remove(CloudGameManager.sRr); CloudGameManager.sRr = void 0), CloudGameManager.HLc?.SetResult(); CloudGameManager.HLc = void 0, Log_1.Log.CheckInfo()) && Log_1.Log.Info("CloudGame", 16, "OnUserLoginPreLaunch Done", ["replaced", e], ["tryTimes", a])

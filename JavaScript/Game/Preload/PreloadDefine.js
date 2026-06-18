@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PbEntityAssetElement = exports.PbPreloadAssetElement = exports.PlotAssetManager = exports.PlotUiAssetManager = exports.PlotUiAsset = exports.PlotAssetExtra = exports.ModelAssetElement = exports.ModelAssetBulletManager = exports.ModelAssetSkillManager = exports.PreloadSetting = exports.EntityAssetElement = exports.FightAssetManager = exports.TemplateDataAssetManager = exports.PbDataAssetManager = exports.BulletAssetManager = exports.SkillAssetManager = exports.CommonAssetElement = exports.AssetElement = exports.EntityMainAssetRecord = exports.PbDataAssetRecord = exports.CharacterAssetRecord = exports.TemplateDataAssetRecord = exports.StateMachineAssetRecord = exports.BulletAssetRecord = exports.SkillAssetRecord = exports.AssetRecord = exports.USE_DB = void 0;
@@ -29,10 +28,8 @@ GameModePromise_1 = require("../World/Define/GameModePromise");
 FORBID_PATH = (exports.USE_DB = !1, "/Game/Aki/Scene/Assets/Temp");
 class AssetRecord
 {
-
     constructor()
     {
-
         this.AssetSet = new Set;
         this.ActorClass = new Array;
         this.Animations = new Array;
@@ -45,58 +42,47 @@ class AssetRecord
     }
     AddActorClass(t)
     {
-
         return !!this.lar(t) && (this.ActorClass.push(t), !0)
     }
     AddAnimation(t)
     {
-
         this.lar(t) && this.Animations.push(t)
     }
     TryAddEffect(t)
     {
-
         let s = t;
         return t.includes("GA_") && (s = t.concat("_C")), (UE.KuroEditorUtilityLibrary.GetAssetData(s)?.AssetClass?.toString())?.startsWith("EffectModel") ? [t = this.AddEffect(s), t] : [this.AddOther(s), !1]
     }
     AddEffect(t)
     {
-
         return !!this.lar(t) && (this.Effects.push(t), !0)
     }
     AddAudio(t)
     {
-
         this.lar(t) && this.Audios.push(t)
     }
     AddMesh(t)
     {
-
         this.lar(t) && this.Meshes.push(t)
     }
     AddMaterial(t)
     {
-
         this.lar(t) && this.Materials.push(t)
     }
     AddAnimationBlueprint(t)
     {
-
         this.lar(t) && this.AnimationBlueprints.push(t)
     }
     AddOther(t)
     {
-
         return !!this.lar(t) && (this.Others.push(t), !0)
     }
     lar(t)
     {
-
         return !(!t?.length || (t.startsWith(FORBID_PATH) ? (Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 3, "[预加载] 不能搜集该目录的资源", ["Path", t]), 1) : this.AssetSet.has(t) || (this.AssetSet.add(t), 0)))
     }
     Copy(t)
     {
-
         for (const s of t.ActorClass) this.AddActorClass(s);
         for (const e of t.Animations) this.AddAnimation(e);
         for (const i of t.Effects) this.AddEffect(i);
@@ -111,10 +97,8 @@ class AssetRecord
 exports.AssetRecord = AssetRecord;
 class SkillAssetRecord
 {
-
     constructor()
     {
-
         this.SkillId = 0;
         this.ActorBlueprint = "";
         this.LoadType = 0;
@@ -126,10 +110,8 @@ class SkillAssetRecord
 exports.SkillAssetRecord = SkillAssetRecord;
 class BulletAssetRecord
 {
-
     constructor()
     {
-
         this.BulletId = "";
         this.ActorBlueprint = "";
         this.AssetRecord = new AssetRecord
@@ -138,10 +120,8 @@ class BulletAssetRecord
 exports.BulletAssetRecord = BulletAssetRecord;
 class StateMachineAssetRecord
 {
-
     constructor()
     {
-
         this.FsmKey = "";
         this.AssetRecord = new AssetRecord
     }
@@ -149,10 +129,8 @@ class StateMachineAssetRecord
 exports.StateMachineAssetRecord = StateMachineAssetRecord;
 class TemplateDataAssetRecord
 {
-
     constructor()
     {
-
         this.TemplateDataId = 0;
         this.AssetRecord = new AssetRecord
     }
@@ -160,10 +138,8 @@ class TemplateDataAssetRecord
 exports.TemplateDataAssetRecord = TemplateDataAssetRecord;
 class CharacterAssetRecord
 {
-
     constructor()
     {
-
         this.RoleId = 0;
         this.AiId = 0;
         this.AssetRecord = new AssetRecord
@@ -172,10 +148,8 @@ class CharacterAssetRecord
 exports.CharacterAssetRecord = CharacterAssetRecord;
 class PbDataAssetRecord
 {
-
     constructor()
     {
-
         this.PbDataId = 0;
         this.AssetRecord = new AssetRecord
     }
@@ -183,10 +157,8 @@ class PbDataAssetRecord
 exports.PbDataAssetRecord = PbDataAssetRecord;
 class EntityMainAssetRecord
 {
-
     constructor()
     {
-
         this.ModelId = 0;
         this.ActorClassPath = void 0;
         this.AssetRecord = new AssetRecord
@@ -195,10 +167,8 @@ class EntityMainAssetRecord
 exports.EntityMainAssetRecord = EntityMainAssetRecord;
 class AssetElement
 {
-
     constructor(t)
     {
-
         this.XJr = void 0;
         this.AssetForIndexMap = new Map;
         this.HasError = !1;
@@ -216,17 +186,14 @@ class AssetElement
     }
     SetupReplaceEffect(t)
     {
-
         t = ResourceSystem_1.ResourceSystem.Load(t, UE.DataTable);
         t = DataTableUtil_1.DataTableUtil.GetDataTableAllRowFromTable(t);
         if (t.length)
             for (const e of t)
             {
-
                 let s = e.NewEffect?.ToAssetPathName();
                 if (s?.length && "None" !== s)
                 {
-
                     let t = e.OldEffect.ToAssetPathName();
                     s.includes("GA_") && (s = s.concat("_C"); t = t.concat("_C"));
                     this.tFr.set(t, s)
@@ -236,13 +203,11 @@ class AssetElement
     }
     SetupReplaceMontage(t)
     {
-
         t = ResourceSystem_1.ResourceSystem.Load(t, UE.DataTable);
         t = DataTableUtil_1.DataTableUtil.GetDataTableAllRowFromTable(t);
         if (t.length)
             for (const e of t)
             {
-
                 var s = e.NewMontage?.ToAssetPathName();
                 s?.length && "None" !== s && this.POr.set(e.OldMontage.ToAssetPathName(), e.NewMontage.ToAssetPathName())
             }
@@ -250,20 +215,16 @@ class AssetElement
     }
     GetEntityAssetElement()
     {
-
         return this.XJr
     }
     AddPromise(t)
     {
-
         t && (this.gF1 || (this.gF1 = new Set); this.gF1.add(t))
     }
     SetPromiseResult(t)
     {
-
         if (this.gF1)
         {
-
             var s = this.gF1;
             if (this.gF1 = void 0, "boolean" == typeof t)
                 for (const e of s) e instanceof GameModePromise_1.GameModePromise ? e.SetResult(t) : e.SetResult(t ? 3 : 4);
@@ -273,76 +234,61 @@ class AssetElement
     }
     SetCallback(t)
     {
-
         this.B7 = t
     }
     ExecuteCallback()
     {
-
         var t = this.B7;
         this.B7 = void 0, t?.(!this.HasError)
     }
     CheckPath(t)
     {
-
         return !(!t || 0 === t.length) || (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "搜集资源失败，asset=undefined或asset.length=0。"), !1)
     }
     AddPath(t)
     {
-
         return !this.AssetPathSet.has(t) && (this.AssetPathSet.add(t), !0)
     }
     AddObject(t, s)
     {
-
         return !this.LoadedSet.has(t) && (this.LoadedSet.add(t); this.AddObjectCallback?.(s, t), !0)
     }
     AddActorClass(t)
     {
-
         return !!this.CheckPath(t) && !!this.AddPath(t) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(0), !0)
     }
     AddAnimation(t)
     {
-
         return !!this.CheckPath(t) && (t = this.POr.get(t) ?? t, !!this.AddPath(t)) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(1), !0)
     }
     AddEffect(t)
     {
-
         return !!this.CheckPath(t) && (t = this.tFr.get(t) ?? t, !!this.AddPath(t)) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(2), !0)
     }
     AddAudio(t)
     {
-
         return !!this.CheckPath(t) && !!this.AddPath(t) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(3), !0)
     }
     AddMesh(t)
     {
-
         return !!this.CheckPath(t) && !!this.AddPath(t) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(4), !0)
     }
     AddMaterial(t)
     {
-
         return !!this.CheckPath(t) && !!this.AddPath(t) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(5), !0)
     }
     AddOther(t)
     {
-
         return !!this.CheckPath(t) && (t = this.tFr.get(t) ?? t, !!this.AddPath(t)) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(7), !0)
     }
     AddAnimationBlueprint(t)
     {
-
         return !!this.CheckPath(t) && !!this.AddPath(t) && (this.NeedLoadAssets.push(t); this.NeedLoadAssetTypes.push(6), !0)
     }
     AddAsset(t, s)
     {
-
         switch (t)
         {
-
             case 0:
                 return this.AddActorClass(s);
             case 1:
@@ -364,32 +310,26 @@ class AssetElement
     }
     NeedLoadCount()
     {
-
         return this.NeedLoadAssets.length
     }
     AddLoading(t)
     {
-
         return !this.LoadedSet.has(t) && !this.LoadingSet.has(t) && (this.LoadingSet.add(t), !0)
     }
     RemoveLoading(t)
     {
-
         return this.LoadingSet.delete(t)
     }
     RemoveLoaded(t)
     {
-
         return this.LoadedSet.delete(t)
     }
     Loading()
     {
-
         return 0 < this.NeedLoadAssets.length || 0 < this.LoadingSet.size
     }
     Clear()
     {
-
         this.AssetForIndexMap.clear();
         this.AssetPathSet.clear();
         this.LoadedSet.clear();
@@ -400,21 +340,15 @@ class AssetElement
 }
 class CommonAssetElement extends(exports.AssetElement = AssetElement)
 {
-
     AddObject(t, s)
     {
-
         return !!super.AddObject(t, s) && (this.AssetForIndexMap.set(t, ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.CommonAssets.Num()), ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.AddCommonAsset(s), !0)
     }
     PrintDebugInfo()
     {
-
         var s = ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.CommonAssets;
         let e = `
-预加载的公共资源列表如下(数量:${
-
-s.Num()
-}):
+预加载的公共资源列表如下(数量:${s.Num()}):
 `;
         var t, i;
         r = new Map;
@@ -422,39 +356,23 @@ s.Num()
         for (let t = 0; t < s.Num();
             ++t)
         {
-
             var o = s.Get(t);
             h = r.get(t);
-            e += `    索引:${
-
-t
-}, Path:${
-
-h
-}, IsValid:${
-
-o?.IsValid()
-}, Name:${
-
-o?.IsValid()?o.GetName():void 0
-}
+            e += `    索引:${t}, Path:${h}, IsValid:${o?.IsValid()}, Name:${o?.IsValid()?o.GetName():void 0}
 `
         }
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 3, e)
     }
     Clear()
     {
-
         ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.ClearCommonAsset(), super.Clear()
     }
 }
 exports.CommonAssetElement = CommonAssetElement;
 class SkillAssetManager
 {
-
     constructor(t)
     {
-
         this.FightAssetManager = t;
         this.V$a = void 0;
         this.SkillAssetMap = new Map;
@@ -462,22 +380,18 @@ class SkillAssetManager
     }
     GetEntitySkillPreload(t)
     {
-
         if (!this.V$a)
         {
-
             this.V$a = new Map;
             var s = this.FightAssetManager.EntityAssetElement.BlueprintClassPath;
             s = (s?.length && ModelManager_1.ModelManager.PreloadModelNew.GetSkillPreloadData(s)?.forEach(t =>
             {
-
                 let s = this.V$a.get(t.SkillId);
                 s || this.V$a.set(t.SkillId; s = []), s.push(t)
             }); this.FightAssetManager.EntityAssetElement);
             if (s instanceof EntityAssetElement && s.HasMorphAssets && s.MorphAssetsPaths)
                 for (const e of s.MorphAssetsPaths) ModelManager_1.ModelManager.PreloadModelNew.GetSkillPreloadData(e)?.forEach(t =>
                 {
-
                     let s = this.V$a.get(t.SkillId);
                     s || this.V$a.set(t.SkillId; s = []), s.push(t)
                 })
@@ -486,29 +400,24 @@ class SkillAssetManager
     }
     AddSkill(e, t)
     {
-
         return void 0 === this._ar && (SkillAssetManager.uMc.Start(); this._ar = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance), SkillAssetManager.uMc.Stop());
         this.SkillAssetMap.has(e) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 3, "[预加载] 覆盖添加技能", ["SkillId", e]), t ? (this.SkillAssetMap.set(e, t); t.AddObjectCallback = (t, s) =>
         {
-
             4 !== this.FightAssetManager.EntityAssetElement.LoadState && this._ar.AddEntityAsset(e, t)
         }, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[预加载] assetElement无效，添加技能失败", ["SkillId", e]), !1)
     }
     RemoveSkill(t)
     {
-
         var s = this.SkillAssetMap.get(t);
         return !!s && (s.SetPromiseResult(4); this.SkillAssetMap.delete(t); this._ar?.RemoveEntityAssets(t), !0)
     }
     GetSkill(t)
     {
-
         t = this.SkillAssetMap.get(t);
         if (t) return t
     }
     Clear()
     {
-
         for (var [, t] of this.SkillAssetMap) t.SetPromiseResult(4);
         this.SkillAssetMap.clear();
         this._ar?.Clear()
@@ -516,10 +425,8 @@ class SkillAssetManager
 }(exports.SkillAssetManager = SkillAssetManager).uMc = Stats_1.Stat.Create("Preload.AddSkill.NewObject");
 class BulletAssetManager
 {
-
     constructor(t)
     {
-
         this.FightAssetManager = t;
         this.BulletMapping = new Map;
         this.IndexMapping = new Map;
@@ -529,7 +436,6 @@ class BulletAssetManager
     }
     AddBullet(t, s)
     {
-
         if (void 0 === this._ar && (this._ar = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance)); this.BulletMapping.has(t)) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[预加载] 重复添加子弹", ["BulletId", t]), !1;
         if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[预加载] assetElement无效，添加子弹失败", ["bulletId", t]), !1;
         const e = ++this.jEe;
@@ -538,26 +444,22 @@ class BulletAssetManager
         this.BulletAssetMap.set(e, s);
         s.AddObjectCallback = (t, s) =>
         {
-
             4 !== this.FightAssetManager.EntityAssetElement.LoadState && this._ar.AddEntityAsset(e, t)
         }, !0
     }
     GetBullet(t)
     {
-
         t = this.BulletMapping.get(t);
         if (void 0 !== t) return this.BulletAssetMap.get(t)
     }
     RemoveBullet(t)
     {
-
         var s;
         e = this.BulletMapping.get(t);
         return void 0 !== e && ((s = this.BulletAssetMap.get(e)) && s.SetPromiseResult(4); this.IndexMapping.delete(e); this.BulletMapping.delete(t); this.BulletAssetMap.delete(e); this._ar?.RemoveEntityAssets(e), !0)
     }
     Clear()
     {
-
         for (var [, t] of this.BulletAssetMap) t.SetPromiseResult(4);
         this.jEe = -1;
         this.BulletMapping.clear();
@@ -569,62 +471,50 @@ class BulletAssetManager
 exports.BulletAssetManager = BulletAssetManager;
 class PbDataAssetManager
 {
-
     constructor(t)
     {
-
         this.FightAssetManager = t;
         this._ar = void 0;
         this._Gt = 1
     }
     InitPbData(t)
     {
-
         return void 0 === this._ar && (this._ar = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance)), t ? (t.AddObjectCallback = (t, s) =>
         {
-
             4 !== this.FightAssetManager.EntityAssetElement.LoadState && this._ar.AddEntityAsset(this._Gt, t)
         }, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[预加载] assetElement无效"), !1)
     }
     Clear()
     {
-
         this._ar?.Clear()
     }
 }
 exports.PbDataAssetManager = PbDataAssetManager;
 class TemplateDataAssetManager
 {
-
     constructor(t)
     {
-
         this.FightAssetManager = t;
         this._ar = void 0;
         this._Gt = 1
     }
     InitTemplateData(t)
     {
-
         return void 0 === this._ar && (this._ar = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance)), t ? (t.AddObjectCallback = (t, s) =>
         {
-
             4 !== this.FightAssetManager.EntityAssetElement.LoadState && this._ar.AddEntityAsset(this._Gt, t)
         }, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[预加载] assetElement无效"), !1)
     }
     Clear()
     {
-
         this._ar?.Clear()
     }
 }
 exports.TemplateDataAssetManager = TemplateDataAssetManager;
 class FightAssetManager
 {
-
     constructor(t)
     {
-
         this.EntityAssetElement = t;
         this.SkillAssetManager = new SkillAssetManager(this);
         this.BulletAssetManager = new BulletAssetManager(this);
@@ -633,7 +523,6 @@ class FightAssetManager
     }
     Clear()
     {
-
         this.SkillAssetManager.Clear();
         this.BulletAssetManager.Clear();
         this.PbDataAssetManager.Clear();
@@ -643,10 +532,8 @@ class FightAssetManager
 exports.FightAssetManager = FightAssetManager;
 class EntityAssetElement
 {
-
     constructor(t)
     {
-
         this.Promise = void 0;
         this.MainAsset = new AssetElement(this);
         this.FightAssetManager = new FightAssetManager(this);
@@ -666,62 +553,50 @@ class EntityAssetElement
     }
     get LoadState()
     {
-
         return this.uar
     }
     set LoadState(t)
     {
-
         this.uar = t
     }
     get CollectMinorAsset()
     {
-
         return this.car
     }
     set CollectMinorAsset(t)
     {
-
         this.car = t
     }
     get Entity()
     {
-
         return this.EntityHandle?.Entity
     }
     get BlueprintClassPath()
     {
-
         return this.mar
     }
     set BlueprintClassPath(t)
     {
-
         this.mar = t
     }
     AddCallback(t)
     {
-
         t && (this.Callbacks || (this.Callbacks = new Array); this.Callbacks.push(t))
     }
     DoCallback(t)
     {
-
         if (this.Callbacks?.length)
         {
-
             for (const s of this.Callbacks) s(t);
             this.Callbacks = void 0
         }
     }
     ClearCallback()
     {
-
         this.Callbacks = void 0
     }
     Clear()
     {
-
         var t = this.Entity?.GetComponent(0)?.GetCreatureDataId();
         ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.RemoveEntityAssets(t);
         this.FightAssetManager.Clear();
@@ -739,15 +614,12 @@ class EntityAssetElement
 exports.EntityAssetElement = EntityAssetElement;
 class PreloadSetting
 {
-
     static get UseNewPreload()
     {
-
         return PreloadSetting.dar
     }
     static SetUseNewPreload(t)
     {
-
         PreloadSetting.dar = t
     }
 }(exports.PreloadSetting = PreloadSetting).Default = new PreloadSetting;
@@ -755,10 +627,8 @@ PreloadSetting.dar = !0;
 PreloadSetting.LoadAllPreloadData = !1;
 class ModelAssetSkillManager
 {
-
     constructor(t)
     {
-
         this.ModelAssetElement = t;
         this.Ty1 = void 0;
         this.SkillAssetMap = new Map;
@@ -766,28 +636,23 @@ class ModelAssetSkillManager
     }
     GetEntitySkillPreload(t)
     {
-
         var s;
         return this.Ty1 || (this.Ty1 = new Map, (s = this.ModelAssetElement.BlueprintClassPath)?.length && ModelManager_1.ModelManager.PreloadModelNew.GetSkillPreloadData(s)?.forEach(t =>
         {
-
             this.Ty1.set(t.SkillId, t)
         }));
         this.Ty1.get(t)
     }
     AddSkill(e, t)
     {
-
         return void 0 === this._ar && (ModelAssetSkillManager.uMc.Start(); this._ar = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance), ModelAssetSkillManager.uMc.Stop());
         this.SkillAssetMap.has(e) && Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 3, "[预加载] 覆盖添加技能", ["SkillId", e]), t ? (this.SkillAssetMap.set(e, t); t.AddObjectCallback = (t, s) =>
         {
-
             this.ModelAssetElement.IsDestroy || this._ar.AddEntityAsset(e, t)
         }, !0) : (Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[预加载] assetElement无效，添加技能失败", ["SkillId", e]), !1)
     }
     Clear()
     {
-
         this.Ty1?.clear();
         this.SkillAssetMap.clear();
         this._ar?.Clear()
@@ -795,10 +660,8 @@ class ModelAssetSkillManager
 }(exports.ModelAssetSkillManager = ModelAssetSkillManager).uMc = Stats_1.Stat.Create("Preload.AddSkill.NewObject");
 class ModelAssetBulletManager
 {
-
     constructor(t)
     {
-
         this.ModelAssetElement = t;
         this.ValueMapping = new Map;
         this.IndexMapping = new Map;
@@ -808,7 +671,6 @@ class ModelAssetBulletManager
     }
     AddAsset(t, s)
     {
-
         if (void 0 === this._ar && (ModelAssetBulletManager.pBu.Start(); this._ar = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance), ModelAssetBulletManager.pBu.Stop()); this.ValueMapping.has(t)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("World", 3, "[预加载] 重复添加", ["Id", t]), !1;
         if (!s) return Log_1.Log.CheckError() && Log_1.Log.Error("World", 3, "[预加载] assetElement无效，添加失败", ["Id", t]), !1;
         const e = ++this.jEe;
@@ -817,13 +679,11 @@ class ModelAssetBulletManager
         this.AssetMap.set(e, s);
         s.AddObjectCallback = (t, s) =>
         {
-
             this.ModelAssetElement.IsDestroy || this._ar.AddEntityAsset(e, t)
         }, !0
     }
     Clear()
     {
-
         this.jEe = -1;
         this.ValueMapping.clear();
         this.IndexMapping.clear();
@@ -833,10 +693,8 @@ class ModelAssetBulletManager
 }(exports.ModelAssetBulletManager = ModelAssetBulletManager).pBu = Stats_1.Stat.Create("Preload.AddStat1.NewObject");
 class ModelAssetElement
 {
-
     constructor()
     {
-
         this.Promise = void 0;
         this.MainAsset = new AssetElement(void 0);
         this.SkillAssetManager = new ModelAssetSkillManager(this);
@@ -849,47 +707,38 @@ class ModelAssetElement
     }
     get LoadState()
     {
-
         return this.uar
     }
     set LoadState(t)
     {
-
         this.uar = t
     }
     get BlueprintClassPath()
     {
-
         return this.mar
     }
     set BlueprintClassPath(t)
     {
-
         this.mar = t
     }
     AddCallback(t)
     {
-
         t && (this.Callbacks || (this.Callbacks = new Array); this.Callbacks.push(t))
     }
     DoCallback(t)
     {
-
         if (this.Callbacks?.length)
         {
-
             for (const s of this.Callbacks) s(t);
             this.Callbacks = void 0
         }
     }
     ClearCallback()
     {
-
         this.Callbacks = void 0
     }
     Clear()
     {
-
         this.IsDestroy = !0;
         this.Callbacks && this.DoCallback(4);
         this.SkillAssetManager.Clear();
@@ -902,10 +751,8 @@ class ModelAssetElement
 exports.ModelAssetElement = ModelAssetElement;
 class PlotAssetExtra
 {
-
     constructor(t)
     {
-
         this.PlotId = t;
         this.VideoPath = void 0;
         this.QteIds = []
@@ -914,10 +761,8 @@ class PlotAssetExtra
 exports.PlotAssetExtra = PlotAssetExtra;
 class PlotUiAsset
 {
-
     constructor(t, s, e)
     {
-
         this.FlowListName = t;
         this.B2o = s;
         this.tRl = e;
@@ -929,39 +774,32 @@ class PlotUiAsset
     }
     IsLoading()
     {
-
         return this.YAp && !this.zAp
     }
     IsFinished()
     {
-
         return this.zAp
     }
     HasPreloadQte(t)
     {
-
         for (const s of t)
             if (!this.Jwp.has(s)) return !1;
         return !0
     }
     async WaitForLoadAsync()
     {
-
         this.zAp || this.TBt && await this.TBt.Promise
     }
     Clear()
     {
-
         this.YAp = !1;
         this.zAp = !1;
         this.Jwp.clear()
     }
     async LoadAsync()
     {
-
         if (!this.YAp)
         {
-
             this.YAp = !0;
             var e = this.FlowListName;
             i = this.B2o;
@@ -969,46 +807,36 @@ class PlotUiAsset
             o = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e, i, r);
             if (o)
             {
-
                 let t = !1;
                 const n = [];
                 var h, a;
-                e = e + `,${
-
-i
-},` + r;
+                e = e + `,${i},` + r;
                 const l = new PlotAssetExtra(e);
                 let s = void 0;
                 for (const d of o) "SetPlotMode" === d.Name && (h = d.Params; s = ModelManager_1.ModelManager.PlotModel.PlotConfig.GetPlotViewNameByMode(h); t = !0), "ShowTalk" === d.Name && ((a = (h = d.Params).SequenceDataAsset) && n.push(a), h.TalkItems.forEach(t =>
                 {
-
                     "QTE" === t.Type && l.QteIds.push(t.QteId)
                 }); t = !0);
                 if (t)
                     if (s)
                     {
-
                         i = [];
                         const c = new CustomPromise_1.CustomPromise;
                         u = new Array;
                         ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.OpenPlotView(s; t =>
                         {
-
                             if (t)
                                 for (const s of n) ModelManager_1.ModelManager.PreloadModelNew.PlotAssetManager.GetAsset(s, UE.BP_SequenceData_C; t =>
                                 {
-
                                     if (t?.GeneratedData?.PreloadUiArray)
                                         for (const s of (0, ObjectUtils_1.ueArrayToArray)(t.GeneratedData.PreloadUiArray)) u.push(s)
                                 });
                             c.SetResult()
                         },
                         {
-
                             DisableAnim: !0
                         }), await c.Promise, 0 < l.QteIds.length && i.push(ControllerHolder_1.ControllerHolder.CommonQteController.PreloadQteRes(l.QteIds)), i.push(ControllerHolder_1.ControllerHolder.PlotController.PlotViewManager.RunWithPlotSubtitleView("PreloadPlotUiAsset", async t =>
                         {
-
                             await t.PrePreloadOpenBackgroundUi(u)
                         })), await Promise.all(i);
                         for (const A of l.QteIds) this.Jwp.add(A)
@@ -1024,15 +852,12 @@ i
 exports.PlotUiAsset = PlotUiAsset;
 class PlotUiAssetManager
 {
-
     constructor()
     {
-
         this.JAp = new Map;
         this.yu0 = new Set;
         this.Su0 = () =>
         {
-
             var t = [];
             for (const s of this.yu0) t.push(this.PreloadPlotUiAsset(...s.split(","))), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 74, "[预加载][Plot] 场景加载完成，重启挂起的剧情预加载任务", ["PlotId", s]);
             this.yu0.clear(), Promise.all(t)
@@ -1040,37 +865,28 @@ class PlotUiAssetManager
     }
     Init()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.Su0)
     }
     GetPlotUiAsset(t)
     {
-
         return this.JAp.get(t)
     }
     Clear()
     {
-
         this.JAp.clear();
         this.yu0.clear(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.Su0)
     }
     async PreloadPlotUiAsset(t, s, e)
     {
-
         var i;
-        r = t + `,${
-
-s
-},` + e;
+        r = t + `,${s},` + e;
         1 < ModelManager_1.ModelManager.GameModeModel.LoadingPhase ? (this.yu0.add(r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Preload", 74, "[预加载][Plot] 当前正在加载场景，剧情预加载任务挂起", ["PlotId", r])) : (i = this.JAp.get(r)) ? await i.WaitForLoadAsync() : (i = new PlotUiAsset(t, s, e); this.JAp.set(r, i), await i.LoadAsync())
     }
     RemovePlotUiAsset(t)
     {
-
         for (var [s, e] of this.JAp)
             if (s === t)
             {
-
                 if (e.IsLoading()) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 74, "[预加载][Plot] PlotUiAsset被移除时尚未加载完毕", ["PlotId", t]));
                 e.Clear();
                 this.JAp.delete(s);
@@ -1079,24 +895,20 @@ s
     }
     async WaitForPlotUiAsset(t)
     {
-
         t = this.JAp.get(t);
         t && await t.WaitForLoadAsync()
     }
     IsLoading(t)
     {
-
         t = this.JAp.get(t);
         return !!t && t.IsLoading()
     }
     IsHanging(t)
     {
-
         return this.yu0.has(t)
     }
     HasPreloadQte(t)
     {
-
         for (const s of this.JAp.values())
             if (s.HasPreloadQte(t)) return !0;
         return !1
@@ -1105,10 +917,8 @@ s
 exports.PlotUiAssetManager = PlotUiAssetManager;
 class PlotAssetManager
 {
-
     constructor()
     {
-
         this.LoadStateMap = new Map;
         this.Sy1 = new Map;
         this.iI1 = new Map;
@@ -1122,46 +932,38 @@ class PlotAssetManager
         this.Jwp = new Set;
         this.oI1 = (t, s) =>
         {
-
             var e;
             this.iI1.has(s) ? (e = this.iI1.get(s); this.Mfe.AddEntityAsset(e, t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 加载完毕，持有引用", ["key", e], ["path", s])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 加载完成时剧情已移除", ["path", s])
         }
     }
     Init()
     {
-
         this.Mfe = UE.NewObject(UE.HoldPreloadObject.StaticClass(), GlobalData_1.GlobalData.GameInstance)
     }
     CheckCanLoad(t, s)
     {
-
         return 100 < s || 0 === this.LoadStateMap.size
     }
     AddPending(t, s)
     {
-
         var e;
         this.Sy1.has(t) || (this.IdPendingMap.has(t) ? ((e = this.IdPendingMap.get(t)).Priority = s; this.PendingList.Update(e)) : (this.IdPendingMap.set(t; e = {
-
             Id: t,
             Priority: s
         }); this.PendingList.Push(e)))
     }
     RemovePending(t)
     {
-
         this.IdPendingMap.has(t) && (this.PendingList.Remove(this.IdPendingMap.get(t)); this.IdPendingMap.delete(t))
     }
     CheckAndGetPendingPreload()
     {
-
         var t;
         if (0 !== this.PendingList.Size) return t = this.PendingList.Top;
         this.CheckCanLoad(t.Id, t.Priority) ? (this.IdPendingMap.delete(t.Id); this.PendingList.Pop()) : void 0
     }
     AddPlotAssetElement(t)
     {
-
         var s;
         if (!this.Sy1.has(t)) return (s = new AssetElement(void 0)).AddObjectCallback = this.oI1;
         this.Sy1.set(t, s), s;
@@ -1169,16 +971,13 @@ class PlotAssetManager
     }
     RemovePlotAssetElement(t)
     {
-
         if (!this.Sy1.has(t)) return !1;
         var s = this.Sy1.get(t);
         s.LoadingSet.forEach(t =>
         {
-
             this.iI1.delete(t)
         }), s.LoadedSet.forEach(t =>
         {
-
             var s = this.iI1.get(t);
             this.Mfe.RemoveEntityAssets(s);
             this.iI1.delete(t), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 卸载资源，移除引用", ["key", s])
@@ -1190,23 +989,19 @@ class PlotAssetManager
         for (const e of this.zwp.values())
             if (e.VideoPath)
             {
-
                 i = !1;
                 break
             } return i && this.VideoViewActor && (UiActorPool_1.UiActorPool.RecycleAsync(this.VideoViewActor; this.VideoViewActor.Path); this.VideoViewActor = void 0), e?.QteIds.forEach(t =>
         {
-
             this.Jwp.delete(t)
         }), ControllerHolder_1.ControllerHolder.CommonQteController.ClearPreloadQteRes(), !0
     }
     AddPath(t, s)
     {
-
         t.AddOther(s) && (t = this.rI1++; this.iI1.set(s, t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 添加需要加载的资产", ["path", s])
     }
     RemoveAllPreload()
     {
-
         this.zwp.clear();
         this.Jwp.clear(), ControllerHolder_1.ControllerHolder.CommonQteController.ClearPreloadQteRes();
         this.VideoViewActor?.Clear();
@@ -1219,22 +1014,18 @@ class PlotAssetManager
     }
     Clear()
     {
-
         this.RemoveAllPreload();
         this.Mfe = void 0
     }
     GetAsset(t, s, e)
     {
-
         var i = this.rMp(t, s);
         return i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 加载完成的资产", ["path", t]), e(i, t), ResourceSystem_1.ResourceSystem.InvalidId) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 需要加载的资产", ["path", t]), ResourceSystem_1.ResourceSystem.LoadAsync(t, s, e))
     }
     rMp(t, s)
     {
-
         if (this.iI1.has(t))
         {
-
             t = this.iI1.get(t);
             t = this.Mfe.EntityAssetMap.Get(t);
             if (t && 0 < t.Assets.Num()) return t.Assets.Get(0)
@@ -1242,14 +1033,12 @@ class PlotAssetManager
     }
     GetAllLoadedAssets(t)
     {
-
         var s;
         e = [];
         t = this.Sy1.get(t);
         if (t)
             for (const i of t.LoadedSet)
             {
-
                 const t = this.iI1.get(i);
                 t && (s = this.Mfe?.EntityAssetMap.Get(t)) && 0 < s.Assets.Num() && e.push(s.Assets.Get(0))
             }
@@ -1257,24 +1046,20 @@ class PlotAssetManager
     }
     async LoadExtraAsset(t)
     {
-
         this.zwp.set(t.PlotId, t);
         let s = !0;
         return t.VideoPath && (s = await this.LoadVideoViewAsync(t.VideoPath)) && this.iMp.add(t.VideoPath), s
     }
     static TryGetComponentByIndex(s, e, i)
     {
-
         if (s)
         {
-
             let t = LguiUtil_1.LguiUtil.GetComponentsRegistry(s);
             if (t || !(s = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(s, 0)) || (t = LguiUtil_1.LguiUtil.GetComponentsRegistry(s)) || (s = LguiUtil_1.LguiUtil.GetChildActorByHierarchyIndex(s, 0)) && (t = LguiUtil_1.LguiUtil.GetComponentsRegistry(s)), t) return t.Components.Get(e)?.GetComponentByClass(i.StaticClass())
         }
     }
     async LoadVideoViewAsync(t)
     {
-
         if (this.VideoViewActor) return Log_1.Log.CheckError() && Log_1.Log.Error("Preload", 26, "[预加载][Plot] 不支持重复预加载视频", ["视频路径", t]), !1;
         var s = UiConfig_1.UiConfig.TryGetViewInfo("VideoView").UiPath;
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Preload", 26, "[预加载][Plot] 预加载VideoView - 开始");
@@ -1285,23 +1070,19 @@ class PlotAssetManager
     }
     async OpenVideoViewAsync(t)
     {
-
         this.VideoViewActor && (UiActorPool_1.UiActorPool.RecycleAsync(this.VideoViewActor; this.VideoViewActor.Path); this.VideoViewActor = void 0);
         const e = new CustomPromise_1.CustomPromise;
         return UiManager_1.UiManager.OpenViewByPlot("VideoView", t, (t, s) =>
         {
-
             e.SetResult(t ? s : void 0)
         }), e.Promise
     }
     HasPreloadVideo(t)
     {
-
         return this.iMp.has(t)
     }
     HasPreloadQte(t)
     {
-
         for (const s of t)
             if (!this.Jwp.has(s)) return !1;
         return !0
@@ -1312,37 +1093,30 @@ class PlotAssetManager
 exports.PlotAssetManager = PlotAssetManager;
 class PbPreloadAssetElement extends AssetElement
 {
-
     constructor(t)
     {
-
         super(void 0);
         this.PbDataId = void 0;
         this.PbDataId = t
     }
     get GetPbDataId()
     {
-
         return this.PbDataId
     }
     get v71()
     {
-
         return -(this.PbDataId ?? 0)
     }
     AddObject(t, s)
     {
-
         return !!super.AddObject(t, s) && (ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.AddEntityAsset(this.v71, s), !0)
     }
 }
 exports.PbPreloadAssetElement = PbPreloadAssetElement;
 class AssetElementBundleBase
 {
-
     constructor()
     {
-
         this.Promise = void 0;
         this.Callbacks = void 0;
         this.LoadPriority = 100;
@@ -1351,37 +1125,30 @@ class AssetElementBundleBase
     }
     get LoadState()
     {
-
         return this.LoadStateInternal
     }
     set LoadState(t)
     {
-
         this.LoadStateInternal = t
     }
     AddCallback(t)
     {
-
         t && (this.Callbacks || (this.Callbacks = new Array); this.Callbacks.push(t))
     }
     DoCallback(t)
     {
-
         if (this.Callbacks?.length)
         {
-
             for (const s of this.Callbacks) s(t);
             this.Callbacks = void 0
         }
     }
     ClearCallback()
     {
-
         this.Callbacks = void 0
     }
     Clear()
     {
-
         this.Callbacks && this.DoCallback(4);
         this.Callbacks = void 0;
         this.IsDestroy = !0
@@ -1391,10 +1158,8 @@ class AssetElementBundleBase
 }
 class PbEntityAssetElement extends AssetElementBundleBase
 {
-
     constructor(t)
     {
-
         super();
         this.PbDataId = void 0;
         this.Promise = void 0;
@@ -1408,32 +1173,26 @@ class PbEntityAssetElement extends AssetElementBundleBase
     }
     get CollectMinorAsset()
     {
-
         return this.car
     }
     set CollectMinorAsset(t)
     {
-
         this.car = t
     }
     get BlueprintClassPath()
     {
-
         return this.mar
     }
     set BlueprintClassPath(t)
     {
-
         this.mar = t
     }
     get v71()
     {
-
         return -(this.PbDataId ?? 0)
     }
     Clear()
     {
-
         super.Clear(), ModelManager_1.ModelManager.PreloadModelNew.HoldPreloadObject.RemoveEntityAssets(this.v71);
         this.FightAssetManager.Clear();
         this.mar = void 0;

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -11,10 +10,8 @@ ModelManager_1 = require("../Manager/ModelManager");
 disableInputTagIds = [-542518289, -541178966, -732810197, 581080458, -1802431900, -469423249, 766688429, -1752099043, -1697149502];
 class TsAnimNotifyStateHideBattleUi extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.需要额外显示的ui类型 = void 0;
         this.IsHiding = !1
@@ -23,12 +20,10 @@ class TsAnimNotifyStateHideBattleUi extends UE.KuroAnimNotifyState
     {}
     K2_NotifyBegin(t, e, a)
     {
-
         if (this.IsHiding) return Log_1.Log.CheckError() && Log_1.Log.Error("Battle", 35, "[TsAnimNotifyStateHideBattleUi]重复隐藏战斗UI"), !1;
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-
             t = t.CharacterActorComponent;
             if (!t?.Valid || !t.IsAutonomousProxy) return !1;
             this.IsHiding = !0;
@@ -36,7 +31,6 @@ class TsAnimNotifyStateHideBattleUi extends UE.KuroAnimNotifyState
             i = [];
             if (this.需要额外显示的ui类型)
             {
-
                 var s = this.需要额外显示的ui类型.Num();
                 for (let t = 0; t < s; t++) i.push(Number(this.需要额外显示的ui类型.Get(t)))
             }
@@ -47,11 +41,9 @@ class TsAnimNotifyStateHideBattleUi extends UE.KuroAnimNotifyState
     }
     K2_NotifyEnd(t, e)
     {
-
         t = t.GetOwner();
         if (t instanceof TsBaseCharacter_1.default)
         {
-
             t = t.CharacterActorComponent;
             if (!t?.Valid || !t.IsAutonomousProxy) return !1;
             this.IsHiding = !1;
@@ -63,7 +55,6 @@ class TsAnimNotifyStateHideBattleUi extends UE.KuroAnimNotifyState
     }
     GetNotifyName()
     {
-
         return "隐藏战斗UI"
     }
 }

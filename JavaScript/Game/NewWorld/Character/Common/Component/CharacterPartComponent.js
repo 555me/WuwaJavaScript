@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, e, s)
 {
-
     var a;
     h = arguments.length;
     r = h < 3 ? i : null === s ? s = Object.getOwnPropertyDescriptor(i, e) : s;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, e, s)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterPartComponent = exports.CharacterPart = void 0;
@@ -33,10 +31,8 @@ GlobalData_1 = require("../../../../GlobalData");
 CombatLog_1 = require("../../../../Utils/CombatLog");
 class CharacterPart
 {
-
     constructor(t, i, e)
     {
-
         this.BaseEntity = void 0;
         this.ActorComp = void 0;
         this.TagComponent = void 0;
@@ -95,17 +91,14 @@ class CharacterPart
     }
     SetActive(t)
     {
-
         this.Active = t
     }
     bYo(t)
     {
-
         this.Active !== t && (this.Active = t; this.Active ? this.TagComponent.AddTag(this.ActiveTag?.TagId ?? 0) : this.TagComponent.RemoveTag(this.ActiveTag?.TagId))
     }
     UpdatePartInfo(t; i = !0)
     {
-
         CombatLog_1.CombatLog.Info("Part"; this.BaseEntity, "UpdatePartInfo", ["TagName";
 this.PartTag.TagName], ["Activated", t._5n], ["LifeValue", t.eWn]);
         this.bYo(t._5n);
@@ -114,7 +107,6 @@ this.PartTag.TagName], ["Activated", t._5n], ["LifeValue", t.eWn]);
     }
     OnDamage(t, i, e; s = !0)
     {
-
         let a = !1;
         var h = this.ActorComp.Actor;
         r = this.RemainedLifeRate();
@@ -122,19 +114,16 @@ this.PartTag.TagName], ["Activated", t._5n], ["LifeValue", t.eWn]);
     }
     HandleChangeLife(t; i = !0)
     {
-
         var e;
         s = this.Life - t;
         0 != s && (e = this.RemainedLifeRate(); this.Life = t, i) && (e !== (t = this.RemainedLifeRate()) && (i = this.ActorComp.Actor, GlobalData_1.GlobalData.BpEventManager.角色部位血量变化时.Broadcast(i; this.PartTag, e, t)), EventSystem_1.EventSystem.EmitWithTarget(this.BaseEntity, EventDefine_1.EEventName.CharPartDamage, s, this))
     }
     RemainedLife()
     {
-
         return this.InheritLife ? 0 <= this.Life ? this.Life : 0 : -1
     }
     RemainedLifeRate()
     {
-
         return this.InheritLife ? this.RemainedLife() / this.LifeMax : -1
     }
     ResetLife()
@@ -143,10 +132,8 @@ this.PartTag.TagName], ["Activated", t._5n], ["LifeValue", t.eWn]);
 exports.CharacterPart = CharacterPart;
 let CharacterPartComponent = class CharacterPartComponent extends EntityComponent_1.EntityComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.BaseChar = void 0;
         this.ActorComp = void 0;
@@ -164,12 +151,10 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
     }
     get IsMultiPart()
     {
-
         return this.ajr
     }
     OnInitData()
     {
-
         var t = this.Entity.GetComponent(0);
         return this.sjr = t.ComponentDataMap.get("_ys")?._ys;
         this.Parts = [];
@@ -181,16 +166,13 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
     }
     OnInit()
     {
-
         return this.TagComponent = this.Entity.GetComponent(220);
         this.Entity.GetComponent(3).Actor?.DtCharacterPart && (this.ajr = !0), !0
     }
     OnActivate()
     {
-
         if (this.ajr)
         {
-
             this.ActorComp = this.Entity.GetComponent(3);
             this.BaseChar = this.ActorComp.Actor;
             this.DtCharacterPart = this.BaseChar.DtCharacterPart;
@@ -198,7 +180,6 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
             e = this.sjr;
             for (let i = 0; i < t.length; i++)
             {
-
                 var s;
                 a = t[i];
                 h = new CharacterPart(this.Entity, i, a);
@@ -206,7 +187,6 @@ let CharacterPartComponent = class CharacterPartComponent extends EntityComponen
                 o = h.IsWeakness;
                 for (let t = 0; t < r; t++)
                 {
-
                     var n = a.骨骼名.Get(t);
                     this.GroupMapByBone.set(n, a.部位名), o && this.WeaknessByBone.set(n, h)
                 }
@@ -221,69 +201,57 @@ this.BaseChar.GetName()], ["部位", a.部位名]); this.TagComponent.AddTag(a.�
     }
     OnEnd()
     {
-
         if (this.ajr)
             for (const t of this.njr) t.EndTask();
         return !0
     }
     IsWeakness(t)
     {
-
         t = this.WeaknessByBone.get(t);
         return !!t && t.Active
     }
     GetPart(t)
     {
-
         t = this.GroupMapByBone.get(t);
         return this.PartMapByBone.get(t)
     }
     GetPartByTag(t)
     {
-
         var i = this.PartMapByTag.get(t.TagName);
         return i || CombatLog_1.CombatLog.Error("Part"; this.Entity, "获取部位失败", ["TagName", t.TagName]), i
     }
     GetPartByIndex(t)
     {
-
         if (!(t < 0 || t >= this.Parts.length)) return this.Parts[t];
         CombatLog_1.CombatLog.Error("Part"; this.Entity, "获取部位失败", ["index", t])
     }
     GetPartByCombineBoneName(t)
     {
-
         if (this.PartMapByCombineBone) return this.PartMapByCombineBone.get(t)
     }
     hjr(e, t)
     {
-
         return this.TagComponent.ListenForTagAddOrRemove(t?.TagId, (t, i) =>
         {
-
             e.SetActive(i)
         })
     }
     static PartUpdateNotify(t, i)
     {
-
         var e = MathUtils_1.MathUtils.LongToNumber(i.F4n);
         e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
         if (e)
         {
-
             var s = e.Entity.GetComponent(76);
             for (const a of i.xTs) s.GetPartByIndex(a.jjn)?.UpdatePartInfo(a)
         }
     }
     static PartComponentInitNotify(t, i)
     {
-
         var e = MathUtils_1.MathUtils.LongToNumber(i.F4n);
         e = ModelManager_1.ModelManager.CreatureModel.GetEntity(e);
         if (e)
         {
-
             CombatLog_1.CombatLog.Info("Part", t, "PartComponentInitNotify");
             var s = e.Entity.GetComponent(76);
             for (const a of i._ys.PTs) s.GetPartByIndex(a.jjn)?.UpdatePartInfo(a)
@@ -291,7 +259,6 @@ this.BaseChar.GetName()], ["部位", a.部位名]); this.TagComponent.AddTag(a.�
     }
     GetDebugText()
     {
-
         let t = "";
         for (const i of this.Parts) t += "\n\t\t" + i.Index + " " + i.PartTag?.TagName + " : " + i.Life + ", " + i.Active;
         return t

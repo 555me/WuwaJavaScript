@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.VideoView = void 0;
@@ -41,30 +40,24 @@ VideoDefine_1 = require("./VideoDefine");
 VideoLauncher_1 = require("./VideoLauncher");
 class VideoSoundPlay
 {
-
     constructor(i, e)
     {
-
         this.Handle = i;
         this.EndMomentMs = e
     }
 }
 class PendingVideoSound
 {
-
     constructor(i, e)
     {
-
         this.SoundConf = i;
         this.StartMomentMs = e
     }
 }
 class VideoView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.xNo = void 0;
         this.wNo = void 0;
@@ -103,12 +96,10 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase
         this.YSp = !1;
         this.HNo = () =>
         {
-
             ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("UI点击跳过(VideoView)")
         };
         this.Bra = i =>
         {
-
             this.OpenParam = i;
             this.OnStart();
             this.Pbn = !1;
@@ -116,12 +107,10 @@ class VideoView extends UiTickViewBase_1.UiTickViewBase
         };
         this.$ug = () =>
         {
-
             this.VNo && !this.Pbn && this.wNo && this.xNo && this.ONo && (this.YNo(); this.FRf = this.xNo.GetWidth() / this.xNo.GetHeight())
         };
         this.jNo = () =>
         {
-
             Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "UE.EApplicationDelegate.ApplicationHasReactivatedDelegate", ["this.VideoPauseTime";
 this.kNo]);
             this.VNo = !0;
@@ -130,7 +119,6 @@ this.kNo]);
         };
         this.WNo = () =>
         {
-
             this.kNo = this.wNo?.GetTime(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "UE.EApplicationDelegate.ApplicationWillDeactivateDelegate", ["this.VideoPauseTime";
 this.kNo]);
             this.VNo = !1, 2 !== Info_1.Info.PlatformType && 8 !== Info_1.Info.PlatformType && this.wNo?.Pause();
@@ -138,7 +126,6 @@ this.kNo]);
         };
         this.wbn = () =>
         {
-
             var i = this.OpenParam.RemainViewWhenEnd;
             Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 38, "开始关闭VideoView", ["bRemain", i]);
             this.GRf || (this._jm(!1); this.wqg());
@@ -149,28 +136,23 @@ this.kNo]);
         };
         this.KNo = () =>
         {
-
             this.OpenParam.SeamlessEndOnTick ? this.Zn0("OnEndReachedDelayFrame") : this.Xn0("OnEndReached")
         };
         this.QNo = () =>
         {
-
             Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "视频文件打开失败,可能需要修复修复系统文件");
             this.wbn()
         };
         this.XNo = () =>
         {
-
             if (this.ONo) Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "必须等上个视频放完才能放下一个");
             this.wbn();
             else
             {
-
                 const h = this.OpenParam.VideoDataConf;
                 var i, e, t, s, o;
                 h ? (i = h.Aspect; e = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight(); t = ModelManager_1.ModelManager.PlotModel.LastPlotAspect; s = ModelManager_1.ModelManager.PlotModel.LastPlotColor; o = GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.FlowAdaptation), 1 < e && t !== PlotModel_1.INVALID_NUM && 2.3 < i != 2.3 < t && s === PlotModel_1.COLOR_WHITE && this.b3c === IAction_1.EMovieBackgroundType.White && o ? (this.YCl = i; this.YCl < 2.3 && (this.YCl = e); this.hgl = !0; this.lgl = 0; this.ngl = TimerSystem_1.GameplayTimerSystem.Delay(() =>
                 {
-
                     this.ngl = void 0;
                     this._gl(h)
                 }; this.sgl)) : this._gl(h)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Video", 38, "事件被错误触发了", ["名称", EventDefine_1.EEventName.ShowVideo]); this.wbn())
@@ -178,16 +160,13 @@ this.kNo]);
         };
         this._gl = s =>
         {
-
             ModelManager_1.ModelManager.GameModeModel.NeedOpenBlackScreenWhenTeleportDungeon && LevelLoadingController_1.LevelLoadingController.OpenLoading(0, 3, "PlayVideo_" + s.CgName, void 0, 1; ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor === IAction_1.EMovieBackgroundType.White ? IAction_1.EFadeInScreenShowType.White : IAction_1.EFadeInScreenShowType.Black, !1, !1, void 0, !0);
             this._jm(!0);
             this.hgl = !1;
             this.MUe = ResourceSystem_1.ResourceSystem.LoadAsync(s.CgFile, UE.MediaSource; i =>
             {
-
                 if (this.MUe = ResourceSystem_1.ResourceSystem.InvalidId, i)
                 {
-
                     this.ONo = s.CgName;
                     this.RTn = !1;
                     var e = !ModelManager_1.ModelManager.GameModeModel.PlayTravelMp4 && (ModelManager_1.ModelManager.PlotModel.IsGmCanSkip || s.CanSkip);
@@ -198,14 +177,12 @@ this.kNo]);
                     const t = Time_1.Time.Frame;
                     this.$ul = TimerSystem_1.GameplayTimerSystem.Delay(() =>
                     {
-
                         this.$ul?.Remove();
                         this.$ul = void 0;
                         this.wNo ? this.wNo.IsPlaying() || this.wNo.IsPaused() ? this.Xul || this.hVs() : this.Xul || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 45, "MediaPlayer加载了5秒超时，强制关闭CG界面", ["配置名称", s.CgName], ["视频路径", s.CgFile]); this.wbn()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "MediaPlayer已经没有了")
                     }, 5e3);
                     this.Xul = TimerSystem_1.GameplayTimerSystem.Forever(() =>
                     {
-
                         30 <= Time_1.Time.Frame - t && (this.Xul?.Remove(); this.Xul = void 0; this.wNo ? this.wNo.IsPlaying() || this.wNo.IsPaused() ? this.$ul || this.hVs() : this.$ul || (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 45, "MediaPlayer加载了5秒超时，强制关闭CG界面", ["配置名称", s.CgName], ["视频路径", s.CgFile]); this.wbn()) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Video", 38, "MediaPlayer已经没有了"))
                     }, 1e3)
                 }
@@ -216,10 +193,8 @@ this.kNo]);
         };
         this.UVu = () =>
         {
-
             if (this.wcp.length = 0; this.Pcp.length = 0; this.ONo)
             {
-
                 for (const i of ConfigManager_1.ConfigManager.VideoConfig.GetVideoSounds(this.ONo)) 0 === i.StartMoment ? this.Acp(i) : (this.Pcp.push(new PendingVideoSound(i, i.StartMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND)), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "添加视频音效", ["eventName", i.EventPath], ["startMomentMs", i.StartMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND]));
                 this.Pcp.sort((i, e) => e.StartMomentMs - i.StartMomentMs)
             }
@@ -232,7 +207,6 @@ this.ONo])
         };
         this.YNo = () =>
         {
-
             var i;
             e = this.wNo.GetVideoTrackAspectRatio(0, 0);
             t = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight();
@@ -243,28 +217,23 @@ this.ONo])
         };
         this.JEl = i =>
         {
-
             this.wNo?.SetRate(1), i && this.fkl.delete(i)
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UIButtonComponent], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIButtonComponent]]
     }
     async OnBeforeStartAsync()
     {
-
         if (this.xNo = this.GetButton(0).GetOwner().GetComponentByClass(UE.UITexture.StaticClass()); this.xNo)
         {
-
             var i = this.OpenParam;
             e = (i?.Mp4FadeOutTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND;
             t = (i?.BlackBorderFadeOutTime ?? 0) * CommonDefine_1.MILLIONSECOND_PER_SECOND;
             const s = new CustomPromise_1.CustomPromise;
             i.ProgramSpecialConfig?.Type === IAction_1.EPlayMovieProgramSpecialConfigType.Mp4UiReplaceMaterial ? ResourceSystem_1.ResourceSystem.LoadAsync(i.ProgramSpecialConfig.Mp4UiReplaceMaterial, UE.MaterialInterface; i =>
             {
-
                 i && this.xNo.SetCustomUIMaterial(i);
                 s.SetResult()
             }, 102; this.MemoryTag) : s.SetResult(), (0 < e || 0 < t) && await ControllerHolder_1.ControllerHolder.PlotController.CreateAspectTransformView(), await s.Promise
@@ -273,7 +242,6 @@ this.ONo])
     }
     OnStart()
     {
-
         this.GetButton(1).RootUIComp.SetUIActive(!1);
         this.deo = new PlotSkipComponent_1.PlotSkipComponent(this.GetButton(1); this.HNo, void 0, this);
         this.deo.AddEventListener();
@@ -299,21 +267,17 @@ this.YSp]);
     }
     ZCl(i)
     {
-
         var e;
         t = UiLayer_1.UiLayer.UiRootItem.GetWidth() / UiLayer_1.UiLayer.UiRootItem.GetHeight();
         i < t ? (e = UiLayer_1.UiLayer.UiRootItem.GetHeight() * i; this.xNo.SetWidth(e); this.xNo.SetHeight(UiLayer_1.UiLayer.UiRootItem.GetHeight())) : t < i && (e = UiLayer_1.UiLayer.UiRootItem.GetWidth() / i; this.xNo.SetHeight(e); this.xNo.SetWidth(UiLayer_1.UiLayer.UiRootItem.GetWidth()))
     }
     async OnPlayingStartSequenceAsync()
     {
-
         if (this.YSp)
         {
-
             const i = new CustomPromise_1.CustomPromise;
             this.SetUiActive(!1), TimerSystem_1.GameplayTimerSystem.Delay(() =>
             {
-
                 this.SetUiActive(!0);
                 i.SetResult()
             }, 100), await i.Promise
@@ -321,18 +285,15 @@ this.YSp]);
     }
     OnAfterShow()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VideoViewShow), LoadModeManager_1.LoadModeManager.SetLoadModeByReason("ForceInGame", "VideoView"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 27, "VideoView OnAfterShow");
         this.Pbn = !1;
         this.XNo()
     }
     bra()
     {
-
         if (void 0 !== this.bNo && (TimerSystem_1.GameplayTimerSystem.Remove(this.bNo); this.bNo = void 0); this.MUe !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.MUe); this.MUe = ResourceSystem_1.ResourceSystem.InvalidId); this.xNo.GetTexture().AutoClear = !0; this.ONo = void 0; this.wNo?.OnEndReached.Remove(this.KNo); this.wNo?.OnMediaOpened.Remove(this.UVu); this.wNo?.OnMediaOpenFailed.Remove(this.QNo); this.wNo?.Close(); this.wNo = void 0; this.BNo = void 0; this.kNo = void 0; this.VNo = !1; this.Yn0(), !this.FNo)
             for (const i of this.wcp) AudioSystem_1.AudioSystem.ExecuteAction(i.Handle, 0,
             {
-
                 TransitionDuration: 0
             });
         this.wcp.length = 0;
@@ -344,11 +305,9 @@ this.YSp]);
     }
     OnBeforeHide()
     {
-
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VideoViewHide; this.FNo);
         this.fkl.forEach(i =>
         {
-
             ControllerHolder_1.ControllerHolder.CommonQteController.StopQte(i.HandleId)
         });
         this.fkl.clear(), LoadModeManager_1.LoadModeManager.ResetLoadModeByReason("VideoView"), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 16, "VideoView OnBeforeHide");
@@ -359,63 +318,51 @@ this.YSp]);
     }
     OnBeforeDestroy()
     {
-
         this.Pbn || (this._jm(!1); this.wqg());
         this.bra(), (0; this.OpenParam?.VideoCloseCb)?.(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 16, "VideoView callback done")
     }
     async OnPlayingCloseSequenceAsync()
     {
-
         if (!(this.BlackBorderFadeOutTime <= 0) && this.GRf)
         {
-
             const i = new CustomPromise_1.CustomPromise;
             ModelManager_1.ModelManager.PlotModel.PlotAspectTransformView.ManualBlendOut(this.BlackBorderFadeOutTime; this.FRf, () =>
             {
-
                 i.SetResult()
             }), await i.Promise
         }
     }
     OnAfterDestroy()
     {
-
         this.GRf && UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag("VideoView.TriggerBlendOut");
         this.Qn0()
     }
     OnAddEventListener()
     {
-
         Application_1.Application.AddApplicationHandler(1; this.jNo), Application_1.Application.AddApplicationHandler(0; this.WNo), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.PlayVideo; this.Bra), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug)
     }
     OnRemoveEventListener()
     {
-
         Application_1.Application.RemoveApplicationHandler(1; this.jNo), Application_1.Application.RemoveApplicationHandler(0; this.WNo), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.PlayVideo; this.Bra), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UIViewPortSizeChanged; this.$ug)
     }
     Xn0(i, e)
     {
-
         this.Hn0 || (this.Hn0 = !0; this.FNo = !0; this.wNo?.OnEndReached.Remove(this.KNo); this.wbn(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 27, "视频播放结束", ["视频名称";
 this.ONo], ["source", i], ["playTime", e]))
     }
     Acp(i)
     {
-
         var e;
         t = (0, AudioSystem_1.parseAudioEventPath)(i.EventPath);
         t && (e = AudioSystem_1.AudioSystem.PostEvent(t, void 0)) !== AudioSystem_1.INVALID_AUDIO_EVENT_VALUE && (i = i.EndMoment < 0 ? -1 : i.EndMoment * CommonDefine_1.MILLIONSECOND_PER_SECOND; this.wcp.push(new VideoSoundPlay(e, i)); this.wcp.sort((i, e) => e.EndMomentMs - i.EndMomentMs), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Video", 26, "播放视频音效", ["eventName", t], ["endMomentMs", i])
     }
     JNo(e)
     {
-
         if (this.BNo?.length)
         {
-
             let i = void 0;
             for (; 0 < this.BNo.length;)
             {
-
                 if (!(((i = this.BNo[this.BNo.length - 1]).ShowMoment + i.Duration) * VideoDefine_1.VideoUtils.MillisecondPerFrame < e)) break;
                 this.BNo.pop();
                 this.RTn ? (this.RTn = !1; this.GetText(2).SetUIActive(!1), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "CG字幕关闭", ["id", i.CaptionId], ["frame", e * VideoDefine_1.VideoUtils.FramePerMillisecond], ["config frame";
@@ -429,11 +376,9 @@ i.ShowMoment], ["id", i.CaptionId]))
     }
     chc(i)
     {
-
         if (this._hc?.length)
             for (; 0 < this._hc.length;)
             {
-
                 var e = this._hc[this._hc.length - 1];
                 if (!(e.ShowMoment * VideoDefine_1.VideoUtils.MillisecondPerFrame <= i)) break;
                 Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "CG QTE", ["qteId", e.QteId], ["frame", i * VideoDefine_1.VideoUtils.FramePerMillisecond], ["config frame";
@@ -445,13 +390,11 @@ e.ShowMoment]);
     }
     hVs()
     {
-
         ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor ? this.b3c = ModelManager_1.ModelManager.GameModeModel.Mp4FadeOutScreenColor : this.b3c = this.OpenParam?.BackgroundColor?.FadeOutBackgroundType;
         let i = void 0;
         e = !0;
         switch (this.b3c)
         {
-
             case IAction_1.EMovieBackgroundType.White:
                 i = new UE.LinearColor(1, 1, 1, 1);
                 e = ControllerHolder_1.ControllerHolder.LevelLoadingController.CameraFade.SetColor(IAction_1.EFadeInScreenShowType.White);
@@ -469,14 +412,11 @@ this.b3c])
     }
     OnTick(i)
     {
-
         if (this.VNo)
         {
-
             var e = UE.KismetMathLibrary.GetTotalMilliseconds(this.wNo.GetTime());
             for (this.JNo(e); this.chc(e); 0 < this.Pcp.length;)
             {
-
                 var t = this.Pcp[this.Pcp.length - 1];
                 if (!(e >= t.StartMomentMs)) break;
                 this.Pcp.pop();
@@ -484,12 +424,10 @@ this.b3c])
             }
             for (; 0 < this.wcp.length;)
             {
-
                 var s = this.wcp[this.wcp.length - 1];
                 if (!(0 <= s.EndMomentMs && e >= s.EndMomentMs)) break;
                 AudioSystem_1.AudioSystem.ExecuteAction(s.Handle, 0,
                 {
-
                     TransitionDuration: 0
                 }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "停止视频音效", ["eventName", s.Handle], ["endMomentMs", s.EndMomentMs]);
                 this.wcp.pop()
@@ -500,44 +438,36 @@ this.b3c])
     }
     Zn0(i)
     {
-
         this.Hn0 || (this.VNo = !1; this.wNo?.OnEndReached.Remove(this.KNo), UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag(VideoView.ts0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Video", 26, "无缝视频结束时补偿恢复时停", ["source", i], ["sourceLength";
 this.Lxg]); this.jn0 = !0; this.Kn0 = TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
-
             this.Kn0 = void 0;
             this.Xn0(i, 0)
         }))
     }
     Yn0()
     {
-
         this.Kn0 && TimerSystem_1.GameplayTimerSystem.Has(this.Kn0) && TimerSystem_1.GameplayTimerSystem.Remove(this.Kn0);
         this.Kn0 = void 0
     }
     Qn0()
     {
-
         this.jn0 && (this.jn0 = !1, UiTimeDilation_1.UiTimeDilation.DeleteWaitSetTimeDilationTag(VideoView.ts0))
     }
     NRf()
     {
-
         this.GRf || (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Video", 26, "VideoView TriggerBlendOut"); this.GRf = !0, ModelManager_1.ModelManager.PlotModel.PlotAspectTransformView.SetAspectRatio(this.FRf), GameSettingsDeviceRender_1.GameSettingsDeviceRender.CancelAllPerformanceLimit(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.VideoTriggerBlendOut; this.ONo); this._jm(!1); this.wqg(), LevelLoadingController_1.LevelLoadingController.CloseLoading(0, "VideoView_TriggerBlendOut", () =>
         {
-
             UiTimeDilation_1.UiTimeDilation.AddWaitSetTimeDilationTag("VideoView.TriggerBlendOut")
         }, 0))
     }
     wqg()
     {
-
         var i;
         ControllerHolder_1.ControllerHolder.PlotBlendController.HasBlendInfo && (i = this.OpenParam, ControllerHolder_1.ControllerHolder.PlotBlendController.TryExecuteBlend(i?.VideoDataConf?.CgName))
     }
     _jm(i)
     {
-
         var e = !!GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.RayTracing) && 0 < GameSettingsManager_1.GameSettingsManager.GetCurrentValue(GameSettingsDefine_1.EFunction.RayTracing);
         i ? e && (GameSettingsUtils_1.GameSettingsUtils.ApplyRayTracedGI(0), GameSettingsUtils_1.GameSettingsUtils.ApplyRayTracedReflection(0), GameSettingsUtils_1.GameSettingsUtils.ApplyRayTracedShadow(0)) : e && (GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.RayTracedGI), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.RayTracedReflection), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.RayTracedShadow))
     }

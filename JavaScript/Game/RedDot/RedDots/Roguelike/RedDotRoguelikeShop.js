@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RedDotRoguelikeShop = void 0;
@@ -11,20 +10,16 @@ ActivityRogueController_1 = require("../../../Module/Activity/ActivityContent/Ro
 RedDotBase_1 = require("../../RedDotBase");
 class RedDotRoguelikeShop extends RedDotBase_1.RedDotBase
 {
-
     OnGetEvents()
     {
-
         return [EventDefine_1.EEventName.RoguelikeDataUpdate, EventDefine_1.EEventName.RefreshAllPayShop, EventDefine_1.EEventName.RefreshGoods, EventDefine_1.EEventName.RefreshGoodsList, EventDefine_1.EEventName.RefreshPayShop, EventDefine_1.EEventName.CrossDay]
     }
     IsAllEventParamAsUId()
     {
-
         return !1
     }
     OnCheck()
     {
-
         return ActivityRogueController_1.ActivityRogueController.RefreshActivityRedDot(), ModelManager_1.ModelManager.RoguelikeModel.CheckRoguelikeShopRedDot()
     }
 }

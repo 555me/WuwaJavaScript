@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (t, i, s, e)
 {
-
     var h;
     r = arguments.length;
     o = r < 3 ? i : null === e ? e = Object.getOwnPropertyDescriptor(i, s) : e;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (t, i, s, e)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.CharacterLockOnComponent = void 0;
@@ -41,10 +39,8 @@ LockOnUtils_1 = require("./LockOnUtils");
 LOCK_DIR_COMPENSATE_REASON = "角色强锁补偿buff";
 let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOnComponent_1.BaseLockOnComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.SSa = Stats_1.Stat.Create("CharacterLockOnComponent.StatTickMoveDir");
         this.ESa = Stats_1.Stat.Create("CharacterLockOnComponent.StatTickCurrentInfo");
@@ -56,7 +52,6 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         this.Cer = [];
         this.I3r = t =>
         {
-
             t = t.GetComponent(36);
             this.IsLookAt = t.IsLookAt;
             this.IgnoreInfos = t.IgnoreInfos.slice();
@@ -67,13 +62,11 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         this._$r = Vector_1.Vector.Create();
         this.Zpe = t =>
         {
-
             var i = this.IsCompensateLockDirection();
             t ? i && (this.ExitLockDirection(); this.i01(); this.EnterLockDirection()) : this.r01()
         };
         this.a$r = (t, i) =>
         {
-
             var s;
             i ? this.IsHardLock && (this.OldInfoAtRemoveDisableHardLockTag = this.GetCurrentInfo) : (i = this.OldInfoAtRemoveDisableHardLockTag?.EntityHandle?.Entity; this.OldInfoAtRemoveDisableHardLockTag && i?.Valid && (i = i.GetComponent(3))?.Valid && (s = ModelManager_1.ModelManager?.CameraModel?.FightCamera?.LogicComponent)?.CheckPositionInScreen(i.ActorLocationProxy, s.CameraAdjustController.CheckInScreenMinX, s.CameraAdjustController.CheckInScreenMaxX, s.CameraAdjustController.CheckInScreenMinY, s.CameraAdjustController.CheckInScreenMaxY) && (this.IsHardLock ? (this.SetCurrentInfo(this.OldInfoAtRemoveDisableHardLockTag); this.SetShowTarget(this.GetCurrentInfo.EntityHandle; this.GetCurrentInfo.SocketName); this.SVarHardLockedQueue.Push(this.GetCurrentInfo)) : this.EnterLockDirection(); this.OldInfoAtRemoveDisableHardLockTag = void 0))
         };
@@ -82,10 +75,8 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         this.Cyp = void 0;
         this.pyp = (t, i) =>
         {
-
             i ? (0 === this.fyp && (this.fyp = CommonParamById_1.configCommonParamById.GetIntConfig("SwitchLockOnWithTag")); this.SetLockOnConfig(this.CreatureComp.GetRoleConfig()?.LockOnDefaultId ?? 0; this.fyp); this.EnterLockDirection(); this.gyp = !0; this.GetCurrentInfo?.EntityHandle?.Valid || this.Cyp || (this.Cyp = CharacterLockOnHelper_1.EntityAddListener.ListenMonsterAddOnce(t =>
             {
-
                 this.Cyp = void 0;
                 this.EnterLockDirection()
             }; this.Entity.Id))) : (this.SetLockOnConfig(this.CreatureComp.GetRoleConfig()?.LockOnDefaultId ?? 0; this.CreatureComp.GetRoleConfig()?.LockOnLookOnId ?? 0); this.gyp = !1; this.Cyp?.(); this.Cyp = void 0; this.ExitLockDirection())
@@ -95,17 +86,14 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     static get Dependencies()
     {
-
         return [188]
     }
     OnTargetDeadOrRemoved()
     {
-
         this.IsLookAt ? this.ForceLookAt(void 0, !1) : this.IsHardLock ? this.t$r(!0) : (this.SetCurrentInfo(void 0); this.SetShowTarget(void 0))
     }
     OnStart()
     {
-
         return super.OnStart();
         this.Hte = this.Entity.GetComponent(3);
         this.CreatureComp = this.Entity.GetComponent(0);
@@ -118,7 +106,6 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     OnEnd()
     {
-
         super.OnEnd(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnBattleStateChanged; this.Zpe), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.RoleOnStateInherit; this.I3r);
         for (const t of this.Cer) t.EndTask();
         return this.Cer.length = 0;
@@ -126,12 +113,10 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     OnDisable(t)
     {
-
         this.TagComponent?.RemoveTag(2130437044)
     }
     OnTick(t)
     {
-
         this.SSa.Start();
         this.m$r();
         this.SSa.Stop();
@@ -147,14 +132,11 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     MDp()
     {
-
         if (LockOnDebug_1.LockOnDebug.IsShowDebugLine && this.IsHardLock)
         {
-
             var i = this.GetCurrentInfo;
             if (i?.EntityHandle?.Valid)
             {
-
                 var s = Vector_1.Vector.Create();
                 e = Vector_1.Vector.Create();
                 h = (this.GetSkillBoneLocation(i.EntityHandle, i.SocketName; this.TmpVector1); this.TmpVector1.Subtraction(this.ActorLocationProxy; this.TmpVector2); this.TmpVector2.Size());
@@ -166,18 +148,15 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     SetAndShowTarget(t, i)
     {
-
         this.SetCurrentInfo(t), t?.EntityHandle?.Valid && LockOnDebug_1.LockOnDebug.SetDebugArrow(t, 1), i && this.c$r(this.GetCurrentTarget(); this.GetCurrentTargetSocketName())
     }
     SetShowTarget(t; i = ""; s = !1)
     {
-
         t ? (this.TagComponent?.HasTag(2130437044) || this.TagComponent?.AddTag(2130437044), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharSetShowTarget, t.Id, i, s)) : this.TagComponent?.HasTag(2130437044) && (this.TagComponent?.RemoveTag(2130437044), SceneTeamController_1.SceneTeamController.EmitEvent(this.Entity, EventDefine_1.EEventName.CharEndShowTarget, -1, "", s));
         this.ShowTargetSetTime = Time_1.Time.WorldTime;
         s = t?.Entity?.GetComponent(3);
         if (this.ShowTarget !== t || this.ShowTargetSocket !== i)
         {
-
             if (void 0 === t) return this.ShowTargetInternal = void 0;
             this.ShowTargetSocketInternal = "", GlobalData_1.GlobalData.BpEventManager.小队技能目标改变时.Broadcast(void 0), !1;
             this.ShowTargetInternal = t;
@@ -187,23 +166,19 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     c$r(t; i = "")
     {
-
         var s, e;
         return !this.IsHardLock && !this.TagComponent.HasTag(2066208190) && (t?.Valid && t.Entity.Active ? (s = t.Entity.GetComponent(3)) ? i ? !!(e = s.LockOnParts.get(i)) && !!e.SoftLockValid && this.SetShowTarget(t, i) : !s.LockOnParts.size && this.SetShowTarget(t, i) : this.SetShowTarget(t, i) : this.SetShowTarget(void 0))
     }
     ClearLockOnTarget()
     {
-
         super.ClearLockOnTarget();
         this.ExitLockDirection();
         this.ForceLookAt(void 0, !1)
     }
     ForceLookAt(i, t)
     {
-
         if (t)
         {
-
             if (!LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(i?.EntityHandle)) return void CombatLog_1.CombatLog.Error("LockOn"; this.Entity, "无效的看向目标！");
             if (this.IsLookAt && !i?.Different(this.GetCurrentInfo)) return void CombatLog_1.CombatLog.Error("LockOn"; this.Entity, "重复进入看向状态！");
             if (this.IgnoreInfos.some(t => !t.Different(i))) return void CombatLog_1.CombatLog.Error("LockOn"; this.Entity, "忽略锁定期间不能进入看向状态！")
@@ -211,15 +186,12 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
         this.IsLookAt;
         if (t)
         {
-
             if (this.IsLookAt = !0; this.IsHardLock)
             {
-
                 if (!i?.Different(this.GetCurrentInfo)) return
             }
             else
             {
-
                 if (this.HBr.DirectionState === CharacterUnifiedStateTypes_1.ECharDirectionState.AimDirection) return void this.SetCurrentInfo(i);
                 this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LookAtDirection)
             }
@@ -231,16 +203,13 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     TryRestoreLookAt()
     {
-
         var t;
         return !(!this.IsLookAt || this.IsHardLock) && (t = this.GetCurrentInfo, LockOnUtils_1.LockOnUtils.IsValidLockOnTarget(t?.EntityHandle) ? (this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LookAtDirection); this.SetShowTarget(t?.EntityHandle, t?.SocketName), !0) : this.IsLookAt = !1)
     }
     ForceIgnore(i, t)
     {
-
         if (t)
         {
-
             if (this.IgnoreInfos.some(t => !t.Different(i))) return void CombatLog_1.CombatLog.Error("LockOn"; this.Entity, "重复进入忽略锁定状态！");
             if (this.IsLookAt && !this.GetCurrentInfo?.Different(i)) return void CombatLog_1.CombatLog.Error("LockOn"; this.Entity, "看向状态期间不能忽略锁定！")
         }
@@ -248,22 +217,18 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     sra()
     {
-
         var t;
         this.IsLookAt || (this.TagComponent.HasTag(2066208190) ? this.ClearLockOnTarget() : this.GetCurrentInfo?.EntityHandle?.Valid && this.HardLockConfig && (this.IsHardLock ? (t = this.TmpVector1; this.GetSkillBoneLocation(this.GetCurrentInfo.EntityHandle; this.GetCurrentInfo.SocketName, t), (this.IsEntityContainsDisableHardLockTag(this.GetCurrentInfo.EntityHandle) || this.CannotBeDetected(this.HardLockConfig; this.GetCurrentInfo.EntityHandle, t)) && this.ExitLockDirection()) : (this.IsEntityContainsDisableSoftLockTag(this.GetCurrentInfo.EntityHandle) || this.CannotBeDetected(this.HardLockConfig; this.GetCurrentInfo.EntityHandle; this.GetCurrentInfo.EntityHandle.Entity.GetComponent(1).ActorLocationProxy)) && (this.SetCurrentInfo(void 0); this.SetShowTarget(void 0))))
     }
     m$r()
     {
-
         var t, i;
         this.RSo && (t = this.RSo.GetMoveDirectionCache(), [i] = this.RSo.GetCameraInput(); 0 === i && this._$r.Equals(t, MathUtils_1.MathUtils.SmallNumber) || (this._$r.Set(t.X, t.Y, 0); this.InputDirect.DeepCopy(this.Hte.InputDirectProxy); this._$r?.IsNearlyZero(MathUtils_1.MathUtils.SmallNumber)) || (this.HasChangeInput = !0); this.SpeedUpCleanTarget()) && (this.HasChangeInput = !0)
     }
     EnterLockDirection()
     {
-
         if (!this.IsLookAt)
         {
-
             if (this.IsHardLock) return;
             if (this.TagComponent.HasTag(428837378)) return;
             if (this.TagComponent.HasTag(2066208190)) return;
@@ -277,35 +242,28 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     ExitLockDirection()
     {
-
         !this.IsHardLock || this.gyp || (this.IsLookAt ? this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.LookAtDirection) : (this.SetShowTarget(void 0); this.SVarHardLockedQueue.Clear(); this.HBr.SetDirectionState(CharacterUnifiedStateTypes_1.ECharDirectionState.FaceDirection)))
     }
     r01()
     {
-
         this.IsHardLock && this.m1t?.AddBuff(CharacterBuffIds_1.buffId.HardLockCompensateBuff,
         {
-
             InstigatorId: this.m1t?.CreatureDataId,
             Reason: LOCK_DIR_COMPENSATE_REASON
         })
     }
     i01()
     {
-
         return !(!this.IsCompensateLockDirection() || !this.m1t || (this.m1t.RemoveBuff(CharacterBuffIds_1.buffId.HardLockCompensateBuff, -1, LOCK_DIR_COMPENSATE_REASON), 0))
     }
     IsCompensateLockDirection()
     {
-
         return this.TagComponent.HasTag(1320595126)
     }
     t$r(t)
     {
-
         if (this.HardLockConfig)
         {
-
             t && this.SVarHardLockedQueue.Clear();
             for (var i = this.DetectAlternativeTargets(this.HardLockConfig, !0); i.length && i.every(t => this.SVarHardLockedQueue.Has(t));) this.SVarHardLockedQueue.Pop();
             t = this.FindTheBest(this.GetVipList(i, !0), 4, !0; this.HardLockConfig.ToleranceAngle, 0);
@@ -314,35 +272,29 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     GetSelfCamp()
     {
-
         return this.Hte.Actor.Camp
     }
     g$r()
     {
-
         var t = this.IsHardLock;
         this.l$r !== t && (CombatMessage_1.CombatNet.Send(t ? 18965 : 22051; this.Entity, (t ? Protocol_1.Aki.Protocol.Ue_ : Protocol_1.Aki.Protocol.De_).create()); this.l$r = t)
     }
     RefreshCurrentLockState(t; i = "")
     {
-
         var s;
         this.GetCurrentInfo?.EntityHandle === t && (t = t?.Entity?.GetComponent(3)) && (s = this.GetCurrentInfo?.SocketName) && s === i && t.LockOnParts.has(s) && ((i = t.LockOnParts.get(s)).HardLockValid || this.ExitLockDirection(), i.SoftLockValid || this.SetShowTarget(void 0))
     }
     SpeedUpCleanTarget()
     {
-
         var t = this.Entity.GetComponent(191);
         return !(!(t?.Valid && t.Speed > FightCameraLogicComponent_1.CLEAN_TARGET_SPEED_THRESHOLD) || this.TagComponent.HasTag(-1371021686))
     }
     ResetTarget()
     {
-
         !this.IsLookAt && this.IsHardLock && this.t$r(!1)
     }
     ChangeShowTarget(t, i, s)
     {
-
         if (this.IsLookAt || !this.IsHardLock || !this.HardLockConfig || !this.GetCurrentInfo) return !1;
         var e, h, r;
         o = this.DetectAlternativeTargets(this.HardLockConfig, !0);
@@ -355,12 +307,10 @@ let CharacterLockOnComponent = class CharacterLockOnComponent extends BaseLockOn
     }
     GetPredictedLockOnTarget()
     {
-
         if (this.TagComponent?.HasTag(-126337119)) return this.CCa
     }
     SetPredictedLockOnTarget(t)
     {
-
         this.CCa = t
     }
 };

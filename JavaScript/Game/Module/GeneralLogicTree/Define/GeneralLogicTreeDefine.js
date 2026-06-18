@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TEMP_INSTANCE_TREE_CUSTOM_MARK_ID = exports.tempInstanceTreeIdSetNeedCustomMark = exports.PunishReportSettlementViewParams = exports.MotorSettlementViewParams = exports.FlySettlementViewParams = exports.ChallengeCountDownViewParams = exports.ModifyTrackAreaConfig = exports.SilentAreaShowInfo = exports.TreeTrackTextExpressionInfo = exports.BtCustomUiConfig = exports.btChildQuestNodeStatusLogString = exports.btNodeStatusLogString = exports.btTypeLogString = exports.NodeInfo = exports.NPCFARAWAY_TIMERTYPE = exports.OUTRANGEFAILED_TIMERTYPE = exports.CHALLENGELEVELPLAY_TRACKICONID = exports.COMMONLEVELPLAY_TRACKICONID = exports.INVALID_INTERACTOPTION_ID = void 0;
@@ -15,25 +14,21 @@ exports.OUTRANGEFAILED_TIMERTYPE = "FailedNodeOutRangeTimerType";
 exports.NPCFARAWAY_TIMERTYPE = "NpcFarAwayOutRangeTimerType";
 class NodeInfo extends Protocol_1.Aki.Protocol.qNs
 {
-
     constructor()
     {
-
         super(...arguments);
         this.NodeId = 0
     }
 }
 exports.NodeInfo = NodeInfo;
 exports.btTypeLogString = {
-
-[Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid]: "无效",
+    [Protocol_1.Aki.Protocol.hps.Proto_BtTypeInvalid]: "无效",
     [Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest]: "任务",
     [Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay]: "玩法",
     [Protocol_1.Aki.Protocol.hps.Proto_BtTypeInst]: "副本"
 };
 exports.btNodeStatusLogString = {
-
-[Protocol_1.Aki.Protocol.BNs.Proto_NotActive]: "0-未激活",
+    [Protocol_1.Aki.Protocol.BNs.Proto_NotActive]: "0-未激活",
     [Protocol_1.Aki.Protocol.BNs._5n]: "1-激活",
     [Protocol_1.Aki.Protocol.BNs.Proto_Completing]: "2-完成中",
     [Protocol_1.Aki.Protocol.BNs.Proto_CompletedSuccess]: "3-成功完成",
@@ -41,8 +36,7 @@ exports.btNodeStatusLogString = {
     [Protocol_1.Aki.Protocol.BNs.Proto_Destroy]: "6-销毁"
 };
 exports.btChildQuestNodeStatusLogString = {
-
-[Protocol_1.Aki.Protocol.FNs.Proto_CQNS_NotActive]: "0-未激活",
+    [Protocol_1.Aki.Protocol.FNs.Proto_CQNS_NotActive]: "0-未激活",
     [Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Enter]: "1-进入",
     [Protocol_1.Aki.Protocol.FNs.Proto_CQNS_EnterAction]: "2-执行进入行为中",
     [Protocol_1.Aki.Protocol.FNs.Proto_CQNS_Progress]: "3-进行中",
@@ -50,10 +44,8 @@ exports.btChildQuestNodeStatusLogString = {
 };
 class BtCustomUiConfig
 {
-
     constructor(t, o)
     {
-
         this.SourceOfAdd = t;
         this.CustomUiConfig = o
     }
@@ -61,48 +53,39 @@ class BtCustomUiConfig
 exports.BtCustomUiConfig = BtCustomUiConfig;
 class TreeTrackTextExpressionInfo
 {
-
     constructor()
     {
-
         this.MainTitle = void 0;
         this.SubTitles = [];
         this.MainTitle = void 0
     }
     Clear()
     {
-
         this.MainTitle = void 0;
         this.ClearSubTitle()
     }
     SetMainTitle(t)
     {
-
         this.MainTitle = t ? new MissionViewDefine_1.BehaviorTreeStepTextInfo(t.TidTitle, t.QuestScheduleType) : void 0
     }
     AddSubTitle(t)
     {
-
         this.SubTitles.push(new MissionViewDefine_1.BehaviorTreeStepTextInfo(t.TidTitle, t.QuestScheduleType; t.ShowConditions, t.ConditionText, t.ProgressBar, t.BlankTitleStillShow, t.CustomPlaceholderBindingProgressList))
     }
     ClearSubTitle()
     {
-
         this.SubTitles = []
     }
     CopyConfig(t)
     {
-
         this.SetMainTitle(t.MainTitle);
         this.ClearSubTitle();
         for (const o of t.SubTitles) this.AddSubTitle(o)
     }
     IsSubTitle(o)
     {
-
         return !(!this.SubTitles || 0 === this.SubTitles.length) && void 0 !== this.SubTitles.find(t =>
         {
-
             t = t.QuestScheduleType;
             return void 0 !== t && t.ChildQuestId === o
         })
@@ -111,10 +94,8 @@ class TreeTrackTextExpressionInfo
 exports.TreeTrackTextExpressionInfo = TreeTrackTextExpressionInfo;
 class SilentAreaShowInfo
 {
-
     constructor(t, o)
     {
-
         this.SourceOfAdd = t;
         this.ShowInfo = o
     }
@@ -122,26 +103,21 @@ class SilentAreaShowInfo
 exports.SilentAreaShowInfo = SilentAreaShowInfo;
 class ModifyTrackAreaConfig
 {
-
     constructor(t, o)
     {
-
         this.SourceOfAdd = t;
         this.TrackConfig = o
     }
     get ModifyTrackAreaText()
     {
-
         return PublicUtil_1.PublicUtil.GetConfigTextByKey(this.TrackConfig.Tid)
     }
 }
 exports.ModifyTrackAreaConfig = ModifyTrackAreaConfig;
 class ChallengeCountDownViewParams
 {
-
     constructor(t, o)
     {
-
         this.TimerEndTime = t;
         this.UiTitleKey = o
     }
@@ -149,10 +125,8 @@ class ChallengeCountDownViewParams
 exports.ChallengeCountDownViewParams = ChallengeCountDownViewParams;
 class FlySettlementViewParams
 {
-
     constructor(t, o, e, s, r, i)
     {
-
         this.Score = t;
         this.RankS = o;
         this.RankA = e;
@@ -164,10 +138,8 @@ class FlySettlementViewParams
 exports.FlySettlementViewParams = FlySettlementViewParams;
 class MotorSettlementViewParams
 {
-
     constructor(t, o, e, s, r)
     {
-
         this.Score = t;
         this.RankS = o;
         this.RankA = e;
@@ -178,10 +150,8 @@ class MotorSettlementViewParams
 exports.MotorSettlementViewParams = MotorSettlementViewParams;
 class PunishReportSettlementViewParams
 {
-
     constructor(t, o)
     {
-
         this.TreeConfigId = t;
         this.States = o
     }

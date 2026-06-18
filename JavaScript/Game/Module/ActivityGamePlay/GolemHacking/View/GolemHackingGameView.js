@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GolemHackingGameView = void 0;
@@ -20,10 +19,8 @@ GolemHackingMatrixPanel_1 = require("./Item/GolemHackingMatrixPanel");
 HELP_ID = 577;
 class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.CloseCallback = void 0;
         this.Caption = void 0;
@@ -35,12 +32,10 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
         this.ActivityData = void 0;
         this.J2i = () =>
         {
-
             var e = this.IsMainLevel ? 499 : 498;
             e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(e);
             this.IsMainLevel || (e.IsEscViewTriggerCallBack = !1, e.FunctionMap.set(1, () =>
             {
-
                 this.Proxy.Reset();
                 this.Proxy.LogReport(2, !1);
                 this.c10();
@@ -48,7 +43,6 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
                 this.Proxy.ResetCount = 0
             })), e.FunctionMap.set(2, () =>
             {
-
                 ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController.IsActivityOpen && (this.Proxy.FailCount++; this.Proxy.LogReport(3, !1));
                 this.CloseCallback(this.IsMainLevel);
                 this.CloseMe()
@@ -56,23 +50,19 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
         };
         this.kup = () =>
         {
-
             this.CloseCallback(!0);
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = this.OpenParam;
         i = (this.IsMainLevel = e.IsMainLevel; this.ConfigId = e.ConfigId; this.CloseCallback = e.CloseCb; this.Proxy = new GolemHackingGameProxy_1.GolemHackingGameProxy(e.ConfigId); this.Proxy.Init(); this.Proxy.OnGameplaySuccessCallback = this.kup; this.Caption = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0)); this.Caption.SetCloseCallBack(this.J2i); this.Caption.SetHelpBtnActive(!0); this.Caption.SetHelpCallBack(() =>
         {
-
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(HELP_ID)
         }), []);
         this.MatrixPanel = new GolemHackingMatrixPanel_1.GolemHackingMatrixPanel(this.Proxy), i.push(this.MatrixPanel.CreateThenShowByActorAsync(this.GetItem(1).GetOwner()));
@@ -82,29 +72,24 @@ class GolemHackingGameView extends UiTickViewBase_1.UiTickViewBase
     }
     OnBeforeDestroy()
     {
-
         this.ActivityData && this.ActivityData.SetCurrentId(void 0)
     }
     OnAfterShow()
     {
-
         this.Proxy.SetCanInteractive(!0)
     }
     OnTick(e)
     {
-
         this.MatrixPanel.OnTick(e)
     }
     c10()
     {
-
         var e, i, t, o;
         r = ActivityControllerHolder_1.ActivityControllerHolder.GolemHackingController;
         r.IsActivityOpen && (e = TimeUtil_1.TimeUtil.GetServerTime(); r.ActivityOpenTime = e; o = r.CacheLevelId; i = r.GetActivityData().GetLevelInfo(o), (t = new LogReportDefine_1.GolemHackingStartEvent).i_id = o; t.i_type = r.CacheHardMode ? 2 : 1; t.s_trace_id = e.toString(); o = i.State === Protocol_1.Aki.Protocol.PIp.Proto_GolemCrackFinished; t.i_first_pass = o ? 0 : 1, ControllerHolder_1.ControllerHolder.LogReportController.LogReport(t))
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         var i;
         if (2 === e.length && "Left_Col_Panel" === e[0]) return i = Number(e[1]), (i = this.MatrixPanel.GetVerticalPanelByIndex(i)) ? [i.GetRootItem();
 i.GetRootItem()] : void 0;
@@ -114,7 +99,6 @@ i.GetRootItem()] : void 0;
         o = this.MatrixPanel.GetCodeButtonByIndex(t);
         if (o) switch (e[0])
         {
-
             case "Left_Item":
                 return [o.GetRootItem();
 o.GetRootItem()];
@@ -125,7 +109,6 @@ o.GetRootItem()];
     }
     GetConfigId()
     {
-
         return this.ConfigId
     }
 }

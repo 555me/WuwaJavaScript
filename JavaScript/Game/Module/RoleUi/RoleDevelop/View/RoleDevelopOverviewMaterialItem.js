@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopOverviewMaterialItem = void 0;
@@ -17,10 +16,8 @@ RoleDevelopUtil_1 = require("../RoleDevelopUtil");
 RoleDevelopProjectMaterialListItem_1 = require("./RoleDevelopProjectMaterialListItem");
 class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     constructor()
     {
-
         super(...arguments);
         this.fGt = void 0;
         this.DLu = void 0;
@@ -28,7 +25,6 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
         this.MGp = () => new RoleDevelopProjectMaterialListItem_1.RoleDevelopProjectMaterialListItem;
         this.IOe = () =>
         {
-
             var e;
             t = this.fGt;
             t && (e = t.GroupItem, t.JumpCallback(e))
@@ -36,25 +32,21 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIText], [2, UE.UIHorizontalLayout], [3, UE.UIItem], [4, UE.UIItem], [6, UE.UIItem], [5, UE.UIItem], [7, UE.UIItem], [8, UE.UIText]]
     }
     async OnBeforeStartAsync()
     {
-
         this.DLu = new ButtonItem_1.ButtonItem, await this.DLu.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
         this.DLu.SetFunction(this.IOe);
         this.SGp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(2); this.MGp)
     }
     Refresh(e, t, i)
     {
-
         this.fGt = e;
         this.Dke()
     }
     Dke()
     {
-
         var e = this.fGt;
         t = e.GroupItem;
         i = ConfigManager_1.ConfigManager.RoleDevConfig.GetTypeManageConfig(t.Type);
@@ -69,13 +61,11 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     EGp(e)
     {
-
         e = e.GroupItem;
         const t = ConfigManager_1.ConfigManager.RoleDevConfig.GetRoleDevStaticConfig()?.UnknownItemId;
         var i;
         e = e.Items.some(e =>
         {
-
             return e.ItemId !== t && 5 === ConfigManager_1.ConfigManager.RoleDevConfig.GetItemJumpGroupConfig(e.ItemId)?.ItemType
         });
         r = this.GetText(1);
@@ -83,17 +73,14 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     HNp()
     {
-
         var t = this.fGt.GroupItem;
         if (t.Items.every(e => RoleDevelopUtil_1.RoleDevelopUtil.IsUnknownItem(e.ItemId))) this.GetItem(5).SetUIActive(!1);
         else
         {
-
             let e = !1;
             for (const i of RoleDevelopUtil_1.RoleDevelopUtil.GetDungeonTypesByItemDetection(t.Items))
                 if (RoleDevelopUtil_1.RoleDevelopUtil.IsDungeonShowDouble(i))
                 {
-
                     e = !0;
                     break
                 } this.GetItem(5).SetUIActive(e)
@@ -101,12 +88,10 @@ class RoleDevelopOverviewMaterialItem extends GridProxyAbstract_1.GridProxyAbstr
     }
     HasItem(t)
     {
-
         return !!this.fGt && this.fGt.GroupItem.Items.some(e => e.ItemId === t)
     }
     RefreshSelf()
     {
-
         this.fGt && this.Dke()
     }
 }

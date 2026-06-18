@@ -2,13 +2,11 @@
 var ELocalStorageGlobalKey, ELocalStoragePlayerKey, ELocalStorageDeviceKey;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ELocalStorageDeviceKey = exports.ELocalStoragePlayerKey = exports.ELocalStorageGlobalKey = void 0,
     function (e)
     {
-
         e[e.GameQualitySetting = 0] = "GameQualitySetting";
         e[e.LoginFailCount = 1] = "LoginFailCount";
         e[e.NextLoginTime = 2] = "NextLoginTime";
@@ -198,7 +196,6 @@ exports.ELocalStorageDeviceKey = exports.ELocalStoragePlayerKey = exports.ELocal
     }(ELocalStorageGlobalKey = exports.ELocalStorageGlobalKey || (exports.ELocalStorageGlobalKey = {})),
     function (e)
     {
-
         e[e.FirstOpenShop = 0] = "FirstOpenShop";
         e[e.CookerLevelKey = 1] = "CookerLevelKey";
         e[e.EditBattleTeam = 2] = "EditBattleTeam";
@@ -469,7 +466,6 @@ exports.ELocalStorageDeviceKey = exports.ELocalStoragePlayerKey = exports.ELocal
     }(ELocalStoragePlayerKey = exports.ELocalStoragePlayerKey || (exports.ELocalStoragePlayerKey = {})),
     function (e)
     {
-
         e[e.CacheP4Version = 0] = "CacheP4Version";
         e[e.PatchVersion = 1] = "PatchVersion";
         e[e.LauncherPatchVersion = 2] = "LauncherPatchVersion"

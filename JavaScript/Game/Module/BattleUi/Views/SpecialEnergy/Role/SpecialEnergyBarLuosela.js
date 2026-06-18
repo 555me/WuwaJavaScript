@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.SpecialEnergyBarLuosela = exports.SpecialEnergyBarLuoselaSlot = exports.SpecialEnergyBarLuoselaSlotItem = exports.SpecialEnergyBarLuoselaPoint = void 0;
@@ -15,10 +14,8 @@ SpecialEnergyBarSlot_1 = require("../SpecialEnergyBarSlot");
 SpecialEnergyBarSlotItem_1 = require("../SpecialEnergyBarSlotItem");
 class SpecialEnergyBarLuoselaPoint extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Eah = new BattleUiTweenAnimPlayer_1.BattleUiTweenAnimPlayer;
         this.Lrt = !1;
@@ -26,23 +23,19 @@ class SpecialEnergyBarLuoselaPoint extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     OnStart()
     {
-
         super.OnStart();
         this.Eah.InitTweenAnim(2; this.GetItem(2))
     }
     SetVisible(t)
     {
-
         this.Lrt !== t && (this.Lrt = t; this.SetActive(t), t) && (this.Eah.PlayTweenAnim(2); this.GetItem(0).SetUIActive(!this.wip); this.GetItem(1).SetUIActive(this.wip))
     }
     SetUlt(t)
     {
-
         this.wip = t;
         this.GetItem(0).SetUIActive(!t);
         this.GetItem(1).SetUIActive(t)
@@ -51,28 +44,23 @@ class SpecialEnergyBarLuoselaPoint extends UiPanelBase_1.UiPanelBase
 exports.SpecialEnergyBarLuoselaPoint = SpecialEnergyBarLuoselaPoint;
 class SpecialEnergyBarLuoselaSlotItem extends SpecialEnergyBarSlotItem_1.SpecialEnergyBarSlotItem
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wip = !1
     }
     GetUiNiagara(t)
     {
-
         return 3 === t && this.wip && (t = 9);
         super.GetUiNiagara(t)
     }
     OnRegisterComponent()
     {
-
         super.OnRegisterComponent();
         this.ComponentRegisterInfos.push([9, UE.UINiagara])
     }
     SetSlotItemUlt(t, e)
     {
-
         this.wip = t;
         1 === this.State ? (super.GetUiNiagara(3).SetUIActive(!t && e); super.GetUiNiagara(9).SetUIActive(t && e)) : (super.GetUiNiagara(3).SetUIActive(!1); super.GetUiNiagara(9).SetUIActive(!1))
     }
@@ -80,30 +68,25 @@ class SpecialEnergyBarLuoselaSlotItem extends SpecialEnergyBarSlotItem_1.Special
 exports.SpecialEnergyBarLuoselaSlotItem = SpecialEnergyBarLuoselaSlotItem;
 class SpecialEnergyBarLuoselaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBarSlot
 {
-
     constructor()
     {
-
         super(...arguments);
         this.wip = !1;
         this.mEn = 0
     }
     OnStart()
     {
-
         super.OnStart();
         for (const t of this.SlotItemList) t.SetFullEffectPercent(1)
     }
     async InitSlotItem(t)
     {
-
         var e = new SpecialEnergyBarLuoselaSlotItem;
         await e.CreateThenShowByActorAsync(t.GetOwner());
         this.SlotItemList.push(e)
     }
     SwitchPointColor(t)
     {
-
         var e = UE.Color.FromHex(this.Config?.PointColorList[t ? 1 : 0] ?? "ffffff");
         s = UE.LinearColor.FromSRGBColor(e);
         for (const i of this.SlotItemList) i.SetPointColor(e);
@@ -112,15 +95,12 @@ class SpecialEnergyBarLuoselaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     }
     SwitchKeyItem(t)
     {
-
         t && (this.Config = t; this.KeyItem?.SetConfig(t); this.KeyItem?.SwitchToKeyInfoList(this.Config.KeyInfoList))
     }
     SetSlotUlt(e)
     {
-
         if (this.wip !== e)
         {
-
             this.wip = e;
             for (let t = 0; t < this.SlotItemList.length; t++) this.SlotItemList[t].SetSlotItemUlt(e, t <= this.mEn);
             this.RefreshBarPercent()
@@ -128,7 +108,6 @@ class SpecialEnergyBarLuoselaSlot extends SpecialEnergyBarSlot_1.SpecialEnergyBa
     }
     SetSlotPoint(t)
     {
-
         this.mEn = t
     }
 }
@@ -136,10 +115,8 @@ exports.SpecialEnergyBarLuoselaSlot = SpecialEnergyBarLuoselaSlot;
 const BTN_CONFIG = 110902;
 class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$Hf = void 0;
         this.Pip = [];
@@ -148,27 +125,23 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
         this._ii = 0;
         this.UPi = (t, e) =>
         {
-
             this.Owt(e ? 1 : 0)
         };
         this.OAl = 0
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [];
         for (let t = 0; t < 12;
             ++t) this.ComponentRegisterInfos.push([t, UE.UIItem])
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         e.push(this.YiC());
         for (let t = 4; t <= 6;
             ++t)
         {
-
             var s = new SpecialEnergyBarLuoselaPoint;
             this.Aip.push(s);
             s.SkipDestroyActor = !0, e.push(s.CreateByActorAsync(this.GetItem(t).GetOwner()))
@@ -179,20 +152,17 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     async YiC()
     {
-
         this.$Hf = new SpecialEnergyBarLuoselaSlot;
         this.$Hf.InitData(this.RoleData; this.Config);
         this.$Hf.ForceHideBottomLine = !0, await this.$Hf.InitByActorAsync(this.GetItem(0).GetOwner())
     }
     AddEvents()
     {
-
         super.AddEvents();
         this.ListenForTagAddOrRemoveChanged(293749884; this.UPi)
     }
     OnStart()
     {
-
         super.OnStart();
         this.wZt.push(this.Config);
         this.wZt.push(ModelManager_1.ModelManager.BattleUiModel.SpecialEnergyBarData.GetSpecialEnergyBarInfo(BTN_CONFIG));
@@ -203,11 +173,9 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     Owt(e)
     {
-
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 96, "洛瑟菈能量条 状态改变", ["", e]);
         this.Aip.forEach(t =>
         {
-
             t.SetUlt(1 === e)
         });
         0 === e ? this.$Hf?.SwitchKeyItem(this.wZt[0]) : this.$Hf?.SwitchKeyItem(this.wZt[1]);
@@ -218,7 +186,6 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     OnBarPercentChanged()
     {
-
         let e = 0;
         0 === this._ii ? 1 <= this.PercentMachine.GetCurPercent() && (e = 1) : e = 2;
         for (let t = 0; t < this.Pip.length; t++) this.Pip[t].SetUIActive(e === t);
@@ -232,13 +199,11 @@ class SpecialEnergyBarLuosela extends SpecialEnergyBarBase_1.SpecialEnergyBarBas
     }
     Tick(t)
     {
-
         super.Tick(t);
         this.$Hf?.Tick(t)
     }
     OnBeforeDestroy()
     {
-
         this.Pip.length = 0;
         this.Aip.length = 0;
         this.wZt.length = 0, super.OnBeforeDestroy()

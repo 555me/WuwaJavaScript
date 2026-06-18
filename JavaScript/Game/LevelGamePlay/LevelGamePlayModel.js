@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelGamePlayModel = void 0;
@@ -14,10 +13,8 @@ LevelEventLockMaskModule_1 = require("./LevelEventLockMaskModule");
 OperationRestrictUtils_1 = require("./OperationRestrict/OperationRestrictUtils");
 class LevelGamePlayModel extends ModelBase_1.ModelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pUe = !1;
         this.vUe = !1;
@@ -28,23 +25,19 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
         this.EndPlayHookedActors = void 0;
         this.EUe = () =>
         {
-
             this.SetWorldLoad(!0)
         };
         this.ZDe = () =>
         {
-
             this.LevelRestrictOperationBlockAll && OperationRestrictUtils_1.OperationRestrictUtils.SetInputBlockRestrict(!1)
         };
         this.JDe = () =>
         {
-
             this.LevelRestrictOperationBlockAll && OperationRestrictUtils_1.OperationRestrictUtils.SetInputBlockRestrict(!0)
         }
     }
     OnInit()
     {
-
         return this.pUe = !1;
         this.vUe = !0;
         this.MUe = new Queue_1.Queue;
@@ -53,41 +46,34 @@ class LevelGamePlayModel extends ModelBase_1.ModelBase
     }
     AddLoadNotify(e)
     {
-
         this.MUe.Push(e);
         this.UpdateLoadNotify()
     }
     SetWorldLoad(e)
     {
-
         this.pUe = e;
         this.UpdateLoadNotify()
     }
     SetWorldTeleport(e)
     {
-
         this.vUe = e;
         this.UpdateLoadNotify()
     }
     UpdateLoadNotify()
     {
-
         if (this.vUe && this.pUe)
             for (; !this.MUe.Empty;)
             {
-
                 var e = this.MUe.Pop();
                 e && e()
             }
     }
     ExecuteActionsNew(e, t, i)
     {
-
         ControllerHolder_1.ControllerHolder.LevelGeneralController.ExecuteActionsNew(e, t, i)
     }
     OnClear()
     {
-
         return this.pUe = !1;
         this.vUe = !1;
         this.MUe = void 0;

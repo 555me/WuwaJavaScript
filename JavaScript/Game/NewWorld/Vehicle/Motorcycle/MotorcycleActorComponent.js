@@ -2,7 +2,6 @@
 var MotorcycleActorComponent_1;
 __decorate = this && this.__decorate || function (t, o, e, r)
 {
-
     var c;
     n = arguments.length;
     i = n < 3 ? o : null === r ? r = Object.getOwnPropertyDescriptor(o, e) : r;
@@ -13,7 +12,6 @@ __decorate = this && this.__decorate || function (t, o, e, r)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleActorComponent = void 0;
@@ -31,38 +29,31 @@ TEX_MIP_OFFSET = -10;
 TEX_MIP_OFFSET_DEFAULT = 0;
 let MotorcycleActorComponent = MotorcycleActorComponent_1 = class MotorcycleActorComponent extends VehicleActorComponent_1.VehicleActorComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.GMC = Vector_1.Vector.Create()
     }
     get AirRotateInputProxy()
     {
-
         return this.GMC
     }
     SetAirRotateInput(t)
     {
-
         this.GMC.DeepCopy(t)
     }
     SetActorLocation(t, o, e)
     {
-
         return e ? (MathUtils_1.MathUtils.IsValidVector(t) ? (this.ActorInternal?.IsValid() && (VehicleActorComponent_1.VehicleActorComponent.TmpVector.FromUeVector(t), VehicleActorComponent_1.VehicleActorComponent.TmpVector.SubtractionEqual(this.ActorLocationProxy); this.CachedDesiredActorLocation.FromUeVector(t); this.IsChangingLocation = !0; this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(VehicleActorComponent_1.VehicleActorComponent.TmpVector.ToUeVectorOld(), Quat_1.Quat.Identity, e); this.IsChangingLocation = !1; this.CheckIsForbidSettingLocAndRot(!0); this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(o + ".SetActorLocation", 1); this.ResetLocationCachedTime(); this.OnTeleport()) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "SetActorLocation的value无效", ["value", t], ["CreatureDataId";
 this.CreatureData?.GetCreatureDataId()]), !1) : super.SetActorLocation(t, o, e)
     }
     SetActorLocationNoTeleport(t, o, e)
     {
-
         return e || super.SetActorLocationNoTeleport(t, o, e), MathUtils_1.MathUtils.IsValidVector(t) ? (this.ActorInternal?.IsValid() && (VehicleActorComponent_1.VehicleActorComponent.TmpVector.FromUeVector(t), VehicleActorComponent_1.VehicleActorComponent.TmpVector.SubtractionEqual(this.ActorLocationProxy); this.CachedDesiredActorLocation.FromUeVector(t); this.IsChangingLocation = !0; this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(VehicleActorComponent_1.VehicleActorComponent.TmpVector.ToUeVectorOld(), Quat_1.Quat.Identity, e); this.IsChangingLocation = !1; this.CheckIsForbidSettingLocAndRot(!0); this.DebugMovementComp) && this.DebugMovementComp.MarkDebugRecord(o + ".SetActorLocation", 1); this.ResetLocationCachedTime()) : Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 3, "SetActorLocation的value无效", ["value", t], ["CreatureDataId";
 this.CreatureData?.GetCreatureDataId()]), !1
     }
     SetActorRotation(t, o, e)
     {
-
         var r = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         c = r ? this.ActorRotationProxy.ToString() : "";
         return e ? (MathUtils_1.MathUtils.IsValidRotator(t) ? (MotorcycleActorComponent_1.TmpRotator.FromUeRotator(t), MotorcycleActorComponent_1.TmpRotator.Quaternion(VehicleActorComponent_1.VehicleActorComponent.TmpQuat); this.ActorQuatProxy.Inverse(MotorcycleActorComponent_1.TmpQuat2), VehicleActorComponent_1.VehicleActorComponent.TmpQuat.Multiply(MotorcycleActorComponent_1.TmpQuat2, MotorcycleActorComponent_1.TmpQuat3); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVector, MotorcycleActorComponent_1.TmpQuat3.ToUeQuat(), e); this.ResetRotationCachedTime(); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".SetActorRotation", 1), r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[1608]MotorcycleActorComponent.SetActorRotation", ["context", o], ["before", c], ["after";
@@ -71,7 +62,6 @@ this.ActorRotationProxy.ToString()]), t)
     }
     SetActorLocationAndRotation(t, o, e, r, c)
     {
-
         var n;
         i = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         s = i ? this.ActorRotationProxy.ToString() : "";
@@ -81,7 +71,6 @@ this.ActorRotationProxy.ToString()]), n)
     }
     SetActorTransform(t, o, e, r)
     {
-
         var c;
         n = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         i = n ? this.ActorRotationProxy.ToString() : "";
@@ -91,7 +80,6 @@ this.ActorRotationProxy.ToString()]), c)
     }
     SetActorLocationAndRotationExceptMesh(t, o, e, r, c)
     {
-
         var n, i;
         s = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         h = s ? this.ActorRotationProxy.ToString() : "";
@@ -101,7 +89,6 @@ this.ActorRotationProxy.ToString()]), n)
     }
     SetActorTransformExceptMesh(t, o, e, r)
     {
-
         var c, n;
         i = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         s = i ? this.ActorRotationProxy.ToString() : "";
@@ -111,29 +98,24 @@ this.ActorRotationProxy.ToString()]), c)
     }
     EnterFirstPersonMode()
     {
-
         super.EnterFirstPersonMode();
         this.ActorInternal?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig_1.RenderConfig.TexMipOffset, TEX_MIP_OFFSET, 0, 0, 17), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 57, "设置摩托第一人称材质参数")
     }
     ExitFirstPersonMode()
     {
-
         super.ExitFirstPersonMode();
         this.ActorInternal?.CharRenderingComponent?.SetMaterialPropertyFloatV2(RenderConfig_1.RenderConfig.TexMipOffset, TEX_MIP_OFFSET_DEFAULT, 0, 0, 17), Log_1.Log.CheckInfo() && Log_1.Log.Info("Motor", 57, "还原摩托第一人称材质参数")
     }
     AddActorWorldOffset(t, o, e)
     {
-
         e ? this.CheckIsForbidSettingLocAndRot(!0) || (VehicleActorComponent_1.VehicleActorComponent.TmpVector.FromUeVector(t); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(VehicleActorComponent_1.VehicleActorComponent.TmpVector.ToUeVectorOld(), Quat_1.Quat.Identity, e); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".AddActorWorldOffset", 1); this.ResetLocationCachedTime()) : super.AddActorWorldOffset(t, o, e)
     }
     AddActorLocalOffset(t, o, e)
     {
-
         e ? this.CheckIsForbidSettingLocAndRot(!0) || (VehicleActorComponent_1.VehicleActorComponent.TmpVector.FromUeVector(t); this.ActorQuatProxy.RotateVector(VehicleActorComponent_1.VehicleActorComponent.TmpVector, VehicleActorComponent_1.VehicleActorComponent.TmpVector); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(VehicleActorComponent_1.VehicleActorComponent.TmpVector.ToUeVectorOld(), Quat_1.Quat.Identity, e); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".AddActorLocalOffset", 1); this.ResetLocationCachedTime()) : super.AddActorLocalOffset(t, o, e)
     }
     AddActorWorldRotation(t, o, e)
     {
-
         var r = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         c = r ? this.ActorRotationProxy.ToString() : "";
         e ? (MotorcycleActorComponent_1.TmpRotator.FromUeRotator(t); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVector, MotorcycleActorComponent_1.TmpRotator.Quaternion().ToUeQuat(), e); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".AddActorWorldRotation", 1); this.ResetRotationCachedTime()) : super.AddActorWorldRotation(t, o, e), r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[1608]MotorcycleActorComponent.AddActorWorldRotation", ["context", o], ["before", c], ["after";
@@ -141,7 +123,6 @@ this.ActorRotationProxy.ToString()])
     }
     AddActorLocalRotation(t, o, e)
     {
-
         var r = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         c = r ? this.ActorRotationProxy.ToString() : "";
         e ? (MotorcycleActorComponent_1.TmpRotator.FromUeRotator(t), MotorcycleActorComponent_1.TmpRotator.Quaternion(MotorcycleActorComponent_1.TmpQuat); this.ActorQuatProxy.Multiply(MotorcycleActorComponent_1.TmpQuat, MotorcycleActorComponent_1.TmpQuat2); this.ActorQuatProxy.Inverse(MotorcycleActorComponent_1.TmpQuat), MotorcycleActorComponent_1.TmpQuat2.Multiply(MotorcycleActorComponent_1.TmpQuat, MotorcycleActorComponent_1.TmpQuat3); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(Vector_1.Vector.ZeroVector, MotorcycleActorComponent_1.TmpQuat3.ToUeQuat(), e); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(o + ".AddActorWorldRotation", 1); this.ResetRotationCachedTime()) : super.AddActorLocalRotation(t, o, e), r && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[1608]MotorcycleActorComponent.AddActorLocalRotation", ["context", o], ["before", c], ["after";
@@ -149,7 +130,6 @@ this.ActorRotationProxy.ToString()])
     }
     AddActorWorldOffsetAndQuat(t, o, e, r)
     {
-
         var c = ModelManager_1.ModelManager.GameModeModel.IsIn1608;
         n = c ? this.ActorRotationProxy.ToString() : "";
         r ? (MotorcycleActorComponent_1.TmpVector.FromUeVector(t); this.VehicleMoveComp.VehicleMovement.MoveMotorcycle(MotorcycleActorComponent_1.TmpVector.ToUeVectorOld(), o, r); this.DebugMovementComp && this.DebugMovementComp.MarkDebugRecord(e + ".AddActorWorldOffsetAndQuat", 1); this.ResetRotationCachedTime()) : super.AddActorWorldOffsetAndQuat(t, o, e, r), c && Log_1.Log.CheckInfo() && Log_1.Log.Info("Entity", 3, "[1608]MotorcycleActorComponent.AddActorWorldOffsetAndQuat", ["context", e], ["before", n], ["after";

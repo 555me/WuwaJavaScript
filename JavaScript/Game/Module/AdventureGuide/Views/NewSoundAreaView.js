@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.NewSoundAreaView = void 0;
@@ -44,10 +43,8 @@ NewSoundTypeItem_1 = require("./NewSoundTypeItem");
 ROLE_DEVELOP_TYPE = -1;
 class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.$8i = void 0;
         this.r8e = void 0;
@@ -74,13 +71,11 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
         this.W7p = void 0;
         this.si_ = i =>
         {
-
             if (this.s8e)
                 for (let e = 0; e < this.s8e.length; e++) this.s8e[e] === i && this.r8e?.GetProxyByGridIndex(e)?.RefreshRedDotState()
         };
         this.S9d = () =>
         {
-
             this.H7p && this.r8e?.RefreshProxyDirectly(0);
             this.W7p?.RefreshView(!0);
             this.a8e !== ROLE_DEVELOP_TYPE && this.p8e()
@@ -90,56 +85,46 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
         this.VDu = e => new NewSoundSuitDropDownTitle_1.NewSoundSuitDropDownTitle(e);
         this.jDu = e =>
         {
-
             return new NewSoundSuitDropDownItem_1.NewSoundSuitDropDownItem(e)
         };
         this.Pnl = () =>
         {
-
             this.wnl();
             this.n8e?.SetAnimFinishDelegate(void 0)
         };
         this.Wid = e =>
         {
-
             ModelManager_1.ModelManager.AdventureGuideModel.CurrentShowLevel = e, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.NewSoundAreaRefreshReward, e);
             this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch")
         };
         this.Qid = e =>
         {
-
             ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex = e;
             this.HDu();
             this._8e?.GetCurrentSequence() ? this._8e?.ReplaySequenceByKey("Switch") : this._8e?.PlayLevelSequenceByName("Switch")
         };
         this.Kid = (e, i) =>
         {
-
             this.Wid(i)
         };
         this.Xid = (e, i) =>
         {
-
             this.Qid(i)
         };
         this.$Du = e =>
         {
-
             var i = e === ModelManager_1.ModelManager.WorldLevelModel.CurWorldLevel ? "Text_WorldCurrentLevelTag_Text" : "Text_WorldLevelTag_Text";
             return new LguiUtil_1.TableTextArgNew(i, e)
         };
         this.WDu = e =>
         {
-
             return Number(e)
         };
         this.gjg = (e, i) =>
         {
-
             var t = [];
             for (const o of this.Scg)
             {
-
                 var r = o.Data;
                 r.Area !== e ? !r.IsVisible && "" === r.TabTextId || t.push(o) : !(r.IsVisible = i) && "" === r.TabTextId || t.push(o)
             }
@@ -148,30 +133,25 @@ class NewSoundAreaView extends UiTabViewBase_1.UiTabViewBase
         };
         this.f8e = () =>
         {
-
             UiManager_1.UiManager.OpenView("LordGymChallengeRecordView")
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIMultiTemplateScrollViewComponent], [2, UE.UIItem], [3, UE.UILoopScrollViewComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIText], [8, UE.UIItem], [9, UE.UIText], [10, UE.UIText], [11, UE.UIItem], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIButtonComponent], [16, UE.UIItem], [17, UE.UIItem], [18, UE.UIItem], [19, UE.UIText], [20, UE.UIItem], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIText], [24, UE.UITexture], [25, UE.UIText], [26, UE.UIMultiTemplateScrollViewComponent], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIItem], [30, UE.UIText], [31, UE.UIItem], [32, UE.UIItem], [33, UE.UIItem]];
         this.BtnBindInfo = [[15;
 this.f8e]]
     }
     AddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RedDotAdventureSecondaryUpdate; this.si_)
     }
     RemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RedDotAdventureSecondaryUpdate; this.si_)
     }
     OnBeforeDestroy()
     {
-
         this.n8e?.ClearGridProxies();
         this.l8e?.Clear();
         this.l8e = void 0;
@@ -182,20 +162,16 @@ this.f8e]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = [];
         i = (this.ODu = new CommonDropDown_1.CommonDropDown(this.GetItem(17); this.NDu; this.FDu), e.push(this.ODu.Init()); this.qDu = new CommonDropDown_1.CommonDropDown(this.GetItem(29); this.jDu; this.VDu), e.push(this.qDu.Init()); this.A$f = new RegressPanel, e.push(this.A$f.CreateByActorAsync(this.GetItem(31).GetOwner())); this.W7p = new RoleDevelopOverviewPanel_1.RoleDevelopOverviewPanel, e.push(this.W7p.CreateByActorAsync(this.GetItem(33).GetOwner())), AdventureGuideController_1.AdventureGuideController.GetPlayerType());
         (i.includes(2) || i.includes(1)) && e.push(ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController.NewTrialRoleGetNightmarePhantomInstInfoRequest()), await Promise.all(e)
     }
     OnStart()
     {
-
         this.j7p = (e, i) =>
         {
-
             if (6 === this.a8e || 62 === this.a8e)
             {
-
                 var t = LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleTutorialNew) ?? new Map,
                     [, r] = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(this.a8e);
                 for (const n of r) t.set(n.Conf.Id, !0);
@@ -213,7 +189,6 @@ this.f8e]]
         this.hY1 = new MultiTemplateScrollView_1.MultiTemplateScrollView(this.GetMultiTemplateScrollViewComponent(26));
         ConfigManager_1.ConfigManager.PhantomBattleConfig.GetFetterGroupArray().forEach(e =>
         {
-
             this.i7i.push(e.Id)
         });
         this.i7i.sort((e, i) => e - i);
@@ -235,36 +210,30 @@ this.f8e]]
     }
     Bnl()
     {
-
         var e = this.ExtraParams;
         e = "NewSoundAreaView" === e.OpenTabViewName ? e.OpenParam : void 0;
         void 0 !== e && 0 < e && (this.Anl = !0)
     }
     wnl()
     {
-
         var e;
         this.Anl && (this.Anl = !1; e = this.n8e.UnsafeGetGridProxy(0)) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForViewByRootItem(e.GetRootItem(), "Group3", !0)
     }
     p8e()
     {
-
         var [e, i] = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(this.a8e);
         e ? this.lY1(i) : this._Y1(i);
         this.$8i = void 0
     }
     _Y1(e)
     {
-
         var i = e.length;
         if (this.GetItem(28).SetUIActive(!1); this.n8e.SetTargetRootComponentActive(!0), i)
         {
-
             const n = this.$8i?.NewSoundDetectTracingIdList;
             var t;
             r = e.sort((e, i) =>
             {
-
                 e = n?.includes(e.Conf.Id);
                 i = n?.includes(i.Conf.Id);
                 return e && !i ? -1 : i && !e ? 1 : 0
@@ -274,14 +243,12 @@ this.f8e]]
             for (let e = 0; e < i; e++) 29 === r[e]?.Conf?.Secondary && 0 === o || ((t = new NewSoundDetectItem_1.NewSoundDetectItemData).DetectRecordData = r[e]; t.TracingList = n, s.push(t));
             this.n8e.RefreshByData(s, !1, () =>
             {
-
                 this.n8e?.ScrollToGridIndex(0)
             })
         }
     }
     lY1(e)
     {
-
         this.GetItem(28).SetUIActive(!0);
         this.n8e.SetTargetRootComponentActive(!1);
         var i = new Map;
@@ -289,21 +256,17 @@ this.f8e]]
         var r = ModelManager_1.ModelManager.AdventureGuideModel.HandleShowNightMareParam;
         e = (ModelManager_1.ModelManager.AdventureGuideModel.HandleShowNightMareParam = 0, e.sort((e, i) =>
         {
-
             e = t?.includes(e.Conf.Id);
             i = t?.includes(i.Conf.Id);
             return e && !i ? -1 : i && !e ? 1 : 0
         }));
         for (const a of e)
         {
-
             var s = a.DungeonDetectionRecord ? a.DungeonDetectionRecord.Conf.DetectionTabType : a.SilentAreaDetectionRecord?.Conf.DetectionTabType ?? 0;
             if (s)
             {
-
                 if (!i.has(s))
                 {
-
                     var o = DetectionTabTypeById_1.configDetectionTabTypeById.GetConfig(s);
                     if (!o) continue;
                     var n = new AdventureDefine_1.NewSoundDetectTabItemData;
@@ -324,7 +287,6 @@ this.f8e]]
     }
     OnBeforeShow()
     {
-
         this.$8i = this.ExtraParams;
         var e = this.$8i;
         i = "NewSoundAreaView" === e?.OpenTabViewName || "DisposableChallengeView" === e?.OpenTabViewName;
@@ -337,10 +299,8 @@ this.f8e]]
         h = new Array;
         for (let e = 0; e < n; e++)
         {
-
             var a = ModelManager_1.ModelManager.WeeklyRogueModel.CycleId;
             29 === this.s8e[e] && 0 === a || (a = {
-
                 FromTabViewName: t,
                 TypeId: this.s8e[e]
             }, h.push(a))
@@ -350,13 +310,11 @@ this.f8e]]
     }
     K7p(e, i, t)
     {
-
         var r = [];
         let s = i;
         var i = this.GetViewName();
         this.H7p = "NewSoundAreaView" === i && ModelManager_1.ModelManager.FunctionModel.IsOpen(10097);
         this.H7p && (i = {
-
             TypeId: ROLE_DEVELOP_TYPE
         }, r.push(new RoleDevelopTabItem_1.RoleDevelopTabItemData(i; this.j7p; this.$7p)), t || s++);
         for (const n of e) r.push(new NewSoundTypeItem_1.NewSoundTypeItemGridData(n; this.j7p; this.$7p));
@@ -366,17 +324,14 @@ this.f8e]]
         const o = s;
         Promise.resolve().then(() =>
         {
-
             var e = this.r8e.GetProxyByGridIndex(o);
             e?.SetSelectToggle()
         })
     }
     RefreshDungeonType()
     {
-
         switch (this.GetItem(5).SetUIActive(!1); this.GetItem(8).SetUIActive(!1); this.GetItem(12).SetUIActive(!1); this.GetItem(14).SetUIActive(!1); this.GetItem(16).SetUIActive(!1); this.GetItem(11).SetUIActive(!1); this.GetItem(20).SetUIActive(!1); this.GetItem(22).SetUIActive(!1); this.a8e)
         {
-
             case 18:
                 this.v8e();
                 break;
@@ -407,7 +362,6 @@ this.f8e]]
     }
     J4_()
     {
-
         this.GetItem(11).SetUIActive(!0);
         this.GetItem(22).SetUIActive(!0);
         var e = (ModelManager_1.ModelManager.WeeklyRogueModel?.ActivityData)?.GetCycleConfig();
@@ -415,7 +369,6 @@ this.f8e]]
     }
     v8e()
     {
-
         this.GetItem(5).SetUIActive(!0);
         var e = ModelManager_1.ModelManager.RoguelikeModel.GetParamConfigBySeasonId();
         i = ModelManager_1.ModelManager.InventoryModel?.GetItemCountByConfigId(e.TokenItem) ?? 0;
@@ -423,7 +376,6 @@ this.f8e]]
     }
     E8e()
     {
-
         this.GetItem(11).SetUIActive(!0);
         this.GetItem(12).SetUIActive(!0);
         var e = ModelManager_1.ModelManager.TowerModel.GetMaxDifficulty();
@@ -433,7 +385,6 @@ this.f8e]]
     }
     bV_()
     {
-
         this.GetItem(11).SetUIActive(!0);
         this.GetItem(12).SetUIActive(!0);
         var e = ModelManager_1.ModelManager.ShipTowerModel.GetCurrentStageSeasonName2();
@@ -442,51 +393,43 @@ this.f8e]]
     }
     SetTowerBg(e)
     {
-
         var i = this.GetTexture(24);
         e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e);
         this.SetTextureShowUntilLoaded(e, i)
     }
     S8e()
     {
-
         this.GetItem(11).SetUIActive(!0);
         this.GetItem(14).SetUIActive(!0)
     }
     y8e()
     {
-
         this.GetItem(11).SetUIActive(!0);
         this.GetItem(20).SetUIActive(!0)
     }
     I8e()
     {
-
         this.GetItem(11).SetUIActive(!0);
         this.GetItem(16).SetUIActive(!0)
     }
     M8e()
     {
-
         var i = this.GetItem(8);
         t = (i?.SetUIActive(!0); this.GetText(10));
         r = this.GetText(9);
         if (7 === this.a8e)
         {
-
             r.SetUIActive(!1);
             var s = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(this.a8e)[1];
             let e = 0;
             if (1 === s[0].Type)
             {
-
                 var o = s[0].Conf.MarkId;
                 if (!o) return void i.SetUIActive(!1);
                 e = ConfigManager_1.ConfigManager.MapConfig.GetConfigMark(o)?.Reward
             }
             else
             {
-
                 if (!s[0].Conf.DungeonId) return void i.SetUIActive(!1);
                 e = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(s[0].Conf.SubDungeonId)?.RewardId
             }
@@ -498,27 +441,22 @@ this.f8e]]
     }
     OnBeforeHide()
     {
-
         UiManager_1.UiManager.IsViewShow("PowerView") && UiManager_1.UiManager.CloseView("PowerView");
         this.SetExtraParams(void 0)
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         if (1 !== e.length || isNaN(Number(e[0]))) Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 53, "聚焦引导extraParam项配置有误", ["configParams", e]);
         else
         {
-
             e = Number(e[0]);
             if (0 === e) return (i = this.n8e.GetGridByDisplayIndex(0)) ? [i, i] : void 0;
             var i = this.s8e.indexOf(e);
             if (0 <= i)
             {
-
                 e = this.r8e?.GetProxyByGridIndex(i);
                 if (e)
                 {
-
                     e = e.GetButtonItem();
                     if (e) return this.r8e?.ScrollView.ScrollToGridIndex(i), [e, e]
                 }
@@ -527,12 +465,10 @@ this.f8e]]
     }
     QDu()
     {
-
         0 === this.GDu ? this.GetItem(21).SetUIActive(!1) : (this.GetItem(21).SetUIActive(!0); this.GetItem(17)?.SetUIActive(1 === this.GDu); this.GetItem(29)?.SetUIActive(2 === this.GDu), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(30), ConfigManager_1.ConfigManager.AdventureModuleConfig.GetDropDownConfig(this.GDu)?.Text ?? ""))
     }
     HDu()
     {
-
         var [e, i] = ModelManager_1.ModelManager.AdventureGuideModel.GetCanShowDungeonRecordsByType(this.a8e);
         let t = [];
         if (ModelManager_1.ModelManager.AdventureGuideModel.CurrentSelectSuitIndex)
@@ -545,10 +481,8 @@ this.f8e]]
 exports.NewSoundAreaView = NewSoundAreaView;
 class RegressPanel extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Ftl = "";
         this.tFe = void 0;
@@ -556,20 +490,16 @@ class RegressPanel extends UiPanelBase_1.UiPanelBase
         this.CNe = void 0;
         this.kOe = () =>
         {
-
             var e;
             this.CNe && this.CNe.CheckIfInShowTime() && (e = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(this.CNe.EndShowTime; this.Ftl); this.GetText(0).SetText(e))
         };
         this.nFe = () =>
         {
-
             return new RoleItem
         };
         this.Wpa = () =>
         {
-
             var e = {
-
                 SubView: 3,
                 OpenType: ModelManager_1.ModelManager.ActivityRegressModel.CheckIfInShowTime ? 0 : 1
             };
@@ -578,14 +508,12 @@ class RegressPanel extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIButtonComponent]];
         this.BtnBindInfo = [[3;
 this.Wpa]]
     }
     OnStart()
     {
-
         this.Ftl = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("RegressPanelRemainTime");
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.nFe);
         var e = ModelManager_1.ModelManager.ActivityRegressModel.GetGachaPoolUpRole();
@@ -596,26 +524,21 @@ this.Wpa]]
     }
     jm()
     {
-
         TimerSystem_1.GameplayTimerSystem.Has(this.GOe) && (TimerSystem_1.GameplayTimerSystem.Remove(this.GOe); this.GOe = void 0)
     }
     OnBeforeDestroy()
     {
-
         this.jm()
     }
 }
 class RoleItem extends GridProxyAbstract_1.GridProxyAbstract
 {
-
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UITexture]]
     }
     Refresh(e, i, t)
     {
-
         e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
         e && this.SetTextureShowUntilLoaded(e.RoleHeadIcon; this.GetTexture(0))
     }

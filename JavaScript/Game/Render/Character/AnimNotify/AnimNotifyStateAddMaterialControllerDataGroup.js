@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 const UE = require("ue");
@@ -12,10 +11,8 @@ UiModelUtil_1 = require("../../../Module/UiModel/UiModelUtil");
 TsAnimNotifyUtils_1 = require("../../../Utils/TsAnimNotifyUtils");
 class MaterialControllerData
 {
-
     constructor()
     {
-
         this.HandleId = -1;
         this.CharRenderingComponent = void 0
     }
@@ -23,10 +20,8 @@ class MaterialControllerData
 const materialControllerStateHandleMap = new Map;
 class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifyState
 {
-
     constructor()
     {
-
         super(...arguments);
         this.MaterialAssetData = void 0;
         this.NeedAnyTag = !1;
@@ -39,24 +34,19 @@ class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifySta
     {}
     K2_NotifyBegin(r, t, e)
     {
-
         let a = -1;
         if (this.IsAllValid(r, t))
         {
-
             t = r.GetOwner();
             if (t)
             {
-
                 var i = t instanceof TsBaseCharacter_1.default;
                 o = t instanceof UE.TsUiSceneRoleActor_C || t instanceof UE.TsSkeletalObserver_C;
                 if ((!this.OnlyAddOnTsBaseCharacter || i) && (!this.OnlyAddOnUiActor || o) && (Info_1.Info.IsInCg() || !i || this.GameplayTagsCheck(t)) && (!o || this.UiModelTagsCheck(t)))
                 {
-
                     let e = void 0;
                     if (0 <= (a = (i ? (e = t.CharRenderingComponent).CheckInit() || e.Init(t.RenderType) : (e = t.GetComponentByClass(UE.CharRenderingComponent_C.StaticClass())) || ((e = t.AddComponentByClass(UE.CharRenderingComponent_C.StaticClass(), !1, new UE.Transform, !1)).Init(8); e.SetLogicOwner(t)), e.AddMaterialControllerDataGroupWithAnimObject(this.MaterialAssetData, r))))
                     {
-
                         let t = materialControllerStateHandleMap.get(r);
                         t || (t = new Map, materialControllerStateHandleMap.set(r, t));
                         o = new MaterialControllerData;
@@ -70,7 +60,6 @@ class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifySta
     }
     K2_NotifyEnd(t, e)
     {
-
         var r = materialControllerStateHandleMap.get(t);
         if (!r) return !0;
         var a = r.get(this);
@@ -78,36 +67,30 @@ class AnimNotifyStateAddMaterialControllerDataGroup extends UE.KuroAnimNotifySta
         r.delete(this), r.size || materialControllerStateHandleMap.delete(t);
         try
         {
-
             return a.CharRenderingComponent?.RemoveMaterialControllerDataGroupWithEnding(a.HandleId), !0
         }
         catch
         {
-
             Log_1.Log.CheckWarn() && Log_1.Log.Warn("RenderCharacter", 25, "AnimNotifyStateAddMaterialControllerData移除材质控制器特效失败", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()], ["handleId", a.HandleId])
         }
         return !1
     }
     IsAllValid(t, e)
     {
-
         return UE.KismetSystemLibrary.IsValid(this.MaterialAssetData) ? t && UE.KismetSystemLibrary.IsValid(t) ? !!UE.KismetSystemLibrary.IsValid(t.GetOwner()) || (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Owner不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：动画Mesh不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1) : (Log_1.Log.CheckError() && Log_1.Log.Error("RenderCharacter", 13, "错误：特效DA不合法", ["Actor", t?.GetOwner()?.GetName()], ["动画", e?.GetName()]), !1)
     }
     GetNotifyName()
     {
-
         var t = this.MaterialAssetData.GetName();
         return t ? "材质控制器组:" + UE.BlueprintPathsLibrary.GetBaseFilename(t, !0) : "材质控制器组"
     }
     UiModelTagsCheck(t)
     {
-
         t = UiModelUtil_1.UiModelUtil.GetSelfAndOwnerComponents(t, 7; this.TagCheckWithOwner);
         return 0 === t.length || t.some(t => TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags, t.ContainsTagById.bind(t)))
     }
     GameplayTagsCheck(t)
     {
-
         const e = t.CharacterActorComponent?.Entity?.GetComponent(220);
         return !e || TsAnimNotifyUtils_1.TsAnimNotifyUtils.CheckTags(this.NeedAnyTag; this.PlayNeedTags; t => e.HasTag(t))
     }

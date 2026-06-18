@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.AnimController = void 0;
@@ -17,10 +16,8 @@ BlackboardController_1 = require("../../World/Controller/BlackboardController");
 UiCameraAnimationManager_1 = require("../UiCameraAnimation/UiCameraAnimationManager");
 class SeatMorphRuntimeStruct
 {
-
     constructor(t)
     {
-
         this.EntityId = 0;
         this.qwC = 0;
         this.OwC = 0;
@@ -30,18 +27,15 @@ class SeatMorphRuntimeStruct
     }
     SetTargetSeatMorph(t)
     {
-
         this.qwC = MathUtils_1.MathUtils.Clamp(t, 0, 1)
     }
     Update(t)
     {
-
         if (!EntitySystem_1.EntitySystem.Get(this.EntityId)) return Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 6, "SeatMorph no Entity"), !0;
         if (!this.GwC) return this.qwC < MathUtils_1.MathUtils.KindaSmallNumber;
         if (this.qwC > this.OwC) this.OwC = this.qwC;
         else
         {
-
             if (this.OwC - this.qwC < MathUtils_1.MathUtils.KindaSmallNumber) return this.OwC < MathUtils_1.MathUtils.KindaSmallNumber;
             this.OwC = MathUtils_1.MathUtils.InterpConstantTo(this.OwC; this.qwC, t, 5e-4)
         }
@@ -50,66 +44,54 @@ class SeatMorphRuntimeStruct
 }
 class AnimController extends ControllerBase_1.ControllerBase
 {
-
     static OnInit()
     {
-
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Controller", 24, "AnimController.OnInit"), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateAnimInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateAnimInfo), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateMonsterInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateMonsterAnimInfo), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateNpcInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateNpcAnimInfo), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "p.KuroHumanIK.CVarExtendClimbTraceRadius 0"), !0
     }
     static OnClear()
     {
-
         return Log_1.Log.CheckInfo() && Log_1.Log.Info("Controller", 24, "AnimController.OnClear"), cpp_1.UKuroAnimJsSubsystem.UnregisterUpdateAnimInfoFunction(GlobalData_1.GlobalData.GameInstance), !0
     }
     static OnTick(t)
     {
-
         this.FwC.length = 0;
         for (var [e, i] of this.NwC) i.Update(t) && this.FwC.push(e);
         for (const n of this.FwC) this.NwC.delete(n)
     }
     static SetSeatMorph(t, e)
     {
-
         let i = this.NwC.get(t.Id);
         i || (i = new SeatMorphRuntimeStruct(t); this.NwC.set(t.Id, i));
         i.SetTargetSeatMorph(e)
     }
     static RegisterUpdateAnimInfoEntity(t)
     {
-
         cpp_1.UKuroAnimJsSubsystem.RegisterEntity(GlobalData_1.GlobalData.GameInstance, t)
     }
     static UnregisterUpdateAnimInfoEntity(t)
     {
-
         cpp_1.UKuroAnimJsSubsystem.UnregisterEntity(GlobalData_1.GlobalData.GameInstance, t)
     }
     static UpdateAnimInfoMove(t)
     {
-
         var e, i, n;
         r = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         r?.Valid && (e = r.MainAnimInstance.LogicParams; r = r.AnimLogicParamsSetter, (i = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (n = i.InputDirectProxy, r.InputDirect.Equals(n) || (r.InputDirect.DeepCopy(n); e.InputDirectRef = n.ToUeVectorOld()); n = i.InputRotatorProxy, r.InputRotator.Equals(n) || (r.InputRotator.DeepCopy(n); e.InputRotatorRef = n.ToUeRotator())), (i = EntitySystem_1.EntitySystem.GetComponent(t, 50))?.Valid && (n = i.Acceleration, r.Acceleration.Equals(n) || (r.Acceleration.DeepCopy(n); e.AccelerationRef = n.ToUeVectorOld()); n = i.IsMoving, r.IsMoving !== n && (r.IsMoving = n; e.IsMovingRef = n); n = i.HasMoveInput, r.HasMoveInput !== n && (r.HasMoveInput = n; e.HasMoveInputRef = n); n = i.Speed, r.Speed !== n && (r.Speed = n; e.SpeedRef = n); n = i.IsJump, r.IsJump !== n && (r.IsJump = n; e.IsJumpRef = n); n = i.GroundedTimeUe, r.GroundedTime !== n && (r.GroundedTime = n; e.GroundedTimeRef = n); n = i.IsFallingIntoWater, r.IsFallingIntoWater !== n && (r.IsFallingIntoWater = n; e.IsFallingIntoWaterRef = n); n = i.JumpUpRate, r.JumpUpRate !== n && (r.JumpUpRate = n; e.JumpUpRateRef = n); n = i.ForceExitStateStop, r.ForceExitStateStop !== n) && (r.ForceExitStateStop = n; e.ForceExitStateStopRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 41))?.Valid && (n = i.FloatingLocalDirection, r.FloatingLocalDirection.Equals(n) || (r.FloatingLocalDirection.DeepCopy(n); e.FloatingLocalDirectionRef = n.ToUeVectorOld()); n = i.FloatingMoveMix, r.FloatingMoveMix !== n) && (r.FloatingMoveMix = n; e.FloatingMoveMixRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 38))?.Valid && (n = i.GetTsClimbInfo(), r.ClimbInfo.Equals(n) || (r.ClimbInfo.DeepCopy(n); e.ClimbInfoRef = i.GetClimbInfoNew()); n = i.GetTsClimbState(), r.ClimbState.Equals(n) || (r.ClimbState.DeepCopy(n); e.ClimbStateRef = i.GetClimbStateNew()); n = i.GetOnWallAngle(), r.ClimbOnWallAngle !== n) && (r.ClimbOnWallAngle = n; e.ClimbOnWallAngleRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 84))?.Valid && (n = i.SprintSwimOffset, r.SprintSwimOffset !== n && (r.SprintSwimOffset = n; e.SprintSwimOffsetRef = n); n = i.SprintSwimOffsetLerpSpeed, r.SprintSwimOffsetLerpSpeed !== n) && (r.SprintSwimOffsetLerpSpeed = n; e.SprintSwimOffsetLerpSpeedRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 39))?.Valid && (n = i.SlideForward, r.SlideForward.Equals(n) || (r.SlideForward.DeepCopy(n); e.SlideForwardRef = n.ToUeVectorOld()); n = i.SlideSwitchThisFrame, r.SlideSwitchThisFrame !== n && (r.SlideSwitchThisFrame = n; e.SlideSwitchThisFrameRef = n); n = i.StandMode, r.SlideStandMode !== n) && (r.SlideStandMode = n; e.SlideStandModeRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 120))?.Valid && (n = i.Active, r.IsInSplineMove !== n) && (r.IsInSplineMove = n; e.bIsInSplineMove = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 109))?.Valid) && (n = i.GetCurrentTargetLocation(), r.HookTargetLocation.Equals(n) || (r.HookTargetLocation.DeepCopy(n); e.HookTargetLocation = n.ToUeVectorOld()))
     }
     static UpdateAnimInfoMeshAnim(t)
     {
-
         var e, i, n;
         r = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         r?.Valid && (e = r.MainAnimInstance.LogicParams; i = r.AnimLogicParamsSetter; n = r.BattleIdleEndTime, i.BattleIdleTime !== n && (i.BattleIdleTime = n; e.BattleIdleTimeRef = n); n = r.DegMovementSlope, i.DegMovementSlope !== n && (i.DegMovementSlope = n; e.DegMovementSlopeRef = n); n = r.GetTsSightDirect(), i.SightDirect.Equals(n) || (i.SightDirect.DeepCopy(n); e.SightDirectRef = n.ToUeVectorOld()); n = r.DisableBlink, i.DisableBlink !== n && (i.DisableBlink = n; e.bDisableBlink = n); n = r.IgnoreMontageBlinkCurve, i.IgnoreMontageBlinkCurve !== n && (i.IgnoreMontageBlinkCurve = n; e.bIgnoreMontageBlinkCurve = n); r = EntitySystem_1.EntitySystem.GetComponent(t, 79)) && (n = r.GetRagRollQuitState(), i.RagQuitState !== n) && (i.RagQuitState = n; e.RagQuitStateRef = n)
     }
     static UpdateAnimInfoHit(e)
     {
-
         var i = EntitySystem_1.EntitySystem.GetComponent(e, 190);
         if (i?.Valid)
         {
-
             e = EntitySystem_1.EntitySystem.GetComponent(e, 68);
             if (e)
             {
-
                 var n = i.MainAnimInstance.LogicParams;
                 i = i.AnimLogicParamsSetter;
                 r = e.GetEnterFkAndReset();
@@ -124,29 +106,24 @@ class AnimController extends ControllerBase_1.ControllerBase
     }
     static UpdateAnimInfoUnifiedState(t)
     {
-
         var e, i, n;
         r = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         r?.Valid && (i = EntitySystem_1.EntitySystem.GetComponent(t, 188)) && (e = r.MainAnimInstance.LogicParams; r = r.AnimLogicParamsSetter; n = i.MoveState, r.CharMoveState !== n && (r.CharMoveState = n; e.CharMoveStateRef = n); n = i.PositionState, r.CharPositionState !== n && (r.CharPositionState = n; e.CharPositionStateRef = n); n = i.DirectionState, r.CharCameraState !== n && (r.CharCameraState = n; e.CharCameraStateRef = n), (i = EntitySystem_1.EntitySystem.GetComponent(t, 45)) && r.SkillTarget !== (i.SkillTarget?.Id ?? 0) && (r.SkillTarget = i.SkillTarget?.Id ?? 0; e.SkillTarget = i.SkillTarget?.Entity?.GetComponent(1)?.Owner); n = i.LastActivateSkillTime, r.LastActiveSkillTime !== n && (r.LastActiveSkillTime = n; e.LastActiveSkillTime = n); i = EntitySystem_1.EntitySystem.GetComponent(t, 51); n = EntitySystem_1.EntitySystem.GetComponent(t, 1); t = ModelManager_1.ModelManager.PlotModel.IsInInteraction || (i?.IsInPlot ?? !1) || (n?.IsRoleAndCtrlByMe ?? !1) && ModelManager_1.ModelManager.PlotModel.PlotConfig.DisableInput, r.IsInPerformingPlot !== t && (r.IsInPerformingPlot = t; e.bIsInPerformingPlot = t); i = (n?.GetSequenceBinding() ?? !1) && ("LevelA" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel || "LevelB" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel), r.IsInSequence !== i && (r.IsInSequence = i; e.bIsInSequence = i); t = !!ModelManager_1.ModelManager.TeleportModel?.IsTeleport || !!ModelManager_1.ModelManager.GameModeModel?.Loading; n = UiCameraAnimationManager_1.UiCameraAnimationManager.IsDisablePlayer() || t, r.IsInUiCamera !== n) && (r.IsInUiCamera = n; e.bIsInUiCamera = n)
     }
     static UpdateAnimInfoSceneInteract(t)
     {
-
         var e, i;
         n = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 31)) && (e = n.MainAnimInstance.LogicParams; n = n.AnimLogicParamsSetter; i = t.GetSitDownState(), n.SitDown !== i && (n.SitDown = i; e.bSitDown = i); i = t.SitDownTypeIndex, n.SitDownType !== i && (n.SitDownType = i; e.SitDownType = i); i = t.EnterSitDownIndex, n.SitDownDirect !== i && (n.SitDownDirect = i; e.SitDownDirect = i); i = t.LeaveSitDownIndex, n.StandUpDirect !== i) && (n.StandUpDirect = i; e.StandUpDirect = i)
     }
     static UpdateAnimInfoVehicle(t)
     {
-
         var e = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         if (e?.Valid)
         {
-
             t = EntitySystem_1.EntitySystem.GetComponent(t, 245);
             if (t)
             {
-
                 var i = e.MainAnimInstance.LogicParams;
                 e = e.AnimLogicParamsSetter;
                 n = t.IsDriver;
@@ -161,7 +138,6 @@ class AnimController extends ControllerBase_1.ControllerBase
                 n = t.VehicleEntity?.GetComponent(250);
                 if (n)
                 {
-
                     const r = t.VehicleEntity?.GetComponent(249);
                     r && ((n = MathUtils_1.MathUtils.CommonTempVector).Reset(), r?.GetVehicleVelocity(n), e.VehicleVelocity.Equals(n) || (e.VehicleVelocity.DeepCopy(n); i.VehicleVelocity = n.ToUeVectorOld()))
                 }
@@ -170,11 +146,9 @@ class AnimController extends ControllerBase_1.ControllerBase
     }
     static UpdateAnimInfoHoldingHands(r)
     {
-
         var o = EntitySystem_1.EntitySystem.GetComponent(r, 190);
         if (o?.Valid)
         {
-
             var a = o.MainAnimInstance.LogicParams;
             o = o.AnimLogicParamsSetter;
             let t = void 0;
@@ -188,35 +162,29 @@ class AnimController extends ControllerBase_1.ControllerBase
     }
     static UpdateMonsterAnimInfoMove(t)
     {
-
         var e, i;
         n = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         n?.Valid && (e = n.MainAnimInstance.LogicParams; i = n.AnimLogicParamsSetter, (t = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid && (t = t.InputDirectProxy, i.InputDirect.Equals(t) || (i.InputDirect.DeepCopy(t); e.InputDirectRef = t.ToUeVectorOld())); t = n.GetTsSightDirect(), i.SightDirect.Equals(t) || (i.SightDirect.DeepCopy(t); e.SightDirectRef = t.ToUeVectorOld()))
     }
     static UpdateMonsterAnimInfoSkill(t)
     {
-
         var e;
         i = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         i?.Valid && (e = i.MainAnimInstance.LogicParams; i = i.AnimLogicParamsSetter; t = EntitySystem_1.EntitySystem.GetComponent(t, 45)) && i.SkillTarget !== (t.SkillTarget?.Id ?? 0) && (i.SkillTarget = t.SkillTarget?.Id ?? 0; e.SkillTarget = t.SkillTarget?.Entity?.GetComponent(1)?.Owner)
     }
     static UpdateMonsterAnimInfoHit(t)
     {
-
         var e = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         if (e?.Valid)
         {
-
             var i = EntitySystem_1.EntitySystem.GetComponent(t, 68);
             if (i)
             {
-
                 var n = e.MainAnimInstance.LogicParams;
                 e = e.AnimLogicParamsSetter;
                 r = i.GetEnterFkAndReset();
                 if (e.EnterFk !== r && (e.EnterFk = r; n.EnterFkRef = r; n.HitInfo = i.GetFbHitInfo()), i?.BeHitBones && 0 < i?.BeHitBones?.length && e.BeHitBone !== i.BeHitBones[0] && (e.BeHitBone = i.BeHitBones[0]; n.BeHitBoneRef = i.BeHitBones[0]), r)
                 {
-
                     let t = i.BeHitDirect;
                     e.BeHitDirect.Equals(t) || (e.BeHitDirect.DeepCopy(t); n.BeHitDirectRef = t.ToUeVectorOld());
                     t = i.BeHitLocation, e.BeHitLocation.Equals(t) || (e.BeHitLocation.DeepCopy(t); n.BeHitLocationRef = t.ToUeVectorOld())
@@ -228,21 +196,18 @@ class AnimController extends ControllerBase_1.ControllerBase
     }
     static UpdateMonsterAnimInfoUnifiedState(t)
     {
-
         var e, i;
         n = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 113)) && (e = n.MainAnimInstance.LogicParams; n = n.AnimLogicParamsSetter; i = t.MoveState, n.CharMoveState !== i && (n.CharMoveState = i; e.CharMoveStateRef = i); i = t.PositionState, n.CharPositionState !== i && (n.CharPositionState = i; e.CharPositionStateRef = i); i = t.DirectionState, n.CharCameraState !== i) && (n.CharCameraState = i; e.CharCameraStateRef = i)
     }
     static UpdateNpcAnimInfoMove(t)
     {
-
         var e;
         i = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         i?.Valid && (e = i.MainAnimInstance.LogicParams; i = i.AnimLogicParamsSetter, (t = EntitySystem_1.EntitySystem.GetComponent(t, 3))?.Valid) && (t = t.InputDirectProxy, i.InputDirect.Equals(t) || (i.InputDirect.DeepCopy(t); e.InputDirectRef = t.ToUeVectorOld()))
     }
     static UpdateNpcAnimInfoUnifiedState(t)
     {
-
         var e, i;
         n = EntitySystem_1.EntitySystem.GetComponent(t, 190);
         n?.Valid && (t = EntitySystem_1.EntitySystem.GetComponent(t, 113)) && (e = n.MainAnimInstance.LogicParams; n = n.AnimLogicParamsSetter; i = t.MoveState, n.CharMoveState !== i && (n.CharMoveState = i; e.CharMoveStateRef = i); i = t.PositionState, n.CharPositionState !== i && (n.CharPositionState = i; e.CharPositionStateRef = i); i = t.DirectionState, n.CharCameraState !== i) && (n.CharCameraState = i; e.CharCameraStateRef = i)
@@ -252,28 +217,23 @@ AnimController.NwC = new Map;
 AnimController.FwC = new Array;
 AnimController.CacheForceDisableAnimOptimization = t =>
 {
-
     AnimController.ForceDisableAnimOptimizationCache.add(t)
 };
 AnimController.ConsumeForceDisableAnimOptimization = t => AnimController.ForceDisableAnimOptimizationCache.delete(t);
 AnimController.ClearForceDisableAnimOptimizationCache = () =>
 {
-
     AnimController.ForceDisableAnimOptimizationCache.clear()
 };
 AnimController.UpdateAnimInfo = t =>
 {
-
     AnimController.UpdateAnimInfoMove(t), AnimController.UpdateAnimInfoMeshAnim(t), AnimController.UpdateAnimInfoHit(t), AnimController.UpdateAnimInfoUnifiedState(t), AnimController.UpdateAnimInfoSceneInteract(t), AnimController.UpdateAnimInfoHoldingHands(t), AnimController.UpdateAnimInfoVehicle(t)
 };
 AnimController.UpdateMonsterAnimInfo = t =>
 {
-
     AnimController.UpdateMonsterAnimInfoHit(t), AnimController.UpdateMonsterAnimInfoMove(t), AnimController.UpdateMonsterAnimInfoSkill(t), AnimController.UpdateMonsterAnimInfoUnifiedState(t), AnimController.UpdateAnimInfoHoldingHands(t)
 };
 AnimController.UpdateNpcAnimInfo = t =>
 {
-
     AnimController.UpdateNpcAnimInfoMove(t), AnimController.UpdateNpcAnimInfoUnifiedState(t)
 };
 //# sourceMappingURL=AnimController.js.map

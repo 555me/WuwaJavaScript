@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoguelikeBossChallengeBuffDetailView = void 0;
@@ -13,27 +12,22 @@ RoguelikeBossChallengeBuffListItem_1 = require("./RoguelikeBossChallengeBuffList
 RoguelikeBossChallengeDefine_1 = require("./RoguelikeBossChallengeDefine");
 class RoguelikeBossChallengeBuffDetailView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.lqe = void 0;
         this.ye0 = void 0;
         this.lPe = () =>
         {
-
             this.CloseMe()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
-
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem(this.GetItem(0));
         this.lqe.SetCloseCallBack(this.lPe);
         this.ye0 = new RoguelikeBossChallengeBuffListItem_1.RoguelikeBossChallengeBuffListItem, await this.ye0.CreateByActorAsync(this.GetItem(1).GetOwner());
@@ -41,26 +35,21 @@ class RoguelikeBossChallengeBuffDetailView extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
-
         this.TJ1()
     }
     OnBeforeDestroy()
     {
-
         this.lqe = void 0;
         this.ye0 = void 0
     }
     TJ1()
     {
-
         var [e, i] = this.OpenParam;
         if (e)
         {
-
             e = ConfigManager_1.ConfigManager.RoguelikeConfig?.GetRogueTowerConfig(e);
             if (e)
             {
-
                 var s;
                 e = e.Buffs ?? [];
                 t = new Set;

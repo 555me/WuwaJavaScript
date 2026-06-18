@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.BulletCollisionUtil = void 0;
@@ -27,13 +26,10 @@ BulletPool_1 = require("../Model/BulletPool");
 BulletStaticFunction_1 = require("./BulletStaticFunction");
 class BulletCollisionUtil
 {
-
     static UpdateCollisionExtend(t, l, e, o, i)
     {
-
         switch (t)
         {
-
             case 0:
                 l.D_SetBoxExtent(e.ToUeVector(), !0);
                 break;
@@ -52,10 +48,8 @@ class BulletCollisionUtil
     }
     static UpdateRegionExtend(t, l, e)
     {
-
         switch (t)
         {
-
             case 6:
                 l.BoxExtent = e.ToUeVectorOld();
                 break;
@@ -74,7 +68,6 @@ class BulletCollisionUtil
     }
     static GetSectorExtent(t, l)
     {
-
         BulletCollisionUtil.eHo.FromUeVector(l);
         var e;
         l = Vector_1.Vector.Create();
@@ -82,35 +75,29 @@ class BulletCollisionUtil
     }
     static ShowBulletDeBugDraw(t)
     {
-
         var l, e, o, i, a, r, s;
         UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.GameInstance, t.ActorComponent.ActorLocation, 10, void 0, ColorUtils_1.ColorUtils.LinearRed), t.Size.IsZero() || (l = t.BulletDataMain.Base.Shape; o = t.CollisionInfo.CollisionComponent; 3 === l ? (r = o.BoundsScale, BulletStaticFunction_1.BulletStaticFunction.DebugDrawRing(t.Size.Z * r, r * t.Size.Y, t.Size.X * r, t.CenterLocation, t.ActorComponent.ActorUpProxy), t.BulletDataMain?.Base.DebugShowProgress && ((e = BulletPool_1.BulletPool.CreateVector()).FromUeVector(t.CenterLocation), e.Z -= t.Size.Z * r; s = t.LiveTime * MathUtils_1.MathUtils.MillisecondToSecond; r = MathUtils_1.MathUtils.Lerp(r * t.Size.Y, t.Size.X * r, s / t.Duration), UE.KismetSystemLibrary.D_DrawDebugCircle(GlobalData_1.GlobalData.GameInstance, e.ToUeVector(), r, 36, ColorUtils_1.ColorUtils.LinearRed, t.Duration - s, 3, t.Actor?.D_GetActorRightVector(), t.Actor?.D_GetActorForwardVector(), !1), BulletPool_1.BulletPool.RecycleVector(e))) : 2 === l ? (r = o.BoundsScale, (s = BulletPool_1.BulletPool.CreateRotator()).FromUeRotator(t.CollisionRotator), BulletStaticFunction_1.BulletStaticFunction.DebugDrawSector(t.Size.Z * r, t.Size.X * r, t.Size.Y, s.Quaternion(), t.CenterLocation, t.ActorComponent.ActorUpProxy), t.BulletDataMain?.Base.DebugShowProgress && (e = t.LiveTime * MathUtils_1.MathUtils.MillisecondToSecond; a = MathUtils_1.MathUtils.Lerp(0, t.Size.Y, e / t.Duration), (i = BulletPool_1.BulletPool.CreateVector()).FromUeVector(t.CenterLocation), i.Z -= t.Size.Z * r, BulletStaticFunction_1.BulletStaticFunction.DebugDrawSector(1, t.Size.X * r, a, s.Quaternion(), i, t.ActorComponent.ActorUpProxy, ColorUtils_1.ColorUtils.LinearRed, t.Duration - e), BulletPool_1.BulletPool.RecycleVector(i)), BulletPool_1.BulletPool.RecycleRotator(s)) : 0 === l ? (r = o.BoundsScale, (a = BulletPool_1.BulletPool.CreateVector()).FromUeVector(o.BoxExtent), a.MultiplyEqual(r), UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.GameInstance, o.D_K2_GetComponentLocation(), a.ToUeVector(), ColorUtils_1.ColorUtils.LinearYellow, o.K2_GetComponentRotation(), 0, 1), t.BulletDataMain?.Base.DebugShowProgress && (e = BulletPool_1.BulletPool.CreateVector(); i = t.LiveTime * MathUtils_1.MathUtils.MillisecondToSecond, Vector_1.Vector.Lerp(Vector_1.Vector.ZeroVectorProxy, a, i / t.Duration, e); e.Z = 4, (s = BulletPool_1.BulletPool.CreateVector()).FromUeVector(o.D_K2_GetComponentLocation()), s.Z -= a.Z + 2, UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.GameInstance, s.ToUeVector(), e.ToUeVector(), ColorUtils_1.ColorUtils.LinearRed, o.K2_GetComponentRotation(), t.Duration - i, 2), BulletPool_1.BulletPool.RecycleVector(e), BulletPool_1.BulletPool.RecycleVector(s)), BulletPool_1.BulletPool.RecycleVector(a)) : 1 === l ? (r = o.GetScaledSphereRadius(), (i = BulletPool_1.BulletPool.CreateVector()).FromUeVector(o.D_K2_GetComponentLocation()), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.GameInstance, i.ToUeVector(), r, void 0, ColorUtils_1.ColorUtils.LinearGreen), t.BulletDataMain?.Base.DebugShowProgress && (e = t.LiveTime * MathUtils_1.MathUtils.MillisecondToSecond; s = MathUtils_1.MathUtils.Lerp(0, r, e / t.Duration), UE.KismetSystemLibrary.D_DrawDebugCircle(GlobalData_1.GlobalData.GameInstance, i.ToUeVector(), s, 36, ColorUtils_1.ColorUtils.LinearRed, t.Duration - e, 3, t.Actor?.D_GetActorRightVector(), t.Actor?.D_GetActorForwardVector(), !1)), BulletPool_1.BulletPool.RecycleVector(i)) : 6 === l ? (a = t.CollisionInfo.RegionComponent, (o = BulletPool_1.BulletPool.CreateVector()).FromUeVector(a.BoxExtent), UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.GameInstance, a.D_K2_GetComponentLocation(), o.ToUeVector(), ColorUtils_1.ColorUtils.LinearYellow, a.K2_GetComponentRotation(), 0, 1), t.BulletDataMain?.Base.DebugShowProgress && (r = BulletPool_1.BulletPool.CreateVector(); s = t.LiveTime * MathUtils_1.MathUtils.MillisecondToSecond, Vector_1.Vector.Lerp(Vector_1.Vector.ZeroVectorProxy, o, s / t.Duration, r); r.Z = 4, (e = BulletPool_1.BulletPool.CreateVector()).FromUeVector(a.D_K2_GetComponentLocation()), e.Z -= o.Z + 2, UE.KismetSystemLibrary.D_DrawDebugBox(GlobalData_1.GlobalData.GameInstance, e.ToUeVector(), r.ToUeVector(), ColorUtils_1.ColorUtils.LinearRed, a.K2_GetComponentRotation(), t.Duration - s, 2), BulletPool_1.BulletPool.RecycleVector(r), BulletPool_1.BulletPool.RecycleVector(e)), BulletPool_1.BulletPool.RecycleVector(o)) : 7 === l ? (i = t.Size.X; a = t.ActorComponent.ActorLocation, UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.GameInstance, a, i, void 0, ColorUtils_1.ColorUtils.LinearGreen), t.BulletDataMain?.Base.DebugShowProgress && (s = t.LiveTime * MathUtils_1.MathUtils.MillisecondToSecond; r = MathUtils_1.MathUtils.Lerp(0, i, s / t.Duration), UE.KismetSystemLibrary.D_DrawDebugCircle(GlobalData_1.GlobalData.GameInstance, a, r, 36, ColorUtils_1.ColorUtils.LinearRed, t.Duration - s, 3, t.Actor?.D_GetActorRightVector(), t.Actor?.D_GetActorForwardVector(), !1))) : 8 === l ? (e = t.CollisionInfo.RegionComponent, (o = BulletPool_1.BulletPool.CreateRotator()).FromUeRotator(t.CollisionRotator), BulletStaticFunction_1.BulletStaticFunction.DebugDrawSector(e.HalfHeight, e.Radius, e.Angle, o.Quaternion(), t.CenterLocation, t.ActorComponent.ActorUpProxy), t.BulletDataMain?.Base.DebugShowProgress && (i = t.LiveTime * MathUtils_1.MathUtils.MillisecondToSecond; a = MathUtils_1.MathUtils.Lerp(0, t.Size.Y, i / t.Duration), (r = BulletPool_1.BulletPool.CreateVector()).FromUeVector(t.CenterLocation), r.Z -= e.HalfHeight, BulletStaticFunction_1.BulletStaticFunction.DebugDrawSector(1, e.Radius, a, o.Quaternion(), r, t.ActorComponent.ActorUpProxy, ColorUtils_1.ColorUtils.LinearRed, t.Duration - i), BulletPool_1.BulletPool.RecycleVector(r)), BulletPool_1.BulletPool.RecycleRotator(o)) : 9 === l && (s = t.CollisionInfo.RegionComponent, BulletStaticFunction_1.BulletStaticFunction.DebugDrawRingWithRotation(s.HalfHeight, 0, s.Radius, t.CenterLocation, t.ActorComponent.ActorQuat)))
     }
     static EntityLeave(t, l)
     {
-
         var e = l.EntityHandle;
         if (e?.Valid)
         {
-
             const n = e.Entity;
             var o = t.BulletDataMain.Execution.TagIdOnVictimEnter;
             if (o)
             {
-
                 var i = n.GetComponent(220);
                 a = o.length;
                 if (0 < a && i?.Valid)
                     for (let t = 0; t < a; t++)
                     {
-
                         var r = o[t];
                         i.RemoveTag(r)
                     }
             }
             if (1 === l.Type)
             {
-
                 var s;
                 e = t.CollisionInfo;
                 _ = e.CharacterEntityMap.get(n);
@@ -118,7 +105,6 @@ class BulletCollisionUtil
             }
             else if (2 === l.Type)
             {
-
                 const n = ModelManager_1.ModelManager.BulletModel.GetBulletEntityById(l.BulletEntityId);
                 n && void 0 !== (_ = (s = t.CollisionInfo).BulletEntityMap.get(n)) && (0 < _ && BulletUtil_1.BulletUtil.RemoveTimeScale(t, _), s.BulletEntityMap.delete(n))
             }
@@ -126,17 +112,14 @@ class BulletCollisionUtil
     }
     static EntityEnter(t, l)
     {
-
         var e = t.BulletDataMain.Execution.TagIdOnVictimEnter;
         if (e)
         {
-
             var o = l.GetComponent(220);
             i = e.length;
             if (0 < i && o?.Valid)
                 for (let t = 0; t < i; t++)
                 {
-
                     var a = e[t];
                     o.HasTag(a) || o.AddTag(a)
                 }
@@ -144,17 +127,14 @@ class BulletCollisionUtil
     }
     static tHo(t, l, e)
     {
-
         var e = l.GetComponent(0)?.IsRole() && !e;
         o = t.BulletDataMain;
         if (!e && o.Execution.GeIdApplyToVictim)
         {
-
             var i = l.GetComponent(225);
             if (i)
                 for (const r of o.Execution.GeIdApplyToVictim)
                 {
-
                     var a = i.GetBuffApplyTarget(r, t.AttackerCreatureDataComp.GetCreatureDataId());
                     a && (a.RemoveBuffRefEntityId(r, l.Id), a.HasBuffRefEntityId(r)) || i.RemoveBuff(r, -1, "CharacterLeaveBulletUseBuff")
                 }
@@ -162,20 +142,16 @@ class BulletCollisionUtil
     }
     static GetHitEffects(l, e, o, i, a, r, s, _, n)
     {
-
         if (BulletCollisionUtil.oSa.clear(), !_?.HasTag(-1728163740))
             if (a)
             {
-
                 a = s?.GetHitEffectReplaced();
                 let t = void 0;
                 if (l.IsPartHit && i)
                 {
-
                     l = l.GetPartHitConf(i);
                     if (l)
                     {
-
                         var u = l.ReplaceBulletHitEffect;
                         t = l.Effect.ToAssetPathName();
                         s = (s?.GetHitEffectReplacedIgnoreBones())?.has(i) ?? !1;
@@ -186,7 +162,6 @@ class BulletCollisionUtil
             }
         else
         {
-
             const t = BulletCollisionUtil.prh(e, o, _, n);
             t && 0 < t.length && "None" !== t && BulletCollisionUtil.oSa.set(t, 1)
         }
@@ -194,23 +169,19 @@ class BulletCollisionUtil
     }
     static prh(t, l, e, o)
     {
-
         var i = t.EffectOnHit.get(9);
         return !StringUtils_1.StringUtils.IsBlank(i) && e?.HasTag(501201e3) ? i : (e = t.EffectOnHit.get(12), !StringUtils_1.StringUtils.IsBlank(e) && o?.GetComponent(220)?.HasTag(412116357) ? e : t.EffectOnHit.get(l ? 7 : 4))
     }
     static Aha(t, l)
     {
-
         if (t && 0 < t.length && "None" !== t) return l && 0 < l.length && "None" !== l ? l : t
     }
     static Dha(t, l, e)
     {
-
         return !e && l && 0 < l.length && "None" !== l ? l : t && 0 < t.length && "None" !== t ? t : void 0
     }
     static PlayHitEffect(l, e, i, a, r, s, t)
     {
-
         var o = l.BulletDataMain;
         _ = o.Render;
         n = 0 < l.CollisionInfo.DamageId;
@@ -218,7 +189,6 @@ class BulletCollisionUtil
         a = BulletCollisionUtil.GetHitEffects(e, _, a, i, n, o.Base.EnablePartHitAudio, t, u, l.Attacker);
         if (0 < a.size)
         {
-
             i = _.EffectOnHitConf.get(0);
             let t = void 0;
             t = i ? (i.EnableHighLimit && BulletCollisionUtil.ye1(l, i.HighLimit, r), i.Scale) : Vector_1.Vector.OneVectorProxy, BulletCollisionUtil.oHo.Set(r, s.Quaternion(), t), BulletCollisionUtil.rHo.Start(), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "命中特效位置", ["TF", r]);
@@ -232,12 +202,10 @@ class BulletCollisionUtil
             var C, f;
             h = (t, l) =>
             {
-
                 BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(t, l, v, o)
             };
             for ([C, f] of a)
             {
-
                 let l = 0;
                 e = B?.GetReplaceEffect(C);
                 e = e || C, !U || 3 !== f && 2 !== f || (U.HitEffectType = f);
@@ -246,7 +214,6 @@ class BulletCollisionUtil
                 1 === f && BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(5, l, v, o);
                 else if (l = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, BulletCollisionUtil.oHo.ToUeTransform(), e, "[BulletCollisionUtil.ProcessHitEffect]", U, 0, void 0; 1 === f ? h : void 0), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, l, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), c)
                 {
-
                     let t = c.get(e);
                     t || (t = new Queue_1.Queue, c.set(e, t)), t.Push(l)
                 }
@@ -255,7 +222,6 @@ class BulletCollisionUtil
         }
         else if (l.Attacker?.GetComponent(68)?.ShouldOptimize)
         {
-
             o = l.Attacker.GetComponent(56);
             let t = 2;
             (0, RegisterComponent_1.isComponentInstance)(o, 204) && (t = o.CurrentPriority), BulletStaticFunction_1.HitStaticFunction.PlayHitAudioByActor(e.Actor, _.AudioOnHit, t)
@@ -263,19 +229,16 @@ class BulletCollisionUtil
     }
     static PlayHitMesh(t, l, e, o, i)
     {
-
         t = t.BulletDataMain.Render.EffectOnHit.get(11);
         t && (l = l.GetComponent(3)?.Owner) instanceof TsBaseCharacter_1.default && (l = l.CharRenderingComponent) && l.AddHitMeshInfoByPath(t, e, o, i)
     }
     static ye1(t, l, e)
     {
-
         var o, i;
         t.AttackerMoveComp?.IsStandardGravity ?? !0 ? (i = t.GetActorLocation().Z; e.Z = MathUtils_1.MathUtils.Clamp(e.Z, i + l.X, i + l.Y)) : (i = t.GetActorLocation(); o = BulletPool_1.BulletPool.CreateVector(), e.Subtraction(i, o); i = t.AttackerMoveComp?.GravityUp ?? Vector_1.Vector.UpVectorProxy, (t = o.DotProduct(i)) > l.Y && (o.FromUeVector(i), o.MultiplyEqual(t - l.Y), e.SubtractionEqual(o)), t < l.X && (o.FromUeVector(i), o.MultiplyEqual(l.X - t), e.AdditionEqual(o)), BulletPool_1.BulletPool.RecycleVector(o))
     }
     static PlaySceneItemHitEffect(t, l, e, o, i)
     {
-
         var a = t?.GetComponent(68)?.HitEffectMap;
         let r = 0;
         var s = a?.get(l);
@@ -284,15 +247,12 @@ class BulletCollisionUtil
         if ((0, RegisterComponent_1.isComponentInstance)(_, 204) && (n = _.CurrentPriority), s && s.Size >= CharacterHitComponent_1.MAX_HIT_EFFECT_COUNT && (r = s.Pop(), EffectSystem_1.EffectSystem.IsValid(r))) EffectSystem_1.EffectSystem.ReplayEffect(r, "ReUseHitEffect", e), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, r, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), s.Push(r), BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(5, r, o, n);
         else
         {
-
             _ = BulletStaticFunction_1.HitStaticFunction.CreateEffectContext(t, i);
             if (r = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, e, l, "[BulletCollisionUtil.ProcessHitEffect]", _, void 0, void 0, (t, l) =>
                 {
-
                     BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(t, l, o, n)
                 }), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, r, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), a)
             {
-
                 let t = a.get(l);
                 t || (t = new Queue_1.Queue, a.set(l, t)), t.Push(r)
             }
@@ -300,12 +260,10 @@ class BulletCollisionUtil
     }
     static PlayVehicleHitEffect(i, a, r)
     {
-
         var s = i.BulletDataMain.Render;
         _ = BulletCollisionUtil.prh(s, !1, void 0, i.Attacker);
         if (_ && !(_.length <= 0) && "None" !== _)
         {
-
             var n = s.EffectOnHitConf.get(0);
             let t = void 0;
             t = n ? (n.EnableHighLimit && BulletCollisionUtil.ye1(i, n.HighLimit, a), n.Scale) : Vector_1.Vector.OneVectorProxy, BulletCollisionUtil.oHo.Set(a, r.Quaternion(), t);
@@ -323,11 +281,9 @@ class BulletCollisionUtil
             if (i && i.Size >= CharacterHitComponent_1.MAX_HIT_EFFECT_COUNT && (l = i.Pop(), EffectSystem_1.EffectSystem.IsValid(l))) EffectSystem_1.EffectSystem.ReplayEffect(l, "ReUseHitEffect", BulletCollisionUtil.oHo.ToUeTransform()), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, l, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), i.Push(l), BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(5, l, u, e);
             else if (l = EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, BulletCollisionUtil.oHo.ToUeTransform(), o, "[BulletCollisionUtil.ProcessHitEffect]", r, void 0, void 0, (t, l) =>
                 {
-
                     BulletStaticFunction_1.HitStaticFunction.PlayHitAudio(t, l, u, e)
                 }), EffectSystem_1.EffectSystem.SetAdditionTimeScale(15, l, ModelManager_1.ModelManager.CharacterModel.InverseSelfCenteredTimeDilation), n)
             {
-
                 let t = n.get(o);
                 t || (t = new Queue_1.Queue, n.set(o, t)), t.Push(l)
             }
@@ -335,7 +291,6 @@ class BulletCollisionUtil
     }
     static CalcPartDistance(t, l)
     {
-
         var e = BulletPool_1.BulletPool.CreateVector();
         t = (e.FromUeVector(t.D_K2_GetComponentLocation()), BulletPool_1.BulletPool.CreateVector());
         l = (e.Subtraction(l.CenterLocation, t), t.Normalize(), Vector_1.Vector.DistSquared(e; l.GetActorLocation()));
@@ -343,14 +298,12 @@ class BulletCollisionUtil
     }
     static GetImpactPointCharacter(t, l, e)
     {
-
         var o, i, a, r;
         t instanceof UE.CapsuleComponent ? (o = l.GetActorLocation(), e.FromUeVector(t.D_GetUpVector()); this.nHo.FromUeVector(t.D_K2_GetComponentLocation()), o.Subtraction(this.nHo; this.sHo); r = Vector_1.Vector.DotProduct(this.sHo, e); i = Math.sign(r); a = Math.abs(r); r = Math.min(t.CapsuleHalfHeight, a) * i, e.MultiplyEqual(r), e.AdditionEqual(this.nHo), ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(l.Attacker.Id) && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearBlue, 2, 3), o.Subtraction(e; this.aHo); this.aHo.Normalize(); this.aHo.MultiplyEqual(t.CapsuleRadius), e.AdditionEqual(this.aHo), ModelManager_1.ModelManager.BulletModel.ShowBulletCollision(l.Attacker.Id) && UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearYellow, 2, 3), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "命中特效 碰撞点 角色", ["boneName";
 t.GetName()], ["bulletRowName", l.BulletRowName])) : t instanceof UE.BoxComponent ? BulletCollisionUtil.GetHitPointBoxComp(t, l, e) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Bullet", 20, "击中了其它形状组件作为部位碰撞体", ["boneName", t?.GetName()], ["actorName", t?.GetOwner().GetName()]), e.FromUeVector(l.GetActorLocation()))
     }
     static GetHitPointBoxComp(t, l, e, o)
     {
-
         this.hHo.Start();
         this.lHo.FromUeTransform(t.D_K2_GetComponentToWorld());
         var o = o ?? l.GetActorLocation();
@@ -367,18 +320,15 @@ t.GetName()], ["bulletRowName", l.BulletRowName], ["outPoint", e]), ModelManager
     }
     static cHo(o, i, a, r, t)
     {
-
         let s = 0;
         _ = Number.MAX_VALUE;
         for (let e = 0; e < 3; e++)
             if (Math.abs(i.Tuple[e]) < Number.EPSILON)
             {
-
                 if (o.Tuple[e] < a[e] || o.Tuple[e] > r[e]) return 0
             }
         else
         {
-
             var n = 1 / i.Tuple[e];
             let t = (a[e] - o.Tuple[e]) * n;
             l = (r[e] - o.Tuple[e]) * n;
@@ -388,14 +338,12 @@ t.GetName()], ["bulletRowName", l.BulletRowName], ["outPoint", e]), ModelManager
     }
     static GetImpactPointSceneItem(t, l, e)
     {
-
         var o = BulletPool_1.BulletPool.CreateVector();
         i = (o.FromUeVector(t.D_K2_GetComponentLocation()), BulletPool_1.BulletPool.CreateVector());
         const a = t.D_GetComponentBounds().SphereRadius;
         if (Math.abs(l.MoveInfo.BulletSpeed) < MathUtils_1.MathUtils.SmallNumber ? t.IsA(UE.BoxComponent.StaticClass()) ? BulletCollisionUtil.GetHitPointBoxComp(t, l, e, l.AttackerActorComp.ActorLocationProxy) : (l.AttackerActorComp.ActorLocationProxy.Subtraction(o, i), i.Normalize(), i.MultiplyEqual(a), i.Addition(o, e)) : e.FromUeVector(l.CollisionInfo.LastFramePosition), BulletPool_1.BulletPool.RecycleVector(o), BulletPool_1.BulletPool.RecycleVector(i), BulletConstant_1.BulletConstant.OpenHitActorLog && Log_1.Log.CheckDebug() && Log_1.Log.Debug("Bullet", 20, "命中特效 碰撞点 场景物", ["boneName";
 t.GetName()], ["radius", a], ["bulletRowName", l.BulletRowName]), ModelManager_1.ModelManager.BulletModel.ShowBulletTrace(l.Attacker.Id))
         {
-
             const a = 4;
             UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, o.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearBlue, 2, 3), UE.KismetSystemLibrary.D_DrawDebugSphere(GlobalData_1.GlobalData.World, e.ToUeVector(), 4, 8, ColorUtils_1.ColorUtils.LinearYellow, 2, 3)
         }

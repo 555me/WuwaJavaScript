@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopProjectRolePanel = void 0;
@@ -20,8 +19,7 @@ RoleDevelopUtil_1 = require("../RoleDevelopUtil");
 RoleDevelopProjectBasePanel_1 = require("./RoleDevelopProjectBasePanel");
 RoleDevelopProjectMaterialItem_1 = require("./RoleDevelopProjectMaterialItem");
 roleDevelopMaterialTypeToLogSubPageMap = {
-
-[1]: 2,
+    [1]: 2,
     3: 3,
     4: 5,
     6: 4,
@@ -29,10 +27,8 @@ roleDevelopMaterialTypeToLogSubPageMap = {
 };
 class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDevelopProjectBasePanel
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Wvd = void 0;
         this.vpm = void 0;
@@ -40,13 +36,11 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
         this.s4e = void 0;
         this.U1d = () =>
         {
-
             var e = RoleDevelopUtil_1.RoleDevelopUtil.GetHotRoleGachaIds(this.Data.GetId(), !0);
             UiManager_1.UiManager.OpenView("GachaMainView", e[0])
         };
         this.i9i = () =>
         {
-
             var e, t;
             i = this.Data.GetId();
             ModelManager_1.ModelManager.RoleModel.IsRoleOwned(i) && (e = this.Data.GetDevelopRoleData().IsRoleNeedBreakUp(), (t = new RoleViewViewModel_1.RoleViewViewModel(i, !UiSceneManager_1.UiSceneManager.HasRoleSystemRoleActor())).FadeInCurveId = "RoleFadeInCurve"; t.FadeOutCurveId = "RoleFadeOutCurve"; t.NeedShowOnViewPlayingStartSequence = !0; t.NeedHideOnViewPlayingCloseSequence = !0; t.RoleStatePlayContextOnShow = void 0; t.RoleStatePlayContextOnHide = void 0, e ? ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("RoleBreachView", t) : ControllerHolder_1.ControllerHolder.RoleController.OpenRoleViewByViewModel("RoleLevelUpView", t), ControllerHolder_1.ControllerHolder.RoleController.LogRoleDevelopClick(i, 1, 1, 3))
@@ -54,27 +48,23 @@ class RoleDevelopProjectRolePanel extends RoleDevelopProjectBasePanel_1.RoleDeve
         this.qGp = () => !1;
         this.Bqe = () =>
         {
-
             return new RoleDevelopProjectMaterialItem_1.RoleDevelopProjectMaterialItem
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIVerticalLayout], [9, UE.UIItem], [10, UE.UIText]];
         this.BtnBindInfo = [[6;
 this.U1d]]
     }
     OnStart()
     {
-
         this.Qvd();
         this.Oa1();
         this.dAn()
     }
     Qvd()
     {
-
         this.Wvd = new SmallItemGrid_1.SmallItemGrid;
         this.Wvd.Initialize(this.GetItem(0).GetOwner());
         this.Wvd.BindOnCanExecuteChange(this.qGp);
@@ -83,7 +73,6 @@ this.U1d]]
     }
     Oa1()
     {
-
         this.vpm = new ButtonItem_1.ButtonItem(this.GetItem(4));
         this.vpm.SetLocalTextNew("RoleProject_Button01");
         this.vpm.SetFunction(this.i9i);
@@ -93,28 +82,23 @@ this.U1d]]
     }
     dAn()
     {
-
         this.s4e = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(8); this.Bqe)
     }
     OnCommonItemCountAnyChange(e)
     {
-
         this.FGp();
         this.s4e.RefreshWithoutDataSync()
     }
     OnRefreshView(e)
     {
-
         RoleDevelopUtil_1.RoleDevelopUtil.IsProspectRole(this.Data.GetId()) ? this.GGp() : this.OGp()
     }
     GGp()
     {
-
         var e = this.Data.GetId();
         t = this.Data.GetDevelopRoleData();
         i = this.Data.GetProjectData();
         o = {
-
             Type: 6,
             Data: this.Data,
             RoleId: e
@@ -125,7 +109,6 @@ this.U1d]]
     }
     OGp()
     {
-
         const i = this.Data.GetId();
         var e = this.Data.GetProjectData();
         t = e.GetRoleTargetLevel();
@@ -139,17 +122,14 @@ this.U1d]]
         n = (this.GetButton(6).RootUIComp.SetUIActive(0 < n.length); e.GetRoleDevelopProjectViewItems());
         if (n.forEach(e =>
             {
-
                 var t = roleDevelopMaterialTypeToLogSubPageMap[e.GroupItem.Type];
                 t && (e.LogSubPage = t; e.LogRoleId = i; e.LogMainPage = 1)
             }); this.s4e.RefreshByData(n), o)
         {
-
             e = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(i);
             n = e.GetLevelData();
             o = n.GetLevel();
             const _ = {
-
                 Type: 2,
                 ItemConfigId: e.GetDataId(),
                 SkinId: e.GetRoleSkinId(),
@@ -165,16 +145,13 @@ this.U1d]]
         }
         else
         {
-
             r.SetUIActive(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(r, "RoleProject_TargetLevel", t);
             s.SetUIActive(!1);
             a.SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(l, "RoleProject_Tips07");
             n = RoleDevelopUtil_1.RoleDevelopUtil.IsCurrentVersionProspectRoleInProspect(i);
             if (h.SetUIActive(!n), n)
             {
-
                 const _ = {
-
                     Type: 6,
                     Data: this.Data,
                     RoleId: i
@@ -183,10 +160,8 @@ this.U1d]]
             }
             else
             {
-
                 o = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(i);
                 const _ = {
-
                     Type: 2,
                     ItemConfigId: i,
                     Data: this.Data,
@@ -198,7 +173,6 @@ this.U1d]]
     }
     FGp()
     {
-
         var e = this.Data.GetId();
         t = this.Data.GetDevelopRoleData();
         i = this.Data.GetProjectData();
@@ -210,7 +184,6 @@ this.U1d]]
     }
     NGp(e, t)
     {
-
         this.vpm.SetUiActive(!e);
         this.ypm.SetUiActive(e), (e ? this.ypm : this.vpm).SetLocalTextNew(t)
     }

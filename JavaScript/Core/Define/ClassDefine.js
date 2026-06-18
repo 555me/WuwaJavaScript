@@ -1,13 +1,11 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.typeDefined = void 0;
 const Log_1 = require("../Common/Log");
 classDefined = {
-
     DataTableUtil_C: ["/Game/Aki/UI/Framework/DataTableUtil.DataTableUtil_C", 0],
     BP_SequenceData_C: ["/Game/Aki/Sequence/Manager/BP_SequenceData.BP_SequenceData_C", 0],
     BP_EventManager_C: ["/Game/Aki/UI/Manager/BP_EventManager.BP_EventManager_C", 0],
@@ -279,7 +277,6 @@ classDefined = {
     BP_PhysicsActor_Parent_C: ["/Game/Aki/Render/RuntimeBP/PCG/Physics_Actor/BP_PhysicsActor_Parent.BP_PhysicsActor_Parent_C", 2]
 };
 structDefined = {
-
     SModelConfig: ["/Game/Aki/Data/Entity/Struct/SModelConfig.SModelConfig", 0],
     SCameraModifier: ["/Game/Aki/Character/BaseCharacter/Camera/SCameraModifier.SCameraModifier", 0],
     SCameraModifier_Settings: ["/Game/Aki/Character/BaseCharacter/Camera/SCameraModifier_Settings.SCameraModifier_Settings", 0],
@@ -317,25 +314,21 @@ enumDefined = {};
 
 function add(e, a, t, i)
 {
-
     exports.typeDefined[e] && Log_1.Log.CheckError() && Log_1.Log.Error("Resource", 1, "类型定义重复", ["名字", e], ["类型", a], ["原路径", exports.typeDefined[e][1]], ["新路径", t]), exports.typeDefined[e] = [a, t, i]
 }
 exports.typeDefined = {};
 for (const e in classDefined)
 {
-
     const f = classDefined[e];
     add(e, 0, f[0], f[1])
 }
 for (const g in structDefined)
 {
-
     const h = structDefined[g];
     add(g, 1, h[0], h[1])
 }
 for (const i in enumDefined)
 {
-
     const j = enumDefined[i];
     add(i, 2, j[0], j[1])
 }

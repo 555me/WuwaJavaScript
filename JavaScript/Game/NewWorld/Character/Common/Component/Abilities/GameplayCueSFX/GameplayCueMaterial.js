@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.GameplayCueMaterial = void 0;
@@ -17,10 +16,8 @@ SUIGUANG_OVERRIDE_CUE_ID = 1511800201;
 SUIGUANG_OVERRIDE_DA_PATH = "/Game/Aki/Render/Data/LucyXRay/DA_Lucy_XRay_BigMonster.DA_Lucy_XRay_BigMonster";
 class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude
 {
-
     constructor()
     {
-
         super(...arguments);
         this.rKt = -1;
         this.aYo = 0;
@@ -28,24 +25,20 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude
         this.$rd = !1;
         this.hYo = e =>
         {
-
             e === this.rKt && this.EndCallback && !this.$rd && (this.EAl(); e = this.EndCallback; this.EndCallback = void 0, e())
         }
     }
     OnInit()
     {
-
         super.OnInit();
         this.Mgc = void 0
     }
     OnTick(e)
     {
-
         super.OnTick(e)
     }
     OnCreate()
     {
-
         var e = this.ActorInternal?.GetName?.() ?? "";
         t = this.CueConfig.Id === SUIGUANG_OVERRIDE_CUE_ID && e.includes(SUIGUANG_MONSTER_NAME_KEYWORD);
         i = t ? SUIGUANG_OVERRIDE_DA_PATH : this.GetPath();
@@ -53,25 +46,21 @@ class GameplayCueMaterial extends GameplayCueMagnitude_1.GameplayCueMagnitude
 this.CueConfig.Id], ["ActorName", e], ["Origin";
 this.GetPath()], ["Override", SUIGUANG_OVERRIDE_DA_PATH]), ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Object; e =>
         {
-
             this.IsActive && (this.BeginCallback?.(); this.Mgc = e; this.Wrd(); this.I$o(), super.OnCreate())
         })
     }
     OnDestroy()
     {
-
         this.Mgc = void 0, super.OnDestroy();
         this.Qrd();
         this.hYo(this.rKt)
     }
     OnSetMagnitude(e)
     {
-
         this.ActorInternal.CharRenderingComponent.SetEffectProgress(e; this.rKt)
     }
     OnChangeRole(e)
     {
-
         this.$rd = !0;
         this.Mgc && -1 !== this.rKt && this.Qrd();
         this.$rd = !1, super.OnChangeRole(e);
@@ -79,14 +68,11 @@ this.GetPath()], ["Override", SUIGUANG_OVERRIDE_DA_PATH]), ResourceSystem_1.Reso
     }
     Wrd()
     {
-
         if (this.ActorInternal?.IsValid() && void 0 !== this.Mgc)
         {
-
             var e = this.Mgc;
             switch (GameplayCueController_1.GameplayCueController.GetMaterialType(e))
             {
-
                 case 1:
                     this.aYo = 1;
                     this.rKt = this.ActorInternal.CharRenderingComponent.AddMaterialControllerData(e);
@@ -105,13 +91,10 @@ this.CueConfig.Path])
     }
     Qrd()
     {
-
         if (!(this.rKt < 0))
         {
-
             if (this.ActorInternal.CharRenderingComponent) switch (this.ActorInternal.CharRenderingComponent.SetEffectPause(this.rKt, !1); this.aYo)
             {
-
                 case 1:
                     this.ActorInternal.CharRenderingComponent.RemoveMaterialControllerDataWithEnding(this.rKt);
                     break;
@@ -125,10 +108,8 @@ this.CueConfig.Id]);
     }
     I$o()
     {
-
         if (this.EndCallback && !this.IsInstant) switch (this.aYo)
         {
-
             case 1:
                 EventSystem_1.EventSystem.AddWithTarget(this.ActorInternal.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController; this.hYo);
                 break;
@@ -138,10 +119,8 @@ this.CueConfig.Id]);
     }
     EAl()
     {
-
         switch (this.aYo)
         {
-
             case 1:
                 EventSystem_1.EventSystem.HasWithTarget(this.ActorInternal.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController; this.hYo) && EventSystem_1.EventSystem.RemoveWithTarget(this.ActorInternal.CharRenderingComponent, EventDefine_1.EEventName.OnRemoveMaterialController; this.hYo);
                 break;

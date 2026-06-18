@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.FloroRanchRandomEventView = void 0;
@@ -22,10 +21,8 @@ FloroRanchRandomEventItem_1 = require("./Item/FloroRanchRandomEventItem");
 FloroRanchToyGridItem_1 = require("./Item/FloroRanchToyGridItem");
 class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.pIa = void 0;
         this.PNo = void 0;
@@ -36,7 +33,6 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
         this.Zge = 0;
         this.rcu = async e =>
         {
-
             var i = new FloroRanchToyGridItem_1.FloroRanchToyGridItem;
             r = (i.BindClickCallback(this.kdu); this.GetItem(11));
             t = this.GetItem(10);
@@ -46,21 +42,17 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
         };
         this.Bad = e =>
         {
-
             this.GetItem(10).SetAlpha(e ? 1 : 0)
         };
         this.R$c = e =>
         {
-
             this.jzc(e);
             this.$zc()
         };
         this.kdu = e =>
         {
-
             e < 0 || (UiManager_1.UiManager.OpenView("FloroRanchShopTipView",
             {
-
                 ToyPoint: e,
                 SellCallback: this.R$c,
                 ShowToyListCallback: this.Bad
@@ -68,31 +60,25 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
         };
         this.TDu = () =>
         {
-
             var e = new FloroRanchRandomEventItem_1.FloroRanchRandomEventItem;
             return e.BindClickCallback(this.bDu), e
         };
         this.sOt = () =>
         {
-
             const r = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
             if (r)
             {
-
                 var i = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchWeeklyChoiceById(this.IDu);
                 if (i)
                 {
-
                     var t = i.NeedRemoveToyCount;
                     o = i.NeedEmptyGridCount;
                     if (0 < t)
                     {
-
                         var a = i.ToyRelateQuality;
                         let e = 0;
                         for (const M of ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetShowToyEntityList())
                         {
-
                             var n = M.CheckGetComponent(3);
                             !n?.ToyData?.CheckCanSell() || 0 < a && n.ToyData.GetToyQualityData().Id !== a || e++
                         }
@@ -102,13 +88,11 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
                     if (0 < t)
                         if (ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount - ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurToyCount() < t) return (t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(520)).FunctionMap.set(2, () =>
                         {
-
                             this._Jp(r)
                         }), void ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t);
                     var s = i.GetToyRelateQuality;
                     if (0 < s)
                     {
-
                         var h, l, _;
                         d = ModelManager_1.ModelManager.FloroRanchGamePlayModel.Races;
                         let e = 0;
@@ -123,18 +107,15 @@ class FloroRanchRandomEventView extends UiViewBase_1.UiViewBase
         };
         this.bDu = (e, i) =>
         {
-
             this.IDu !== i && (this.IDu = i; this.iO1.SelectGridProxy(e); this.GetButton(8).SetSelfInteractive(!0))
         };
         this.Ndu = () =>
         {
-
             ModelManager_1.ModelManager.FloroRanchGamePlayModel.HideRecordView()
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIText], [4, UE.SpineSkeletonAnimationComponent], [5, UE.UIItem], [6, UE.UIVerticalLayout], [7, UE.UIItem], [8, UE.UIButtonComponent], [9, UE.UIButtonComponent], [10, UE.UIItem], [11, UE.UIItem]];
         this.BtnBindInfo = [[8;
 this.sOt], [9;
@@ -142,11 +123,9 @@ this.Ndu]]
     }
     async OnBeforeStartAsync()
     {
-
         var e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
         if (e)
         {
-
             this.Juu.clear();
             var i = [];
             r = ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount;
@@ -168,7 +147,6 @@ this.Ndu]]
     }
     OnBeforeShow()
     {
-
         var e;
         i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetCurrentActivityData();
         this.GetButton(8).SetSelfInteractive(0 !== this.IDu);
@@ -179,41 +157,34 @@ this.Ndu]]
     }
     OnBeforeHide()
     {
-
         this.xQu.SetEnableUiBlur(!1), 0 !== this.Zge && (AudioSystem_1.AudioSystem.ExecuteAction(this.Zge, 0); this.Zge = 0)
     }
     Qh_()
     {
-
         this.xQu = new UE.TsUiBlur_C;
         this.xQu.SetEnableUiBlur(!1)
     }
     $zc()
     {
-
         var i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.EnableToyCount;
         for (let e = 0; e < i; e++) ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetToyEntityByPoint(e) ? this.Cid(e) : this.jzc(e)
     }
     Cid(e)
     {
-
         var i = this.Juu.get(e);
         i && (e = ModelManager_1.ModelManager.FloroRanchGamePlayModel.GetToyEntityByPoint(e), i.PlayShowAnim(e))
     }
     jzc(e)
     {
-
         e = this.Juu.get(e);
         e && e.SetInfoPanelActive(!1)
     }
     _Jp(e)
     {
-
         var e = e.Id;
         i = ModelManager_1.ModelManager.FloroRanchGamePlayModel.SubInstanceId;
         FloroRanchController_1.FloroRanchController.SendFloroRanchEventChoiceRequest(e, i; this.pIa.w5n; this.IDu; e =>
         {
-
             this.CloseMe();
             this.PNo?.()
         })

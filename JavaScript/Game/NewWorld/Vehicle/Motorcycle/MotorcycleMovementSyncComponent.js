@@ -1,7 +1,6 @@
 "use strict";
 var __decorate = this && this.__decorate || function (e, t, o, n)
 {
-
     var r;
     c = arguments.length;
     i = c < 3 ? t : null === n ? n = Object.getOwnPropertyDescriptor(t, o) : n;
@@ -12,7 +11,6 @@ var __decorate = this && this.__decorate || function (e, t, o, n)
 };
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.MotorcycleMovementSyncComponent = void 0;
@@ -25,26 +23,21 @@ EventSystem_1 = require("../../../Common/Event/EventSystem");
 VehicleMovementSyncComponent_1 = require("../Common/VehicleMovementSyncComponent");
 let MotorcycleMovementSyncComponent = class MotorcycleMovementSyncComponent extends VehicleMovementSyncComponent_1.VehicleMovementSyncComponent
 {
-
     constructor()
     {
-
         super(...arguments);
         this.j_p = (e, t) =>
         {
-
             var o;
             this.ActorComp.IsMoveAutonomousProxy && ((o = Protocol_1.Aki.Protocol.Vtp.create()).LWn = e; o.F4n = MathUtils_1.MathUtils.NumberToLong(this.ActorComp.CreatureData.GetCreatureDataId()), Net_1.Net.Send(17444, o))
         }
     }
     OnPostActivate()
     {
-
         super.OnPostActivate(), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.j_p)
     }
     OnEnd()
     {
-
         return EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.MotorSubStateModeChange; this.j_p), super.OnEnd()
     }
 };

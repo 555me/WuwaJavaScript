@@ -1,17 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.blockObtainReasonIdList = exports.blockReasonIdList = exports.fillRoleDevelopStateTagReasonIdList = exports.VILLAGE_INFRA_TREE_BUILD = exports.TETRIS_REWARD_REASON = exports.FLAG_CHALLENGE_STRONGHOLD_REWARD = exports.MOTOR_FIGHT_FIRST_CLEAR = exports.ENCIRCLE_REWARD_REASON = exports.NEW_PLAYER_SUPPORT_REWARD_REASON = exports.INFR_ROAD_NETWORK_SHOP_REASON = exports.PHANTOM_ARENA_BATTLE_FIRST = exports.PHANTOM_ARENA_BATTLE_RESULT = exports.PAY_REASON = exports.REGRESS_BP_PAY_ITEM_ID = exports.REGRESS_BP_REASON = exports.DAILY_ACTIVITY_REWARD_REASON = exports.BATTLE_PASS_REWARD_REASON2 = exports.BATTLE_PASS_REWARD_REASON1 = exports.BATTLE_PASS_REWARD_REASON = exports.ABYSS_SUCCESS = exports.ABYSS_FAIL = exports.BABEL_TOWER_FAIL = exports.BABEL_TOWER_SUCCESS = exports.SOLAR_SPEED_SUCCESS = exports.SHIP_TOWER_SUCCESS = exports.ROLE_SKIN_TRIAL_ERROR_RESULT = exports.FARM_GOLD_SUCCESS = exports.FARM_GOLD_FAIL = exports.TRACK_MOON_PHASE_REWARD = exports.BOSS_RUSH_FAIL = exports.BOSS_RUSH_SUCCESS = exports.ROLE_TRIAL_ERROR_RESULT = exports.MOWING_ERROR_RESULT = exports.MOWING_RESULT = exports.LORD_GYM_RESULT = exports.ROGUE_INST_FIRST_REWARD = exports.ROGUE_INST_FIRST_REWARD_CONFIG = exports.FISHING_ITEM_AUTO_CONVERT = exports.ACHIEVEMENT_MULTI_REASON = exports.ACHIEVEMENT_GROUP_REWARD_REASON = exports.ACHIEVEMENT_RESON = exports.EXPLORE_LEVEL_RESON = exports.QUEST_SPECIAL_REWARD = exports.BLACK_STONE_CONFIG = exports.INSTANCE_EXCHANGE_RESON = exports.COMPLETE_GAME_RESON = exports.BLACK_STONE_RESON = exports.ITEM_EXCHANGE_RESON = exports.AccumulatedScoreData = exports.ReachTargetData = void 0;
 exports.DEFAULT_REWARD_UI = void 0;
 class ReachTargetData
 {
-
     constructor()
     {
-
         this.TargetReached = void 0;
         this.FullScore = 0;
         this.IfNewRecord = !1;
@@ -21,10 +18,8 @@ class ReachTargetData
 exports.ReachTargetData = ReachTargetData;
 class AccumulatedScoreData
 {
-
     constructor()
     {
-
         this.DetailScoreDataList = void 0;
         this.TotalScoreDataList = void 0;
         this.CurScore = 0;

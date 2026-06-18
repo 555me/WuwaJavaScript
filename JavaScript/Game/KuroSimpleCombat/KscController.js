@@ -2,7 +2,6 @@
 var _a;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.KuroSimpleCombatController = void 0;
@@ -38,119 +37,95 @@ TDPlayerController_1 = require("./TD/TDPlayer/TDPlayerController");
 TowerDefenseSubController_1 = require("./TD/TowerDefenseSubController");
 class KuroSimpleCombatController extends ControllerBase_1.ControllerBase
 {
-
     static get MapInit()
     {
-
         return this.ECd
     }
     static get WorldInit()
     {
-
         return this.ICd
     }
     static get CurSubModel()
     {
-
         return this.CurSubController?.Model
     }
     static GetSubController(t)
     {
-
         return this.DSd.get(t)
     }
     static GetSubModel(t)
     {
-
         return this.GetSubController(t)?.Model
     }
     static OnInit()
     {
-
         this.PauseTick();
         for (var [t, e] of this.DSd) e.Init(t);
         return EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.Register(25191, KuroSimpleCombatController.GKu), Net_1.Net.Register(26617, KuroSimpleCombatController.qSd), Net_1.Net.Register(28487, KuroSimpleCombatController.wId), Net_1.Net.Register(28757, KuroSimpleCombatController.Atp), !0
     }
     static OnClear()
     {
-
         for (const t of this.DSd.values()) t.Clear();
         return EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSetGameModeDataDone, KuroSimpleCombatController.dYc), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.AfterLoadMap, KuroSimpleCombatController.k2a), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading, KuroSimpleCombatController.nye), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClearWorld, KuroSimpleCombatController.mYc), Net_1.Net.UnRegister(25191), Net_1.Net.UnRegister(26617), Net_1.Net.UnRegister(28757);
         this.StopKscHeadStateManager(), !0
     }
     static OnLeaveLevel()
     {
-
         return this.StopKscHeadStateManager(), !0
     }
     static OnPreload()
     {
-
         return this.CurSubController?.OnPreload() ?? void 0
     }
     static OnTick(t)
     {
-
         var e = KscEnv_1.KscEnv.KscWorld;
         e && (this.CurSubController?.Tick(t); e.GetEntityPositionsEx(this.vbd), TDPlayerController_1.TowerDefensePlayerController.SyncMainLocations(t))
     }
     static GetSkillPathDt(t)
     {
-
         return this.CurSubModel.SkillDataDt.get(t)?.[1]
     }
     static GetSkillRowDt(t)
     {
-
         return this.CurSubModel.SkillDataDt.get(t)?.[0]
     }
     static GetSkillDataDt(t)
     {
-
         return this.CurSubModel.SkillDataDt.get(t)
     }
     static GetAllSkillDataDt()
     {
-
         return this.CurSubModel.SkillDataDt
     }
     static async LoadBuffAssets(t)
     {
-
         const s = new Map;
         t = t.map(async i => new Promise((e, o) =>
         {
-
             const r = Number.parseInt(i);
             var t = KSCBuffById_1.configKSCBuffById.GetConfig(r)?.AssetPath;
             t ? KscUtil_1.KscUtil.AsyncLoadKscAsset(
             {
-
                 Context: KscEnv_1.KscEnv.KscWorld,
                 Id: r,
                 Path: t,
                 NativeContainer: KscEnv_1.KscEnv.KscWorld?.LoadedBuffDa,
                 Callback: t =>
                 {
-
                     s.set(r, t), e()
                 },
                 FailCallback: t =>
                 {
-
                     o(new Error(t))
                 },
                 KscWorldHandle: KscEnv_1.KscEnv.KscWorldHandle
-            }) : (KscLog_1.KscLog.Error("Load", 17, KscEnv_1.KscEnv.KscWorld, "Buff加载路径非法", ["buffId", r], ["path", t]), o(new Error(`Buff${
-
-r
-}安全加载路径非法`)))
+            }) : (KscLog_1.KscLog.Error("Load", 17, KscEnv_1.KscEnv.KscWorld, "Buff加载路径非法", ["buffId", r], ["path", t]), o(new Error(`Buff${r}安全加载路径非法`)))
         }));
         return await Promise.all(t), s
     }
     static AddEntityImpl(t, e)
     {
-
         var o;
         r = KscEnv_1.KscEnv.KscWorld?.D_AddDaEntity(t, e.Transform, e.IsPreview, e.CreatureId ?? -1);
         if (r) return void 0 !== e.Faction && r.SetFaction(e.Faction), t.IsA(UE.KSC_DA_Entity_Enemy.StaticClass()) && e.Spline && r.GetMoveComponent()?.SetSpline(e.Spline), t.IsA(UE.KSC_DA_Entity_Tower.StaticClass()) && e.RenderActor && r.SetRenderActor(e.RenderActor);
@@ -163,54 +138,45 @@ t.GetName()])
     }
     static AsyncAddEntity(t)
     {
-
         t = new KscActionEntityAdd_1.KscActionEntityAdd(t);
         this.CurSubModel?.EntityProcessMgr.RunTask(t.Task)
     }
     static RemoveEntityImpl(t, e)
     {
-
         var o;
         r = this.CurSubModel.KscEntities.get(t);
         r && r.Valid ? (this.CurSubModel.KscPlayerEntity === r.KscEntity && this.CurSubModel.SetKscPlayerEntity(void 0, 0); o = r.CreatureDataId, KscEnv_1.KscEnv.KscWorld?.RemoveEntityReason(r.KscEntity, e); this.CurSubModel.KscEntities.delete(t); this.CurSubModel.RemoveLogicProxy(o)) : KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "移除战斗实体失败", ["id", t])
     }
     static RemoveEntity(t, e)
     {
-
         t = new KscActionEntityRemove_1.KscActionEntityRemove(t, e);
         this.CurSubModel?.EntityProcessMgr.RunTask(t.Task)
     }
     static RemoveEntityImplByReasonType(t, e)
     {
-
         var o, r;
         i = this.CurSubModel.KscEntities.get(t);
         i && i.Valid ? (o = KscData_1.kscEntityRemoveReasonList[e]; this.CurSubModel.KscPlayerEntity === i.KscEntity && this.CurSubModel.SetKscPlayerEntity(void 0, 0); r = i.CreatureDataId; 0 === e ? i.KscEntity && i.KscEntity.Dead(0) : KscEnv_1.KscEnv.KscWorld?.RemoveEntityReason(i.KscEntity, o); this.CurSubModel.KscEntities.delete(t); this.CurSubModel.RemoveLogicProxy(r)) : KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "移除战斗实体失败", ["id", t])
     }
     static RemoveEntityByReasonType(t, e)
     {
-
         t = new KscActionEntityRemove_1.KscActionEntityRemove(t, void 0, e);
         this.CurSubModel?.EntityProcessMgr.RunTask(t.Task)
     }
     static AddEntityDt(e, t, o, r, i)
     {
-
         KscLog_1.KscLog.Info("Common", 84, KscEnv_1.KscEnv.KscWorld, "加入Dt战斗实体加载中", ["creatureId", e], ["dt key", t]);
         const s = this.CurSubModel.EntityDataDt.get(t)?.[1];
         s && KscUtil_1.KscUtil.AsyncLoadKscAsset(
         {
-
             Context: KscEnv_1.KscEnv.KscWorld,
             Id: t,
             Path: s,
             NativeContainer: KscEnv_1.KscEnv.KscWorld?.LoadedEntityDa,
             Callback: t =>
             {
-
                 this.ICd ? t && t?.IsValid() ? (KscLog_1.KscLog.Info("Load", 84, KscEnv_1.KscEnv.KscWorld, "从Dt加入战斗实体时加载成功", ["Path", s]), (t = this.AddEntityImpl(t,
                 {
-
                     CreatureId: e,
                     PropertyId: o ?? 0,
                     Transform: r
@@ -221,26 +187,21 @@ t.GetName()])
     }
     static GetLogicProxy(t)
     {
-
         return this.CurSubModel.GetLogicProxy(t) ?? 0
     }
     static _Wu(e)
     {
-
         var t = Protocol_1.Aki.Protocol.Cwu.create();
         t.pWc = e, Net_1.Net.Call(24110, t; t =>
         {
-
             t && t.Q4n === Protocol_1.Aki.Protocol.Q4n.KRs || KscLog_1.KscLog.Warn("Common", 84, KscEnv_1.KscEnv.KscWorld, "请求实体死亡异常", ["requestInfos", e], ["error", t?.Q4n])
         })
     }
     static BatchRemove(e)
     {
-
         var o = e.Num();
         if (0 !== o)
         {
-
             var r = {};
             for (let t = 0; t < o;
                 ++t) this.Qod.InitFromRemoveContext(e.Get(t); this.CurSubModel.KscEntities);
@@ -250,11 +211,9 @@ t.GetName()])
     }
     static LandFireSpawn(e)
     {
-
         var o = e.Num();
         if (0 !== o)
         {
-
             var r = {};
             for (let t = 0; t < o;
                 ++t) this.Qod.InitFromLandFireContext(e.Get(t); this.CurSubModel.KscEntities);
@@ -264,26 +223,21 @@ t.GetName()])
     }
     static uWu(t, e; o = !1)
     {
-
         this.IsDebugOn() && UE.KismetSystemLibrary.D_DrawDebugSphere(KscEnv_1.KscEnv.KscWorld, t.Location.ToUeVector(), 16, 16, new UE.LinearColor(1, 0, 0, 1), 16), 0 !== t.CreatureDataId && (this.CurSubController ? this.CurSubController.OnEntityRemoved(t, e) : KscLog_1.KscLog.Warn("Common", 60, KscEnv_1.KscEnv.KscWorld, "没有注册OnEntityRemoved回调, 无法批量移除实体"), o ? ((e = this.CurSubModel.GetLogicProxy(t.CreatureDataId)) && this.CurSubModel.KscEntities.delete(e); this.CurSubModel.RemoveLogicProxy(t.CreatureDataId)) : this.RemoveEntity(t.CreatureDataId, t.ReasonName))
     }
     static ModifyBuffAsync(t, e, o)
     {
-
         var r = this.CurSubModel.KscEntities.get(t);
         r && r.Valid ? (r = new KscActionBuffModifyLocal_1.KscActionBuffModifyLocal(t, e, o); this.CurSubModel?.EntityProcessMgr.RunTask(r.Task)) : KscLog_1.KscLog.Warn("Skill", 17, KscEnv_1.KscEnv.KscWorld, "刷新buff时失败", ["id", t])
     }
     static GetEntityPositions()
     {
-
         if (KscEnv_1.KscEnv.KscWorld)
         {
-
             var e = [];
             o = (0, puerts_1.$unref)(this.vbd);
             for (let t = 0; t < o.Num(); t++)
             {
-
                 var r = o.Get(t);
                 e.push(r)
             }
@@ -292,7 +246,6 @@ t.GetName()])
     }
     static PushSimpleCombatEntityHp(t, e, o)
     {
-
         var r = Protocol_1.Aki.Protocol.pGd.create();
         i = {};
         s = Protocol_1.Aki.Protocol.MGd.create();
@@ -303,42 +256,34 @@ t.GetName()])
     }
     static SetDebugOn(t)
     {
-
         this.IsDebug = t
     }
     static IsDebugOn()
     {
-
         return this.IsDebug
     }
     static ToggleDebug()
     {
-
         this.IsDebug = !this.IsDebug
     }
     static get KscHeadStateManager()
     {
-
         return this.zjd
     }
     static StartKscHeadStateManager()
     {
-
         this.zjd || (this.zjd = UE.KSC_HeadStateManager.CreateInstance(GlobalData_1.GlobalData.World))
     }
     static StopKscHeadStateManager()
     {
-
         this.zjd && (UE.KSC_HeadStateManager.DestroyInstance(); this.zjd = void 0)
     }
     static GmCreateEntity(t, e)
     {
-
         var o;
         r = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel.GetEntityPathById(t);
         r ? (o = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity) ? (o = o.GetComponent(1)) ? (o = o.ActorLocationProxy.Addition(o.ActorForwardProxy.Multiply(e, MathUtils_1.MathUtils.CommonTempVector), MathUtils_1.MathUtils.CommonTempVector); e = new UE.TransformDouble(Rotator_1.Rotator.ZeroRotator, o.ToUeVector(), Vector_1.Vector.OneVectorDouble), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
         {
-
             CreatureId: -1,
             SimpleCombatId: t,
             AssetPath: r,
@@ -348,32 +293,26 @@ t.GetName()])
     }
     static GmAddBuff(t, e)
     {
-
         0 === t && this.CurSubController instanceof MotorcycleArrowSubController_1.MotorcycleArrowSubController ? this.CurSubController.EffectManager.AddBuffEffect(e, void 0, !0) : 0 !== (t = 0 === t ? this.GmGetPlayerEntityId() : t) && this.ModifyBuffAsync(t, !0, e)
     }
     static GmRemoveBuff(t, e)
     {
-
         0 === t && this.CurSubController instanceof MotorcycleArrowSubController_1.MotorcycleArrowSubController ? this.CurSubController.EffectManager.RemovePlayerBuff(e) : 0 !== (t = 0 === t ? this.GmGetPlayerEntityId() : t) && this.ModifyBuffAsync(t, !1, e)
     }
     static GmGetPlayerEntityId()
     {
-
         return this.CurSubModel?.KscPlayerEntity?.EntityId_ ?? 0
     }
     static GmAddPlayerEntity()
     {
-
         this.CurSubController && this.CurSubController.GmAddPlayerEntity()
     }
     static GmPrintInfo()
     {
-
         this.CurSubController && this.CurSubController.GmPrintInfo()
     }
     static GmCreateKSCWorld(t)
     {
-
         this.CurSubController || (t = this.DSd.get(t)) && (this.CurSubController = t; this.ECd = !0; this.CurSubController.InitMap(); this.CurSubController.MapLoaded(); this.CurSubController.WorldDone(); this.ResumeTick())
     }
 }
@@ -384,16 +323,13 @@ KuroSimpleCombatController.ECd = !1;
 KuroSimpleCombatController.ICd = !1;
 KuroSimpleCombatController.dYc = () =>
 {
-
     if (_a.CurSubController = void 0, ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
     {
-
         var t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType;
         if (t)
             for (const e of _a.DSd.values())
                 if (e.IsTargetMap(t))
                 {
-
                     _a.CurSubController = e;
                     break
                 } _a.CurSubController && (_a.ECd = !0, _a.CurSubController.InitMap())
@@ -401,61 +337,49 @@ KuroSimpleCombatController.dYc = () =>
 };
 KuroSimpleCombatController.k2a = () =>
 {
-
     _a.ICd = !0, _a.CurSubController && _a.CurSubController.MapLoaded()
 };
 KuroSimpleCombatController.nye = () =>
 {
-
     _a.CurSubController && (_a.CurSubController.WorldDone(), _a.ResumeTick())
 };
 KuroSimpleCombatController.mYc = () =>
 {
-
     _a.ICd && (_a.ICd = !1, _a.CurSubModel?.EntityProcessMgr.CancelAllTask(), _a.CurSubController?.WorldReset()), _a.ECd && (_a.ECd = !1, _a.CurSubController?.ClearMap()), (0, puerts_1.$unref)(_a.vbd).Empty();
     _a.CurSubController = void 0, _a.PauseTick()
 };
 KuroSimpleCombatController.Qod = new KscData_1.KscRemoveContext;
 KuroSimpleCombatController.GKu = t =>
 {
-
     t.b6n ? t.F4n ? (t = new KscActionBuffUpdate_1.KscActionBuffUpdate(t), _a.CurSubModel?.EntityProcessMgr.RunTask(t.Task)) : KscLog_1.KscLog.Warn("Skill", 38, KscEnv_1.KscEnv.KscWorld, "刷新buff时 Id 为空") : KscLog_1.KscLog.Warn("Skill", 38, KscEnv_1.KscEnv.KscWorld, "刷新buff时 BuffId 为空")
 };
 KuroSimpleCombatController.qSd = t =>
 {
-
     t.b6n ? t.F4n ? (t = new KscActionBuffLayoutUpdate_1.KscActionBuffLayoutUpdate(t), _a.CurSubModel?.EntityProcessMgr.RunTask(t.Task)) : KscLog_1.KscLog.Warn("Skill", 38, KscEnv_1.KscEnv.KscWorld, "刷新buff Layer时时 Id 为空") : KscLog_1.KscLog.Warn("Skill", 38, KscEnv_1.KscEnv.KscWorld, "刷新buff Layer时 BuffId 为空")
 };
 KuroSimpleCombatController.wId = t =>
 {
-
     var e;
     t.F4n ? !(e = t.Uzc?.JHu) || Object.keys(e).length <= 0 || (e = new KscActionBuffsAdd_1.KscActionBuffsAdd(t), _a.CurSubModel?.EntityProcessMgr.RunTask(e.Task)) : KscLog_1.KscLog.Warn("Skill", 60, KscEnv_1.KscEnv.KscWorld, "实体子类型变更时 Id 为空")
 };
 KuroSimpleCombatController.Atp = t =>
 {
-
     if (t.F4n)
     {
-
         var e = MathUtils_1.MathUtils.LongToNumber(t.F4n);
         o = _a.CurSubModel?.GetLogicProxy(e) ?? 0;
         if (0 === o) KscLog_1.KscLog.Warn("Attr", 20, KscEnv_1.KscEnv.KscWorld, "实体属性更新时找不到实体", ["creatureId", e]);
         else
         {
-
             e = _a.CurSubModel.KscEntities.get(o);
             if (e && e.Valid)
             {
-
                 t = t.tcC;
                 if (t)
                 {
-
                     var r = (e.KscEntity?.GetSkillComp())?.AttrSet_;
                     if (r)
                     {
-
                         e.ApplyAttrDelta(t.vGd);
                         var e = t.NIC ??
                         {};
@@ -466,20 +390,17 @@ KuroSimpleCombatController.Atp = t =>
                             if (0 === t) r.ClearAllLockedAttrValues();
                             else
                             {
-
                                 var n, a;
                                 l = new Set;
                                 for (const u of Object.keys(e)) l.add(Number(u));
                                 if (i && 0 < s)
                                     for (let t = 0; t < s; t++)
                                     {
-
                                         var c = i.GetKey(t);
                                         l.has(c) || r.UnlockAttrValue(c)
                                     }
                                 for ([n, a] of Object.entries(e))
                                 {
-
                                     var _ = Number(n);
                                     r.LockAttrValue(_, a)
                                 }

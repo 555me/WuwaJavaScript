@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.LevelEventOpenSystem = void 0;
@@ -107,33 +106,27 @@ OpenSystemWorldMap_1 = require("./OpenSystem/OpenSystemWorldMap");
 OpenVillageInfrMainView_1 = require("./OpenSystem/OpenVillageInfrMainView");
 class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
 {
-
     constructor(e)
     {
-
         super(e);
         this.WDe = void 0;
         this.KDe = new Map;
         this.Sjl = void 0;
         this.FWe = () =>
         {
-
             Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "[LevelEventOpenSystem]设置LoadingPromise结果");
             this.Sjl?.SetResult()
         };
         this.QDe = e =>
         {
-
             e === this.WDe && (this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.QDe))
         };
         this.r_0 = () =>
         {
-
             this.FinishExecute(!0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ClosePlotCaptionImageView; this.r_0)
         };
         this.SBf = e =>
         {
-
             e === this.WDe && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem")
         };
         this.KDe = new Map;
@@ -236,20 +229,16 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
     }
     OnReset()
     {
-
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.CloseView; this.QDe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView; this.QDe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe);
         this.Sjl = void 0
     }
     async d2n(t, n)
     {
-
         var i = this.KDe.get(t.SystemType);
         if (i)
         {
-
             if (!ModelManager_1.ModelManager.GameModeModel.WorldDoneAndLoadingClosed)
             {
-
                 if (!t.WaitLoading) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 还未WorldDoneAndLoadingClosed算直接完成", ["OpenSystemType", t.SystemType]), void this.FinishExecute(!0);
                 this.pbd(), await this.Sjl.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "[LevelEventOpenSystem]Loading完成继续往下执行")
             }
@@ -259,12 +248,10 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
             var r = n;
             if (r?.EntityId && s && (EntitySystem_1.EntitySystem.GetComponent(r.EntityId, 212)?.CanInteraction || (TsInteractionUtils_1.TsInteractionUtils.RegisterWaitOpenViewName(s); e = !0)); this.IsAsync) "PlotCaptionImageView" !== this.WDe && EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.OpenView; this.SBf), i.ExecuteOpenView(t, n).then(e =>
             {
-
                 e || ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem")
             }), Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem]行为打开界面,异步", ["SystemType", t.SystemType]);
             else
             {
-
                 r = await i.ExecuteOpenView(t, n);
                 if (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem]行为打开界面,同步", ["SystemType", t.SystemType], ["IsSuccess", r]), !r) return Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 36, "[LevelEventOpenSystem] 执行打开界面失败算直接完成", ["OpenSystemType", t.SystemType]), e && TsInteractionUtils_1.TsInteractionUtils.ClearCurrentOpenViewName(), ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "OpenSystem"), void this.FinishExecute(!0)
             }
@@ -274,29 +261,24 @@ class LevelEventOpenSystem extends LevelGeneralBase_1.LevelEventBase
     }
     ExecuteInGm(e, t)
     {
-
         this.FinishExecute(!0)
     }
     ExecuteNew(e, t)
     {
-
         e ? this.d2n(e, t) : Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 36, "[LevelEventOpenSystem]参数类型出错")
     }
     pbd()
     {
-
         Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 87, "[LevelEventOpenSystem]创建LoadingPromise");
         this.Sjl = new CustomPromise_1.CustomPromise, EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.WorldDoneAndCloseLoading; this.FWe)
     }
     XDe(t, n, i)
     {
-
         n = n.GetViewName(t, i);
         if (n)
             if ("Photograph" === t.SystemType) TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n);
             else
             {
-
                 let e = void 0;
                 i = i?.EntityId;
                 (e = i ? EntitySystem_1.EntitySystem.Get(i)?.GetComponent(202) : e) && (TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName(n); e.SetUiOpenPerformance(n, t.BoardId))

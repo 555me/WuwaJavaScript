@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.RoleDevelopEntranceItem = void 0;
@@ -12,15 +11,12 @@ UiPanelBase_1 = require("../../../Ui/Base/UiPanelBase");
 RoleUtils_1 = require("../RoleUtils");
 class RoleDevelopEntranceItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor(e)
     {
-
         super();
         this.d1o = void 0;
         this.LPd = () =>
         {
-
             var e = ModelManager_1.ModelManager.RoleDevelopModel.DevTargetRoleId || this.d1o.GetCurSelectRoleId();
             ControllerHolder_1.ControllerHolder.RoleController.OpenRoleDevelopView(e)
         };
@@ -28,14 +24,12 @@ class RoleDevelopEntranceItem extends UiPanelBase_1.UiPanelBase
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UITexture], [2, UE.UITexture]];
         this.BtnBindInfo = [[0;
 this.LPd]]
     }
     RefreshView()
     {
-
         var e = ModelManager_1.ModelManager.FunctionModel.IsOpen(10097) ?? !1;
         r = this.d1o.GetCurSelectRoleId();
         t = "RoleAttributeTabView" === this.d1o.GetCurSelectTabName();

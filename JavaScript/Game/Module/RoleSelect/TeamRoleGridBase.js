@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.TeamRoleGridBase = void 0;
@@ -10,17 +9,14 @@ ModelManager_1 = require("../../Manager/ModelManager");
 LoopScrollMediumItemGrid_1 = require("../Common/MediumItemGrid/LoopScrollMediumItemGrid");
 class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGrid
 {
-
     constructor()
     {
-
         super(...arguments);
         this.IsHighlightIndex = void 0;
         this.IsShowGray = void 0
     }
     OnRefresh(o, e, t)
     {
-
         var r = o.GetLevelData();
         i = o.GetDataId();
         a = ModelManager_1.ModelManager.RoleSelectModel.GetRoleIndex(i);
@@ -30,7 +26,6 @@ class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGr
         n = !1;
         if (ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId)
         {
-
             var M = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(ModelManager_1.ModelManager.InstanceDungeonEntranceModel.SelectInstanceId);
             let e = M.RecommendRole;
             l = e.includes(o.GetRoleId());
@@ -39,7 +34,6 @@ class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGr
         }
         M = ModelManager_1.ModelManager.RoleModel.GetRoleCurrentBranchIndex(i);
         d = {
-
             Type: 2,
             ItemConfigId: i,
             SkinId: o.GetRoleSkinId(),
@@ -61,24 +55,20 @@ class TeamRoleGridBase extends LoopScrollMediumItemGrid_1.LoopScrollMediumItemGr
     }
     GetRoleParameters(e, o)
     {
-
         return e
     }
     ExtraRefreshFunc(e)
     {}
     OnForceSelected()
     {
-
         this.SetSelected(!0, !0)
     }
     OnSelected(e)
     {
-
         this.SetSelected(!0)
     }
     OnDeselected(e)
     {
-
         this.SetSelected(!1)
     }
 }

@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.PlotPortraitItem = void 0;
@@ -34,10 +33,8 @@ VO_RTPC_VALUE_MAX = 0;
 AUDIO_GROUP_NAME = "phone_call";
 class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Pzi = void 0;
         this.sKe = 0;
@@ -57,39 +54,32 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
         this.Fzi = new Map([[0, "Start01"], [1, "Start01"], [2, "Start02"], [3, "Start03"]]);
         this.OnTick = t =>
         {
-
             this.Vzi() && (this.zZt += t; this.zZt < this.Bzi || (this.zZt = 0; this.Hzi(); this.jzi(t); this.Wzi(); this.Kzi()))
         }
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIText], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIItem], [7, UE.UIItem], [8, UE.UINiagara], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UITexture], [12, UE.UINiagara], [13, UE.UIText], [14, UE.UIText], [15, UE.UINiagara]]
     }
     async OpenAsync(t, i)
     {
-
         this.Pzi = i, await this.CreateThenShowByResourceIdAsync("UiItem_PlotCall_Prefab", t, !0)
     }
     async CloseAsync()
     {
-
         await this.HideAsync(), await this.DestroyAsync()
     }
     async SwitchAsync(t)
     {}
     async OnCreateAsync()
     {
-
         const i = new CustomPromise_1.CustomPromise;
         if (0 === this.Pzi.Type)
         {
-
             const s = this.Pzi;
             r = SpeakerById_1.configSpeakerById.GetConfig(s.WhoId);
             StringUtils_1.StringUtils.IsEmpty(r?.HeadIconAsset) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "对话人不存在或头像未配置", ["id", s.WhoId]) : (this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, r.Id), ResourceSystem_1.ResourceSystem.LoadAsync(r.HeadIconAsset, UE.Texture; t =>
             {
-
                 ObjectUtils_1.ObjectUtils.IsValid(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "对话人头像资源为空", ["id", s.WhoId], ["path", r.HeadIconAsset]);
                 this.wk = t;
                 i.SetResult()
@@ -97,12 +87,10 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
         }
         else if (5 === this.Pzi.Type)
         {
-
             const h = this.Pzi;
             o = MonsterDisplayById_1.configMonsterDisplayById.GetConfig(h.MonsterDisplayId);
             StringUtils_1.StringUtils.IsEmpty(o?.MonsterPileIconAsset) ? (this.Ozi = PublicUtil_1.PublicUtil.GetConfigIdByTable(3, o.Id); this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(2, o.Id), ResourceSystem_1.ResourceSystem.LoadAsync(o.MonsterPileIconAsset, UE.Texture; t =>
             {
-
                 ObjectUtils_1.ObjectUtils.IsValid(t) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 18, "怪物半身像资源为空", ["id", h.MonsterDisplayId], ["path", o.MonsterPileIconAsset]);
                 this.wk = t;
                 i.SetResult()
@@ -110,22 +98,18 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
         }
         else
         {
-
             var t, e;
             1 === this.Pzi.Type && (t = this.Pzi, (e = SpeakerById_1.configSpeakerById.GetConfig(t.WhoId)) ? this.he = PublicUtil_1.PublicUtil.GetConfigIdByTable(0, e.Id) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "对话人不存在", ["id", t.WhoId]))
         }
     }
     OnStart()
     {
-
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem)
     }
     OnBeforeShow()
     {
-
         switch (this.Qzi(); this.sKe = ControllerHolder_1.ControllerHolder.PlotController.AddTick(this.OnTick); this.Pzi.Type)
         {
-
             case 0:
                 this.Xzi();
                 break;
@@ -144,7 +128,6 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     async OnShowAsyncImplementImplement()
     {
-
         this.Gzi = !0;
         var t = new CustomPromise_1.CustomPromise;
         i = (0 !== this.Nzi.PlayingIds.length && AudioController_1.AudioController.StopEvent(this.Nzi, !0), AudioController_1.AudioController.SetSwitch(AUDIO_GROUP_NAME; this.kzi.get(this.Pzi.Type); this.RootActor), AudioController_1.AudioController.PostEventByUi(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.CallShowAudioEvent; this.Nzi); this.Fzi.get(this.Pzi.Type));
@@ -152,7 +135,6 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     async OnHideAsyncImplementImplement()
     {
-
         AudioController_1.AudioController.PostEventByUi(ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.CallHideAudioEvent; this.Nzi);
         var t = new CustomPromise_1.CustomPromise;
         await this.SPe.PlaySequenceAsync("Close", t);
@@ -160,12 +142,10 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     OnAfterHide()
     {
-
         ControllerHolder_1.ControllerHolder.PlotController.RemoveTick(this.sKe)
     }
     OnBeforeDestroy()
     {
-
         this.SPe.Clear();
         this.SPe = void 0;
         this.wk = void 0;
@@ -176,7 +156,6 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     Xzi()
     {
-
         this.GetItem(10).SetUIActive(!0);
         this.GetItem(3).SetUIActive(!0);
         this.GetItem(4).SetUIActive(!0);
@@ -193,7 +172,6 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     $zi()
     {
-
         this.GetItem(10).SetUIActive(!0);
         this.GetItem(3).SetUIActive(!0);
         this.GetItem(5).SetUIActive(!0);
@@ -201,21 +179,18 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     Yzi()
     {
-
         this.GetItem(10).SetUIActive(!0);
         this.GetItem(6).SetUIActive(!0);
         this.GetItem(2).SetUIActive(!0)
     }
     Jzi()
     {
-
         this.GetItem(10).SetUIActive(!0);
         this.GetItem(7).SetUIActive(!0);
         this.GetItem(2).SetUIActive(!0)
     }
     zzi()
     {
-
         this.GetItem(9).SetUIActive(!0);
         this.GetTexture(11).SetTexture(this.wk);
         var t = this.GetUiNiagara(12);
@@ -226,7 +201,6 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     Qzi()
     {
-
         this.GetItem(2).SetUIActive(!1);
         this.GetItem(4).SetUIActive(!1);
         this.GetItem(5).SetUIActive(!1);
@@ -238,7 +212,6 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     Hzi()
     {
-
         var t = Global_1.Global.BaseCharacter.D_K2_GetActorLocation();
         i = (0, puerts_1.$ref)(void 0);
         i = (UE.GameplayStatics.D_ProjectWorldToScreen(Global_1.Global.CharacterController, t, i, !0), (0, puerts_1.$unref)(i));
@@ -248,7 +221,6 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     jzi(t)
     {
-
         var i = this.RootItem.GetAnchorOffset();
         t = MathUtils_1.MathUtils.Clamp(t * VELOCITY_FOLLOW, 0, 1);
         e = MathUtils_1.MathUtils.Lerp(i.X; this.xzi.X, t);
@@ -258,14 +230,12 @@ class PlotPortraitItem extends UiPanelBase_1.UiPanelBase
     }
     Wzi()
     {
-
         this.wzi && this.RootItem.SetUIItemScale(this.wzi)
     }
     Kzi()
     {}
     Vzi()
     {
-
         return this.Gzi && this.GetActive() && void 0 !== Global_1.Global.BaseCharacter
     }
 }

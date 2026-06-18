@@ -2,13 +2,11 @@
 var EEventName;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.EEventName = void 0,
     function (e)
     {
-
         e[e.SetEntityCreatureDataRelation = 0] = "SetEntityCreatureDataRelation";
         e[e.KeyClick = 1] = "KeyClick";
         e[e.UiSceneLoaded = 2] = "UiSceneLoaded";

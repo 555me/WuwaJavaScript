@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.QuestView = void 0;
@@ -50,10 +49,8 @@ TEMP_CYBERPUNK_TAG_STRETCH_LEFT = 43;
 TEMP_CYBERPUNK_TAG_HEIGHT = 44;
 class QuestView extends UiTickViewBase_1.UiTickViewBase
 {
-
     constructor()
     {
-
         super(...arguments);
         this.Hmu = new QuestViewButton_1.QuestViewButton;
         this.$mu = new QuestViewButton_1.QuestViewButton;
@@ -73,32 +70,26 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         this.HGn = !1;
         this.QuestDescChangeLang = () =>
         {
-
             var e;
             this.kno && (e = ModelManager_1.ModelManager.QuestNewModel.GetQuestDetails(this.kno); this.GetText(8).SetText(e))
         };
         this.Oei = t =>
         {
-
             this.Hno.forEach(e =>
             {
-
                 e.OnSelect(t)
             })
         };
         this.$Ct = (e, t) =>
         {
-
             e === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest && t && ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.TreeId === t && this.qF1(0)
         };
         this.Qno = e =>
         {
-
             var t;
             i = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(e);
             if (i)
             {
-
                 if (this.Hno)
                     for (const s of this.Hno) s.UpdateItem(i.TreeConfigId);
                 this.kno && (t = ModelManager_1.ModelManager.QuestNewModel?.GetQuest(this.kno)) && t.TreeId === e && this.Xno(this.kno, !1)
@@ -106,15 +97,12 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         };
         this.qF1 = e =>
         {
-
             if (e)
             {
-
                 var t;
                 i = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
                 if (i)
                 {
-
                     if (this.Hno)
                         for (const s of this.Hno) s.UpdateItem(i.Id);
                     this.kno && (t = ModelManager_1.ModelManager.QuestNewModel?.GetQuest(this.kno)) && t.Id === e && this.Xno(this.kno, !1)
@@ -122,7 +110,6 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
             }
             else
             {
-
                 if (this.Hno)
                     for (const o of this.Hno) o.UpdateList();
                 this.kno && ModelManager_1.ModelManager.QuestNewModel?.GetQuest(this.kno) && this.Xno(this.kno, !1)
@@ -130,48 +117,39 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         };
         this.$no = e =>
         {
-
             this.Yno(e)
         };
         this.OGn = e =>
         {
-
             if (this.Hno)
             {
-
                 for (const t of this.Hno) t.UpdateList();
                 this.zno(0)
             }
         };
         this.CNm = () =>
         {
-
             if (0 < this.kno && this.Xno(this.kno, !1); this.Hno)
                 for (const e of this.Hno) e.UpdateAllItem()
         };
         this.Jno = () =>
         {
-
             this.GetItem(0).SetUIActive(!0);
             this.AH1.Show()
         };
         this.OnStartSequenceEvent = () =>
         {
-
             var e = ModelManager_1.ModelManager.QuestNewModel;
             if (!this.Kno)
             {
-
                 e = e.GetCurTrackedQuest();
                 if (e) this.Kno = e.Id;
                 else
                     for (const i of this.Hno)
                     {
-
                         var t = i.GetDefaultItem();
                         if (t)
                         {
-
                             this.Kno = t.QuestId;
                             break
                         }
@@ -182,18 +160,15 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         };
         this.jdi = (e, t) =>
         {
-
             return new CommonTabItem_1.CommonTabItem
         };
         this.zno = e =>
         {
-
             let t = !0;
             i = void 0;
             var s = this.Vno[e].MainId;
             for (const n of this.Hno)
             {
-
                 var o = s === ALL_QUEST_TYPE;
                 r = n.IsQuestEmpty();
                 o ? (n.SetActive(!r), r || (t = !1; i = i || n)) : n.QuestType !== s ? n.SetActive(!1) : (n.SetActive(!r); t = r; i = n)
@@ -206,7 +181,6 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         };
         this.yqe = e =>
         {
-
             var e = this.Vno[e];
             t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTabIcon(e.MainId);
             e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(e.MainId);
@@ -216,14 +190,11 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         {};
         this.xH1 = e =>
         {
-
             switch (e)
             {
-
                 case 1:
                     QuestController_1.QuestNewController.RequestCancelQuestFocusMode(this.kno, () =>
                     {
-
                         this.qF1(0)
                     });
                     break;
@@ -234,10 +205,8 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
                     t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(t);
                     t.FunctionMap.set(2, () =>
                     {
-
                         QuestController_1.QuestNewController.RequestSetQuestFocusMode(this.kno, () =>
                         {
-
                             this.qF1(0), GameSettingsDeviceRender_1.GameSettingsDeviceRender.TemporaryDisableAFME("QuestFocusMode")
                         })
                     }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)
@@ -245,51 +214,42 @@ class QuestView extends UiTickViewBase_1.UiTickViewBase
         };
         this._5e = () =>
         {
-
             this.CloseMe()
         };
         this.OW1 = () =>
         {
-
             this.Fno ? (QuestController_1.QuestNewController.RequestTrackQuest(this.kno, !1, 1), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 18, "取消任务追踪", ["任务Id";
 this.kno]); this.Wmu(this.kno); this.eso()) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.OnLeftButtonClick:当前处于未追踪状态，不可取消追踪", ["任务Id";
 this.kno])
         };
         this.qW1 = () =>
         {
-
             var e = ModelManager_1.ModelManager.QuestNewModel;
             const t = e.GetQuest(this.kno);
             if (t)
             {
-
                 var i = e.GetQuestSpecialState(t);
                 switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 49, "QuestView.OnClickTrack,specialState", ["specialState", i]), i)
                 {
-
                     case 2:
                         QuestController_1.QuestNewController.SetVideoResourceDownloadTriggerId(this.kno), ModelManager_1.ModelManager.SubPackageDownLoadModel.OpenSubPackageByQuest(this.kno);
                         break;
                     case 3:
                         t.DungeonId !== ModelManager_1.ModelManager.CreatureModel.GetInstanceId() && 11 === t.Type ? (s = "LockTask_InDifferentMap_Tips"; s = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(s) ?? s, ScrollingTipsController_1.ScrollingTipsController.ShowTipsByText(s)) : QuestController_1.QuestNewController.ConfirmQuestResourceRequest(t.Id, () =>
                         {
-
                             this.qF1(t.Id)
                         });
                         break;
                     case 4:
                         e.IsInFocusMode() && !e.IsInFocusOnQuest(this.kno) ? ((s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(322)).FunctionMap.set(2, () =>
                         {
-
                             var e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId();
                             QuestController_1.QuestNewController.RequestCancelQuestFocusMode(e, () =>
                             {
-
                                 GeneralLogicTreeController_1.GeneralLogicTreeController.RequestForcedOccupation(t.TreeId; this.DH1)
                             })
                         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s)) : ((s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(162)).FunctionMap.set(2, () =>
                         {
-
                             GeneralLogicTreeController_1.GeneralLogicTreeController.RequestForcedOccupation(t.TreeId; this.DH1)
                         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s));
                         break;
@@ -297,10 +257,8 @@ this.kno])
                         var s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(311);
                         s.FunctionMap.set(2, () =>
                         {
-
                             QuestController_1.QuestNewController.RequestSetQuestFocusMode(t.Id, () =>
                             {
-
                                 this.Wfu() || this.qF1(0)
                             })
                         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s);
@@ -308,7 +266,6 @@ this.kno])
                     case 9:
                         QuestController_1.QuestNewController.RequestAcceptFocusWaitQuest(t.Id, () =>
                         {
-
                             this.qF1(t.Id)
                         });
                         break;
@@ -316,7 +273,6 @@ this.kno])
                         s = new ConfirmBoxDefine_1.ConfirmBoxDataNew(322);
                         s.FunctionMap.set(2, () =>
                         {
-
                             var e = ModelManager_1.ModelManager.QuestNewModel.GetCurFocusQuestId();
                             QuestController_1.QuestNewController.RequestCancelQuestFocusMode(e; this.DH1)
                         }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(s);
@@ -330,12 +286,10 @@ this.kno])
         };
         this.DH1 = (e = !0) =>
         {
-
             var t = QuestController_1.QuestNewController.RequestTrackQuest(this.kno, !0, 1);
             switch (Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 49, "QuestView.点击追踪按钮时:发送追踪请求至后端", ["任务Id";
 this.kno], ["追踪结果", t]), t)
             {
-
                 case 1:
                     return void(Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "QuestView.点击追踪按钮时:找不到任务", ["任务Id";
 this.kno]));
@@ -357,34 +311,27 @@ this.kno]))
         };
         this.BH1 = () =>
         {
-
             var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.kno);
             if (e)
             {
-
                 var t = e.GetCurrentTrackCustomBoard();
                 if (QuestUtil_1.QuestUtil.HandleTrackCustomBoard(t)) return !0;
                 t = e.GetCurrentActiveChildQuestNodes();
                 if (t && 0 !== t.length)
                 {
-
                     for (const o of t)
                     {
-
                         var i = e.GetDefaultMark(o.NodeId);
                         if (i)
                         {
-
                             var s = ModelManager_1.ModelManager.CreatureModel.GetInstanceId();
                             if (1 === MapUtil_1.MapUtil.GetDungeonsRelation(s, e.DungeonId))
                             {
-
                                 s = MapUtil_1.MapUtil.GetTrackDistanceByMarkId(i);
                                 if (!s) continue;
                                 if (s < (CommonParamById_1.configCommonParamById.GetIntConfig("QuestTrackNeedOpenWordMapDistance") ?? 50)) return UiManager_1.UiManager.ResetToBattleView(), !0
                             }
                             const r = {
-
                                 MarkType: 12,
                                 MarkId: i,
                                 IsNotFocusTween: !0,
@@ -392,15 +339,12 @@ this.kno]))
                             };
                             return UiManager_1.UiManager.GetViewByName("WorldMapView") ? UiManager_1.UiManager.CloseViewAsync("WorldMapView").then(() =>
                             {
-
                                 UiManager_1.UiManager.OpenView("WorldMapView", r, () =>
                                 {
-
                                     UiManager_1.UiManager.CloseView("QuestView")
                                 })
                             }) : UiManager_1.UiManager.OpenView("WorldMapView", r, () =>
                             {
-
                                 UiManager_1.UiManager.CloseView("QuestView")
                             }), !0
                         }
@@ -417,37 +361,30 @@ this.kno]);
         };
         this.tso = () =>
         {
-
             if (this.kno)
             {
-
                 var e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(this.kno);
                 if (e)
                     if (e.IsSuspend())
                     {
-
                         var t = e.GetOccupations();
                         UiManager_1.UiManager.OpenView("QuestLockPreview", t)
                     }
                 else if (e.IsQuestCanPreShow()) HelpController_1.HelpController.OpenHelpById(LEVEL_HELP);
                 else if (e.IsQuestHasRecommendPreQuest())
                 {
-
                     t = e.GetRecommendPreQuest();
                     if (t && 0 !== t.length)
                         for (const s of t)
                         {
-
                             var i = ModelManager_1.ModelManager.QuestNewModel.GetQuestState(s);
                             if (0 === i)
                             {
-
                                 ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("QuestRecommendAccept");
                                 break
                             }
                             if (3 !== i)
                             {
-
                                 this.Yno(s);
                                 break
                             }
@@ -457,18 +394,15 @@ this.kno]);
         };
         this.XJ1 = () =>
         {
-
             var e = ModelManager_1.ModelManager.QuestReviewModel.GetQuestEntryDataByQuestId(this.kno);
             e && ControllerHolder_1.ControllerHolder.QuestReviewController.OpenQuestReview(e.Id)
         };
         this.xDd = () =>
         {
-
             ControllerHolder_1.ControllerHolder.QuestTreeController.OpenMainView()
         };
         this.Xno = (e, t) =>
         {
-
             QuestController_1.QuestNewController.RedDotRequest(e, 0);
             this.kno = e;
             this.Nno && t && this.Ono && this.UiViewSequence.PlaySequencePurely("Sle");
@@ -486,7 +420,6 @@ this.kno]);
     }
     OnRegisterComponent()
     {
-
         this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIText], [3, UE.UIItem], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIText], [7, UE.UIItem], [8, UE.UIText], [9, UE.UIItem], [10, UE.UIItem], [11, UE.UIText], [12, UE.UIItem], [13, UE.UIText], [14, UE.UIItem], [15, UE.UIButtonComponent], [16, UE.UIItem], [17, UE.UIScrollViewWithScrollbarComponent], [18, UE.UIItem], [19, UE.UISprite], [20, UE.UIItem], [21, UE.UISprite], [22, UE.UISprite], [23, UE.UIItem], [24, UE.UISprite], [25, UE.UIText], [26, UE.UIItem], [27, UE.UIItem], [28, UE.UIItem], [29, UE.UIButtonComponent], [30, UE.UIButtonComponent]];
         this.BtnBindInfo = [[15;
 this.tso], [29;
@@ -495,7 +428,6 @@ this.xDd]]
     }
     async OnBeforeStartAsync()
     {
-
         this.GetItem(3).SetUIActive(!1);
         this.GetItem(10).SetUIActive(!1);
         this.GetItem(5).SetUIActive(!1);
@@ -521,15 +453,12 @@ this.xDd]]
     }
     OnAfterShow()
     {
-
         this.qF1(0)
     }
     OnBeforeDestroy()
     {
-
         if (this.Ivt)
         {
-
             var e;
             for ([, e] of this.Ivt?.GetTabItemMap()) e.Clear();
             this.Ivt.Destroy();
@@ -537,13 +466,11 @@ this.xDd]]
         }
         if (this.Vno = void 0; this.Hno)
         {
-
             for (const t of this.Hno) t.Destroy();
             this.Hno = void 0
         }
         if (this.sOe)
         {
-
             for (const i of this.sOe) i.Destroy();
             this.sOe = void 0
         }
@@ -551,29 +478,24 @@ this.xDd]]
     }
     OnTick(e)
     {
-
         if (this.Hno)
             for (const t of this.Hno) t.OnTick(e)
     }
     nso()
     {
-
         const t = ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.MapConfigId;
         var e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestTypeConfigs()?.filter(e =>
         {
-
             return !!e.IsShowInQuestPanel || !!t && void 0 !== e.MapId.find(e => e === t)
         });
         i = (e.sort((e, t) =>
         {
-
             e = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(e.MainId);
             t = ConfigManager_1.ConfigManager.QuestNewConfig.GetQuestMainTypeConfig(t.MainId);
             return e && t ? e.SortValue - t.SortValue : 0
         }); this.Vno.length = 0, new Map);
         for (const n of e)
         {
-
             var s, o;
             r = n.MainId;
             i.get(r) || (i.set(r, !0); s = this.GetItem(9); s = LguiUtil_1.LguiUtil.CopyItem(this.GetItem(16), s), (o = new QuestTypeItem_1.QuestTypeItem).Init(s, r; this.Oei); this.Hno.push(o); 7 === r && o.IsQuestEmpty()) || this.Vno.push(n)
@@ -581,31 +503,24 @@ this.xDd]]
     }
     Yno(e)
     {
-
         if (e)
         {
-
             const t = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
             if (t)
             {
-
                 this.kno = t.Id;
                 e = this.Hno.find(e => e.QuestType === t.MainTypeId);
                 if (e)
                 {
-
                     const i = e.GetQuestItem(t.Id);
                     if (i)
                     {
-
                         this.HGn = !0;
                         const s = this.GetScrollViewWithScrollbar(17);
                         s && s.OnLateUpdate.Bind(e =>
                         {
-
                             TimerSystem_1.GameplayTimerSystem.Next(() =>
                             {
-
                                 this.HGn && s?.IsValid() && (s.ScrollTo(i.GetRootItem()); this.Oei(this.kno); this.Ohl(i.GetTaskToggleItem()));
                                 this.HGn = !1
                             })
@@ -618,34 +533,28 @@ this.xDd]]
     }
     Ohl(e)
     {
-
         TimerSystem_1.GameplayTimerSystem.Next(() =>
         {
-
             UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForView(e, !0)
         })
     }
     OnAddEventListener()
     {
-
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.UpdateQuestDetails; this.Xno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnLogicTreeTrackUpdate; this.$Ct), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeSuspend; this.Qno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend; this.Qno), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnNavigationQuest; this.$no), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityQuestCountdownEnd; this.OGn), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.CNm);
         this.GetText(8).OnSelfLanguageChange.Bind(this.QuestDescChangeLang), ControllerHolder_1.ControllerHolder.TermExplanationController.RegisterTextHyperlink(this.GetText(8), 1, 3, 1)
     }
     OnRemoveEventListener()
     {
-
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.UpdateQuestDetails; this.Xno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnLogicTreeTrackUpdate; this.$Ct), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeSuspend; this.Qno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GeneralLogicTreeCancelSuspend; this.Qno), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnNavigationQuest; this.$no), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityQuestCountdownEnd; this.OGn), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnRefreshSubPackageDownLoadByPriority; this.CNm);
         this.GetText(8).OnSelfLanguageChange.Unbind(), ControllerHolder_1.ControllerHolder.TermExplanationController.UnRegisterTextHyperlink(this.GetText(8))
     }
     async sso()
     {
-
         const t = new CommonTabComponentData_1.CommonTabComponentData(this.jdi; this.zno; this.yqe);
         this.Ivt = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(7), t; this._5e);
         var i = this.Ivt.CreateTabItemDataByLength(this.Vno.length);
         for (let e = 0; e < i.length; e++)
         {
-
             const t = i[e];
             t.RedDotName = "QuestTab";
             t.RedDotUid = this.Vno[e].MainId
@@ -655,24 +564,20 @@ this.xDd]]
     }
     Wfu()
     {
-
         var e = this.BH1();
         return e || (ScrollingTipsController_1.ScrollingTipsController.ShowTipsById("FollowQuestStepGuide"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 49, "QuestView.点击追踪按钮时:找不到默认的地图标记", ["任务Id";
 this.kno])), e
     }
     eso()
     {
-
         for (const e of this.Hno) e.UpdateListTrackState()
     }
     Wmu(i)
     {
-
         var s = ModelManager_1.ModelManager.QuestNewModel;
         o = s.GetQuest(i);
         if (o)
         {
-
             var r = this.GetText(13);
             n = this.GetItem(20);
             e = this.GetSprite(19);
@@ -682,7 +587,6 @@ this.kno])), e
             let t = void 0;
             switch (this.Fno = this.kno === ModelManager_1.ModelManager.QuestNewModel.GetCurTrackedQuest()?.Id; this.Hmu.SetActive(this.Fno); this.Fno ? this.$mu.SetButtonText("PrefabTextItem_2843016624_Text", !1) : this.$mu.SetButtonText("InstanceDungeonEntranceTrack", !0); s.GetQuestSpecialState(o))
             {
-
                 case 4:
                     r.SetText(o.GetSuspendText() ?? "");
                     t = s.GetQuestLockIconPath(i);
@@ -718,7 +622,6 @@ this.kno])), e
                     break;
                 case 1:
                 {
-
                     r.SetText(s.GetShowQuestConditionDescribe(i) ?? "");
                     t = s.GetQuestLockIconPath(i);
                     u = s.GetUnlockConditions(i);
@@ -750,7 +653,6 @@ this.kno])), e
                     break;
                 case 6:
                 {
-
                     u = o.GetRecommendPreQuest();
                     let e = "";
                     u?.length && (e = s.GetQuest(u[0])?.Name ?? ""), LguiUtil_1.LguiUtil.SetLocalText(r, "QuestRecommendTip", e);
@@ -788,41 +690,34 @@ this.kno])), e
     }
     aso(e)
     {
-
         var t = this.GetSprite(22);
         if (t)
         {
-
             const i = t.GetOwner().GetComponentByClass(UE.UISpriteTransition.StaticClass());
             ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.LGUISpriteData_BaseObject, (e, t) =>
             {
-
                 e && e.IsValid() ? i.SetAllTransitionSprite(e) : Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 18, "设置Sprite失败，图片加载失败", ["图片路径", t])
             }, 102)
         }
     }
     async oso(e)
     {
-
         var t = this.GetItem(5);
         e = ModelManager_1.ModelManager.QuestNewModel.GetQuest(e);
         e && e.HasBehaviorTree() ? (t.SetUIActive(!0); this.jno || (this.jno = new QuestViewStep_1.QuestViewStep(0, -1), await this.jno.CreateThenShowByActorAsync(t.GetOwner(), 1)); e = e.Tree?.GetBlackBoard()?.CreateShowData(!1), await this.jno.Update(e); this.jno.SetActive(!0)) : t.SetUIActive(!1)
     }
     rso(e)
     {
-
         this.Wno.splice(0; this.Wno.length);
         var e = ModelManager_1.ModelManager.QuestNewModel.GetDisplayRewardInfo(e);
         t = this.GetItem(18);
         if (e && 0 !== e.length)
         {
-
             t.SetUIActive(!0), e && (this.Wno = e);
             const o = this.GetItem(3);
             for (const i of this.sOe) i.SetActive(!1);
             this.Wno.forEach((e, t) =>
             {
-
                 let i = void 0;
                 var s;
                 t > this.sOe.length - 1 ? (s = LguiUtil_1.LguiUtil.CopyItem(o; o.GetParentAsUIItem()), (i = new CommonItemSmallItemGrid_1.CommonItemSmallItemGrid).Initialize(s.GetOwner()); this.sOe.push(i)) : i = this.sOe[t], i.RefreshByConfigId(e.ItemId, e.ItemCount);
@@ -833,7 +728,6 @@ this.kno])), e
     }
     $Ma(e)
     {
-
         var t, i;
         s = this.GetSprite(24);
         o = this.GetItem(23);
@@ -842,19 +736,15 @@ this.kno])), e
     }
     GetGuideUiItemAndUiItemForShowEx(e)
     {
-
         if (!(1 < e.length || isNaN(Number(e[0]))))
         {
-
             var t = Number(e[0]);
             const o = ModelManager_1.ModelManager.QuestNewModel.GetQuest(t);
             if (o)
             {
-
                 var i = this.Hno.find(e => e.QuestType === o.Type);
                 if (i)
                 {
-
                     var s = i.GetQuestItem(t);
                     if (s) return this.kno !== QuestDefine_1.INVALID_QUEST_ID && this.kno ? i.GetQuestItem(this.kno)?.SetSelected(!1) : i.GetDefaultItem().SetSelected(!1);
                     i.GetQuestItem(t).SetSelected(!0);
@@ -867,7 +757,6 @@ this.kno])), e
     }
     GetGuideScrollViewToLock()
     {
-
         return this.GetScrollViewWithScrollbar(17)
     }
 }

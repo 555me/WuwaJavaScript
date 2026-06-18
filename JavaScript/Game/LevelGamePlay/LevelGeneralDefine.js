@@ -2,13 +2,11 @@
 var ELevelGeneralCondition;
 Object.defineProperty(exports, "__esModule",
 {
-
     value: !0
 });
 exports.ELevelGeneralCondition = void 0,
     function (e)
     {
-
         e.DistanceLess = "DistanceLess";
         e.SelfTagCheck = "SelfTagCheck";
         e.ItemCheck = "ItemCheck";
