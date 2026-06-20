@@ -742,7 +742,11 @@ this.GameSubPackageHttpData])) : Log_1.Log.CheckError() && Log_1.Log.Error("Logi
         n.s_command_line = cpp_1.KuroApplication.GetCommandLine();
         n.o_ini_info = this.Idp();
         n.s_selected_udp_host = ModelManager_1.ModelManager.LoginModel.SelectedUdpHost;
-        n.b_udp_host_pick_by_detection = ModelManager_1.ModelManager.LoginModel.UdpHostPickByDetection, LogReportController_1.LogReportController.LogReport(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 8, "上报登录埋点", ["loginStep", LoginDefine_1.ELoginStatus[e]], ["code", o])
+        n.b_udp_host_pick_by_detection = ModelManager_1.ModelManager.LoginModel.UdpHostPickByDetection;
+        n.i_connect_family = ModelManager_1.ModelManager.LoginModel.ConnectFamily;
+        n.i_udp_port = ModelManager_1.ModelManager.LoginModel.UdpPort;
+        n.s_resolved_ip = ModelManager_1.ModelManager.LoginModel.ResolvedIp;
+        n.s_ping_results = ModelManager_1.ModelManager.LoginModel.PingResults, LogReportController_1.LogReportController.LogReport(n), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Login", 8, "上报登录埋点", ["loginStep", LoginDefine_1.ELoginStatus[e]], ["code", o])
     }
     static Idp()
     {

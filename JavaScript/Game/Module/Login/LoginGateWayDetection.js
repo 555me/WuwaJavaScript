@@ -95,6 +95,10 @@ this.Port]);
         for (const t of this.T2p) t.Stop();
         this.R2p = !1
     }
+    GetPingCosts()
+    {
+        return this.T2p.map(t => t.PingCostMs)
+    }
 }
 exports.LoginGateWayDetection = LoginGateWayDetection;
 class LoginGateWayBatchDetection
@@ -112,7 +116,7 @@ class LoginGateWayBatchDetection
     {
         this.u7C = TimerSystem_1.TimerSystem.Delay(() =>
         {
-            this.Nvr = 3
+            this.zhv() || (this.Nvr = 3)
         }; this.d7C);
         var t = [];
         for (const s of this.b2p)
@@ -159,6 +163,12 @@ this.Nvr], ["测速详情:", t.join("\n")])
     IsTimeOut()
     {
         return 3 === this.Nvr
+    }
+    zhv()
+    {
+        for (const t of this.b2p)
+            if (t.IsSuccess) return !0;
+        return !1
     }
 }
 exports.LoginGateWayBatchDetection = LoginGateWayBatchDetection;

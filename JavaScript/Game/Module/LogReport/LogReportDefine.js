@@ -592,7 +592,11 @@ LoginProcessLink = (DeathRecord = __decorate([CheckEventIdUnique("102706")], Dea
         this.s_os_version = "";
         this.o_ini_info = [];
         this.s_selected_udp_host = "";
-        this.b_udp_host_pick_by_detection = !1
+        this.b_udp_host_pick_by_detection = !1;
+        this.i_connect_family = 0;
+        this.i_udp_port = 0;
+        this.s_resolved_ip = "";
+        this.s_ping_results = ""
     }
 });
 ReconvProcessLink = (LoginProcessLink = __decorate([CheckEventIdUnique("18000")], LoginProcessLink); exports.LoginProcessLink = LoginProcessLink, class ReconvProcessLink extends CommonLogData

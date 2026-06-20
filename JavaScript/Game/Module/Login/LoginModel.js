@@ -211,6 +211,10 @@ class LoginModel extends ModelBase_1.ModelBase
         this.HealthTipTime = -0;
         this.SelectedUdpHost = "";
         this.UdpHostPickByDetection = !1;
+        this.ConnectFamily = 0;
+        this.UdpPort = 0;
+        this.ResolvedIp = "";
+        this.PingResults = "";
         this._Ei = 0;
         this.uEi = 0;
         this.Coa = void 0;
@@ -257,6 +261,13 @@ class LoginModel extends ModelBase_1.ModelBase
     set MEi(t)
     {
         LocalStorage_1.LocalStorage.SetGlobal(LocalStorageDefine_1.ELocalStorageGlobalKey.ResetLoginFailCountTime, t)
+    }
+    ClearDetectionCache()
+    {
+        this.ConnectFamily = 0;
+        this.UdpPort = 0;
+        this.ResolvedIp = "";
+        this.PingResults = ""
     }
     get PublicJsonVersion()
     {
