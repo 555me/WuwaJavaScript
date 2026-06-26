@@ -86,8 +86,8 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
     }
     set DrivingBuffActivating(t)
     {
-        if (this.fhf !== t)
-            if (this.fhf = t)
+        if (this.fhf !== t && (this.fhf = t; this.ActorComp?.IsAutonomousProxy || 57 !== ModelManager_1.ModelManager.GameModeModel.InstanceDungeon?.InstSubType))
+            if (t)
                 for (const e of this._Jf) this.$zo.AddBuff(e,
                 {
                     InstigatorId: this.$zo.CreatureDataId,
