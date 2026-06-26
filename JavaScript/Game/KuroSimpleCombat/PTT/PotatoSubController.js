@@ -69,10 +69,6 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
     {
         return 51 === e
     }
-    async PreloadAsync()
-    {
-        await super.PreloadAsync(), await this.Gsv()
-    }
     OnInitMap()
     {
         var e = new UE.DamageConfig;
@@ -83,6 +79,7 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
     }
     OnMapLoaded()
     {
+        this.Gsv();
         this.InitBulletWorld();
         var e = ModelManager_1.ModelManager.BulletModel.GetKuroBulletWorld();
         if (e)

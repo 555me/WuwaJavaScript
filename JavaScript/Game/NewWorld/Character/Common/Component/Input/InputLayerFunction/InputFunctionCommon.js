@@ -26,9 +26,9 @@ function createSkillCommand(e, t)
     }
 }
 
-function canResponseInput(e)
+function canResponseInput(e; t = -2044964178)
 {
-    return !!e.GetComponent(50)?.CanResponseInput() && !((e = e.GetComponent(221))?.HasAnyTag([-2044964178, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
+    return !!e.GetComponent(50)?.CanResponseInput() && !((e = e.GetComponent(221))?.HasAnyTag([t, 855966206, 504239013, -1159105522, -648310348, 1501154053]) || e?.HasTag(-2100129479) && !e.HasTag(2077247789))
 }
 
 function canVehicleResponseInput(e)

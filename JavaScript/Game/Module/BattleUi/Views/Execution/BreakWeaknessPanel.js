@@ -281,7 +281,7 @@ this.Jrv]) : this.Lri()) : this.fat()
     {
         if (this.Wvf)
         {
-            EventSystem_1.EventSystem.AddWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity; this.zpe);
+            EventSystem_1.EventSystem.HasWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity; this.zpe) || EventSystem_1.EventSystem.AddWithTarget(this.Wvf, EventDefine_1.EEventName.RemoveEntity; this.zpe);
             for (const i of this.Xvf.DisableTags) this.eyf(i; this.Sri);
             for (const t of this.Xvf.HiddenTags) this.eyf(t; this.Jrt);
             this.eyf(ultimateTag; this.Zrv);
@@ -327,7 +327,11 @@ this.Jrv])
     }
     Tick(i)
     {
-        if (!Info_1.Info.IsInTouch()) return this.IsShowOrShowing || this.IsHiding ? void this.Woi() : this.dXf() ? (this.Woi(), void(this.Htf && this.ehr(!0))) : void 0
+        if (!Info_1.Info.IsInTouch())
+        {
+            if (!this.IsShowOrShowing && !this.IsHiding) return this.dXf() ? (this.Woi(), void(this.Htf && this.ehr(!0))) : void 0;
+            this.Woi(), !this.Htf && this.Lti && this.ehr(!1)
+        }
     }
     Woi()
     {
@@ -347,7 +351,7 @@ this.Jrv])
     }
     Lri()
     {
-        this.dXf() && (Info_1.Info.IsInTouch ? this.Htf = !0 : this.Woi(); this.Htf) ? this.ehr(!0) : this.ehr(!1)
+        this.dXf() && (Info_1.Info.IsInTouch() ? this.Htf = !0 : this.Woi(); this.Htf) ? this.ehr(!0) : this.ehr(!1)
     }
     ehr(i)
     {

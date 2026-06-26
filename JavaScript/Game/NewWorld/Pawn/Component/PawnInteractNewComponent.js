@@ -340,7 +340,7 @@ this.Entity.Id]); ModelManager_1.ModelManager.InteractionModel.InteractingEntity
     }
     ahn()
     {
-        return !(!this.Tan || (this.Tan.HasTag(1008164187) ? (this.shn("[默认前置交互条件]角色状态异常_濒死"), 1) : this.Tan.HasTag(191377386) ? (this.shn("[默认前置交互条件]角色状态异常_溺水"), 1) : this.Tan.HasTag(1733479717) ? (this.shn("[默认前置交互条件]角色状态异常_大招"), 1) : this.Tan.HasTag(-1266260958) ? (this.shn("[默认前置交互条件]角色状态异常_退出载具中"), 1) : this.vzi.IsPlayerTurnAround && (!this.Tan.HasTag(-1898186757) && !this.Tan.HasTag(1325052483) || this.Tan.HasTag(-1371021686) && !this.Tan.HasTag(-1800191060)) ? (this.shn("[默认前置交互条件]角色状态异常_转身"), 1) : this.Tan.HasTag(2099884761) ? (this.shn("[默认前置交互条件]角色状态异常_禁止交互"), 1) : this.Tan.HasTag(-1462942050) && (this.shn("[默认前置交互条件]角色状态异常_幻象变身中"), 1)))
+        return !(!this.Tan || (this.Tan.HasTag(1008164187) ? (this.shn("[默认前置交互条件]角色状态异常_濒死"), 1) : this.Tan.HasTag(191377386) ? (this.shn("[默认前置交互条件]角色状态异常_溺水"), 1) : this.Tan.HasTag(1733479717) && !this.rlv() ? (this.shn("[默认前置交互条件]角色状态异常_大招"), 1) : this.Tan.HasTag(-1266260958) ? (this.shn("[默认前置交互条件]角色状态异常_退出载具中"), 1) : this.vzi.IsPlayerTurnAround && (!this.Tan.HasTag(-1898186757) && !this.Tan.HasTag(1325052483) || this.Tan.HasTag(-1371021686) && !this.Tan.HasTag(-1800191060)) ? (this.shn("[默认前置交互条件]角色状态异常_转身"), 1) : this.Tan.HasTag(2099884761) ? (this.shn("[默认前置交互条件]角色状态异常_禁止交互"), 1) : this.Tan.HasTag(-1462942050) && (this.shn("[默认前置交互条件]角色状态异常_幻象变身中"), 1)))
     }
     hhn()
     {
@@ -393,6 +393,11 @@ this.Entity.Id]); ModelManager_1.ModelManager.InteractionModel.InteractingEntity
     {
         var t, i, e;
         return this.CanInteraction ? this.ban ? (this.shn("IsExecutingInteract is true"), !1) : (t = this.vzi.GetInteractiveOption()) ? (i = this.thn; e = t?.CustomOptionType; this.thn = 1 === e || 3 === e, i !== this.thn && (EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnExecutionOptionChange; this.thn; this.Entity.Id, e), !this.ihn) && this.thn && (this.ihn = !0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnEnterOrExitExecutionRange, !0; this.Entity.Id, e)), t !== this.vzi.CurrentInteractOption && this.ApplyInteractConfig(t), !0) : (this.shn("没有找到可以交互的选项"), !1) : (this.shn("CanInteraction is false"), !1)
+    }
+    rlv()
+    {
+        var t = this.vzi.GetInteractiveOption();
+        return !!t && 3 === t.CustomOptionType
     }
     InteractPawn(t = -1, i)
     {
