@@ -22,6 +22,7 @@ class RoleLangCustomUpdateManager
         this.CIr = new Map;
         this.qSv = new Map;
         this.NEv = new Set;
+        this.RBv = new Set;
         this.NoSpaceTime = 0;
         this.CheckAllDownloadComplete = t =>
         {
@@ -30,8 +31,8 @@ class RoleLangCustomUpdateManager
             if (4 === t)
             {
                 for (var [i, r] of this.CIr) 4 === r.UpdateStatus && this.CIr.delete(i);
-                for (const a of this.CIr.values())
-                    if (1 === a.UpdateStatus) return;
+                for (const s of this.CIr.values())
+                    if (1 === s.UpdateStatus) return;
                 ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("Notice_VoiceDIY_Download_Success")
             }
         };
@@ -45,7 +46,8 @@ class RoleLangCustomUpdateManager
     {
         this.CIr.clear();
         this.qSv.clear();
-        this.NEv.clear()
+        this.NEv.clear();
+        this.RBv.clear()
     }
     GetPackageName(t)
     {
@@ -57,7 +59,7 @@ class RoleLangCustomUpdateManager
         var i = this.GetPackageName(e);
         if (this.NEv.has(i)) return this.NEv.delete(i), !1;
         let r = this.CIr.get(i);
-        a = !1;
+        s = !1;
         if (!r)
         {
             let t = this.qSv.get(i);
@@ -68,13 +70,25 @@ class RoleLangCustomUpdateManager
             }
             finally
             {
-                this.qSv.delete(i), r && this.NEv.has(i) && (r.Stop(); this.NEv.delete(i); a = !0)
+                this.qSv.delete(i), r && this.NEv.has(i) && (r.Stop(); this.NEv.delete(i); s = !0)
             }
             if (!r) return Log_1.Log.CheckError() && Log_1.Log.Error("Role", 77, "StartDownload CreateRoleVoiceUpdater 返回空", ["roleId", e.RoleId], ["langType", e.LangIndex], ["name", i]), !1;
             this.CIr.has(i) || (this.CIr.set(i, r), r.AddOnDownloadFinish(this.CheckAllDownloadComplete))
         }
-        return !a && 1 !== r.UpdateStatus && (await r.UpdateResourceProcedure().catch(() =>
-        {}); 4 === r.UpdateStatus)
+        if (s) return !1;
+        if (this.RBv.has(i)) return !1;
+        if (1 === r.UpdateStatus) return !1;
+        this.RBv.add(i);
+        try
+        {
+            await r.UpdateResourceProcedure().catch(() =>
+            {})
+        }
+        finally
+        {
+            this.RBv.delete(i)
+        }
+        return 4 === r.UpdateStatus
     }
     IsDownloading(t)
     {
@@ -89,10 +103,9 @@ class RoleLangCustomUpdateManager
     }
     GetDownloadProgress(t)
     {
-        var e;
-        t = this.GetPackageName(t);
-        t = ResPackageInfo_1.ResPackageInfo.GetRoleVoiceInfo(t);
-        return t ? ([t, e] = t.CalculateSavedSizeAndTotalSize(), [Number(t), Number(e)]) : [0, 1]
+        var t = this.GetPackageName(t);
+        e = this.CIr.get(t);
+        return 1 === e?.UpdateStatus && e.ViewInfo ? [Number(e.ViewInfo.SavedSize), Number(e.ViewInfo.TotalSize)] : (e = ResPackageInfo_1.ResPackageInfo.GetRoleVoiceInfo(t)) ? ([t, e] = e.CalculateSavedSizeAndTotalSize(), [Number(t), Number(e)]) : [0, 1]
     }
     GetDownloadingSavedSizeTotal()
     {
@@ -126,9 +139,9 @@ class RoleLangCustomUpdateManager
     DeletePackage(t)
     {
         var e = [];
-        for (const a of t)
+        for (const s of t)
         {
-            var i = this.GetPackageName(a);
+            var i = this.GetPackageName(s);
             r = this.CIr.get(i);
             r && (1 === r.UpdateStatus && r.Stop(); this.CIr.delete(i)), e.push(i)
         }

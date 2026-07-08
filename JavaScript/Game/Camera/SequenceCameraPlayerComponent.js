@@ -382,7 +382,7 @@ let SequenceCameraPlayerComponent = SequenceCameraPlayerComponent_1 = class Sequ
         this.Txr = void 0;
         this.gWg = void 0;
         this.sor = void 0, FNameUtil_1.FNameUtil.IsEmpty(this.g1t) || this.Oxr?.IsValid() && this.Oxr.K2_DetachFromActor(1, 1, 1);
-        this.g1t = FNameUtil_1.FNameUtil.EMPTY, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !1; this.CameraModel.CameraName), ControllerHolder_1.ControllerHolder.CameraNearClipController.ClearSequenceCameraPlayerComponentNearClip(), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOTIONBLUR), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "退出Sequence相机，正常近裁面，碰撞信息：", ["isHit";
+        this.g1t = FNameUtil_1.FNameUtil.EMPTY, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnSequenceCameraStatus, !1; this.CameraModel.CameraName), ControllerHolder_1.ControllerHolder.CameraNearClipController.ClearSequenceCameraPlayerComponentNearClip(), GameSettingsManager_1.GameSettingsManager.ReApply(GameSettingsDefine_1.EFunction.MOTIONBLUR), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Camera", 57, "退出Sequence相机，正常近裁面，碰撞信息：", ["isHit";
 this.Wxr], ["Actor";
 this.Wxr && 0 < (this.Fse?.HitResult?.Actors.Num() ?? 0) ? this.Fse?.HitResult?.Actors?.Get(0)?.GetName() ?? "NoActor" : "NoHitActor"], ["HitLocation";
 this.Wse])

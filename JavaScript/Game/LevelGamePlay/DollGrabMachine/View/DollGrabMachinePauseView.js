@@ -5,7 +5,6 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.DollGrabMachinePauseItem = exports.DollGrabMachinePauseView = void 0;
 const UE = require("ue");
-ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ConfirmBoxDefine_1 = require("../../../Module/ConfirmBox/ConfirmBoxDefine");
 GenericLayout_1 = require("../../../Module/Util/Layout/GenericLayout");
@@ -66,29 +65,8 @@ this.ZN0]]
         this.FU0?.SetUIActive(!1);
         this.OU0?.SetUIActive(!0);
         this.YN0?.SetUIActive(!1);
-        var e = [];
-        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
-        if (i && 0 !== i.length)
-        {
-            this.OU0?.SetUIActive(!1);
-            this.YN0?.SetUIActive(!0);
-            var t, s;
-            r = new Map;
-            for (const a of i)
-            {
-                var o = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(a);
-                if (o && 0 < o.size)
-                    for (var [h, n] of o) r.has(h) ? r.set(h, r.get(h) + n) : r.set(h, n)
-            }
-            for ([t, s] of r) e.push(
-            {
-                ItemId: t,
-                Count: s
-            });
-            await this.Sui?.RefreshByDataAsync(e)
-        }
-        else this.OU0?.SetUIActive(!0);
-        this.YN0?.SetUIActive(!1)
+        var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
+        e && 0 !== e.length ? (this.OU0?.SetUIActive(!1); this.YN0?.SetUIActive(!0), await this.Sui?.RefreshByDataAsync(e)) : (this.OU0?.SetUIActive(!0); this.YN0?.SetUIActive(!1))
     }
     RGd()
     {

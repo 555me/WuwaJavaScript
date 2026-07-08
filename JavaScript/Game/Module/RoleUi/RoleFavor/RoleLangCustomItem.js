@@ -217,7 +217,7 @@ this.sl0]]
         i = 0 === i;
         return this.GetItem(2).SetUIActive(s);
         this.GetButton(3).RootUIComp.SetUIActive(r);
-        this.GetButton(7).RootUIComp.SetUIActive(i), r ? (i = t.IsDownloading(this.ItemData), [r, t] = t.GetDownloadProgress(this.ItemData); r = 0 === t ? 1 : r / t; this.GetSprite(4).SetFillAmount(r); this.GetSprite(5).SetUIActive(i); this.GetSprite(6).SetUIActive(!i)) : s && (this.NeedTick = !1), e && !this.NeedTick
+        this.GetButton(7).RootUIComp.SetUIActive(i), r ? (this.NeedTick = !0; i = t.IsDownloading(this.ItemData), [r, t] = t.GetDownloadProgress(this.ItemData); r = 0 === t ? 1 : r / t; this.GetSprite(4).SetFillAmount(r); this.GetSprite(5).SetUIActive(i); this.GetSprite(6).SetUIActive(!i)) : s && (this.NeedTick = !1), e && !this.NeedTick
     }
     OnTick()
     {

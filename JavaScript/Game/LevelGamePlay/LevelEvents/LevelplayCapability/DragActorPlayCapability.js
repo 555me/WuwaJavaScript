@@ -7,10 +7,12 @@ exports.DragActorPlayCapability = exports.DragActorPlayCameraConfigDataComponent
 const Log_1 = require("../../../../Core/Common/Log");
 Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
+IAction_1 = require("../../../../UniverseEditor/Interface/IAction");
 Capability_1 = require("../../../Capability/Capability");
 CapabilityData_1 = require("../../../Capability/CapabilityData");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
+OperationRestrictUtils_1 = require("../../OperationRestrict/OperationRestrictUtils");
 class DragActorPlayCameraConfigDataComponent extends CapabilityData_1.CapabilityData
 {
     constructor()
@@ -44,9 +46,18 @@ class DragActorPlayCapability extends Capability_1.Capability
     {
         var a, t, r;
         e = this.OwnerGameObject?.GetCapabilityData(DragActorPlayCameraConfigDataComponent);
-        void 0 === e?.CameraConfig ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] OnActivated: CameraConfig 未注入，跳过") : (a = (ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel())?.SceneCamera?.PlayerComponent) ? ((t = Vector_1.Vector.Create()).Set(e.CameraConfig.CenterPos.X ?? 0, e.CameraConfig.CenterPos.Y ?? 0, e.CameraConfig.CenterPos.Z ?? 0), (r = Rotator_1.Rotator.Create()).Set(e.CameraConfig.CenterRot.Y ?? 0, e.CameraConfig.CenterRot.Z ?? 0, e.CameraConfig.CenterRot.X ?? 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 72, "[DragActorPlayCapability] EnterFixSceneSubCamera", ["Fov", e.CameraConfig.Fov], ["FadeIn", e.CameraConfig.FadeInTime]), a.EnterFixSceneSubCamera(t, r, e.CameraConfig.Fov, e.CameraConfig.FadeInTime, e.CameraConfig.FadeOutTime, 1, () =>
+        void 0 === e?.CameraConfig ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] OnActivated: CameraConfig 未注入，跳过") : (a = (ModelManager_1.ModelManager.CameraModel?.GetSeparateCameraModel())?.SceneCamera?.PlayerComponent) ? ((t = Vector_1.Vector.Create()).Set(e.CameraConfig.CenterPos.X ?? 0, e.CameraConfig.CenterPos.Y ?? 0, e.CameraConfig.CenterPos.Z ?? 0), (r = Rotator_1.Rotator.Create()).Set(e.CameraConfig.CenterRot.Y ?? 0, e.CameraConfig.CenterRot.Z ?? 0, e.CameraConfig.CenterRot.X ?? 0), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 72, "[DragActorPlayCapability] EnterFixSceneSubCamera", ["Fov", e.CameraConfig.Fov], ["FadeIn", e.CameraConfig.FadeInTime]), OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(
         {
-            2 !== this.GetState() ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] Camera Entered, 但状态不是 Active，跳过") : (ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OpenSplineConstrainedDragView(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 72, "[DragActorPlayCapability] Camera Entered, OpenSplineConstrainedDragView"))
+            Type: IAction_1.EPlayerOperationType.DisableAll
+        }), a.EnterFixSceneSubCamera(t, r, e.CameraConfig.Fov, e.CameraConfig.FadeInTime, e.CameraConfig.FadeOutTime, 1, () =>
+        {
+            OperationRestrictUtils_1.OperationRestrictUtils.SetOperationRestrictByOption(
+            {
+                Type: IAction_1.EPlayerOperationType.EnableAll
+            }), 2 !== this.GetState() ? Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] Camera Entered, 但状态不是 Active，跳过") : (ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.OpenSplineConstrainedDragView(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Capability", 72, "[DragActorPlayCapability] Camera Entered, OpenSplineConstrainedDragView"))
+        }, 0, 0, 0, 0, !1, void 0, !1, void 0, "DragActorPlayCapability.OnActivated", !1,
+        {
+            MustCallback: !0
         })) : Log_1.Log.CheckError() && Log_1.Log.Error("Capability", 72, "[DragActorPlayCapability] OnActivated: SceneCamera.PlayerComponent 不存在")
     }
     OnDeactivated()

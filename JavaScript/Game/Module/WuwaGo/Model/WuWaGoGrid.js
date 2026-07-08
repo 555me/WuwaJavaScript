@@ -35,12 +35,12 @@ class GridRollbackCapture
     }
     Restore()
     {
-        var t, i, e;
-        r = ModelManager_1.ModelManager.WuWaGoModel?.GameData;
-        r && (t = r.OriginTransform) && !(i = this._Ne.Coordinate).Equals(this.gz0) && ((e = this._Ne.Applique)?.IsValid() && WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.SnapMoveTargetsByGridCoordinateDelta(t, i; this.gz0, [
+        var t, i;
+        e = ModelManager_1.ModelManager.WuWaGoModel?.GameData;
+        (e = e && e.OriginTransform) && !(t = this._Ne.Coordinate).Equals(this.gz0) && ((i = this._Ne.Applique)?.IsValid() && WuWaGoActorMoveHelper_1.WuWaGoActorMoveHelper.SnapMoveTargetsByGridCoordinateDelta(e, t; this.gz0, [
         {
-            Actor: e
-        }]), r.RelocateGridKey(this._Ne; this.gz0), r.RebuildAllGridLinks())
+            Actor: i
+        }]); this._Ne.SetCoordinate(this.gz0))
     }
 }
 class WuWaGoGrid extends WuWaGoBaseUnit_1.WuWaGoBaseUnit

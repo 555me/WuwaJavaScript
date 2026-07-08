@@ -234,6 +234,7 @@ ModelManager.MonsterGroupEcologyModel = void 0;
 ModelManager.AlertAreaModel = void 0;
 ModelManager.BigStuffedDollModel = void 0;
 ModelManager.FishingQteModel = void 0;
+ModelManager.QteHourglassModel = void 0;
 ModelManager.DamageModel = void 0;
 ModelManager.RoleSkinModel = void 0;
 ModelManager.LevelPlayReportModel = void 0;

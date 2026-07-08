@@ -60,6 +60,10 @@ class QuestMultiLineComponentData
     {
         return this.Lo.ComponentQualityFrameHold
     }
+    get HeadIconBgInTip()
+    {
+        return this.Lo.HeadIconBgInTip
+    }
     get TipsQualityBg()
     {
         return this.Lo.TipsQualityBg

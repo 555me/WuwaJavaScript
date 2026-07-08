@@ -70,15 +70,15 @@ class DirectTrainDetailView extends UiViewBase_1.UiViewBase
             if (this._u0)
             {
                 const e = this._u0;
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] DetailView 前往按钮点击", ["subActivityId", e.SubActivityId]), e.ReportGotoQuest(), e.MarkGotoRedDotDisplayed();
-                var i = e.GetSkipQuestId();
+                r = (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] DetailView 前往按钮点击", ["subActivityId", e.SubActivityId]), e.ReportGotoQuest(), e.MarkGotoRedDotDisplayed(); e.GetSkipQuestId());
+                var i;
                 t = e.GetSkipQuestState();
-                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] OnBtnConfirmClick", ["skipQuestId", i], ["skipQuestState", t]), 0 !== t ? UiManager_1.UiManager.OpenView("QuestView", i) : ([t, i] = e.CheckDoubleConfirm(), t ? (t = {
+                Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] OnBtnConfirmClick", ["skipQuestId", r], ["skipQuestState", t]), 0 !== t ? UiManager_1.UiManager.OpenView("QuestView", r) : ([t, i] = e.CheckDoubleConfirm(), t ? (t = {
                     SkipCallBack: () =>
                     {
                         e.RequestThroughTrain(() =>
                         {
-                            UiManager_1.UiManager.ResetToBattleView()
+                            Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] RequestThroughTrain 完成", ["subActivityId", e.SubActivityId], ["openQuestViewOnConfirm", e.OpenQuestViewOnConfirm], ["skipQuestId", r]), e.OpenQuestViewOnConfirm ? UiManager_1.UiManager.OpenView("QuestView", r) : UiManager_1.UiManager.ResetToBattleView()
                         })
                     },
                     ActivityId: e.SubActivityId

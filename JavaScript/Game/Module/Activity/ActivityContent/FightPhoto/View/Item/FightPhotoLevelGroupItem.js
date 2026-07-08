@@ -86,6 +86,11 @@ this.N8e]]
     {
         void 0 !== this.TDe && (TimerSystem_1.GameplayTimerSystem.Remove(this.TDe); this.TDe = void 0)
     }
+    OnBeforeDestroy()
+    {
+        super.OnBeforeDestroy();
+        this.xHe()
+    }
     RefreshRedDot()
     {
         var t = void 0 !== this.Pe && this.Pe.HasRedDot;

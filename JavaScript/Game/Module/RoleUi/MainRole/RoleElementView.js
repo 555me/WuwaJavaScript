@@ -72,10 +72,8 @@ class RoleElementView extends UiViewBase_1.UiViewBase
             this.d1o.SetCurSelectRoleId(e);
             this.d1o.CheckMainRoleToIdList(e);
             var t = this.d1o.GetCurSelectRoleData();
-            (this.dVi?.Model?.CheckGetComponent(13))?.SetRoleDataId(e; t.GetRoleSkinId()), (this.dVi?.Model?.CheckGetComponent(15))?.ReloadAnimClass(() =>
-            {
-                this.E1o(e)
-            });
+            (this.dVi?.Model?.CheckGetComponent(13))?.SetRoleDataId(e; t.GetRoleSkinId());
+            this.E1o(e);
             for (const i of this.kGe.GetScrollItemList()) i.RefreshState();
             this.Svt()
         };
@@ -155,8 +153,8 @@ this.OnClickSwitch]]
     E1o(e)
     {
         var e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(e);
-        t = (RoleController_1.RoleController.PlayRoleMontage(21), ConfigManager_1.ConfigManager.ElementInfoConfig?.GetElementInfo(e.ElementId)?.AudioEvent);
-        t = (t && AudioSystem_1.AudioSystem.PostEvent(t), ConfigManager_1.ConfigManager.RoleConfig.GetRoleElementSwitchDelayTime());
+        t = ConfigManager_1.ConfigManager.ElementInfoConfig?.GetElementInfo(e.ElementId)?.AudioEvent;
+        t = (t && AudioSystem_1.AudioSystem.PostEvent(t), RoleController_1.RoleController.PlayRoleMontage(21), ConfigManager_1.ConfigManager.RoleConfig.GetRoleElementSwitchDelayTime());
         this.ShowElementSuccessEffectById(e.ElementId), TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
             this.y1o()

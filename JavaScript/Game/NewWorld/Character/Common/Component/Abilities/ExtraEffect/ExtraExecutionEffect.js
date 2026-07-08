@@ -817,21 +817,22 @@ this.BuffId]); this.otc = !0);
             {
                 var o = r?.GetEntityCamp();
                 h = (ModelManager_1.ModelManager.CreatureModel.GetEntitiesInRangeWithLocation(e; this.nJo, 496; this.eue); i.GetEntityCamp());
-                u = [];
+                u = this.Buff?.InstigatorId;
+                a = [];
                 for (const p of this.eue)
                 {
-                    var a = p.Entity;
-                    if (a && a.Valid && a.IsInit)
+                    var n = p.Entity;
+                    if (n && n.Valid && n.IsInit)
                     {
-                        var n = a?.GetComponent(0);
-                        f = a?.GetComponent(189);
-                        if (a && n && f)
+                        var f = n?.GetComponent(0);
+                        c = n?.GetComponent(189);
+                        if (n && f && c)
                         {
-                            var c = n.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? 0 : n.GetEntityCamp();
+                            var l = f.GetEntityType() === Protocol_1.Aki.Protocol.kks.Proto_Player ? 0 : f.GetEntityCamp();
                             for (const v of this.axl)
-                                if (this.CheckCamp(v, a.Id, c, s?.Id, o, t.Id, h))
+                                if (this.CheckCamp(v, n.Id, l, s?.Id, o, t.Id, h))
                                 {
-                                    u.push(f);
+                                    a.push(c);
                                     break
                                 }
                         }
@@ -839,29 +840,28 @@ this.BuffId]); this.otc = !0);
                 }
                 if (this._m0)
                 {
-                    var l = this.Buff.GetOrCreateExecutionState(this.Index);
-                    d = new Set;
-                    for (const C of u)
+                    var d = this.Buff.GetOrCreateExecutionState(this.Index);
+                    b = new Set;
+                    for (const C of a)
                     {
-                        var b = C.GetEntity()?.Id;
-                        void 0 !== b && d.add(b)
+                        var x = C.GetEntity()?.Id;
+                        void 0 !== x && b.add(x)
                     }
-                    for (const B of l)
-                        if (!d.has(B))
+                    for (const B of d)
+                        if (!b.has(B))
                         {
-                            var x = ModelManager_1.ModelManager.CharacterModel?.GetHandle(B)?.Entity?.GetComponent(189);
-                            if (x)
-                                for (const g of this.jQo) x.RemoveBuff(g, -1, `Buff${this.BuffId}光环效果：实体离开范围，移除buff`)
-                        } l.clear();
-                    for (const A of d) l.add(A)
+                            var m = ModelManager_1.ModelManager.CharacterModel?.GetHandle(B)?.Entity?.GetComponent(189);
+                            if (m)
+                                for (const g of this.jQo) m.GetBuffApplyTarget(g, u)?.Valid && m.RemoveBuff(g, -1, `Buff${this.BuffId}光环效果：实体离开范围，移除buff`)
+                        } d.clear();
+                    for (const A of b) d.add(A)
                 }
-                var m = this.ilg ? this.Buff?.StackCount : void 0;
-                _ = this.Buff?.InstigatorId;
-                for (const y of u)
+                var _ = this.ilg ? this.Buff?.StackCount : void 0;
+                for (const y of a)
                     for (const P of this.jQo)
                     {
-                        var E = y.GetBuffApplyTarget(P, _);
-                        !E || this.YMp && E.HasBuff(P) || y.AddIterativeBuff(P; this.Buff, m, !1; this.lxl)
+                        var E = y.GetBuffApplyTarget(P, u);
+                        !E || this.YMp && E.HasBuff(P) || y.AddIterativeBuff(P; this.Buff, _, !1; this.lxl)
                     }
             }
         }
@@ -878,16 +878,17 @@ this.BuffId]); this.otc = !0);
     {
         if (this._m0)
         {
-            t = t.GetOrCreateExecutionState(this.Index);
-            if (0 !== t.size)
+            var e = t.GetOrCreateExecutionState(this.Index);
+            if (0 !== e.size)
             {
-                for (const i of t)
+                var i = t.InstigatorId;
+                for (const r of e)
                 {
-                    var e = ModelManager_1.ModelManager.CharacterModel?.GetHandle(i)?.Entity?.GetComponent(189);
-                    if (e)
-                        for (const s of this.jQo) e.RemoveBuff(s, -1, `Buff${this.BuffId}光环效果：光环buff被移除或失活，清除所有受影响实体的buff`)
+                    var s = ModelManager_1.ModelManager.CharacterModel?.GetHandle(r)?.Entity?.GetComponent(189);
+                    if (s)
+                        for (const o of this.jQo) s.GetBuffApplyTarget(o, i)?.Valid && s.RemoveBuff(o, -1, `Buff${this.BuffId}光环效果：光环buff被移除或失活，清除所有受影响实体的buff`)
                 }
-                t.clear()
+                e.clear()
             }
         }
     }

@@ -402,7 +402,27 @@ this.hYs], ["SelfLevel", o.DensityLevel], ["CreatureDataId", o.CreatureDataId], 
             Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] JoinSceneNotify"), CreatureController.Dz0("JoinScene: Start"), Net_1.Net.PauseAllNotifyCallback(), CreatureController.Dz0("JoinScene:WaitLogin Start"), await ModelManager_1.ModelManager.LoginModel.WaitLoginPromise(), CreatureController.Dz0("JoinScene:WaitLogin End"), LevelSequencePlayer_1.LevelSequencePlayer.SetBanned(!0);
             var l = r.$Rs;
             e = (a.JoinSceneInfo = l).d5n;
-            n = (ControllerHolder_1.ControllerHolder.GameModeController.CheckIsSameMapTravel(e) && (a.IsSameMapTraveling = !0), CreatureController.Dz0("JoinScene:ClearScene Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearSceneBegin), await GlobalData_1.GlobalData.ClearSceneDone?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] 场景清理完成"), CreatureController.Dz0("JoinScene:ClearScene End"), Net_1.Net.ResumeAllNotifyCallback(), CombatMessageController_1.CombatMessageController.FlushMessagePack(); a.LoadingPhase = 2; o.LeavingLevel = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] Begin", ["InstanceId", e]), Protocol_1.Aki.Protocol.EC_.create());
+            n = (ControllerHolder_1.ControllerHolder.GameModeController.CheckIsSameMapTravel(e) && (a.IsSameMapTraveling = !0), a.SpecialTransitionPb);
+            if (ControllerHolder_1.ControllerHolder.SpecialTransitionController.ShouldOpenSpecialTransitionEarly(n) && n && !ControllerHolder_1.ControllerHolder.SpecialTransitionController.IsTeleportPbLoadingMode(n) && !ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams())
+            {
+                CreatureController.Dz0("JoinScene:OpenSpecialTransitionEarly Start"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 74, "[CreatureController.JoinSceneNotify] 特殊过渡提前到清理场景前打开(开始)");
+                try
+                {
+                    await ControllerHolder_1.ControllerHolder.SpecialTransitionController.OpenSpecialTransitionLoadingByTeleportPb(n, void 0, !0, () =>
+                    {
+                        BlackScreenController_1.BlackScreenController.RemoveBlackScreen("None", "LeaveScene")
+                    })
+                }
+                catch (e)
+                {
+                    Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 74, "[CreatureController.JoinSceneNotify] 特殊过渡提前打开异常", ["error", e instanceof Error ? e.message : e])
+                }
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 74, "[CreatureController.JoinSceneNotify] 特殊过渡提前到清理场景前打开(完成)"), CreatureController.Dz0("JoinScene:OpenSpecialTransitionEarly End")
+            }
+            CreatureController.Dz0("JoinScene:ClearScene Start"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ClearSceneBegin), await GlobalData_1.GlobalData.ClearSceneDone?.Promise, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] 场景清理完成"), CreatureController.Dz0("JoinScene:ClearScene End"), Net_1.Net.ResumeAllNotifyCallback(), CombatMessageController_1.CombatMessageController.FlushMessagePack();
+            a.LoadingPhase = 2;
+            o.LeavingLevel = !1, Log_1.Log.CheckInfo() && Log_1.Log.Info("World", 3, "[CreatureController.JoinSceneNotify] Begin", ["InstanceId", e]);
+            n = Protocol_1.Aki.Protocol.EC_.create();
             if (n.brl = l.brl, Net_1.Net.Call(29653, n, () =>
                 {}); o.SetIsLoadingScene(!0), ControllerHolder_1.ControllerHolder.GameModeController.SetGameModeData(e, l.E7n))
                 if (CreatureController.ResumeId(MathUtils_1.MathUtils.LongToBigInt(r.HRs)); o.SetInstanceId(e); ModelManager_1.ModelManager.InstanceDungeonEntranceModel.InstanceId = e; ModelManager_1.ModelManager.MapModel.LastHighLevelArea = l.bq1, o.InitEntityDataConfig(ModelManager_1.ModelManager.GameModeModel.InstanceDungeon.MapConfigId))

@@ -4,12 +4,15 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.MoveCapability = void 0;
-const CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise");
+const UE = require("ue");
+AudioSystem_1 = require("../../../../../../Core/Audio/AudioSystem");
+CustomPromise_1 = require("../../../../../../Core/Common/CustomPromise");
 Log_1 = require("../../../../../../Core/Common/Log");
 TimerSystem_1 = require("../../../../../../Core/Timer/TimerSystem");
 Rotator_1 = require("../../../../../../Core/Utils/Math/Rotator");
 Vector_1 = require("../../../../../../Core/Utils/Math/Vector");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
+WuWaGoMainControlRole_1 = require("../../../Model/Role/WuWaGoMainControlRole");
 WuWaGoGlobal_1 = require("../../../WuWaGoGlobal");
 WuWaGoTimeStop_1 = require("../../../WuWaGoTimeStop");
 WuWaGoUtil_1 = require("../../../WuWaGoUtil");
@@ -23,6 +26,7 @@ SETTLE_DURATION_MS = 60;
 SAFE_TIMEOUT_RATIO = 1.5;
 TIMER_NAME_TICK = "WuWaGo.MoveCapability.Tick";
 TIMER_NAME_TIMEOUT = "WuWaGo.MoveCapability.Timeout";
+MAIN_CONTROL_MOVE_AUDIO_KEY = "play_interact_waves_go_move";
 class MoveCapability extends CapabilityBase_1.CapabilityBase
 {
     constructor(t)
@@ -31,9 +35,9 @@ class MoveCapability extends CapabilityBase_1.CapabilityBase
     }
     async MoveToGrid(t)
     {
-        var i, s;
+        var i, e, s, o;
         this.Role.IsActorValid() && t && (t.IsOccupied && t.OccupiedUnitId !== this.Role.Id ? Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "MoveToGrid：目标格已被占据，无法移动", ["roleId";
-this.Role.Id], ["gridId", t.Id], ["occupiedUnitId", t.OccupiedUnitId]) : (s = (i = ModelManager_1.ModelManager.WuWaGoModel).GameData, (s = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(s.OriginTransform, t.Coordinate)).Z -= this.Role.Mesh?.RelativeLocation.Z ?? 0, await this.Xc0(s); s = i.GetGridById(this.Role.StandGridId); this.Role.SetStandGrid(t, s)))
+this.Role.Id], ["gridId", t.Id], ["occupiedUnitId", t.OccupiedUnitId]) : (e = (i = ModelManager_1.ModelManager.WuWaGoModel).GameData, (e = WuWaGoUtil_1.WuWaGoUtil.GetWorldPositionByCoordinate(e.OriginTransform, t.Coordinate)).Z -= this.Role.Mesh?.RelativeLocation.Z ?? 0; this.Role instanceof WuWaGoMainControlRole_1.WuWaGoMainControlRole && (o = (0, AudioSystem_1.parseAudioEventPath)(MAIN_CONTROL_MOVE_AUDIO_KEY); s = this.Role.GetActorAsObject(), o) && s instanceof UE.Actor && s.IsValid() && AudioSystem_1.AudioSystem.PostEvent(o, s), await this.Xc0(e); o = i.GetGridById(this.Role.StandGridId); this.Role.SetStandGrid(t, o)))
     }
     async MoveToWorldPosition(t)
     {
@@ -41,8 +45,8 @@ this.Role.Id], ["gridId", t.Id], ["occupiedUnitId", t.OccupiedUnitId]) : (s = (i
     }
     async MoveActorVisuallyTowardsAsync(t, i)
     {
-        var s, e, o, a;
-        !this.Role.IsActorValid() || i <= 0 || (s = this.Role.GetWorldLocation()) && (e = t.X - s.X; t = t.Y - s.Y, (o = Math.sqrt(e * e + t * t)) < ARRIVE_TOLERANCE || (i = Math.min(i, o), (a = Vector_1.Vector.Create()).Set(s.X + e / o * i, s.Y + t / o * i, s.Z), await this.Xc0(a)))
+        var e, s, o, a;
+        !this.Role.IsActorValid() || i <= 0 || (e = this.Role.GetWorldLocation()) && (s = t.X - e.X; t = t.Y - e.Y, (o = Math.sqrt(s * s + t * t)) < ARRIVE_TOLERANCE || (i = Math.min(i, o), (a = Vector_1.Vector.Create()).Set(e.X + s / o * i, e.Y + t / o * i, e.Z), await this.Xc0(a)))
     }
     FaceTowardsGrid(t)
     {
@@ -65,8 +69,8 @@ this.Role.Id], ["gridId", t.Id], ["occupiedUnitId", t.OccupiedUnitId]) : (s = (i
     async zc0(t)
     {
         var i;
-        s = this.Role.GetWorldLocation();
-        return !!s && (i = this.Role.CharacterMovement; i = this.fJ0(i), (s = Vector_1.Vector.Create(s).Subtraction(t, Vector_1.Vector.Create()).Size()) <= ARRIVE_TOLERANCE || (s = s / i * 1e3; s = Math.max(2 * TICK_INTERVAL_MS, s * SAFE_TIMEOUT_RATIO + SETTLE_DURATION_MS), new MoveTickDriver(this.Role, t, i, s).Run()))
+        e = this.Role.GetWorldLocation();
+        return !!e && (i = this.Role.CharacterMovement; i = this.fJ0(i), (e = Vector_1.Vector.Create(e).Subtraction(t, Vector_1.Vector.Create()).Size()) <= ARRIVE_TOLERANCE || (e = e / i * 1e3; e = Math.max(2 * TICK_INTERVAL_MS, e * SAFE_TIMEOUT_RATIO + SETTLE_DURATION_MS), new MoveTickDriver(this.Role, t, i, e).Run()))
     }
     fJ0(t)
     {
@@ -77,12 +81,12 @@ this.Role.Id], ["gridId", t.Id], ["occupiedUnitId", t.OccupiedUnitId]) : (s = (i
 MoveCapability.sz0 = Rotator_1.Rotator.Create();
 class MoveTickDriver
 {
-    constructor(t, i, s, e)
+    constructor(t, i, e, s)
     {
         this.BB_ = t;
         this.Due = i;
-        this.Ist = s;
-        this.d7C = e;
+        this.Ist = e;
+        this.d7C = s;
         this.PausedByTimeStop = !1;
         this.mCa = new CustomPromise_1.CustomPromise;
         this.Jc0 = Vector_1.Vector.Create();
@@ -139,9 +143,9 @@ this.BB_.GetActorName()]);
     }
     nd0(t)
     {
-        var i, s;
+        var i, e;
         this.Jc0.Set(this.Due.X - t.X; this.Due.Y - t.Y, 0);
-        this.Jc0.Size() <= this.id0 ? this.ld0(t) : (this.Jc0.Normalize(); i = this.Jc0.X * this.Ist * TICK_DELTA_SECONDS; s = this.Jc0.Y * this.Ist * TICK_DELTA_SECONDS; this.Zc0.Set(t.X + i, t.Y + s, t.Z); this.BB_.SetActorWorldLocation(this.Zc0); this._d0(this.Jc0.ToUeVectorOld()))
+        this.Jc0.Size() <= this.id0 ? this.ld0(t) : (this.Jc0.Normalize(); i = this.Jc0.X * this.Ist * TICK_DELTA_SECONDS; e = this.Jc0.Y * this.Ist * TICK_DELTA_SECONDS; this.Zc0.Set(t.X + i, t.Y + e, t.Z); this.BB_.SetActorWorldLocation(this.Zc0); this._d0(this.Jc0.ToUeVectorOld()))
     }
     ld0(t)
     {

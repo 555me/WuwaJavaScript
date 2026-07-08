@@ -29,12 +29,17 @@ class TsUiNavigationScrollControlSize extends UE.LGUIBehaviour
     AwakeBP()
     {
         this.SizeController = this.GetOwner()?.GetComponentByClass(UE.UISizeControlByOther.StaticClass());
-        this.SizeController ? (this.ScrollView = this.ScrollViewActor.GetComponentByClass(UE.UIScrollViewWithScrollbarComponent.StaticClass()); this.ContentItem = this.ScrollView.GetContent()?.GetUIItem(); this.ScrollValue = this.ScrollView.Vertical ? this.ScrollView.RootUIComp.GetHeight() : this.ScrollView.RootUIComp.GetWidth(); this.SizeController.SetTargetActor(this.ScrollViewActor); this.UseScroll = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "该组件需要放在有SizeControlByOther的Actor上")
+        this.SizeController ? (this.ScrollView = this.ScrollViewActor.GetComponentByClass(UE.UIScrollViewWithScrollbarComponent.StaticClass()); this.ContentItem = this.ScrollView.GetContent()?.GetUIItem(); this.SizeController.SetTargetActor(this.ScrollViewActor); this.UseScroll = !0) : Log_1.Log.CheckError() && Log_1.Log.Error("UiNavigation", 10, "该组件需要放在有SizeControlByOther的Actor上")
     }
     LateUpdateBP(i)
     {
+        0 === this.ScrollValue && (this.ScrollValue = this.ScrollView.Vertical ? this.ScrollView.RootUIComp.GetHeight() : this.ScrollView.RootUIComp.GetWidth());
         var t = this.ScrollView.Vertical ? this.ContentItem?.GetHeight() ?? 0 : this.ContentItem?.GetWidth() ?? 0;
         t <= this.ScrollValue && this.UseScroll ? (this.UseScroll = !1; this.SizeController?.SetTargetActor(this.ScrollView.Content)) : t > this.ScrollValue && !this.UseScroll && (this.UseScroll = !0; this.SizeController?.SetTargetActor(this.ScrollViewActor))
+    }
+    OnDisableBP()
+    {
+        this.ScrollValue = 0
     }
 }
 exports.TsUiNavigationScrollControlSize = TsUiNavigationScrollControlSize;

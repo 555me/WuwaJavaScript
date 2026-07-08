@@ -40,7 +40,7 @@ class BabelTowerHardLevelChoseView extends UiViewBase_1.UiViewBase
         };
         this.Y50 = () =>
         {
-            UiManager_1.UiManager.OpenView("BabelTowerRankView", BabelTowerController_1.BabelTowerController.ActivityId)
+            UiManager_1.UiManager.OpenView("BabelTowerRankView")
         };
         this.Ud_ = () =>
         {
@@ -102,10 +102,10 @@ this.Ud_]]
                 if (this.rfc[e].ELl === t)
                 {
                     this.vVt?.ScrollToGridIndex(e);
-                    const r = this.vVt.UnsafeGetGridProxy(e);
+                    const i = this.vVt.UnsafeGetGridProxy(e);
                     this.vVt?.BindLateUpdate(() =>
                     {
-                        r && (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(r.GetRootItem(), !0); this.u6c !== r ? (this.u6c?.StopLoopSequence(), r.PlayLoopSequence()) : this.u6c.IsPlayingSequence() || r.PlayLoopSequence(); this.u6c = r);
+                        i && (ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForView(i.GetRootItem(), !0); this.u6c !== i ? (this.u6c?.StopLoopSequence(), i.PlayLoopSequence()) : this.u6c.IsPlayingSequence() || i.PlayLoopSequence(); this.u6c = i);
                         this.vVt?.UnBindLateUpdate()
                     })
                 }
@@ -120,8 +120,8 @@ this.Ud_]]
         for ([, e] of t.HardLevelDataMap) this.rfc.push(e);
         this.vVt?.RefreshByData(this.rfc);
         this.GetArtText(1).SetText(t.GetHardLevelStarText()), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(10), "BabelTower_paiming"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(11), "BabelTowerTaskType_3");
-        var [t, r] = t.GetNormalQuestCount();
-        this.GetText(6).SetText("/" + r);
+        var [t, i] = t.GetNormalQuestCount();
+        this.GetText(6).SetText("/" + i);
         this.GetText(7).SetText("" + t);
         this.GetLoopScrollViewComponent(8).Content.GetComponentByClass(UE.UIInturnAnimController.StaticClass())?.Play()
     }

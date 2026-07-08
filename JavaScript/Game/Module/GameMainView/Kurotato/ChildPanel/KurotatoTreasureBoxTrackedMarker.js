@@ -66,8 +66,7 @@ class KurotatoTreasureBoxTrackedMarker extends UiPanelBase_1.UiPanelBase
     OnAfterShow()
     {
         super.OnAfterShow();
-        this.AnimSequencePlayer.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close");
-        this.AnimSequencePlayer.PlayOrReplaySequenceByName("Start")
+        this.HasHidden ? this.SetUiActive(!1) : (this.AnimSequencePlayer?.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close"); this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Start"))
     }
     OnBeforeShow()
     {
@@ -94,31 +93,30 @@ class KurotatoTreasureBoxTrackedMarker extends UiPanelBase_1.UiPanelBase
     }
     DelayRecycle()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoTreasureBoxTrackedMarker.DelayRecycle"); this.AnimSequencePlayer.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
-        else if (this.AnimSequencePlayer.IsPlayingSequence("Close")) return;
-        this.AnimSequencePlayer.PlayOrReplaySequenceByName("Close")
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoTreasureBoxTrackedMarker.DelayRecycle"); this.AnimSequencePlayer?.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
+        else if (this.AnimSequencePlayer?.IsPlayingSequence("Close")) return;
+        this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Close")
     }
     OnTick(t)
     {
-        var e;
-        this.TickEnabled && !this.HasHidden && Global_1.Global.CharacterController && this.TrackedEntity && (e = this.TrackedEntity.KscEntity) && (this.ElapsedMs += t; this.ElapsedMs >= AUTO_HIDE_DELAY_MS ? (this.SetUiActive(!1); this.HasHidden = !0) : this.UpdateTargetPosition(e.D_K2_GetActorLocation()))
+        this.TickEnabled && !this.HasHidden && (this.ElapsedMs += t; this.ElapsedMs >= AUTO_HIDE_DELAY_MS ? (this.SetUiActive(!1); this.HasHidden = !0) : Global_1.Global.CharacterController && this.TrackedEntity && (this.TrackedEntity.Valid ? this.UpdateTargetPosition(this.TrackedEntity.KscEntity.D_K2_GetActorLocation()) : (this.SetUiActive(!1); this.HasHidden = !0)))
     }
     UpdateTargetPosition(t)
     {
         var e;
         i = Global_1.Global.CharacterController;
-        r = UE.GameplayStatics.D_ProjectWorldToScreen(i, t; this.ScreenPositionRef);
-        t = (r || ((t = (e = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(t)).X = -t.X; e = e.TransformPositionNoScale(t), UE.GameplayStatics.D_ProjectWorldToScreen(i, e; this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
+        s = UE.GameplayStatics.D_ProjectWorldToScreen(i, t; this.ScreenPositionRef);
+        t = (s || ((t = (e = ModelManager_1.ModelManager.CameraModel.MainModel.CameraTransform).InverseTransformPositionNoScale(t)).X = -t.X; e = e.TransformPositionNoScale(t), UE.GameplayStatics.D_ProjectWorldToScreen(i, e; this.ScreenPositionRef)), (0, puerts_1.$unref)(this.ScreenPositionRef));
         this.ScreenPosition.Set(t.X, t.Y);
-        this.LastScreenPosition.Equals(this.ScreenPosition, 1) || (this.LastScreenPosition.DeepCopy(this.ScreenPosition); i = ModelManager_1.ModelManager.BattleUiModel; this.ScreenPosition.MultiplyEqual(i.ScreenPositionScale).AdditionEqual(i.ScreenPositionOffset).MultiplyEqual(this.PointTransport); e = this.ClampToEllipse(this.ScreenPosition, r); this.RootItem.SetAnchorOffset(this.ScreenPosition.ToUeVector2D()), e ? (this.SetUiActive(!1); this.HasHidden = !0) : (this.TempRotator.Reset(); this.TempRotator.Yaw = Math.atan2(this.ScreenPosition.Y; this.ScreenPosition.X) * RAD_2_DEG - 90; this.DirectionArrow.SetUIRelativeRotation(this.TempRotator.ToUeRotator()); this.SetUiActive(!0)))
+        this.LastScreenPosition.Equals(this.ScreenPosition, 1) || (this.LastScreenPosition.DeepCopy(this.ScreenPosition); i = ModelManager_1.ModelManager.BattleUiModel; this.ScreenPosition.MultiplyEqual(i.ScreenPositionScale).AdditionEqual(i.ScreenPositionOffset).MultiplyEqual(this.PointTransport); e = this.ClampToEllipse(this.ScreenPosition, s); this.RootItem.SetAnchorOffset(this.ScreenPosition.ToUeVector2D()), e ? (this.SetUiActive(!1); this.HasHidden = !0) : (this.TempRotator.Reset(); this.TempRotator.Yaw = Math.atan2(this.ScreenPosition.Y; this.ScreenPosition.X) * RAD_2_DEG - 90; this.DirectionArrow.SetUIRelativeRotation(this.TempRotator.ToUeRotator()); this.SetUiActive(!0)))
     }
     ClampToEllipse(t, e)
     {
         var i = t.X;
-        r = t.Y;
-        s = this.LimitA;
+        s = t.Y;
+        r = this.LimitA;
         o = this.LimitB;
-        return !!(e && i * i / (s * s) + r * r / (o * o) <= 1) || (e = s * o / Math.sqrt(o * o * i * i + s * s * r * r), t.MultiplyEqual(e), !1)
+        return !!(e && i * i / (r * r) + s * s / (o * o) <= 1) || (e = r * o / Math.sqrt(o * o * i * i + r * r * s * s), t.MultiplyEqual(e), !1)
     }
 }
 exports.KurotatoTreasureBoxTrackedMarker = KurotatoTreasureBoxTrackedMarker;

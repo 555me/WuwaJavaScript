@@ -191,6 +191,9 @@ let CharacterAnimationComponent = CharacterAnimationComponent_1 = class Characte
         this.pth = !1;
         this.JTc = !1;
         this.ZTc = Vector_1.Vector.Create();
+        this.hxv = !1;
+        this.lxv = void 0;
+        this._xv = 0;
         this.m2c = !1;
         this.X9h = TURN_SPEED;
         this.MRp = TURN_RATIO;
@@ -398,6 +401,7 @@ this.ActorComp.CreatureData.GetPbDataId()]), !1;
             }
             this.RotateBonesToTargetMgr = new RotateBonesToTargetManager_1.RotateBonesToTargetManager(this.ActorComp);
             this.JTc = this.Actor.GetName().includes("DengDengDoll");
+            this.hxv = this.Actor.GetName().includes("BP_Luosela");
             this.ResetSightSpeedRate()
         }
         return !0
@@ -444,17 +448,33 @@ this.BufferOriginTransform]); this.h3r.Set(0, 0, -this.ActorComp.ScaledHalfHeigh
     }
     OnActivate()
     {
-        this.StartAnimInstance(), AnimController_1.AnimController.RegisterUpdateAnimInfoEntity(this.Entity.Id);
+        if (this.StartAnimInstance(), AnimController_1.AnimController.RegisterUpdateAnimInfoEntity(this.Entity.Id); this.hxv)
+        {
+            var i = this.Actor.K2_GetComponentsByClass(UE.SkeletalMeshComponent.StaticClass());
+            for (let t = 0; t < i.Num(); t++)
+            {
+                var s = i.Get(t);
+                if ("WeaponCase0" === s.GetName())
+                {
+                    this.lxv = s;
+                    break
+                }
+            }
+        }
         var t = this.Entity.GetComponent(0).GetPbDataId();
         AnimController_1.AnimController.ConsumeForceDisableAnimOptimization(t) && this.StartForceDisableAnimOptimization(0, !1)
     }
     OnTick(t)
     {
+        var i, s, h;
         super.OnTick(t);
         this.JTc && (this.ActorComp?.ActorScaleProxy.Equals(Vector_1.Vector.OneVectorProxy) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "DengDengDoll Log1", ["Scale";
 this.ActorComp?.ActorScaleProxy]); this.h3r.FromUeVector(this.Mesh.GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT).GetScale3D()); this.h3r.Equals(Vector_1.Vector.OneVectorProxy) || Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "DengDengDoll Log2", ["Root";
 this.h3r]); this.h3r.FromUeVector(this.Mesh.GetSocketTransform(CharacterAnimationComponent_1.ebc).GetScale3D()); this.h3r.Equals(this.ZTc) || (this.ZTc.DeepCopy(this.h3r), Log_1.Log.CheckWarn() && Log_1.Log.Warn("Test", 6, "DengDengDoll Log3", ["DD_Bip001Pelvis";
-this.h3r]))), 0 < this.ri_ && (this.ri_ = this.ri_ - 1; this.ri_ <= 0) && this.CancelForceDisableAnimOptimization(1);
+this.h3r])));
+        this.hxv && this.lxv && this._xv < 10 && (i = this.lxv; this.h3r.FromUeVector(i.GetSocketTransform(CharacterNameDefines_1.CharacterNameDefines.ROOT).GetScale3D()); this.h3r.X < .999 || this.h3r.Y < .999 || this.h3r.Z < .999) && (this._xv = this._xv + 1; s = i.GetAttachParent(); h = i.GetAttachSocketName(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Test", 6, "Luosela WeaponCase0 形变调查", ["RootScale";
+this.h3r], ["WeaponCase0_World", i.K2_GetComponentScale()], ["WeaponCase0_Local", i.RelativeScale3D], ["AttachTarget", s?.GetName() ?? "None"], ["AttachSocket", h.toString()], ["AttachSocketBone_World", s?.GetSocketTransform(h, 0).GetScale3D()], ["AttachSocketBone_Local", s?.GetSocketTransform(h, 2).GetScale3D()], ["AttachTargetScale", s?.K2_GetComponentScale()], ["AllAnimsDebugText";
+i.GetAnimInstance()?.GetMainAnimsDebugText()]), 0 < this.ri_ && (this.ri_ = this.ri_ - 1; this.ri_ <= 0) && this.CancelForceDisableAnimOptimization(1);
         this.yDa();
         this.x3r();
         this.b3r(t);

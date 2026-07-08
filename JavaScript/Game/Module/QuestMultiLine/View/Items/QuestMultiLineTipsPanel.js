@@ -47,7 +47,7 @@ this.Twp]]
         i = QuestMultiLineUtils_1.QuestMultiLineUtils.IsMultiPersonAvatar(this.Si_);
         this.GetTexture(0).SetUIActive(!i);
         this.GetTexture(9).SetUIActive(i), i ? this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetMultiPersonAvatarTexture(this.Si_); this.GetTexture(9)) : this.SetTextureByPath(QuestMultiLineUtils_1.QuestMultiLineUtils.GetComponentIconTexture(this.Si_); this.GetTexture(0));
-        i = this.Si_.ComponentQualityFrame, i ? (this.GetSprite(8).SetUIActive(!0); this.SetSpriteByPath(i; this.GetSprite(8), !1)) : this.GetSprite(8).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.Si_.TipsTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2); this.Si_.TipsArea), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); this.Si_.TipsStatusDesc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); this.Si_.TipsDesc);
+        i = this.Si_.HeadIconBgInTip, i ? (this.GetSprite(8).SetUIActive(!0); this.SetSpriteByPath(i; this.GetSprite(8), !1)) : this.GetSprite(8).SetUIActive(!1), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(1); this.Si_.TipsTitle), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2); this.Si_.TipsArea), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4); this.Si_.TipsStatusDesc), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5); this.Si_.TipsDesc);
         i = QuestMultiLineConfig_1.QuestMultiLineConfig.GetComponentStatusConfigById(this.Si_.StatusType).StatusIcon;
         i ? (this.GetSprite(3).SetUIActive(!0); this.SetSpriteByPath(i; this.GetSprite(3), !1)) : this.GetSprite(3).SetUIActive(!1)
     }

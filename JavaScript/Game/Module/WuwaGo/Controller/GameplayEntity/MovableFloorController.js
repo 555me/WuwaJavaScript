@@ -26,7 +26,7 @@ class MovableFloorController extends GameplayEntityControllerBase_1.GameplayEnti
     }
     OnCreate()
     {
-        return !!super.OnCreate() && (this.RegisterAttachedGridMoveParticipant(), !0)
+        return !!super.OnCreate() && (this.ResetActorToEntityConfigInitialTransform(); this.RegisterAttachedGridMoveParticipant(), !0)
     }
     OnDestroy()
     {

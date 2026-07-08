@@ -292,7 +292,7 @@ this.uWa]]
     {
         Platform_1.Platform.IsCloudGame() || Info_1.Info.IsHomeConsolePlatform() ? this.GetItem(9)?.SetUIActive(!1) : (this.XUg = new ButtonItem_1.ButtonItem(this.GetItem(9)); this.XUg.SetFunction(this.PCg); this.X6d());
         this.Ivt.SelectToggleByIndex(0, !0);
-        this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad());
+        this.GetButton(6)?.RootUIComp.SetUIActive(Info_1.Info.IsMobileInputModel() && Info_1.Info.IsInGamepad() && GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading);
         ModelManager_1.ModelManager.MenuModel.HasApplyRecommendData = !1
     }
     OnBeforeDestroy()

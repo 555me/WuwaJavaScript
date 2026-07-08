@@ -29,43 +29,44 @@ class WuWaGoFactory
     {
         t?.IsValid() && WuWaGoFactory.Ox0.get(t)?.()
     }
-    static async CreateRole(t, e, o)
+    static async CreateRole(t, e, r)
     {
-        var r = WuWaGoGlobal_1.WuWaGoGlobal.GetRoleClassPath(t);
-        if (!r || StringUtils_1.StringUtils.IsBlank(r)) Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "创建角色失败，找不到RoleClass", ["type", t]);
+        var o = WuWaGoGlobal_1.WuWaGoGlobal.GetRoleClassPath(t);
+        if (!o || StringUtils_1.StringUtils.IsBlank(o)) Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "创建角色失败，找不到RoleClass", ["type", t]);
         else
         {
             const a = new CustomPromise_1.CustomPromise;
-            ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.Class; t =>
+            ResourceSystem_1.ResourceSystem.LoadAsync(o, UE.Class; t =>
             {
                 a.SetResult(t)
             });
-            r = await a.Promise;
-            o = Transform_1.Transform.Create(o.Quaternion(), e, Vector_1.Vector.OneVector);
-            r = ActorSystem_1.ActorSystem.Get(r, o.ToUeTransform(), void 0);
-            if (r?.IsValid())
+            o = await a.Promise;
+            r = Transform_1.Transform.Create(r.Quaternion(), e, Vector_1.Vector.OneVector);
+            o = ActorSystem_1.ActorSystem.Get(o, r.ToUeTransform(), void 0);
+            if (o?.IsValid())
             {
-                GlobalData_1.GlobalData.IsPlayInEditor && r.SetActorLabel(`WuWaGo_RoleActor_${e.X}_${e.Y}_` + e.Z);
-                o = r.K2_GetActorLocation();
-                if (o.Z -= r.Mesh?.RelativeLocation.Z ?? 0, r.K2_SetActorLocation(o, !1, void 0, !0), r.AIControllerClass?.IsValid() || (r.AIControllerClass = UE.KuroAIController.StaticClass()), r.SpawnDefaultController(), r.Kuro_SetRole(2); r.RenderType = "AircraftSoldiers" === t ? 0 : 2, r.CharRenderingComponent?.IsValid() && !r.CharRenderingComponent.CheckInit() && r.CharRenderingComponent.Init(r.RenderType), r.Mesh?.IsValid())
+                GlobalData_1.GlobalData.IsPlayInEditor && o.SetActorLabel(`WuWaGo_RoleActor_${e.X}_${e.Y}_` + e.Z);
+                r = e.Z - (o.Mesh?.RelativeLocation.Z ?? 0);
+                e = Vector_1.Vector.Create(e.X, e.Y, r).ToUeVector();
+                if (o.D_K2_SetActorLocation(e, !1, void 0, !0), o.AIControllerClass?.IsValid() || (o.AIControllerClass = UE.KuroAIController.StaticClass()), o.SpawnDefaultController(), o.Kuro_SetRole(2); o.RenderType = "AircraftSoldiers" === t ? 0 : 2, o.CharRenderingComponent?.IsValid() && !o.CharRenderingComponent.CheckInit() && o.CharRenderingComponent.Init(o.RenderType), o.Mesh?.IsValid())
                 {
-                    r.SetActorEnableCollision(!1);
-                    e = WuWaGoGlobal_1.WuWaGoGlobal.GetRoleAnimClassPath(t);
-                    if (e && !StringUtils_1.StringUtils.IsBlank(e))
+                    o.SetActorEnableCollision("AircraftSoldiers" === t);
+                    r = WuWaGoGlobal_1.WuWaGoGlobal.GetRoleAnimClassPath(t);
+                    if (r && !StringUtils_1.StringUtils.IsBlank(r))
                     {
                         const i = new CustomPromise_1.CustomPromise;
-                        ResourceSystem_1.ResourceSystem.LoadAsync(e, UE.Class; t =>
+                        ResourceSystem_1.ResourceSystem.LoadAsync(r, UE.Class; t =>
                         {
                             i.SetResult(t)
                         });
-                        o = await i.Promise;
-                        t = (r.Mesh.SetAnimClass(o), r.Mesh.GetAnimInstance());
+                        e = await i.Promise;
+                        t = (o.Mesh.SetAnimClass(e), o.Mesh.GetAnimInstance());
                         t && (t.bInBattleState = !0)
                     }
                 }
-                e = r.CharacterMovement;
-                o = (e && (e.GravityScale = 2; e.SetMovementMode(1, 0)), r.Mesh?.GetAnimInstance());
-                return o && o?.OnComponentStart(), r
+                r = o.CharacterMovement;
+                e = (r && (r.GravityScale = 2; r.SetMovementMode(1, 0)), o.Mesh?.GetAnimInstance());
+                return e && e?.OnComponentStart(), o
             }
         }
     }
@@ -73,36 +74,36 @@ class WuWaGoFactory
     {
         return t.CharRenderingComponent?.Destroy(), ActorSystem_1.ActorSystem.Put("WuWaGoFactory.DestroyRole", t)
     }
-    static async CreateGridLinkApplique(t, e, o, r)
+    static async CreateGridLinkApplique(t, e, r, o)
     {
-        if (r?.IsValid())
+        if (o?.IsValid())
         {
             t = WuWaGoGlobal_1.WuWaGoGlobal.GetAppliqueMaterialPath(t);
-            if (t) return WuWaGoFactory.XR0(t, e, o, r)
+            if (t) return WuWaGoFactory.XR0(t, e, r, o)
         }
     }
-    static async CreateCanMoveTipsApplique(t, e, o)
+    static async CreateCanMoveTipsApplique(t, e, r)
     {
-        if (o?.IsValid() && o?.IsValid())
+        if (r?.IsValid() && r?.IsValid())
         {
-            var r = WuWaGoGlobal_1.WuWaGoGlobal.Setting.CanMoveGridTipsMaterial1.ToAssetPathName();
-            if (r) return WuWaGoFactory.XR0(r, t, e, o)
+            var o = WuWaGoGlobal_1.WuWaGoGlobal.Setting.CanMoveGridTipsMaterial1.ToAssetPathName();
+            if (o) return WuWaGoFactory.XR0(o, t, e, r)
         }
     }
-    static async XR0(t, e, o, r)
+    static async XR0(t, e, r, o)
     {
-        if (r?.IsValid())
+        if (o?.IsValid())
         {
             var a = ActorSystem_1.ActorSystem.Get(UE.Actor.StaticClass(), void 0, void 0);
             if (a?.IsValid())
             {
                 GlobalData_1.GlobalData.IsPlayInEditor && a.SetActorLabel(`WuWaGo_AppliqueActor_${e.X}_${e.Y}_` + e.Z), a.AddComponentByClass(UE.SceneComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1);
                 var i = WuWaGoGlobal_1.WuWaGoGlobal.Setting.SingleGridSize / 100;
-                o = Transform_1.Transform.Create(o.Quaternion(), e, Vector_1.Vector.Create(i, i, i));
-                e = (a.D_K2_SetActorTransform(o.ToUeTransform(), !1, void 0, !0), a.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
+                r = Transform_1.Transform.Create(r.Quaternion(), e, Vector_1.Vector.Create(i, i, i));
+                e = (a.D_K2_SetActorTransform(r.ToUeTransform(), !1, void 0, !0), a.AddComponentByClass(UE.StaticMeshComponent.StaticClass(), !1, MathUtils_1.MathUtils.DefaultTransform, !1));
                 if (e?.IsValid())
                 {
-                    e.SetStaticMesh(r);
+                    e.SetStaticMesh(o);
                     const s = new CustomPromise_1.CustomPromise;
                     ResourceSystem_1.ResourceSystem.LoadAsync(t, UE.MaterialInstance; t =>
                     {

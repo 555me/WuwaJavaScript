@@ -170,7 +170,7 @@ class BulletCollisionUtil
     static prh(t, l, e, o)
     {
         var i = t.EffectOnHit.get(9);
-        return !StringUtils_1.StringUtils.IsBlank(i) && e?.HasTag(501201e3) ? i : (e = t.EffectOnHit.get(12), !StringUtils_1.StringUtils.IsBlank(e) && o?.GetComponent(222)?.HasTag(412116357) ? e : t.EffectOnHit.get(l ? 7 : 4))
+        return !StringUtils_1.StringUtils.IsBlank(i) && e?.HasTag(501201e3) ? i : (e = t.EffectOnHit.get(12), !StringUtils_1.StringUtils.IsBlank(e) && o?.GetComponent(222)?.HasTag(412116357) ? e : l ? t.EffectOnHit.get(7) ?? t.EffectOnHit.get(4) : t.EffectOnHit.get(4))
     }
     static Aha(t, l)
     {

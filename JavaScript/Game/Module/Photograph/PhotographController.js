@@ -646,7 +646,8 @@ this.xMa.get(t)?.BehaviorNode?.NodeId], ["NewBehaviorTree", e?.NodeId]) : (this.
     }
     static PrepareFightPhotoCapture()
     {
-        var t = ModelManager_1.ModelManager.FightPhotoModel.GetFightPhotoExtraOption(1);
+        var t = ActivityControllerHolder_1.ActivityControllerHolder.FightPhotoController.GetCameraShotActor();
+        t = (t && t.SetActorHiddenInGame(!1), ModelManager_1.ModelManager.FightPhotoModel.GetFightPhotoExtraOption(1));
         void 0 !== t && 0 !== t && (t = ConfigManager_1.ConfigManager.PhotographConfig.GetFightPhotoFrameStyleConfigById(t)) && PhotographController.esv(t, !1)
     }
     static OnFightPhotoCaptured()

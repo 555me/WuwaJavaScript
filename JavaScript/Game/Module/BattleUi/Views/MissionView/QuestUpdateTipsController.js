@@ -61,7 +61,7 @@ class QuestUpdateTipsController extends MissionPanelControllerBase_1.MissionPane
     {
         this.$pt.Clear();
         this.jZe.Destroy();
-        this.rct?.Remove()
+        this.rct && TimerSystem_1.TimerSystem.Has(this.rct) && this.rct?.Remove()
     }
     AddEvents()
     {

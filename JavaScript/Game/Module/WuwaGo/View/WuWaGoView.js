@@ -47,8 +47,7 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
         this.ECv = !1;
         this.lqt = () =>
         {
-            this.CW0();
-            this.pW0()
+            this.CW0()
         };
         this.vW0 = t =>
         {
@@ -61,6 +60,10 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
             this.brv();
             this.Prv()
         };
+        this.rBv = t =>
+        {
+            this.brv()
+        };
         this.EW0 = t =>
         {
             this.wrv = t;
@@ -72,9 +75,14 @@ class WuWaGoView extends UiTickViewBase_1.UiTickViewBase
             this.brv();
             this.Arv();
             this.gDv();
-            this.lqe?.SetCloseButtonInteractive(!t);
-            this.lqe?.SetRightTopButtonsVisible(!t);
+            this.oBv();
             this.Prv()
+        };
+        this.tBv = (t, e) =>
+        {
+            this.Arv();
+            this.oBv();
+            this.brv()
         };
         this.fDv = () =>
         {
@@ -148,7 +156,6 @@ this.fDv]]
         this.GetItem(13)?.SetUIActive(!1);
         var t = WuWaGoGlobal_1.WuWaGoGlobal.Setting;
         t && (this.mW0 = t.HoverMinPixel; this.gW0 = t.SwipeMinPixelDistance);
-        this.pW0();
         this.ICv(!1);
         this.Drv();
         this.brv();
@@ -176,12 +183,14 @@ this.fDv]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.vW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.SW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.EW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.Urv);
-        this.CW0()
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.vW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.SW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.rBv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.EW0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.Urv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.tBv);
+        this.CW0();
+        this.Arv();
+        this.oBv()
     }
     OnRemoveEventListener()
     {
-        this.qW0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.vW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.SW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.EW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.Urv)
+        this.qW0(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.InputControllerChange; this.lqt), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoInteractionAvailable; this.vW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoPlayTipAvailable; this.SW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoMainControlInputAcceptingChanged; this.rBv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoProgressUpdate; this.Hmp), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoRollbackAvailable; this.EW0), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoCinematicPlayingChanged; this.Urv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged; this.tBv)
     }
     ICv(t)
     {
@@ -189,11 +198,20 @@ this.fDv]]
     }
     brv()
     {
-        this.GetButton(6)?.SetSelfInteractive(!this.urv && this.Lrv)
+        this.GetButton(6)?.SetSelfInteractive(this.Lrv && ControllerHolder_1.ControllerHolder.WuWaGoController.CanUsePlayTip())
     }
     Arv()
     {
-        this.GetButton(10)?.SetSelfInteractive(!this.urv && this.wrv)
+        this.GetButton(10)?.SetSelfInteractive(!this.urv && !this.nBv() && this.wrv)
+    }
+    nBv()
+    {
+        return ControllerHolder_1.ControllerHolder.WuWaGoController.IsDamageBatchActive()
+    }
+    oBv()
+    {
+        this.lqe?.SetCloseButtonInteractive(!this.urv && !this.nBv());
+        this.lqe?.SetRightTopButtonsVisible(!this.urv)
     }
     gDv()
     {
@@ -291,16 +309,6 @@ this.fDv]]
         this.SCv = 0;
         this.MCv = !1
     }
-    pW0()
-    {
-        var t = this.GetText(9);
-        t && (t.SetRichText(!0), LguiUtil_1.LguiUtil.SetLocalTextNew(t; this.jW0()))
-    }
-    jW0()
-    {
-        var t = WuWaGoGlobal_1.WuWaGoGlobal.Setting;
-        return t ? Info_1.Info.IsInTouch() ? t.BottomTipsKeyTouch : Info_1.Info.IsInGamepad() ? t.BottomTipsKeyGamepad : t.BottomTipsKeyKeyBoard : ""
-    }
     OnTick(t)
     {
         var e;
@@ -327,7 +335,7 @@ this.fDv]]
     }
     async LCv()
     {
-        if (!this.ECv)
+        if (!this.ECv && ControllerHolder_1.ControllerHolder.WuWaGoController.CanUsePlayTip())
         {
             this.ECv = !0;
             try
@@ -344,10 +352,8 @@ this.PlaySequenceAsync("Talk_Out", !0)])
     }
     Prv()
     {
-        var t;
-        e = this.urv || this.Lrv;
-        i = this.GetItem(5);
-        e && (t = this.GetText(8)) && LguiUtil_1.LguiUtil.SetLocalTextNew(t, WuWaGoGlobal_1.WuWaGoGlobal.Setting.PlayTipsBubbleText), i?.SetUIActive(e)
+        var t = this.urv || this.Lrv;
+        this.GetItem(5)?.SetUIActive(t)
     }
     Drv()
     {

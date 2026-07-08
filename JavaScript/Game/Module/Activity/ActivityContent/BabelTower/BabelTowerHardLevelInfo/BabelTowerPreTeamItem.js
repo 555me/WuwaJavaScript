@@ -53,7 +53,7 @@ this.N8e]]
         {
             var i, r;
             s = h[t];
-            this.tEi[t] = !!s, s ? (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s); t = a && this.tEi[t]; r = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInGamePlay(s, "BabelTower"); s = {
+            this.tEi[t] = !!s, s ? (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(s); t = a && this.tEi[t]; r = ModelManager_1.ModelManager.RoleModel.GetRoleSkillBranchIndexInGamePlay(s, "Normal"); s = {
                 Type: 2,
                 ItemConfigId: s,
                 SkinId: o.GetRoleDataById(s)?.RoleSkinId ?? 0,

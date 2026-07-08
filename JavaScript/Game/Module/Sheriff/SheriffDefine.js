@@ -56,14 +56,11 @@ class SheriffAnomalyInfo
         this.ClueIds = t.Gi0 ? [...t.Gi0] : this.ClueIds, t.Oi0 && this.DoProgressIdLogic(t.Oi0);
         this.Progress = this.yI0();
         this.EndingId = t.ax1;
-        s = MathUtils_1.MathUtils.LongToNumber(t.i4m) / CommonDefine_1.MILLIONSECOND_PER_SECOND;
-        this.NeedOpenReport = this.HasInit && 0 === this.EndingTime && 0 != s && 0 !== this.EndingId;
-        this.HasInit = !0;
-        this.EndingTime = s;
-        this.IsActivated = t.wp0;
-        s = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId);
-        this.CriminalId = s?.CriminalId ?? 0;
-        this.MarkId = s?.MarkId ?? 0;
+        var s = MathUtils_1.MathUtils.LongToNumber(t.i4m) / CommonDefine_1.MILLIONSECOND_PER_SECOND;
+        i = 0 !== (ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId))?.MarkId;
+        i = (this.NeedOpenReport = this.HasInit && 0 === this.EndingTime && 0 != s && i; this.HasInit = !0; this.EndingTime = s; this.IsActivated = t.wp0, ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(this.AnomalyId));
+        this.CriminalId = i?.CriminalId ?? 0;
+        this.MarkId = i?.MarkId ?? 0;
         this.IsUnlocked = t.kZ0;
         this.State = this.CalAnomalyState()
     }

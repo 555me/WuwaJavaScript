@@ -39,7 +39,7 @@ class ActivityRecommendItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UISprite], [16, UE.UIItem], [17, UE.UISprite]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UIText], [4, UE.UIText], [5, UE.UIItem], [6, UE.UISprite], [7, UE.UISprite], [8, UE.UIText], [9, UE.UIHorizontalLayout], [10, UE.UIItem], [11, UE.UIButtonComponent], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UIItem], [15, UE.UISprite], [16, UE.UIItem], [17, UE.UISprite], [18, UE.UIItem]];
         this.BtnBindInfo = [[11;
 this.Wpa], [12;
 this.wV0]]
@@ -69,6 +69,7 @@ this.wV0]]
         this.H3e?.GetRootUiItem()?.SetUIActive(0 < t.RewardList.length);
         this.GetButton(11).RootUIComp.SetUIActive(t.ShowJumpBtn);
         this.GetButton(12).RootUIComp.SetUIActive(t.ShowPreOpenBtn);
+        this.GetItem(18).SetUIActive(t.ShowLockedBtn);
         this.GetItem(13).SetUIActive(t.ShowDownMask);
         this.GetItem(14).SetUIActive(!t.IsMainQuestFinished)
     }

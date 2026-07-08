@@ -244,20 +244,19 @@ class ComposeCarryOnView extends UiViewBase_1.UiViewBase
         };
         this.OTi = () =>
         {
-            var t = 5 === ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType;
-            switch (this.GetItem(33)?.SetUIActive(!t); this.GetItem(3)?.SetUIActive(!t), ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType)
+            switch (this.vNt.SetActive(!1); this.MNt.SetActive(!1), ModelManager_1.ModelManager.ComposeModel.CurrentComposeListType)
             {
                 case 1:
                     this.vNt.UpdateData(20; this.LNt());
-                    var i = this.vNt.GetUniqueIdByGroupId(20);
-                    i = (this.MNt.SetFilterUniqueId(i); this.MNt.SetResultDataDirty(); this.MNt.UpdateData(20; this.LNt()); this.MNt.GetUniqueIdByGroupId(20));
-                    this.vNt.SetSortUniqueId(i);
+                    var t = this.vNt.GetUniqueIdByGroupId(20);
+                    t = (this.MNt.SetFilterUniqueId(t); this.MNt.SetResultDataDirty(); this.MNt.UpdateData(20; this.LNt()); this.MNt.GetUniqueIdByGroupId(20));
+                    this.vNt.SetSortUniqueId(t);
                     break;
                 case 2:
                     this.vNt.UpdateData(22; this.LNt());
-                    i = this.vNt.GetUniqueIdByGroupId(22);
-                    i = (this.MNt.SetFilterUniqueId(i); this.MNt.SetResultDataDirty(); this.MNt.UpdateData(22; this.LNt()); this.MNt.GetUniqueIdByGroupId(22));
-                    this.vNt.SetSortUniqueId(i);
+                    t = this.vNt.GetUniqueIdByGroupId(22);
+                    t = (this.MNt.SetFilterUniqueId(t); this.MNt.SetResultDataDirty(); this.MNt.UpdateData(22; this.LNt()); this.MNt.GetUniqueIdByGroupId(22));
+                    this.vNt.SetSortUniqueId(t);
                     break;
                 case 3:
                     this.MNt.SetResultDataDirty();

@@ -207,6 +207,8 @@ this.oXc()])
         this.InitPlayerData();
         this.RefreshRoleHead();
         this.RefreshExp();
+        this.RefreshChestCount(ModelManager_1.ModelManager.KurotatoModel.BattleData.GetChestCount());
+        this.RefreshLevelUpCount(ModelManager_1.ModelManager.KurotatoModel.BattleData.GetUpgradeCount());
         this.RefreshCurrencyNum(ModelManager_1.ModelManager.KurotatoModel.BattleData.GetCurrencyCount());
         this.RefreshSpareGold(ModelManager_1.ModelManager.KurotatoModel.BattleData.GetSpareGold())
     }
@@ -219,11 +221,11 @@ this.oXc()])
     }
     RefreshExp()
     {
-        var t, i, e;
-        s = ModelManager_1.ModelManager.KurotatoModel;
-        h = ConfigManager_1.ConfigManager.KurotatoConfig;
-        r = s.GetCurLevelId();
-        0 === r ? this.uAv(0) : (t = s.BattleData.GetRoleLevel(); i = s.GetCurWaveStartLevel(); s = s.BattleData.GetRoleExp(); r = h.GetLevelConfig(r); e = h.GetMaxLevel(r.ActivityId), t <= 0 ? this.uAv(0) : e <= t ? this.uAv(1) : (e = h.GetExpByLevel(t, r.ActivityId); h = h.GetExpByLevel(t + 1, r.ActivityId); this.uAv((s - e) / (h - e))); this.GetText(14).SetText(t.toString()); this.aUp.SetUiActive(i < t); this.aUp.Refresh(t - i))
+        var t, i;
+        e = ModelManager_1.ModelManager.KurotatoModel;
+        s = ConfigManager_1.ConfigManager.KurotatoConfig;
+        h = e.GetCurLevelId();
+        0 === h ? this.uAv(0) : (t = e.BattleData.GetRoleLevel(); e = e.BattleData.GetRoleExp(); h = s.GetLevelConfig(h); i = s.GetMaxLevel(h.ActivityId), t <= 0 ? this.uAv(0) : i <= t ? this.uAv(1) : (i = s.GetExpByLevel(t, h.ActivityId); s = s.GetExpByLevel(t + 1, h.ActivityId); this.uAv((e - i) / (s - i))); this.GetText(14).SetText(t.toString()))
     }
     uAv(t)
     {
@@ -242,8 +244,7 @@ this.oXc()])
     RefreshSpareGold(t; i = 0)
     {
         this.GetText(4).SetText(t.toString());
-        this.GetItem(24).SetUIActive(0 < t);
-        this.GetItem(5).SetUIActive(0 < i), 0 < i && (this.GetText(6).SetText("+" + i); this.Hea.PlayOrReplaySequenceByName("Coin02"));
+        this.GetItem(24).SetUIActive(0 < t), 0 < i && (this.GetText(6).SetText("+" + i); this.Hea.PlayOrReplaySequenceByName("Coin02"));
         this.GetItem(3).SetUIActive(i < 0), i < 0 && this.Hea.PlayOrReplaySequenceByName("CoinX2")
     }
     RefreshComboNum(t)
@@ -255,9 +256,10 @@ this.oXc()])
         this.sUp.SetUiActive(0 < t);
         this.sUp.Refresh(t), i && this.sUp.PlayAcquireAnim()
     }
-    PlayLevelUpCountAcquireAnim()
+    RefreshLevelUpCount(t; i = !1)
     {
-        this.aUp.PlayAcquireAnim()
+        this.aUp.SetUiActive(0 < t);
+        this.aUp.Refresh(t), i && this.aUp.PlayAcquireAnim()
     }
     InitPlayerData()
     {

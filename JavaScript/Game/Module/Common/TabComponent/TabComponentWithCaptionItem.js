@@ -189,6 +189,10 @@ class TabComponentWithCaptionItem extends UiPanelBase_1.UiPanelBase
     {
         this.lqe.SetCloseBtnShowState(t)
     }
+    SetHomeBtnShowState(t)
+    {
+        this.lqe.SetHomeBtnShowState(t)
+    }
     SetTabComponentShowState(t)
     {
         this.xqe.RootUIComp.SetUIActive(t)

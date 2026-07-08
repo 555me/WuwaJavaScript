@@ -21,8 +21,7 @@ class NewbieCourseV2RewardBannerPanel extends UiPanelBase_1.UiPanelBase
             var e;
             this.LOe <= 0 || 0 !== (e = ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetWeaponPreviewIdsForActivity(this.LOe)).length && 0 !== (e = this.vq0(e)).length && (e = {
                 WeaponDataList: e,
-                SelectedIndex: 0,
-                WeaponObservers: this.OpenParam
+                SelectedIndex: 0
             }, UiManager_1.UiManager.OpenView("WeaponPreviewView", e))
         }
     }
@@ -44,15 +43,11 @@ this.pq0]]
     }
     vq0(e)
     {
-        var i = ConfigManager_1.ConfigManager.GachaConfig;
-        a = [];
-        for (const n of e)
-        {
-            var r = i?.GetGachaTextureInfo(n);
-            t = new WeaponTrialData_1.WeaponTrialData;
-            r ? t.SetTrialId(r.TrialId) : t.SetTrialId(n), a.push(t)
-        }
-        return a
+        var i, a;
+        r = ConfigManager_1.ConfigManager.WeaponConfig;
+        t = [];
+        for (const n of e) n <= 0 || (i = r?.GetTrialWeaponConfig(n)) && ((a = new WeaponTrialData_1.WeaponTrialData).SetTrialId(i.Id), t.push(a));
+        return t
     }
 }
 exports.NewbieCourseV2RewardBannerPanel = NewbieCourseV2RewardBannerPanel;

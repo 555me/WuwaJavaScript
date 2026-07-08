@@ -11,7 +11,7 @@ class BabelTowerDifficultyRedDot extends RedDotBase_1.RedDotBase
 {
     OnGetEvents()
     {
-        return [EventDefine_1.EEventName.BabelTowerDifficultyLevelClick]
+        return [EventDefine_1.EEventName.BabelTowerDifficultyLevelClick, EventDefine_1.EEventName.BabelTowerDifficultyRedDotUpdate]
     }
     OnCheck(e)
     {

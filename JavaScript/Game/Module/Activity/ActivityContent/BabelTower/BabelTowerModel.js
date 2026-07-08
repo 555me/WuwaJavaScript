@@ -112,6 +112,13 @@ class BabelTowerModel extends ModelBase_1.ModelBase
         for ([e, t] of this.DeTermSelectInfo) 0 !== e && 2 === t.State && r.push(e);
         return r
     }
+    GetAllActiveDeTermList()
+    {
+        var e, t;
+        r = [];
+        for ([e, t] of this.DeTermSelectInfo) 0 === e || 2 !== t.State && 3 !== t.State || r.push(e);
+        return r
+    }
     GetCurrentDeTermStar()
     {
         let e = 0;

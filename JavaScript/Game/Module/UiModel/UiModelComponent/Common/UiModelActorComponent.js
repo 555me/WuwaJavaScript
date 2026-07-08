@@ -148,12 +148,6 @@ let UiModelActorComponent = class UiModelActorComponent extends UiModelComponent
         this.MainMeshComponent?.PlayAnimation(e, !0);
         this.MainMeshComponent?.SetAnimationMode(1)
     }
-    SetMainMeshAnimClass(e)
-    {
-        var t;
-        i = this.MainMeshComponent;
-        i && ((t = i.GetAnimInstance()) && UE.KuroAnimLibrary.EndAnimNotifyStates(t); i.SetAnimClass(e))
-    }
     QN1(e, t; i = 0)
     {
         e.SetSkeletalMesh(t);

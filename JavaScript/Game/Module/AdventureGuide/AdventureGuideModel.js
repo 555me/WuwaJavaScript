@@ -307,7 +307,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
         r = e.Conf.JumpType ?? 0;
         i = e.Conf.InstanceDungeonEntranceId ?? 0;
         t = t.Conf.DungeonId;
-        o = 19 === e.Conf.Secondary;
+        o = 1 === e.Conf.JumpWithSubDungeonId;
         if (1 === r) return n = o ? e.Conf.SubDungeonId : 0;
         this.HandleInstanceDungeonEntranceJump(i, t, n), !0;
         if (2 === r)
@@ -322,7 +322,7 @@ class AdventureGuideModel extends ModelBase_1.ModelBase
     {
         var t = e.Conf.JumpType ?? 0;
         r = e.Conf.InstanceDungeonEntranceId ?? 0;
-        i = 19 === e.Conf.Secondary;
+        i = 1 === e.Conf.JumpWithSubDungeonId;
         if (1 === t)
         {
             const n = e.Conf.DungeonId ?? 0;

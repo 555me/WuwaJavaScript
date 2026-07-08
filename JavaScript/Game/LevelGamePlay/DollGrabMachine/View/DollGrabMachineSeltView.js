@@ -85,30 +85,9 @@ this.qW1]]
     LGd()
     {
         this.FU0?.SetUIActive(!1);
-        var e = [];
-        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
-        if (i && 0 !== i.length)
-        {
-            this.OU0?.SetUIActive(!1);
-            this.NU0?.SetUIActive(!0);
-            this.YN0?.SetUIActive(!0);
-            for (const o of i)
-            {
-                var t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(o);
-                if (t && 0 < t.size)
-                    for (var [r, s] of t) e.push(
-                    {
-                        ItemId: r,
-                        Count: s
-                    })
-            }
-            this.Sui?.RefreshByData(e)
-        }
-        else this.OU0?.SetUIActive(!0);
-        this.NU0?.SetUIActive(!1);
-        this.YN0?.SetUIActive(!1);
-        i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount;
-        0 === i ? this.ij0?.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.kMv, "PrefabTextItem_3391462024_Text", i)
+        var e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentDropItemList;
+        e = (e && 0 !== e.length ? (this.OU0?.SetUIActive(!1); this.NU0?.SetUIActive(!0); this.YN0?.SetUIActive(!0); this.Sui?.RefreshByData(e)) : (this.OU0?.SetUIActive(!0); this.NU0?.SetUIActive(!1); this.YN0?.SetUIActive(!1)), ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount);
+        0 === e ? this.ij0?.SetUIActive(!1) : LguiUtil_1.LguiUtil.SetLocalTextNew(this.kMv, "PrefabTextItem_3391462024_Text", e)
     }
     RGd()
     {
@@ -124,10 +103,10 @@ this.qW1]]
                 var i = [];
                 e = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(e.DropId);
                 if (e && 0 < e.size)
-                    for (var [t, r] of e) i.push(
+                    for (var [t, s] of e) i.push(
                     {
                         ItemId: t,
-                        Count: r
+                        Count: s
                     });
                 this.Sui?.RefreshByData(i)
             }

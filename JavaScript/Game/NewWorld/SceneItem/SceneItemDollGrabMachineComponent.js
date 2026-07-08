@@ -65,7 +65,7 @@ let SceneItemDollGrabMachineComponent = SceneItemDollGrabMachineComponent_1 = cl
         this.Whp = [];
         this.Lgp = [];
         this.jU0 = 0;
-        this.$U0 = [];
+        this.$U0 = new Map;
         this.mQo = !1;
         this.Bln = void 0;
         this.fll = -1;
@@ -202,7 +202,11 @@ i.GetName()]), (this.pLp.CheckActorInClawPart(i) || i.IsA(UE.BP_DollActor_C.Stat
     }
     get CurrentDropItemList()
     {
-        return this.$U0
+        return Array.from(this.$U0.entries()).map(([t, i]) => (
+        {
+            ItemId: t,
+            Count: i
+        }))
     }
     get PlayCost()
     {
@@ -270,15 +274,17 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnEnd()
     {
-        return this.mQo && (ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("Exception"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DollGrabMachine", 93, "实体销毁，关闭抓娃娃机");
-        this.pLp?.Dispose();
+        return this.pLp?.Dispose();
         this.pLp = void 0;
         this.$hp.clear();
         this.Whp.length = 0;
         this.Lgp.length = 0;
         this.mQo = !1, ControllerHolder_1.ControllerHolder.DollGrabMachineController.UnregisterDollGrabMachine(this);
         this.ecv = [];
-        this.Hbv = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe), !0
+        this.Hbv = void 0, EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneItemStateChange; this.oFe);
+        this.Ks0 && (TimerSystem_1.TimerSystem.Remove(this.Ks0); this.Ks0 = void 0);
+        this.yG0 && (TimerSystem_1.TimerSystem.Remove(this.yG0); this.yG0 = void 0);
+        this.SG0 && (TimerSystem_1.TimerSystem.Remove(this.SG0); this.SG0 = void 0), !0
     }
     ExecuteTick(t)
     {
@@ -386,7 +392,7 @@ this.EIe?.GetPbDataId()]), !1)
         }
         this.a_v && this.a_v.SetActorEnableCollision(!1);
         this.SwitchLightGroup(3);
-        this.$U0.splice(0; this.$U0.length)
+        this.$U0.clear()
     }
     OnStopDollGrabMachine(t)
     {
@@ -474,7 +480,7 @@ this.EIe?.GetPbDataId()]), !1)
     {
         var t;
         i = this.Lo?.InfiniteModeData?.ScoreReward;
-        if (i) return t = this.EIe.DollGrabMachineInfo?.AMs ?? 0,
+        if (i) return t = this.EndlessRewardData?.HighestScore ?? 0,
         {
             DropId: i.RewardId,
             GetRewardIndex: i.TargetScore > t ? 0 : 1,
@@ -506,16 +512,16 @@ this.EIe?.GetPbDataId()], ["ItemId", h.Id], ["CategoryId", t])
             }
         }
     }
-    yLp(i; s = !1)
+    yLp(e; h = !1)
     {
         var t;
-        s ? ((t = new Protocol_1.Aki.Protocol.Ofp).ox0 = this.EIe.GetCreatureDataId(); t.jfp = i.ItemId, void 0 === i.AddTime || i.AddTime <= 0 || Net_1.Net.Call(18288, t; t =>
+        h ? ((t = new Protocol_1.Aki.Protocol.Ofp).ox0 = this.EIe.GetCreatureDataId(); t.jfp = e.ItemId, void 0 === e.AddTime || e.AddTime <= 0 || Net_1.Net.Call(18288, t; t =>
         {
-            if (void 0 !== t) switch (this.Lgp.includes(i.ItemActor) && this.Lgp.splice(this.Lgp.indexOf(i.ItemActor), 1), t.Q4n)
+            if (void 0 !== t) switch (this.Lgp.includes(e.ItemActor) && this.Lgp.splice(this.Lgp.indexOf(e.ItemActor), 1), t.Q4n)
             {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
-                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, 1e3 * i.AddTime);
-                    this.WU0 ? this.Zs0(i, s) : this.Whp.push(i.ItemId), i.ItemActor.PlayGrabEffect(this.WU0, i.ItemActor.D_K2_GetActorLocation()), i.ItemActor.PlayTimeEffect();
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd, 1e3 * e.AddTime);
+                    this.WU0 ? this.Zs0(e, h) : this.Whp.push(e.ItemId), e.ItemActor.PlayGrabEffect(this.WU0, e.ItemActor.D_K2_GetActorLocation()), e.ItemActor.PlayTimeEffect();
                     break;
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrDollGarbTimeOut:
                     ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("TimeUp");
@@ -523,13 +529,25 @@ this.EIe?.GetPbDataId()], ["ItemId", h.Id], ["CategoryId", t])
                 default:
                     Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[DollGrabMachineComp] 抓取时间球请求失败", ["errorCode", t.Q4n])
             }
-        })) : ((t = new Protocol_1.Aki.Protocol.qfp).ox0 = this.EIe.GetCreatureDataId(); t.jfp = i.ItemId, Net_1.Net.Call(23359, t; t =>
+        })) : ((t = new Protocol_1.Aki.Protocol.qfp).ox0 = this.EIe.GetCreatureDataId(); t.jfp = e.ItemId, Net_1.Net.Call(23359, t; t =>
         {
             if (void 0 !== t) switch (t.Q4n)
             {
                 case Protocol_1.Aki.Protocol.Q4n.KRs:
-                    i.ItemActor.PlayGrabEffectByTransform(this.WU0; this.Hbv);
-                    this.WU0 ? this.Zs0(i, s) : (this.Whp.push(i.ItemId), --this.jU0; this.$U0.push(i.DropId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll; this.jU0, i.DropId), i.ItemActor?.MainDoll && (this.yvv = i); this.jU0 <= 0 && ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("GetAll"));
+                    if (e.ItemActor.PlayGrabEffectByTransform(this.WU0; this.Hbv); this.WU0) this.Zs0(e, h);
+                    else
+                    {
+                        this.Whp.push(e.ItemId), --this.jU0;
+                        var i = [];
+                        for (const s of t.Bxv) i.push(
+                        {
+                            ItemId: s.L8n,
+                            Count: s.n9n
+                        });
+                        this.$U0.has(s.L8n) ? this.$U0.set(s.L8n; this.$U0.get(s.L8n) + s.n9n) : this.$U0.set(s.L8n, s.n9n);
+                        EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGrabDoll; this.jU0, i), e.ItemActor?.MainDoll && (this.yvv = e);
+                        this.jU0 <= 0 && ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("GetAll")
+                    }
                     break;
                 case Protocol_1.Aki.Protocol.Q4n.Proto_ErrDollGarbTimeOut:
                     ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("TimeUp");

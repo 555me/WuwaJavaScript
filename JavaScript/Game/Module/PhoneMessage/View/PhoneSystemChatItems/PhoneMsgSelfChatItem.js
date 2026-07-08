@@ -18,11 +18,11 @@ PublicUtil_1 = require("../../../../Common/PublicUtil");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
+UiAsyncTask_1 = require("../../../../Ui/Base/UiAsyncTask");
 LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 SyncGridProxyAbstract_1 = require("../../../Util/Grid/SyncGridProxyAbstract");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
-UiAsyncTask_1 = require("../../../../Ui/Base/UiAsyncTask");
 PhoneMsgEmojiItem_1 = require("../PhoneMsgEmojiItem");
 PhoneMsgPhraseItem_1 = require("../PhoneMsgPhraseItem");
 SEQ_VOICE_PLAY = "Voice_Play_Loop";
@@ -214,7 +214,7 @@ this.IFc]]
                 s = CommonParamById_1.configCommonParamById.GetIntConfig("OneSecondToSpace") ?? 1;
                 h = CommonParamById_1.configCommonParamById.GetIntConfig("MaxTimeLength") ?? 40;
                 n = new StringBuilder_1.StringBuilder;
-                n.Append(e + "″"), 1 < e && (e = Math.min(e - 1, h), n.Append(" ".repeat(e * s)));
+                1 < e && (h = Math.min(e - 1, h), n.Append(" ".repeat(h * s))), n.Append(e + "″");
                 t.SetText(n.ToString());
                 i.SetText(this.PhoneMsgChatData.ContentStr)
         }
@@ -310,11 +310,12 @@ this.IFc]]
     }
     async PlayVoicePlayingAnimationAsync()
     {
+        this.SkipVoicePlayingAnimation();
         this.LevelSequencePlayer.PlaySequencePurely(SEQ_VOICE_PLAY);
         this.udv = new CustomPromise_1.CustomPromise;
         this._dv = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.udv.SetResult(!0);
+            this.udv?.SetResult(!0);
             this.udv = void 0;
             this._dv = void 0;
             this.StopVoicePlayingAnimation()

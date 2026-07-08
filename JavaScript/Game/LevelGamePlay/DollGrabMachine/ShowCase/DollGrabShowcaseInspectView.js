@@ -9,6 +9,8 @@ CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 StringUtils_1 = require("../../../../Core/Utils/StringUtils");
+EventDefine_1 = require("../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
@@ -42,7 +44,7 @@ class DollGrabShowcaseInspectView extends UiViewBase_1.UiViewBase
         this.nIu = () =>
         {
             var t = [];
-            const i = ControllerHolder_1.ControllerHolder.DollGrabMachineController.ConditionId;
+            const i = ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.ConditionId;
             if (!(i <= 0))
             {
                 var e = ConfigManager_1.ConfigManager.ConditionConfig?.GetGroupConditionIds(i);
@@ -58,19 +60,19 @@ class DollGrabShowcaseInspectView extends UiViewBase_1.UiViewBase
                             if (!StringUtils_1.StringUtils.IsEmpty(o.Description))
                             {
                                 o.AccessId && (r = ConfigManager_1.ConfigManager.GetWayConfig?.GetConfigById(o.AccessId); e = r?.SkipName ?? -1);
-                                const s = {
+                                const n = {
                                     ConditionId: i,
                                     ConditionTextId: o.Description,
                                     IsFinished: !1,
                                     AccessId: o.AccessId,
                                     AccessType: e
                                 };
-                                t.push(s)
+                                t.push(n)
                             }
                         }
                     }
-                    const s = new ConditionGroupData_1.ConditionGroupData(i, t);
-                    UiManager_1.UiManager.OpenView("CommonConditionView", s)
+                    const n = new ConditionGroupData_1.ConditionGroupData(i, t);
+                    UiManager_1.UiManager.OpenView("CommonConditionView", n)
                 }
             }
         }
@@ -152,16 +154,15 @@ this.hsv(), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.InitA
     jqe()
     {
         var e, t;
-        ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && (e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.CurrentScoreRewardData) && (t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.DropId)) ? (this.GetItem(6).SetUIActive(!0); this.GetText(7).SetText(e.GetRewardIndex + "/" + e.NextRewardIndex); t = t.DropPreview.get(InventoryDefine_1.ADVANCED_COIN); this.GetText(8).SetText("x" + t); t = e.GetRewardIndex >= e.NextRewardIndex; this.GetItem(9).SetUIActive(t)) : this.GetItem(6).SetUIActive(!1)
+        ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.IsEndlessMode && (e = ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.CurrentScoreRewardData) && (t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackage(e.DropId)) ? (this.GetItem(6).SetUIActive(!0); this.GetText(7).SetText(e.GetRewardIndex + "/" + e.NextRewardIndex); t = t.DropPreview.get(InventoryDefine_1.ADVANCED_COIN); this.GetText(8).SetText("x" + t); t = e.GetRewardIndex >= e.NextRewardIndex; this.GetItem(9).SetUIActive(t)) : this.GetItem(6).SetUIActive(!1)
     }
     brd()
     {
-        var e = ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.GetBindEndlessDollGrabMachineEntity();
-        let t = !1;
-        i = 0;
-        e && (e = e.Entity.GetComponent(374)) && (i = e.ConditionId; t = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(i.toString(), void 0));
-        this.GetButton(10).RootUIComp.SetUIActive(t);
-        this.rsv.SetActive(!t), t || (e = ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionGroupConfig(i)) && this.rsv.SetTextByTextId(e.HintText)
+        let e = !1;
+        var t = ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.ConditionId;
+        0 < t && (e = ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckCondition(t.toString(), void 0));
+        this.GetButton(10).RootUIComp.SetUIActive(e);
+        this.rsv.SetActive(!e), e || (t = ConfigManager_1.ConfigManager.ConditionConfig?.GetConditionGroupConfig(t)) && this.rsv.SetTextByTextId(t.HintText)
     }
     Mvv()
     {
@@ -172,7 +173,7 @@ this.hsv(), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.InitA
             0 < e.length && ItemRewardController_1.ItemRewardController.OpenCommonRewardView(1009, e, () =>
             {
                 ModelManager_1.ModelManager.DollGrabModel.DollDeliveryRewardData.splice(0, e.length)
-            })
+            }), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "DollGrabShowcaseInspectView")
         })
     }
 }

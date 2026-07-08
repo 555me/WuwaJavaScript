@@ -45,6 +45,10 @@ class QuestTimeComponentConfig
     {
         return this.componentqualityframehold()
     }
+    get HeadIconBgInTip()
+    {
+        return this.headiconbgintip()
+    }
     get TipsQualityBg()
     {
         return this.tipsqualitybg()
@@ -160,33 +164,39 @@ class QuestTimeComponentConfig
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tipsqualitybg(t)
+    headiconbgintip(t)
     {
         var i = this.J7.__offset(this.z7, 20);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tipstitle(t)
+    tipsqualitybg(t)
     {
         var i = this.J7.__offset(this.z7, 22);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tipsdesc(t)
+    tipstitle(t)
     {
         var i = this.J7.__offset(this.z7, 24);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tipsarea(t)
+    tipsdesc(t)
     {
         var i = this.J7.__offset(this.z7, 26);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    tipsstatusdesc(t)
+    tipsarea(t)
     {
         var i = this.J7.__offset(this.z7, 28);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    tipsstatusdesc(t)
+    {
+        var i = this.J7.__offset(this.z7, 30);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -196,12 +206,12 @@ class QuestTimeComponentConfig
     }
     animmovepoint(t, i)
     {
-        var s = this.J7.__offset(this.z7, 30);
+        var s = this.J7.__offset(this.z7, 32);
         return s ? (i || new IntVector2D_1.IntVector2D).__init(this.J7.__indirect(this.J7.__vector(this.z7 + s) + 4 * t); this.J7) : null
     }
     animmovepointLength()
     {
-        var t = this.J7.__offset(this.z7, 30);
+        var t = this.J7.__offset(this.z7, 32);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     GetBranchfinishquestnodeAt(t)
@@ -210,38 +220,38 @@ class QuestTimeComponentConfig
     }
     branchfinishquestnode(t)
     {
-        var i = this.J7.__offset(this.z7, 32);
+        var i = this.J7.__offset(this.z7, 34);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     branchfinishquestnodeLength()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     branchfinishquestnodeArray()
     {
-        var t = this.J7.__offset(this.z7, 32);
+        var t = this.J7.__offset(this.z7, 34);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     ongoingdesc(t)
     {
-        var i = this.J7.__offset(this.z7, 34);
+        var i = this.J7.__offset(this.z7, 36);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     movespeed()
     {
-        var t = this.J7.__offset(this.z7, 36);
+        var t = this.J7.__offset(this.z7, 38);
         return t ? this.J7.readInt32(this.z7 + t) : 2e3
     }
     pathspeed()
     {
-        var t = this.J7.__offset(this.z7, 38);
+        var t = this.J7.__offset(this.z7, 40);
         return t ? this.J7.readInt32(this.z7 + t) : 2e3
     }
     headloopeffect(t)
     {
-        var i = this.J7.__offset(this.z7, 40);
+        var i = this.J7.__offset(this.z7, 42);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

@@ -134,7 +134,7 @@ this.EIe?.GetPbDataId()]), !1)
     }
     OnActivate()
     {
-        ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.RegisterShowcase(this)
+        this.Hte.GetIsSceneInteractionLoadCompleted() ? this.wAm() : EventSystem_1.EventSystem.OnceWithTarget(this.Entity, EventDefine_1.EEventName.OnSceneInteractionShowCompleted; this.wAm), ControllerHolder_1.ControllerHolder.DollGrabShowcaseController.RegisterShowcase(this)
     }
     OnEnable()
     {
@@ -265,7 +265,7 @@ this.GEv()]);
     Tvv(e, t)
     {
         var o = (e.DollShowCaseActor?.CompleteEffectDurationTime ?? 0) * TimeUtil_1.TimeUtil.InverseMillisecond;
-        this.fhv(e, t.ItemId, !1), e.DollShowCaseActor?.SwitchLightState(t.LightIndex, t.IsComplete), t.IsLast && (t.IsComplete && 0 < o ? TimerSystem_1.TimerSystem.Delay(() =>
+        this.fhv(e, t.ItemId, !1), e.DollShowCaseActor?.SwitchLightState(t.LightIndex, t.IsComplete), t.IsLast && (0 < o ? TimerSystem_1.TimerSystem.Delay(() =>
         {
             this.Evv?.();
             this.Evv = void 0
@@ -363,10 +363,10 @@ this.GEv()]);
     }
     wvv(e, t, o, i)
     {
-        var o = Transform_1.Transform.Create(o.D_K2_GetComponentToWorld());
-        t = e.GetIndexByItemId(t);
-        e = (0 <= t && e.DollShowCaseActor?.EffectOffsetLocationList.IsValidIndex(t) && (e = e.DollShowCaseActor?.EffectOffsetLocationList.Get(t)) && (t = Vector_1.Vector.Create(e); o.GetLocation().AdditionEqual(t)), EffectUtil_1.EffectUtil.GetEffectPath("DA_Fx_Group_Sl2_MZ_WaWa_ChuXian"));
-        EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, o.ToUeTransform(), e, "[SceneItemDollGrabShowcaseComponent.PlayDeliveryEffect]", void 0, 3, void 0, void 0, i)
+        var r = Transform_1.Transform.Create();
+        o = (r.SetLocation(o.D_K2_GetComponentLocation()); e.GetIndexByItemId(t));
+        o = (0 <= o && e.DollShowCaseActor?.EffectOffsetLocationList.IsValidIndex(o) && (t = e.DollShowCaseActor?.EffectOffsetLocationList.Get(o)) && (e = Vector_1.Vector.Create(t); r.GetLocation().AdditionEqual(e)), EffectUtil_1.EffectUtil.GetEffectPath("DA_Fx_Group_Sl2_MZ_WaWa_ChuXian"));
+        EffectSystem_1.EffectSystem.SpawnUnloopedEffect(GlobalData_1.GlobalData.World, r.ToUeTransform(), o, "[SceneItemDollGrabShowcaseComponent.PlayDeliveryEffect]", void 0, 3, void 0, void 0, i)
     }
     async Ivv()
     {

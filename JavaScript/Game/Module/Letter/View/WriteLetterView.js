@@ -98,8 +98,9 @@ this.Dfv]]
     }
     Ibi(t)
     {
-        t = t?.Options;
-        (this.sp0?.IsAllShowTalkExhausted() ?? !1) && this.vIv ? (this.sp0?.SetNextButtonVisible(!1); this.GetButton(11)?.RootUIComp.SetUIActive(!1); this.Afv || (this.Afv = !0; this.sFe())) : (this.sp0?.SetNextButtonVisible(!0); this.GetButton(11)?.RootUIComp.SetUIActive(!0)), t && 0 !== t.length && this.Xxn ? (this.GetItem(5)?.SetUIActive(!0); this.Xxn.RefreshByData(t.slice())) : this.GetItem(5)?.SetUIActive(!1)
+        var t = t?.Options;
+        e = 0 < (t?.length ?? 0) && !!this.Xxn;
+        (this.sp0?.IsAllShowTalkExhausted() ?? !1) && this.vIv ? (this.sp0?.SetNextButtonVisible(!1); this.GetButton(11)?.RootUIComp.SetUIActive(!1); this.Afv || (this.Afv = !0; this.sFe())) : (this.sp0?.SetNextButtonVisible(!e); this.GetButton(11)?.RootUIComp.SetUIActive(!e)), t && 0 !== t.length && this.Xxn ? (this.GetItem(5)?.SetUIActive(!0); this.Xxn.RefreshByData(t.slice())) : this.GetItem(5)?.SetUIActive(!1)
     }
     async sFe()
     {

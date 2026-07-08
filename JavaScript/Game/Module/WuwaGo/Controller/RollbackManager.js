@@ -88,13 +88,13 @@ class RollbackManager
     }
     static CaptureAllUnits(t)
     {
-        var s = [];
-        for (const e of t.AllUnits.values())
-        {
-            var i = e.CaptureRollback();
-            i && s.push(i)
-        }
-        return s
+        var s;
+        i = [];
+        e = t.MainControlRole;
+        h = e?.CaptureRollback();
+        h && i.push(h);
+        for (const r of t.AllUnits.values()) r !== e && (s = r.CaptureRollback()) && i.push(s);
+        return i
     }
     async RestoreCapturesAsync(s)
     {
@@ -148,6 +148,7 @@ class RollbackManager
         var t = this.Crv;
         this.Crv = void 0;
         this.XV0.RollbackPreStates.SetSuppressed(!1);
+        this.XV0.RebuildGirdsMap();
         this.XV0.EndGridLinkBatch();
         this.K$0.NotifyGameplayEntityLinkServiceRollbackRestore();
         this.K$0.RestoreDeactivatedRoleControllersFromRollback();

@@ -247,8 +247,8 @@ class FloroRanchModel extends ModelBase_1.ModelBase
     }
     GetActivityDataType(a)
     {
-        var o = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchActivityConfig(a);
-        return o ? o.ActivityType : (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchActivity", ["activityId", a]), 0)
+        var o;
+        return a ? (o = ConfigManager_1.ConfigManager.FloroRanchConfig.GetFloroRanchActivityConfig(a)) ? o.ActivityType : (Log_1.Log.CheckError() && Log_1.Log.Error("FloroRanch", 78, "Invalid FloroRanchActivity", ["activityId", a]), 0) : 0
     }
     GetSkillStorageKeyByActivityType(a)
     {

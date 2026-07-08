@@ -31,9 +31,9 @@ this.$I0]]
     Refresh(i, e, t)
     {
         this.Pe = i;
-        var r, s, n, a, h;
-        o = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(i.AnomalyId);
-        o && (r = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(i.AnomalyId); s = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(i.CriminalId); n = ConfigManager_1.ConfigManager.SheriffConfig?.GetIdentityConfigById(i.Identity)) && s && r && (a = o.State; i = 1 <= i.State; h = 4 === a, LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), 2 <= a ? r.Name : "Sheriff_Unknow_1"); this.Nqe(o, a); this.pI0(i, n, s); 0 === a ? (this.GetItem(7)?.SetUIActive(!0), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(r.UnlockConditionGroupId))) : this.GetItem(7)?.SetUIActive(!1); this.GetItem(9)?.SetUIActive(h))
+        var r, s, n, a;
+        h = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(i.AnomalyId);
+        h && (r = ConfigManager_1.ConfigManager.SheriffConfig?.GetAnomalyConfigById(i.AnomalyId); s = ConfigManager_1.ConfigManager.SheriffConfig?.GetCriminalConfigById(i.CriminalId); i = ConfigManager_1.ConfigManager.SheriffConfig?.GetIdentityConfigById(i.Identity)) && s && r && (a = 4 === (n = h.State), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(1), 2 <= n ? r.Name : "Sheriff_Unknow_1"); this.Nqe(h, n); this.pI0(n, i, s); 0 === n ? (this.GetItem(7)?.SetUIActive(!0), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(8), LevelGeneralCommons_1.LevelGeneralCommons.GetConditionGroupHintText(r.UnlockConditionGroupId))) : this.GetItem(7)?.SetUIActive(!1); this.GetItem(9)?.SetUIActive(a))
     }
     Nqe(i, e)
     {
@@ -41,7 +41,8 @@ this.$I0]]
     }
     pI0(i, e, t)
     {
-        i ? (this.TrySetSpriteByPath(e.IconListData; this.GetSprite(3), !1); this.GetText(4)?.SetUIActive(!1), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), e.Name); i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId); this.GetText(6)?.SetText(i[0][1].toString())) : (this.GetSprite(3)?.SetUIActive(!1); this.GetText(4)?.SetUIActive(!0); this.GetText(4)?.SetText("?"), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), "Sheriff_Unknow_2"), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), "Sheriff_Unknow_3"))
+        var r = 1 <= this.Pe.State;
+        0 !== i && r ? (this.TrySetSpriteByPath(e.IconListData; this.GetSprite(3), !1); this.GetText(4)?.SetUIActive(!1), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), e.Name); i = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreviewItemList(t.DropId); this.GetText(6)?.SetText(i[0][1].toString())) : (this.GetSprite(3)?.SetUIActive(!1); this.GetText(4)?.SetUIActive(!0); this.GetText(4)?.SetText("?"), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(5), "Sheriff_Unknow_2"), LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(6), "Sheriff_Unknow_3"))
     }
     GetKey(i, e)
     {

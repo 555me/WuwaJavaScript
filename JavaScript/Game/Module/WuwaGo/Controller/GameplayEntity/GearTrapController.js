@@ -47,15 +47,21 @@ class GearTrapController extends GameplayEntityControllerBase_1.GameplayEntityCo
     }
     OnCreate()
     {
-        return !!super.OnCreate() && (this.XB0(); this.JF0(); this.Wp0(); this.$p0.HasMoveDirection() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "齿轮未配置初始移动方向", ["entityId";
-this.Entity.Id]); this.ON0(); this.$p0.SetState("关卡.Common.状态.激活"), !0)
+        return !!super.OnCreate() && (this.ResetActorToEntityConfigInitialTransform(); this.XB0(); this.JF0(); this.Wp0(); this.$p0.HasMoveDirection() || Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "齿轮未配置初始移动方向", ["entityId";
+this.Entity.Id]); this.ON0(); this.$p0.SetState("关卡.Common.状态.激活"); this.Kxv(!1), !0)
     }
     OnDestroy()
     {
         super.OnDestroy();
         this.HB0?.UnregisterMoveParticipant(this.jB0);
         this.HB0 = void 0;
-        this.Qp0()
+        this.Qp0();
+        this.Kxv(!0)
+    }
+    Kxv(r)
+    {
+        var t = this.$p0.EntityHandle?.Entity?.GetComponent(219)?.GetActorInSceneInteraction("StaticMesh");
+        t?.IsValid() && t.SetActorEnableCollision(r)
     }
     OnRollbackRestore()
     {
@@ -95,11 +101,16 @@ this.Entity.Id]); this.ON0(); this.$p0.SetState("关卡.Common.状态.激活"), 
         this.$p0.IsActorValid() && (r = this.ResolveGearWorldPosition(r); this.$p0.SetActorWorldLocation(r); this.$p0.SetActorWorldRotation(this.YF0));
         this.$p0.ResetToInitialPosition()
     }
+    async PrepareBeforeBatchExecuteAction()
+    {
+        var r = this.ftv;
+        await this.rJ0(r), await this.ResolvePendingRoundResolution()
+    }
     async OnExecuteAction()
     {
         var r;
         t = this.ftv;
-        e = (await this.rJ0(t), await this.ResolvePendingRoundResolution(); this.zp0(); this.GameData.GetGrid(this.$p0.Position));
+        e = (this.zp0(); this.GameData.GetGrid(this.$p0.Position));
         e ? this.$p0.HasMoveDirection() && (r = this.YB0(e)) ? (this.$p0.SetMoveDirection(r.Direction), await this.eN0(e, r.Direction, t) && await this.Zp0(r.TargetCoordinate, t) && ((e = this.GameData.GetGrid(this.$p0.Position)) && (r = this.YB0(e)) && (this.$p0.SetMoveDirection(r.Direction); this.oJ0(e, r.Direction)), await this.ResolvePendingRoundResolution())) : this.$p0.LogStay() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "齿轮当前位置找不到Grid", ["coordinate";
 this.$p0.Position])
     }

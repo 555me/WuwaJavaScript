@@ -109,7 +109,7 @@ class PlotChildView extends UiPanelBase_1.UiPanelBase
     {
         if (t)
         {
-            s ? await this.ShowAsync() : await this.CreateThenShowByResourceIdAsync(t, e, !1), await this.CreateThenShowByResourceIdAsync(t, e, !1);
+            s ? (this.SetUiParent(e), await this.ShowAsync()) : await this.CreateThenShowByResourceIdAsync(t, e, !1);
             this.LevelSequencePlayer = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem);
             this.LevelSequencePlayer?.PlayLevelSequenceByName("Start", !1);
             this.LevelSequencePlayer?.PlayLevelSequenceByName("Loop", !1);

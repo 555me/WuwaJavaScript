@@ -104,14 +104,17 @@ class LordGymModel extends ModelBase_1.ModelBase
     }
     GetLordGymIsFinish(e)
     {
-        if (this.LordGymRecord.has(e)) return !0;
-        var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(e);
-        if (t)
-            for (const i of this.LordGymRecord.keys())
-            {
-                var r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
-                if (r && (r.PlayId === t.PlayId && r.Difficulty >= t.Difficulty)) return !0
-            }
+        if (e)
+        {
+            if (this.LordGymRecord.has(e)) return !0;
+            var t = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(e);
+            if (t)
+                for (const i of this.LordGymRecord.keys())
+                {
+                    var r = ConfigManager_1.ConfigManager.LordGymConfig?.GetLordGymConfig(i);
+                    if (r && (r.PlayId === t.PlayId && r.Difficulty >= t.Difficulty)) return !0
+                }
+        }
         return !1
     }
     GetMarkIdByLordGymId(e)

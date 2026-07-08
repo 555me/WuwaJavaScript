@@ -32,6 +32,7 @@ class DirectTrainSubActivityViewModel
         this.ConditionGroupId = 0;
         this.HelpId = 0;
         this.ButtonText = "";
+        this.OpenQuestViewOnConfirm = !1;
         this.HighlightList = []
     }
     LoadConfig(e)
@@ -48,6 +49,7 @@ class DirectTrainSubActivityViewModel
             this.ShowRecommend = e.ShowRecommend;
             this.SubTitle = e.SubTitle ?? "";
             this.ButtonText = e.ButtonText ?? "";
+            this.OpenQuestViewOnConfirm = e.OpenQuestViewOnConfirm;
             var r = 1 === ModelManager_1.ModelManager.PlayerInfoModel.GetPlayerGender();
             this.EntryPicPath = r ? e.EntryPicMale ?? "" : e.EntryPicFemale ?? "";
             this.BgPrefabResourceId = r ? e.BgPicMale ?? "" : e.BgPicFemale ?? "";

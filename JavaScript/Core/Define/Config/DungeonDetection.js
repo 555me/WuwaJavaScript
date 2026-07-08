@@ -181,6 +181,10 @@ class DungeonDetection
     {
         return this.instancedungeonentranceid()
     }
+    get JumpWithSubDungeonId()
+    {
+        return this.jumpwithsubdungeonid()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -466,6 +470,11 @@ class DungeonDetection
     instancedungeonentranceid()
     {
         var t = this.J7.__offset(this.z7, 78);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    jumpwithsubdungeonid()
+    {
+        var t = this.J7.__offset(this.z7, 80);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

@@ -8,6 +8,7 @@ const UE = require("ue");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 UiViewBase_1 = require("../../../../Ui/Base/UiViewBase");
+ButtonItem_1 = require("../../../Common/Button/ButtonItem");
 CommonTabComponentData_1 = require("../../../Common/TabComponent/CommonTabComponentData");
 CommonTabData_1 = require("../../../Common/TabComponent/CommonTabData");
 CommonTabTitleData_1 = require("../../../Common/TabComponent/CommonTabTitleData");
@@ -25,6 +26,7 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
         this.iZp = void 0;
         this.rZp = 0;
         this.Cua = 0;
+        this.ZUv = void 0;
         this.fqe = (t, e) =>
         {
             return new KurotatoTabItem_1.KurotatoTabItem
@@ -49,19 +51,18 @@ class KurotatoTabMainView extends UiViewBase_1.UiViewBase
         };
         this.nZp = () =>
         {
-            this.iZp && (this.rZp = 0 === this.rZp ? 1 : 0; this.pqe(this.Cua))
+            this.iZp && (this.rZp = 0 === this.rZp ? 1 : 0; this.exv(); this.pqe(this.Cua))
         }
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIButtonComponent]];
-        this.BtnBindInfo = [[2;
-this.nZp]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
         this.iZp = this.OpenParam;
-        this.iZp && (this.rZp = this.iZp.DefaultIndex), await Promise.all([this.EdC()])
+        this.iZp && (this.rZp = this.iZp.DefaultIndex), await Promise.all([this.EdC();
+this.txv()])
     }
     async EdC()
     {
@@ -85,10 +86,20 @@ this.nZp]]
         });
         this.TabViewComponent = new TabViewComponent_1.TabViewComponent(this.GetItem(1)), await this.Ivt.RefreshTabItemByLengthAsync(this.pua.length)
     }
+    async txv()
+    {
+        this.ZUv = new ButtonItem_1.ButtonItem;
+        this.ZUv.SetFunction(this.nZp), await this.ZUv.CreateThenShowByActorAsync(this.GetItem(2).GetOwner())
+    }
     OnBeforeShow()
     {
-        this.GetButton(2).RootUIComp.SetUIActive(void 0 !== this.iZp && 1 < this.iZp.InstInfos.length);
+        var t = void 0 !== this.iZp && 1 < this.iZp.InstInfos.length;
+        this.ZUv?.SetActive(t), t && this.exv();
         this.Ivt?.SelectToggleByIndex(0, !0)
+    }
+    exv()
+    {
+        this.ZUv?.SetLocalTextNew(0 === this.rZp ? "Kurotato_Save_Old" : "Kurotato_Save_New")
     }
     oZp()
     {

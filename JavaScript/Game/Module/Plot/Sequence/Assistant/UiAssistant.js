@@ -106,11 +106,11 @@ class UiAssistant extends SeqBaseAssistant_1.SeqBaseAssistant
         };
         this.OnQteStart = e =>
         {
-            this.itd.StartSequenceQte(e)
+            3 === this.Model.State && this.itd.EnqueueQteStart(e)
         };
         this.OnQteAnimEnd = e =>
         {
-            this.itd.OnSequenceAnimFinished(e)
+            3 === this.Model.State && this.itd.EnqueueQteAnimEnd(e)
         };
         this.OnShowDialogue = (e, t, o, r, l, i, s, n) =>
         {

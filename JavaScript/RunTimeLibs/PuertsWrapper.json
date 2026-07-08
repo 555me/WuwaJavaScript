@@ -1419,8 +1419,27 @@
 				"ClassPathName": "/Script/MovieScene.MovieSceneSequencePlaybackParams",
 				"JsName": "MovieSceneSequencePlaybackParams",
 				"ObfuscationName": "MovieSceneSequencePlaybackParams",
-				"IsWrapper": false,
-				"Properties": [],
+				"IsWrapper": true,
+				"Properties": [
+					{
+						"PropertyName": "Time",
+						"ObfuscationName": "Time",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "PositionType",
+						"ObfuscationName": "PositionType",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "UpdateMethod",
+						"ObfuscationName": "UpdateMethod",
+						"IsWrapper": true,
+						"IsCache": false
+					}
+				],
 				"Functions": []
 			},
 			{
@@ -8333,6 +8352,14 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/NavigationSystem.RecastNavMesh",
+				"JsName": "RecastNavMesh",
+				"ObfuscationName": "RecastNavMesh",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/UMG.Widget",
 				"JsName": "Widget",
 				"ObfuscationName": "Widget",
@@ -11593,6 +11620,12 @@
 					{
 						"FunctionName": "GetSpawnedActorByGuid",
 						"ObfuscationName": "GetSpawnedActorByGuid",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "GetAllSpawnedObjects",
+						"ObfuscationName": "GetAllSpawnedObjects",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -15264,6 +15297,12 @@
 					{
 						"FunctionName": "SetShouldBeLoaded",
 						"ObfuscationName": "SetShouldBeLoaded",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SetPriority",
+						"ObfuscationName": "SetPriority",
 						"IsWrapper": true,
 						"IsReturnCache": false
 					},
@@ -20129,6 +20168,14 @@
 						"IsCache": false
 					}
 				],
+				"Functions": []
+			},
+			{
+				"ClassPathName": "/Script/KuroCollision.CollisionClusterComponent",
+				"JsName": "CollisionClusterComponent",
+				"ObfuscationName": "CollisionClusterComponent",
+				"IsWrapper": false,
+				"Properties": [],
 				"Functions": []
 			},
 			{
@@ -31688,6 +31735,12 @@
 						"IsReturnCache": false
 					},
 					{
+						"FunctionName": "ShowKeyBoard",
+						"ObfuscationName": "ShowKeyBoard",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
 						"FunctionName": "SetXboxMultiplayerActivityAsync",
 						"ObfuscationName": "SetXboxMultiplayerActivityAsync",
 						"IsWrapper": true,
@@ -32210,6 +32263,12 @@
 					{
 						"PropertyName": "AutoPlay",
 						"ObfuscationName": "AutoPlay",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "ContinuousLoop",
+						"ObfuscationName": "ContinuousLoop",
 						"IsWrapper": true,
 						"IsCache": false
 					},
@@ -35429,54 +35488,6 @@
 				"Functions": []
 			},
 			{
-				"ClassPathName": "/Script/ReactUMG.ReactWidget",
-				"JsName": "ReactWidget",
-				"ObfuscationName": "ReactWidget",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "RemoveChild",
-						"ObfuscationName": "RemoveChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "AddChild",
-						"ObfuscationName": "AddChild",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/ReactUMG.UMGManager",
-				"JsName": "UMGManager",
-				"ObfuscationName": "UMGManager",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SynchronizeWidgetProperties",
-						"ObfuscationName": "SynchronizeWidgetProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "SynchronizeSlotProperties",
-						"ObfuscationName": "SynchronizeSlotProperties",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					},
-					{
-						"FunctionName": "CreateWidget",
-						"ObfuscationName": "CreateWidget",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
 				"ClassPathName": "/Script/KuroEditorThumbnail.KuroThumbnailLibrary",
 				"JsName": "KuroThumbnailLibrary",
 				"ObfuscationName": "KuroThumbnailLibrary",
@@ -36333,6 +36344,54 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/ReactUMG.ReactWidget",
+				"JsName": "ReactWidget",
+				"ObfuscationName": "ReactWidget",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "RemoveChild",
+						"ObfuscationName": "RemoveChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "AddChild",
+						"ObfuscationName": "AddChild",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
+				"ClassPathName": "/Script/ReactUMG.UMGManager",
+				"JsName": "UMGManager",
+				"ObfuscationName": "UMGManager",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SynchronizeWidgetProperties",
+						"ObfuscationName": "SynchronizeWidgetProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "SynchronizeSlotProperties",
+						"ObfuscationName": "SynchronizeSlotProperties",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					},
+					{
+						"FunctionName": "CreateWidget",
+						"ObfuscationName": "CreateWidget",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/RawInput.RawInputFunctionLibrary",
 				"JsName": "RawInputFunctionLibrary",
 				"ObfuscationName": "RawInputFunctionLibrary",
@@ -36620,14 +36679,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
-				"JsName": "FileSystemOperation",
-				"ObfuscationName": "FileSystemOperation",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroEditorRuntime.CommandService",
@@ -38192,6 +38243,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/KuroBulletCore.ActionFlatGroundCollision",
+				"JsName": "ActionFlatGroundCollision",
+				"ObfuscationName": "ActionFlatGroundCollision",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroBulletCore.BulletWorld",
@@ -39909,6 +39968,14 @@
 				"Functions": []
 			},
 			{
+				"ClassPathName": "/Script/PuertsEditor.FileSystemOperation",
+				"JsName": "FileSystemOperation",
+				"ObfuscationName": "FileSystemOperation",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
+			},
+			{
 				"ClassPathName": "/Script/KuroPakKey.KuroPakKeyLibrary",
 				"JsName": "KuroPakKeyLibrary",
 				"ObfuscationName": "KuroPakKeyLibrary",
@@ -40182,6 +40249,21 @@
 				]
 			},
 			{
+				"ClassPathName": "/Script/StreamlineReflexBlueprint.StreamlineLibraryReflex",
+				"JsName": "StreamlineLibraryReflex",
+				"ObfuscationName": "StreamlineLibraryReflex",
+				"IsWrapper": true,
+				"Properties": [],
+				"Functions": [
+					{
+						"FunctionName": "SetReflexMode",
+						"ObfuscationName": "SetReflexMode",
+						"IsWrapper": true,
+						"IsReturnCache": false
+					}
+				]
+			},
+			{
 				"ClassPathName": "/Script/StreamlineDLSSGBlueprint.StreamlineLibraryDLSSG",
 				"JsName": "StreamlineLibraryDLSSG",
 				"ObfuscationName": "StreamlineLibraryDLSSG",
@@ -40201,29 +40283,6 @@
 						"IsReturnCache": false
 					}
 				]
-			},
-			{
-				"ClassPathName": "/Script/StreamlineReflexBlueprint.StreamlineLibraryReflex",
-				"JsName": "StreamlineLibraryReflex",
-				"ObfuscationName": "StreamlineLibraryReflex",
-				"IsWrapper": true,
-				"Properties": [],
-				"Functions": [
-					{
-						"FunctionName": "SetReflexMode",
-						"ObfuscationName": "SetReflexMode",
-						"IsWrapper": true,
-						"IsReturnCache": false
-					}
-				]
-			},
-			{
-				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
-				"JsName": "KuroAiEdLibrary",
-				"ObfuscationName": "KuroAiEdLibrary",
-				"IsWrapper": false,
-				"Properties": [],
-				"Functions": []
 			},
 			{
 				"ClassPathName": "/Script/KuroGameplayUI.DamageUiManager",
@@ -40333,6 +40392,14 @@
 						"IsReturnCache": false
 					}
 				]
+			},
+			{
+				"ClassPathName": "/Script/KuroAiEd.KuroAiEdLibrary",
+				"JsName": "KuroAiEdLibrary",
+				"ObfuscationName": "KuroAiEdLibrary",
+				"IsWrapper": false,
+				"Properties": [],
+				"Functions": []
 			}
 		],
 		"ReflectionClassArray": [
@@ -57260,6 +57327,12 @@
 					{
 						"PropertyName": "Skel_BodyDown_Mat_Extra",
 						"ObfuscationName": "Skel_BodyDown_Mat_Extra",
+						"IsWrapper": true,
+						"IsCache": false
+					},
+					{
+						"PropertyName": "ReferencedOulineMaterials",
+						"ObfuscationName": "ReferencedOulineMaterials",
 						"IsWrapper": true,
 						"IsCache": false
 					},
@@ -82304,24 +82377,6 @@
 						"IsCache": false
 					},
 					{
-						"PropertyName": "BottomTipsKeyTouch",
-						"ObfuscationName": "BottomTipsKeyTouch",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "BottomTipsKeyKeyBoard",
-						"ObfuscationName": "BottomTipsKeyKeyBoard",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "BottomTipsKeyGamepad",
-						"ObfuscationName": "BottomTipsKeyGamepad",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
 						"PropertyName": "MainControlPullRodOpenMontage",
 						"ObfuscationName": "MainControlPullRodOpenMontage",
 						"IsWrapper": true,
@@ -82336,12 +82391,6 @@
 					{
 						"PropertyName": "HelpId",
 						"ObfuscationName": "HelpId",
-						"IsWrapper": true,
-						"IsCache": false
-					},
-					{
-						"PropertyName": "PlayTipsBubbleText",
-						"ObfuscationName": "PlayTipsBubbleText",
 						"IsWrapper": true,
 						"IsCache": false
 					},

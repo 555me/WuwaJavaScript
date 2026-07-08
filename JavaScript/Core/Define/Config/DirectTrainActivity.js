@@ -68,6 +68,10 @@ class DirectTrainActivity
     {
         return this.limitinstancetext()
     }
+    get OpenQuestViewOnConfirm()
+    {
+        return this.openquestviewonconfirm()
+    }
     get VersionTitle()
     {
         return this.versiontitle()
@@ -221,44 +225,49 @@ class DirectTrainActivity
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
+    openquestviewonconfirm()
+    {
+        var t = this.J7.__offset(this.z7, 32);
+        return !!t && !!this.J7.readInt8(this.z7 + t)
+    }
     versiontitle(t)
     {
-        var i = this.J7.__offset(this.z7, 32);
+        var i = this.J7.__offset(this.z7, 34);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     showrecommend()
     {
-        var t = this.J7.__offset(this.z7, 34);
+        var t = this.J7.__offset(this.z7, 36);
         return !!t && !!this.J7.readInt8(this.z7 + t)
     }
     entrypicmale(t)
-    {
-        var i = this.J7.__offset(this.z7, 36);
-        i = i ? this.J7.__string(this.z7 + i, t) : null;
-        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
-    }
-    entrypicfemale(t)
     {
         var i = this.J7.__offset(this.z7, 38);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bgpicmale(t)
+    entrypicfemale(t)
     {
         var i = this.J7.__offset(this.z7, 40);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    bgpicfemale(t)
+    bgpicmale(t)
     {
         var i = this.J7.__offset(this.z7, 42);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
-    subtitle(t)
+    bgpicfemale(t)
     {
         var i = this.J7.__offset(this.z7, 44);
+        i = i ? this.J7.__string(this.z7 + i, t) : null;
+        return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
+    }
+    subtitle(t)
+    {
+        var i = this.J7.__offset(this.z7, 46);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
@@ -268,28 +277,28 @@ class DirectTrainActivity
     }
     highlightlist(t)
     {
-        var i = this.J7.__offset(this.z7, 46);
+        var i = this.J7.__offset(this.z7, 48);
         return i ? this.J7.readInt32(this.J7.__vector(this.z7 + i) + 4 * t) : 0
     }
     highlightlistLength()
     {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? this.J7.__vector_len(this.z7 + t) : 0
     }
     highlightlistArray()
     {
-        var t = this.J7.__offset(this.z7, 46);
+        var t = this.J7.__offset(this.z7, 48);
         return t ? new Int32Array(this.J7.bytes().buffer; this.J7.bytes().byteOffset + this.J7.__vector(this.z7 + t); this.J7.__vector_len(this.z7 + t)) : null
     }
     lockhint(t)
     {
-        var i = this.J7.__offset(this.z7, 48);
+        var i = this.J7.__offset(this.z7, 50);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }
     buttontext(t)
     {
-        var i = this.J7.__offset(this.z7, 50);
+        var i = this.J7.__offset(this.z7, 52);
         i = i ? this.J7.__string(this.z7 + i, t) : null;
         return "string" == typeof i && GameUtils_1.GameUtils.IsOptimizeDbString && GameUtils_1.GameUtils.InternalizedString(i), i
     }

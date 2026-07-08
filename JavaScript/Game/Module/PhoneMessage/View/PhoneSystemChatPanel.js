@@ -222,13 +222,11 @@ this.zAf()]))
         };
         this.Cdv = () =>
         {
-            this.pdv() || (this.M_o(1); this.gdv = -1; this.XIv = void 0)
+            this.pdv() || this.OBv()
         };
         this.vdv = () =>
         {
-            this.M_o(1);
-            this.gdv = -1;
-            this.XIv = void 0
+            this.OBv()
         };
         this.XIv = void 0;
         this.LogReport = (t, i) =>
@@ -248,7 +246,7 @@ this.zAf()]))
         };
         this.du1 = t =>
         {
-            t && void 0 === t.dragComponent && 0 === this.f_o && (this.X0v = !0; this.pdv() || (this.M_o(1); this.gdv = -1; this.XIv = void 0))
+            t && void 0 === t.dragComponent && 0 === this.f_o && (this.X0v = !0; this.pdv() || this.OBv())
         }
     }
     get GetIsPlaying()
@@ -665,6 +663,10 @@ this.GetItem(13)]]);
     kQ0()
     {
         this.mdv?.StopAudio();
+        this.OBv()
+    }
+    OBv()
+    {
         this.M_o(1);
         this.gdv = -1;
         this.XIv?.SkipVoicePlayingAnimation();

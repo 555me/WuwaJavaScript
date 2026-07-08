@@ -31,7 +31,10 @@ class ActivityDirectTrainController extends ActivityControllerBase_1.ActivityCon
         this.AFe = (e, i) =>
         {
             if (e === Protocol_1.Aki.Protocol.uks.Proto_ThroughTrain)
-                for (const t of i) ModelManager_1.ModelManager.DirectTrainModel?.RefreshSubActivityCache(t)
+            {
+                for (const t of i) ModelManager_1.ModelManager.DirectTrainModel?.RefreshSubActivityCache(t);
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate, 0)
+            }
         };
         this.nye = () =>
         {

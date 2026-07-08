@@ -79,7 +79,7 @@ class PhoneMsgPanelViewBig extends UiViewBase_1.UiViewBase
         {
             this.qNf = t;
             this.CheckAndCloseTips(e);
-            this.zdg !== e && (this.zdg = e; this.RefreshTargetChatItemText(e); this.UpdateChatPanel(e))
+            this.zdg !== e && (this.zdg = e; this.UpdateChatPanel(e))
         };
         this.OnHandleMessagesToDelete = () =>
         {
@@ -161,13 +161,13 @@ this.kD0.CreateThenShowByActorAsync(this.GetItem(9).GetOwner())], await Promise.
     RefreshTargetChatItemText(e)
     {
         var t = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(e)?.WhichChat;
-        t && (t = this.Elf?.GetScrollItemByKey(t)) && t.RefreshShowChatText(e, 1)
+        t && (t = this.Elf?.GetScrollItemByKey(t)) && t.RefreshShowChatText(e, 0)
     }
     async UpdateChatPanel(e)
     {
         var t = ModelManager_1.ModelManager.PhoneMsgModel;
         t = (this.zdg = e, await t.CreateShortMessageDisplayDataByShortMsgId(e));
-        t && (ControllerHolder_1.ControllerHolder.PhoneMsgController.TopPanelCheckAndPopHead(e); this.Mlf?.RefreshByData(t); this.Mlf?.SetUiActive(!0); this.GetItem(1).IsUIActiveSelf() && this.GetItem(1).SetUIActive(!1); this.Hea?.StopSequenceByKey("Null_to_Talk"); this.Hea?.PlayLevelSequenceByName("Null_to_Talk"); this.Mlf?.LogReport(e, 1))
+        t && (ControllerHolder_1.ControllerHolder.PhoneMsgController.TopPanelCheckAndPopHead(e); this.Mlf?.RefreshByData(t); this.Mlf?.SetUiActive(!0); this.GetItem(1).IsUIActiveSelf() && this.GetItem(1).SetUIActive(!1); this.Hea?.StopSequenceByKey("Null_to_Talk"); this.Hea?.PlayLevelSequenceByName("Null_to_Talk"); this.RefreshTargetChatItemText(e); this.Mlf?.LogReport(e, 1))
     }
     Jdg(e, t)
     {

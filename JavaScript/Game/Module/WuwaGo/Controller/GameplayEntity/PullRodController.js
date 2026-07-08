@@ -30,7 +30,7 @@ class PullRodController extends GameplayEntityControllerBase_1.GameplayEntityCon
     }
     OnCreate()
     {
-        return !!super.OnCreate() && (this.wBi = !1; this.RegisterAttachedGridMoveParticipant(), !0)
+        return !!super.OnCreate() && (this.wBi = !1; this.ResetActorToEntityConfigInitialTransform(); this.RegisterAttachedGridMoveParticipant(), !0)
     }
     OnDestroy()
     {

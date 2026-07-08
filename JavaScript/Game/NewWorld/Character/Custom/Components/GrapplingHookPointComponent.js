@@ -3,12 +3,12 @@ var GrapplingHookPointComponent_1;
 __decorate = this && this.__decorate || function (t, e, i, o)
 {
     var r;
-    s = arguments.length;
-    n = s < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) n = Reflect.decorate(t, e, i, o);
+    n = arguments.length;
+    s = n < 3 ? e : null === o ? o = Object.getOwnPropertyDescriptor(e, i) : o;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) s = Reflect.decorate(t, e, i, o);
     else
-        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (n = (s < 3 ? r(n) : 3 < s ? r(e, i, n) : r(e, i)) || n);
-    return 3 < s && n && Object.defineProperty(e, i, n), n
+        for (var h = t.length - 1; 0 <= h; h--)(r = t[h]) && (s = (n < 3 ? r(s) : 3 < n ? r(e, i, s) : r(e, i)) || s);
+    return 3 < n && s && Object.defineProperty(e, i, s), s
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -435,6 +435,19 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     {
         if (this.Lo) return this.Lo.HookInteractConfig?.Type ?? "FixedPointHook"
     }
+    GetHookInteractTypeBp()
+    {
+        var t = this.GetHookInteractType();
+        if (!t) return 0;
+        if ("SlashHook" === t) switch (this.GetSlashHitType())
+        {
+            case "HeavySlash":
+                return 6;
+            case "LightSlash":
+                return 7
+        }
+        return GrapplingHookPointComponent_1.dth.get(t) ?? 0
+    }
     GetHookActions()
     {
         return this.Lo.HookInteractConfig?.HookActions
@@ -543,8 +556,8 @@ let GrapplingHookPointComponent = GrapplingHookPointComponent_1 = class Grapplin
     }
     GetMotorcycleFixHookParams(t, e, i, o, r)
     {
-        var s = this.Lo?.MotorHookConfig;
-        s?.MotorHookAcceleration && ((0, puerts_1.$set)(t, s.MotorHookAcceleration.MaxSpeed), (0, puerts_1.$set)(e, ResourceSystem_1.ResourceSystem.Load(s.MotorHookAcceleration.SpeedSampleCurve, UE.CurveFloat)), s.HookEndDir ? (tmpRotator.Set(s.HookEndDir.EndRot.Y ?? 0, s.HookEndDir.EndRot.Z ?? 0, s.HookEndDir.EndRot.X ?? 0), tmpRotator.Quaternion(tmpQuat), (0, puerts_1.$set)(i, !0), (0, puerts_1.$set)(o, tmpQuat.ToUeQuat()), (0, puerts_1.$set)(r, ResourceSystem_1.ResourceSystem.Load(s.HookEndDir.TransitionCurve, UE.CurveFloat))) : (0, puerts_1.$set)(i, !1))
+        var n = this.Lo?.MotorHookConfig;
+        n?.MotorHookAcceleration && ((0, puerts_1.$set)(t, n.MotorHookAcceleration.MaxSpeed), (0, puerts_1.$set)(e, ResourceSystem_1.ResourceSystem.Load(n.MotorHookAcceleration.SpeedSampleCurve, UE.CurveFloat)), n.HookEndDir ? (tmpRotator.Set(n.HookEndDir.EndRot.Y ?? 0, n.HookEndDir.EndRot.Z ?? 0, n.HookEndDir.EndRot.X ?? 0), tmpRotator.Quaternion(tmpQuat), (0, puerts_1.$set)(i, !0), (0, puerts_1.$set)(o, tmpQuat.ToUeQuat()), (0, puerts_1.$set)(r, ResourceSystem_1.ResourceSystem.Load(n.HookEndDir.TransitionCurve, UE.CurveFloat))) : (0, puerts_1.$set)(i, !1))
     }
     StartPullMove(t)
     {
@@ -570,6 +583,7 @@ GrapplingHookPointComponent.PlayerDetectableHookPoints = [];
 GrapplingHookPointComponent.MotorcycleDetectableHookPoints = [];
 GrapplingHookPointComponent.umC = 1628786673;
 GrapplingHookPointComponent._mC = new Map([["SpaceStationEnergyCore", 0]]);
+GrapplingHookPointComponent.dth = new Map([["FixedPointHook", 0], ["SuiGuangHook", 1], ["KiteHook", 2], ["RagDollJumpingPoint", 3], ["RagDollClimbingPoint", 4], ["MovementPointHook", 5], ["SlashHook", 6], ["ChargeSlashHook", 8], ["CableWay", 9], ["FollowerShoot", 10], ["MotorPullInteract", 11], ["SpaceStationEnergyCore", 12], ["MotorEject", 13]]);
 GrapplingHookPointComponent = GrapplingHookPointComponent_1 = __decorate([(0, RegisterComponent_1.RegisterComponent)(93)], GrapplingHookPointComponent);
 exports.GrapplingHookPointComponent = GrapplingHookPointComponent;
 //# sourceMappingURL=GrapplingHookPointComponent.js.map

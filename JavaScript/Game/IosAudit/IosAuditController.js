@@ -741,7 +741,7 @@ this.jRc.Size()]); this.jRc.SizeSquared() > RENDER_ASSET_ABORT_CHECK_DISTANCE_SQ
             else
             {
                 var t = ModelManager_1.ModelManager.GameModeModel.SpecialTransitionPb;
-                if (t) Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 87, "加载场景:打开特殊过渡界面(开始)"), await TeleportTransitionHelper_1.TeleportTransitionHelper.PlayTransitionSpecial(t, "IosAuditProcedure"), Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 87, "加载场景:打开特殊过渡界面(完成)"), ModelManager_1.ModelManager.LoadingModel.SetIsLoading(!0);
+                if (t) ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 74, "加载场景:特殊过渡界面已提前打开，跳过") : (Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 87, "加载场景:打开特殊过渡界面(开始)"), await TeleportTransitionHelper_1.TeleportTransitionHelper.PlayTransitionSpecial(t, "IosAuditProcedure"), Log_1.Log.CheckInfo() && Log_1.Log.Info("IosAudit", 87, "加载场景:打开特殊过渡界面(完成)")), ModelManager_1.ModelManager.LoadingModel.SetIsLoading(!0);
                 else
                 {
                     t = ModelManager_1.ModelManager.GameModeModel.PlayFlowPb;

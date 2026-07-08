@@ -4,11 +4,11 @@ __decorate = this && this.__decorate || function (t, e, i, n)
 {
     var s;
     r = arguments.length;
-    a = r < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) a = Reflect.decorate(t, e, i, n);
+    o = r < 3 ? e : null === n ? n = Object.getOwnPropertyDescriptor(e, i) : n;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) o = Reflect.decorate(t, e, i, n);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(s = t[o]) && (a = (r < 3 ? s(a) : 3 < r ? s(e, i, a) : s(e, i)) || a);
-    return 3 < r && a && Object.defineProperty(e, i, a), a
+        for (var a = t.length - 1; 0 <= a; a--)(s = t[a]) && (o = (r < 3 ? s(o) : 3 < r ? s(e, i, o) : s(e, i)) || o);
+    return 3 < r && o && Object.defineProperty(e, i, o), o
 };
 Object.defineProperty(exports, "__esModule",
 {
@@ -21,6 +21,7 @@ UE = require("ue");
 AudioDefine_1 = require("../../../Core/Audio/AudioDefine");
 AudioSystem_1 = require("../../../Core/Audio/AudioSystem");
 Log_1 = require("../../../Core/Common/Log");
+BlueprintConfigByBlueprintType_1 = require("../../../Core/Define/ConfigQuery/BlueprintConfigByBlueprintType");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 RegisterComponent_1 = require("../../../Core/Entity/RegisterComponent");
 GameBudgetInterfaceController_1 = require("../../../Core/GameBudgetAllocator/GameBudgetInterfaceController");
@@ -54,6 +55,7 @@ PROFILE_KEY = "SceneItemActorFixBornLocation";
 FIX_SPAWN_TRACE_UP = 20;
 FIX_SPAWN_TRACE_DOWN = -1e3;
 FAKE_GRAVITY_VALUE = -980;
+sceneInteractionLoadPriorityOverrides = new Map([["WuWaGoEntity".toString(), -1]]);
 let SceneItemActorComponent = SceneItemActorComponent_1 = class SceneItemActorComponent extends BaseActorComponent_1.BaseActorComponent
 {
     constructor()
@@ -389,9 +391,18 @@ this.u9e]), SceneInteractionManager_1.SceneInteractionManager.Get().DestroyScene
         n && (i = n.场景交互物) && ObjectUtils_1.ObjectUtils.SoftObjectPathIsValid(i) ? (this.ResetAllCachedTime(); this.imn = t; this.u9e = SceneInteractionManager_1.SceneInteractionManager.Get().CreateSceneInteractionLevel(i.AssetPathName?.toString(); this.imn; this.ActorLocation; this.ActorRotation, () =>
         {
             this.SetupSceneInteractionWhenLoadCompleted()
-        }; this.CreatureData.GetVisible(), e; this.CreatureData.GetPbDataId(); this.Rnn), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", t], ["HandleId";
+        }; this.CreatureData.GetVisible(), e; this.CreatureData.GetPbDataId(); this.Rnn), -1 !== this.u9e && void 0 !== (i = this.PBv()) && SceneInteractionManager_1.SceneInteractionManager.Get().SetLevelStreamingPriority(this.u9e, i), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Entity", 17, "生成场景交互物", ["initState", t], ["HandleId";
 this.u9e], ["ModelId", n.ID], ["ActorLocation";
 this.ActorLocation])) : this.SetIsSceneInteractionLoadCompleted()
+    }
+    PBv()
+    {
+        var t = ModelManager_1.ModelManager.CreatureModel?.GetCompleteEntityData(this.CreatureData.GetPbDataId());
+        if (t)
+        {
+            t = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(t.BlueprintType);
+            if (t) return sceneInteractionLoadPriorityOverrides.get(t.EntityType)
+        }
     }
     SetupSceneInteractionWhenLoadCompleted()
     {

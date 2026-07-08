@@ -304,7 +304,7 @@ class FloroRanchController extends ActivityControllerBase_1.ActivityControllerBa
 {
     var o = ModelManager_1.ModelManager.FloroRanchModel.GetActivityDataType(e.w6n);
     t = ModelManager_1.ModelManager.FloroRanchModel.GetActivityData(o);
-    switch (e.fEu)
+    if (t) switch (e.fEu)
     {
         case Protocol_1.Aki.Protocol.vEu.Proto_FloroCard:
             t.UpdateFloroRanchCardData(e.gEu);

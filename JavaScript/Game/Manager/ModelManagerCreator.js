@@ -25,6 +25,7 @@ FindSunSpiritModel_1 = require("../LevelGamePlay/FindSunSprite/FindSunSpiritMode
 FishingQteModel_1 = require("../LevelGamePlay/FishingQte/FishingQteModel");
 GongduolaSummonModel_1 = require("../LevelGamePlay/GongduolaSummon/GongduolaSummonModel");
 GravityFlipModel_1 = require("../LevelGamePlay/GravityFlip/GravityFlipModel");
+QteHourglassModel_1 = require("../LevelGamePlay/Hourglass/QteHourglassModel");
 ItemInspectModel_1 = require("../LevelGamePlay/ItemInspect/ItemInspectModel");
 LevelEffectModel_1 = require("../LevelGamePlay/LevelEffect/LevelEffectModel");
 LevelGamePlayModel_1 = require("../LevelGamePlay/LevelGamePlayModel");
@@ -593,6 +594,7 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.ShipTogetherModel = new ShipTogetherModel_1.ShipTogetherModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.ShipTogetherModel);
         ModelManager_1.ModelManager.TreasureHuntModel = new TreasureHuntModel_1.TreasureHuntModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.TreasureHuntModel);
         ModelManager_1.ModelManager.FishingQteModel = new FishingQteModel_1.FishingQteModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FishingQteModel);
+        ModelManager_1.ModelManager.QteHourglassModel = new QteHourglassModel_1.QteHourglassModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.QteHourglassModel);
         ModelManager_1.ModelManager.FishingQuestModel = new FishingQuestModel_1.FishingQuestModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.FishingQuestModel);
         ModelManager_1.ModelManager.VisionRecommendModel = new VisionRecommendModel_1.VisionRecommendModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.VisionRecommendModel);
         ModelManager_1.ModelManager.VisionEquipGroupModel = new VisionEquipGroupModel_1.VisionEquipGroupModel, ModelManager_1.ModelManager.Add(ModelManager_1.ModelManager.VisionEquipGroupModel);
@@ -885,6 +887,7 @@ class ModelManagerCreator
         ModelManager_1.ModelManager.NewbieMainModel = void 0;
         ModelManager_1.ModelManager.VisionRecommendModel = void 0;
         ModelManager_1.ModelManager.FishingQteModel = void 0;
+        ModelManager_1.ModelManager.QteHourglassModel = void 0;
         ModelManager_1.ModelManager.ShipTowerModel = void 0;
         ModelManager_1.ModelManager.MoraleModel = void 0;
         ModelManager_1.ModelManager.TrapDefenseModel = void 0;

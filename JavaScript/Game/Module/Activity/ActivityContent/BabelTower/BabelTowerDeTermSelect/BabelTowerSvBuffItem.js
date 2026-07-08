@@ -180,20 +180,20 @@ this.Frv]]
                 IsNecessary: !0
             })
         }
-        for (const n of e.BabelTowerDeTermMutexArray)
+        for (const h of e.BabelTowerDeTermMutexArray)
         {
-            var r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermMutual(n);
+            var r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTermMutual(h);
             o = this.nev(r.MutexDeTermGroup);
             let e = 0;
-            for (const h of o)
-                if (0 !== h)
-                    if (2 === ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(h)?.State)
+            for (const n of o)
+                if (0 !== n)
+                    if (2 === ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(n)?.State)
                     {
-                        e = h;
+                        e = n;
                         break
                     } t.push(
             {
-                MutexId: n,
+                MutexId: h,
                 GroupId: r.MutexDeTermGroup[0] ?? 0,
                 DeTermList: o,
                 CurrentDeTermId: e
@@ -277,6 +277,10 @@ class MutexGroupItem extends GridProxyAbstract_1.GridProxyAbstract
     IsQuickSelectMode()
     {
         return this.sit?.IsQuickSelectMode() ?? !1
+    }
+    GetIsNecessary()
+    {
+        return this.Aoc
     }
     OnRegisterComponent()
     {
@@ -371,7 +375,7 @@ class BuffItem extends GridProxyAbstract_1.GridProxyAbstract
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UITexture], [2, UE.UIItem], [3, UE.UIItem]]
     }
     async OnBeforeStartAsync()
     {
@@ -396,7 +400,10 @@ class BuffItem extends GridProxyAbstract_1.GridProxyAbstract
     Refresh(e, t, i)
     {
         this.BuffId = e;
-        this.RootItem?.SetUIActive(!0), i % 3 == 2 && this.GetTexture(1)?.SetUIActive(!1), e <= 0 ? (this.j50?.SetLockActive(!0); this.j50?.SetToggleVisible(!1)) : (i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(e); this.j50?.SetTextureByPath(i.Texture); i = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(e); this.j50?.SetLockActive(1 === i?.State))
+        this.RootItem?.SetUIActive(!0), i % 3 == 2 && this.GetTexture(1)?.SetUIActive(!1);
+        var i = this.sit?.GetIsNecessary() ?? !1;
+        this.GetItem(3)?.SetUIActive(i);
+        this.GetItem(2)?.SetUIActive(!i), e <= 0 ? (this.j50?.SetLockActive(!0); this.j50?.SetToggleVisible(!1)) : (i = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDeTerm(e); this.j50?.SetTextureByPath(i.Texture); i = ModelManager_1.ModelManager.BabelTowerModel.DeTermSelectInfo.get(e); this.j50?.SetLockActive(1 === i?.State))
     }
     SetCanClickCallBack(e)
     {

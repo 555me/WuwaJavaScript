@@ -32,6 +32,16 @@ class TsExploreComponentBlueprintFunctionLibrary extends UE.BlueprintFunctionLib
         var o = EntitySystem_1.EntitySystem.GetComponent(t, 62);
         return o?.Valid && o.InteractingTarget?.Valid ? o.InteractingTarget.Entity.Id : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[TsExploreComponentBlueprintFunctionLibrary] 摩托车获取当前交互钩锁点实体Id失败", ["MotorcycleEntityId", t], ["ExploreComponent", o?.Valid], ["EntityConfigId", o?.InteractingTarget?.EntityConfigId]), 0)
     }
+    static CharacterGetInteractingHookType(t)
+    {
+        var o = EntitySystem_1.EntitySystem.GetComponent(t, 61);
+        return o?.Valid && o.InteractingTarget?.Valid ? o.InteractingTarget.GetHookInteractTypeBp() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[TsExploreComponentBlueprintFunctionLibrary] 角色获取当前交互物类型失败", ["CharacterEntityId", t], ["ExploreComponent", o?.Valid], ["EntityConfigId", o?.InteractingTarget?.EntityConfigId]), 0)
+    }
+    static MotorcycleGetInteractingHookType(t)
+    {
+        var o = EntitySystem_1.EntitySystem.GetComponent(t, 62);
+        return o?.Valid && o.InteractingTarget?.Valid ? o.InteractingTarget.GetHookInteractTypeBp() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("Character", 79, "[TsExploreComponentBlueprintFunctionLibrary] 摩托车获取当前交互物类型失败", ["MotorcycleEntityId", t], ["ExploreComponent", o?.Valid], ["EntityConfigId", o?.InteractingTarget?.EntityConfigId]), 0)
+    }
     static MotorcyclePullCollection(t)
     {
         t = EntitySystem_1.EntitySystem.GetComponent(t, 62);

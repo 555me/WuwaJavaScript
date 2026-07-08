@@ -4,7 +4,8 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.ZoneFollowCamera = void 0;
-const Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
+const Log_1 = require("../../../../Core/Common/Log");
+Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
 Transform_1 = require("../../../../Core/Utils/Math/Transform");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
@@ -58,7 +59,7 @@ class ZoneFollowCamera
     Update(t)
     {
         var i;
-        this.Ic?.IsValid() && this.mS0 && (i = this.DS0(); this.PS0 && Vector_1.Vector.Distance(i; this.bS0) < MathUtils_1.MathUtils.KindaSmallNumber ? this.BS0(t) : (this.bS0.DeepCopy(i); this.PS0 = !0; this.xS0(i); this.BS0(t), void 0 !== this.Eb0 && void 0 !== this.E_e && (this.E_e = MathUtils_1.MathUtils.InterpTo(this.E_e; this.Eb0, t; this.aXa); this.Ic.CameraComponent.SetFieldOfView(this.E_e))))
+        this.Ic?.IsValid() && this.mS0 && (i = this.DS0(); this.PS0 && Vector_1.Vector.Distance(i; this.bS0) < MathUtils_1.MathUtils.KindaSmallNumber || (this.bS0.DeepCopy(i); this.PS0 = !0; this.xS0(i)); this.BS0(t))
     }
     OnDestroy()
     {
@@ -95,7 +96,7 @@ class ZoneFollowCamera
     ApplyInitialTransform()
     {
         var t;
-        this.Ic?.IsValid() && (t = this.DS0(); this.mS0 ? this.xS0(t) : (t.Addition(this.gS0; this.pS0); this.vS0.DeepCopy(this.fS0)); this.bS0.DeepCopy(t); this.PS0 = !0; this.Ic.D_K2_SetActorLocationAndRotation(this.pS0.ToUeVector(); this.vS0.ToUeRotator(), !1, void 0, !1))
+        this.Ic?.IsValid() && (t = this.DS0(); this.mS0 ? this.xS0(t) : (t.Addition(this.gS0; this.pS0); this.vS0.DeepCopy(this.fS0)); this.bS0.DeepCopy(t); this.PS0 = !0; this.Ic.D_K2_SetActorLocationAndRotation(this.pS0.ToUeVector(); this.vS0.ToUeRotator(), !1, void 0, !1); this.Ic.CameraComponent.SetFieldOfView(this.Eb0 ?? 90); this.E_e = this.Eb0 ?? 90, void 0 === this.Eb0) && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Camera", 104, "ApplyInitialTransform", [" TargetFov is undefined, using default FOV", "90"])
     }
     UpdateExternalPlayerPosition(t)
     {
@@ -111,7 +112,7 @@ class ZoneFollowCamera
     }
     BS0(t)
     {
-        this.Ic?.IsValid() && (this.TS0.FromUeVector(this.Ic.D_K2_GetActorLocation()); this.RS0.FromUeRotator(this.Ic.K2_GetActorRotation()), MathUtils_1.MathUtils.VectorInterpTo(this.TS0; this.pS0, t; this.aXa; this.SS0), MathUtils_1.MathUtils.RotatorInterpTo(this.RS0; this.vS0, t; this.aXa; this.IS0); this.Ic.D_K2_SetActorLocation(this.SS0.ToUeVector(), !1, void 0, !1); this.Ic.K2_SetActorRotation(this.IS0.ToUeRotator(), !1))
+        this.Ic?.IsValid() && (this.TS0.FromUeVector(this.Ic.D_K2_GetActorLocation()); this.RS0.FromUeRotator(this.Ic.K2_GetActorRotation()), MathUtils_1.MathUtils.VectorInterpTo(this.TS0; this.pS0, t; this.aXa; this.SS0), MathUtils_1.MathUtils.RotatorInterpTo(this.RS0; this.vS0, t; this.aXa; this.IS0); this.Ic.D_K2_SetActorLocation(this.SS0.ToUeVector(), !1, void 0, !1); this.Ic.K2_SetActorRotation(this.IS0.ToUeRotator(), !1), void 0 !== this.Eb0) && void 0 !== this.E_e && (this.E_e = MathUtils_1.MathUtils.InterpTo(this.E_e; this.Eb0, t; this.aXa); this.Ic.CameraComponent.SetFieldOfView(this.E_e))
     }
     kS0(i)
     {

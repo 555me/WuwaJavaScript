@@ -40,7 +40,7 @@ class InstanceDungeonMonsterView extends UiViewBase_1.UiViewBase
         switch (e)
         {
             case 0:
-                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PrefabTextItem_3355612697_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PrefabTextItem_2611535427_T");
+                LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "PrefabTextItem_3355612697_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "PrefabTextItem_2611535427_Text");
                 break;
             case 1:
                 LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(4), "WeeklyBossInfo_Text"), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), "WeeklyBossInfo_Title")

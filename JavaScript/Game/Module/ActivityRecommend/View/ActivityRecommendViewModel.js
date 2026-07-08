@@ -107,35 +107,37 @@ class ActivityRecommendViewModel
         var i;
         r = ModelManager_1.ModelManager.ActivityRecommendModel;
         n = r.GetCurrentMainLineQuest();
-        a = 0 === n;
-        o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_Regress_MainQuest");
-        return a ?
+        o = 0 === n;
+        a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_Regress_MainQuest");
+        return o ?
         {
             Id: e,
             Type: 1,
             Title: MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Recall_Main_Task_Finish") ?? "",
             IconSource: 1,
-            IconSpritePath: o,
+            IconSpritePath: a,
             RewardList: [],
             ShowJumpBtn: !1,
             ShowPreOpenBtn: !1,
+            ShowLockedBtn: !1,
             ShowDownMask: !1,
             IsMainQuestFinished: !0,
             IsBigIcon: !1
-        } : (a = ModelManager_1.ModelManager.QuestNewModel.GetQuest(n)) ? (n = ConfigManager_1.ConfigManager.QuestNewConfig.GetChapterConfig(a.ChapterId); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n?.ChapterName ?? "") ?? ""; n = {
+        } : (o = ModelManager_1.ModelManager.QuestNewModel.GetQuest(n)) ? (n = ConfigManager_1.ConfigManager.QuestNewConfig.GetChapterConfig(o.ChapterId); i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n?.ChapterName ?? "") ?? ""; n = {
             Key: "QuestChapterText",
             Args: [MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n?.ChapterNum ?? "") ?? "", MultiTextLang_1.configMultiTextLang.GetLocalTextNew(n?.SectionNum ?? "") ?? ""]
-        }; a = r.GetDropPreviewRewardItemListForPreview(a.RewardId); t = !!t && ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(t),
+        }; o = r.GetDropPreviewRewardItemListForPreview(o.RewardId); t = !!t && ModelManager_1.ModelManager.ActivityModel.IsActivityOpen(t),
         {
             Id: e,
             Type: 1,
             Title: i,
             SubTitle: n,
             IconSource: 1,
-            IconSpritePath: o,
-            RewardList: a,
+            IconSpritePath: a,
+            RewardList: o,
             ShowJumpBtn: !(i = r.GetCurrentMainLineBranch() < r.LatestBranch && t),
             ShowPreOpenBtn: i,
+            ShowLockedBtn: !1,
             ShowDownMask: !1,
             IsMainQuestFinished: !1,
             IsBigIcon: !1
@@ -145,10 +147,11 @@ class ActivityRecommendViewModel
             Type: 1,
             Title: "",
             IconSource: 1,
-            IconSpritePath: o,
+            IconSpritePath: a,
             RewardList: [],
             ShowJumpBtn: !1,
             ShowPreOpenBtn: !1,
+            ShowLockedBtn: !1,
             ShowDownMask: !1,
             IsMainQuestFinished: !1,
             IsBigIcon: !1
@@ -156,13 +159,13 @@ class ActivityRecommendViewModel
     }
     DV0(e, t, i)
     {
-        var r, n, a, o, g;
+        var r, n, o, a, g;
         _ = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t);
-        return _?.LocalConfig ? (r = this.BV0(_.LocalConfig.TabTexture); n = ModelManager_1.ModelManager.ActivityRecommendModel.IsPeriodActivity(t) ? this.NRv : this.PV0; n = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(_.EndShowTime, n) ?? ""; a = this.kV0(_.LocalConfig.ShowActTypeIds); o = _.LocalConfig.Title; o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o) ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
+        return _?.LocalConfig ? (r = this.BV0(_.LocalConfig.TabTexture); n = ModelManager_1.ModelManager.ActivityRecommendModel.IsPeriodActivity(t) ? this.NRv : this.PV0; n = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(_.EndShowTime, n) ?? ""; o = this.kV0(_.LocalConfig.ShowActTypeIds); a = _.LocalConfig.Title; a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(a) ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
         {
             Id: e,
             Type: 2,
-            Title: o,
+            Title: a,
             IconSource: r ? 2 : 0,
             IconTexturePath: r,
             Tag:
@@ -170,12 +173,13 @@ class ActivityRecommendViewModel
                 Style: 1,
                 Text: n,
                 BgSpritePath: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA"),
-                IconSpritePath: a,
+                IconSpritePath: o,
                 IconColor: ActivityRecommendDefine_1.recommendYellowColor
             },
             RewardList: g,
             ShowJumpBtn: !_,
             ShowPreOpenBtn: !1,
+            ShowLockedBtn: !1,
             ShowDownMask: _,
             IsMainQuestFinished: !1,
             IsBigIcon: !1
@@ -183,19 +187,19 @@ class ActivityRecommendViewModel
     }
     xV0(e, t, i)
     {
-        var r, n, a, o, g;
+        var r, n, o, a, g;
         _ = ModelManager_1.ModelManager.ActivityModel.GetActivityById(t);
-        return _?.LocalConfig ? (r = this.BV0(_.LocalConfig.TabTexture); n = this.kV0(_.LocalConfig.ShowActTypeIds); a = _.LocalConfig.Title; a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(a) ?? ""; o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Regress_Recommend_Tag_NormalActivity") ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
+        return _?.LocalConfig ? (r = this.BV0(_.LocalConfig.TabTexture); n = this.kV0(_.LocalConfig.ShowActTypeIds); o = _.LocalConfig.Title; o = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(o) ?? ""; a = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("Regress_Recommend_Tag_NormalActivity") ?? ""; _ = !!_.FinishShowState; g = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(i),
         {
             Id: e,
             Type: 3,
-            Title: a,
+            Title: o,
             IconSource: r ? 2 : 0,
             IconTexturePath: r,
             Tag:
             {
                 Style: 2,
-                Text: o,
+                Text: a,
                 BgSpritePath: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA"),
                 IconSpritePath: n,
                 IconColor: ActivityRecommendDefine_1.recommendYellowColor
@@ -203,6 +207,7 @@ class ActivityRecommendViewModel
             RewardList: g,
             ShowJumpBtn: !_,
             ShowPreOpenBtn: !1,
+            ShowLockedBtn: !1,
             ShowDownMask: _,
             IsMainQuestFinished: !1,
             IsBigIcon: !1
@@ -210,13 +215,13 @@ class ActivityRecommendViewModel
     }
     UV0(e, t)
     {
-        var i, r, n, a, o;
+        var i, r, n, o, a;
         g = ActivityControllerHolder_1.ActivityControllerHolder.ActivityRegressController?.GetFirstUnlockArea();
         if (g) return i = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_Regress_Area");
         r = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgB");
         n = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_Regress_Tag_Area");
-        a = g.GetProgress() ?? 0;
-        o = g.IsReachMaxProgress;
+        o = g.GetProgress() ?? 0;
+        a = g.IsReachMaxProgress;
         t = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(t),
         {
             Id: e,
@@ -230,16 +235,17 @@ class ActivityRecommendViewModel
                 TextLocalize:
                 {
                     Key: "Regress_Recommend_Tag_Area",
-                    Args: [a + "%"]
+                    Args: [o + "%"]
                 },
                 BgSpritePath: r,
                 IconSpritePath: n,
                 IconColor: ActivityRecommendDefine_1.recommendBlueColor
             },
             RewardList: t,
-            ShowJumpBtn: !o,
+            ShowJumpBtn: !a,
             ShowPreOpenBtn: !1,
-            ShowDownMask: o,
+            ShowLockedBtn: !1,
+            ShowDownMask: a,
             IsMainQuestFinished: !1,
             IsBigIcon: !1
         }
@@ -250,8 +256,8 @@ class ActivityRecommendViewModel
         r = ModelManager_1.ModelManager.DailyActivityModel;
         n = r.CheckIsFinish();
         r = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(r.DayEndTime; this.NRv) ?? "";
-        a = i?.Icon ?? "";
-        o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA");
+        o = i?.Icon ?? "";
+        a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA");
         g = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconTab09");
         i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i?.Title ?? "") ?? "";
         t = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(t);
@@ -259,19 +265,20 @@ class ActivityRecommendViewModel
             Id: e,
             Type: 5,
             Title: i,
-            IconSource: a ? 1 : 0,
-            IconSpritePath: a,
+            IconSource: o ? 1 : 0,
+            IconSpritePath: o,
             Tag:
             {
                 Style: 1,
                 Text: r,
-                BgSpritePath: o,
+                BgSpritePath: a,
                 IconSpritePath: g,
                 IconColor: ActivityRecommendDefine_1.recommendYellowColor
             },
             RewardList: t,
             ShowJumpBtn: !n,
             ShowPreOpenBtn: !1,
+            ShowLockedBtn: !1,
             ShowDownMask: n,
             IsMainQuestFinished: !1,
             IsBigIcon: !0
@@ -283,8 +290,8 @@ class ActivityRecommendViewModel
         r = ModelManager_1.ModelManager.WeeklyChallengeModel;
         n = r.CheckIsFinish();
         r = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(r.WeeklyEndTime; this.NRv) ?? "";
-        a = i?.Icon ?? "";
-        o = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA");
+        o = i?.Icon ?? "";
+        a = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgA");
         g = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_IconTab09");
         i = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(i?.Title ?? "") ?? "";
         t = ModelManager_1.ModelManager.ActivityRecommendModel.GetDropPreviewRewardItemListForPreview(t);
@@ -292,19 +299,20 @@ class ActivityRecommendViewModel
             Id: e,
             Type: 6,
             Title: i,
-            IconSource: a ? 1 : 0,
-            IconSpritePath: a,
+            IconSource: o ? 1 : 0,
+            IconSpritePath: o,
             Tag:
             {
                 Style: 1,
                 Text: r,
-                BgSpritePath: o,
+                BgSpritePath: a,
                 IconSpritePath: g,
                 IconColor: ActivityRecommendDefine_1.recommendYellowColor
             },
             RewardList: t,
             ShowJumpBtn: !n,
             ShowPreOpenBtn: !1,
+            ShowLockedBtn: !1,
             ShowDownMask: n,
             IsMainQuestFinished: !1,
             IsBigIcon: !0
@@ -315,10 +323,10 @@ class ActivityRecommendViewModel
         var n = ModelManager_1.ModelManager.ActivityRecommendModel?.GetActivityPreOpenTime(t);
         if (void 0 !== n)
         {
-            var a, o, g;
+            var o, a, g;
             t = ConfigManager_1.ConfigManager.ActivityConfig.GetActivityConfig(t);
-            if (t) return a = this.BV0(t.TabTexture);
-            o = this.kV0(t.ShowActTypeIds);
+            if (t) return o = this.BV0(t.TabTexture);
+            a = this.kV0(t.ShowActTypeIds);
             t = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(t.Title) ?? "";
             g = MultiTextLang_1.configMultiTextLang.GetLocalTextNew("ActivityPreOpenTime_001") ?? "";
             n = ModelManager_1.ModelManager.ActivityModel.GetRemainTimeText(n, g) ?? "";
@@ -327,19 +335,20 @@ class ActivityRecommendViewModel
                 Id: e,
                 Type: r,
                 Title: t,
-                IconSource: a ? 2 : 0,
-                IconTexturePath: a,
+                IconSource: o ? 2 : 0,
+                IconTexturePath: o,
                 Tag:
                 {
                     Style: 1,
                     Text: n,
                     BgSpritePath: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("SP_OverViewBgC"),
-                    IconSpritePath: o,
+                    IconSpritePath: a,
                     IconColor: ActivityRecommendDefine_1.recommendGreenColor
                 },
                 RewardList: g,
                 ShowJumpBtn: !1,
                 ShowPreOpenBtn: !1,
+                ShowLockedBtn: !0,
                 ShowDownMask: !1,
                 IsMainQuestFinished: !1,
                 IsBigIcon: !1

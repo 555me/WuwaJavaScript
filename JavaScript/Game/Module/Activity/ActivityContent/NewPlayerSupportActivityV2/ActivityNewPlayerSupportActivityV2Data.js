@@ -97,9 +97,20 @@ class ActivityNewPlayerSupportActivityV2Data extends ActivityData_1.ActivityBase
     }
     GetGachaOpenTabIdOrDefault()
     {
-        var e;
-        t = this.GetConfiguredGachaIds();
-        if (0 !== t.length) return 0 < (e = this.NewPlayerPoolFinalGachaRoleId) && t.includes(e) ? e : t[0]
+        var e = this.GetConfiguredGachaIds();
+        if (0 !== e.length)
+        {
+            if (2 <= e.length)
+            {
+                var t = e[0];
+                i = e[1];
+                r = !!ModelManager_1.ModelManager.GachaModel.GetGachaInfo(t);
+                a = !!ModelManager_1.ModelManager.GachaModel.GetGachaInfo(i);
+                if (r) return t;
+                if (a) return i
+            }
+            return e[0]
+        }
     }
     GetCurrentTrialRoleDisplayResourceIds()
     {

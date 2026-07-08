@@ -96,8 +96,8 @@ class RoundManager
     {
         var e;
         s = t.Role.IsMonster ? 4 : 0;
-        o = this.M00.get(s);
-        o ? 0 <= (e = o.indexOf(t)) && o.splice(e, 1) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "尝试移除未注册步骤的 Controller", ["controllerId", t.Id], ["step", s])
+        i = this.M00.get(s);
+        i ? 0 <= (e = i.indexOf(t)) && i.splice(e, 1) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "尝试移除未注册步骤的 Controller", ["controllerId", t.Id], ["step", s])
     }
     Tick(t)
     {
@@ -133,6 +133,21 @@ this.GameData.Round]);
     {
         await this.p9_(RoundManager.U00, t)
     }
+    async RunResolutionPhaseAsync()
+    {
+        var t = ++this.T00;
+        this.I00 = !1;
+        this.E00 = !0;
+        this.GameData.Round++;
+        try
+        {
+            await this.b00(t)
+        }
+        finally
+        {
+            this.T00 === t && (this.E00 = !1; this.dk0 = void 0; this.QZe = void 0; this.mk0 = void 0)
+        }
+    }
     async p9_(t, e)
     {
         for (const s of t)
@@ -149,10 +164,10 @@ this.GameData.Round]);
             if (s && 0 !== s.length)
             {
                 this.dk0 = t;
-                var o = this.Ck0(t);
+                var i = this.Ck0(t);
                 try
                 {
-                    await o.Execute(t, [...s], e)
+                    await i.Execute(t, [...s], e)
                 }
                 finally
                 {
@@ -160,6 +175,10 @@ this.GameData.Round]);
                 }
             }
         }
+    }
+    ShouldAbortCurrentRound()
+    {
+        return this.w00(this.T00)
     }
     w00(t)
     {

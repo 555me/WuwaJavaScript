@@ -286,15 +286,15 @@ class TermExplanationController extends ControllerBase_1.ControllerBase
     }
     static Nr1(t)
     {
-        var e, i, r;
-        n = UiManager_1.UiManager.GetView(t.ViewId);
-        n && (1 !== t.AttachDir && 2 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 1 === t.AttachDir ? -1 : 1; i = (n = n.GetTipItem()).GetLGUISpaceAbsolutePosition(); r = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().X, r += (.5 - t.GetPivot().X) * t.Width; n.SetLGUISpaceAbsolutePosition(new UE.Vector(r + e * ((t.Width + n.Width) / 2), i.Y, i.Z))))
+        var e, i, r, n, o;
+        a = UiManager_1.UiManager.GetView(t.ViewId);
+        a && (1 !== t.AttachDir && 2 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 1 === t.AttachDir ? -1 : 1; i = (a = a.GetTipItem()).GetLGUISpaceAbsolutePosition(); r = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().X; n = t.K2_GetComponentScale().X; o = a.K2_GetComponentScale().X, r += (.5 - t.GetPivot().X) * t.Width * n; a.SetLGUISpaceAbsolutePosition(new UE.Vector(r + e * (t.Width * n + a.Width * o) / 2, i.Y, i.Z))))
     }
     static Vr1(t)
     {
-        var e, i, r, n;
-        o = UiManager_1.UiManager.GetView(t.ViewId);
-        o && (3 !== t.AttachDir && 4 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 3 === t.AttachDir ? 1 : -1; r = (i = (o = o.GetTipItem()).GetParentAsUIItem()).GetLGUISpaceAbsolutePosition(); n = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().Y, n += (.5 - t.GetPivot().Y) * t.Height; i.SetLGUISpaceAbsolutePosition(new UE.Vector(r.X, n + e * ((t.Height + o.Height) / 2), r.Z))))
+        var e, i, r, n, o, a;
+        s = UiManager_1.UiManager.GetView(t.ViewId);
+        s && (3 !== t.AttachDir && 4 !== t.AttachDir ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("TermExplanation", 74, "界面吸附失败: 吸附方向与界面类型不匹配") : (e = 3 === t.AttachDir ? 1 : -1; r = (i = (s = s.GetTipItem()).GetParentAsUIItem()).GetLGUISpaceAbsolutePosition(); n = (t = t.AttachItem).GetLGUISpaceAbsolutePosition().Y; o = t.K2_GetComponentScale().Y; a = s.K2_GetComponentScale().Y, n += (.5 - t.GetPivot().Y) * t.Height * o; i.SetLGUISpaceAbsolutePosition(new UE.Vector(r.X, n + e * (t.Height * o + s.Height * a) / 2, r.Z))))
     }
     static Xd1(t)
     {

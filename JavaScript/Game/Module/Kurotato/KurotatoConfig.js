@@ -67,6 +67,10 @@ class KurotatoConfig extends ConfigBase_1.ConfigBase
     {
         return !0
     }
+    IsServerCtrlProperty(e)
+    {
+        return CommonParamById_1.configCommonParamById.GetIntArrayConfig("KurotatoServerCtrlProperty")?.includes(e) ?? !1
+    }
     GetItemConfigByItemId(e)
     {
         return KurotatoItemById_1.configKurotatoItemById.GetConfig(e)
@@ -255,6 +259,24 @@ class KurotatoConfig extends ConfigBase_1.ConfigBase
     GetMonsterTypeById(e)
     {
         return KurotatoMonsterTypeById_1.configKurotatoMonsterTypeById.GetConfig(e)
+    }
+    WaveHasRiskType(e, r)
+    {
+        for (const u of e.MonsterSpawnGroup)
+        {
+            var t = this.GetSpawnById(u);
+            if (t)
+                for (const a of t.MonsterIds)
+                {
+                    var o = this.GetMonsterConfigById(a);
+                    if (o)
+                    {
+                        o = this.GetMonsterTypeById(o.MonsterType);
+                        if (o && o.RiskType === r) return !0
+                    }
+                }
+        }
+        return !1
     }
     GetAllMonsterTagList()
     {

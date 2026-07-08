@@ -783,7 +783,7 @@ e.GetViewportSize().Y])
 };
 KuroSdkController.h3d = e =>
 {
-    KuroSdkController.CanUseSdk() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "ShowVirtualKeyboard", ["state", e]), UE.KuroSDKStaticLibrary.ShowVirtualKeyboard(e))
+    KuroSdkController.CanUseSdk() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("KuroSdk", 27, "ShowVirtualKeyboard", ["state", e]), Info_1.Info.IsWinGDKPlatform() ? e && UE.KuroStaticXSXLibrary.ShowKeyBoard(e) : UE.KuroSDKStaticLibrary.ShowVirtualKeyboard(e))
 };
 KuroSdkController.Gro = () =>
 {

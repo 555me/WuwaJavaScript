@@ -10,7 +10,6 @@ Log_1 = require("../../../Core/Common/Log");
 EntitySystem_1 = require("../../../Core/Entity/EntitySystem");
 ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
-Platform_1 = require("../../../Launcher/Platform/Platform");
 GlobalData_1 = require("../../GlobalData");
 ModelManager_1 = require("../../Manager/ModelManager");
 UeMovementTickManageComponent_1 = require("../../NewWorld/Common/Component/UeMovementTickManageComponent");
@@ -48,8 +47,7 @@ class AnimController extends ControllerBase_1.ControllerBase
 {
     static OnInit()
     {
-        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Controller", 24, "AnimController.OnInit"), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateAnimInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateAnimInfo), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateMonsterInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateMonsterAnimInfo), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateNpcInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateNpcAnimInfo), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "p.KuroHumanIK.CVarExtendClimbTraceRadius 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.EnableSoftAnimAssetRelease 1");
-        UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode = Platform_1.Platform.IsMobilePlatform(), !0
+        return Log_1.Log.CheckInfo() && Log_1.Log.Info("Controller", 24, "AnimController.OnInit"), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateAnimInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateAnimInfo), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateMonsterInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateMonsterAnimInfo), cpp_1.UKuroAnimJsSubsystem.RegisterUpdateNpcInfoFunction(GlobalData_1.GlobalData.GameInstance, AnimController.UpdateNpcAnimInfo), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "p.KuroHumanIK.CVarExtendClimbTraceRadius 0"), UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "a.EnableSoftAnimAssetRelease 1"), !(UeMovementTickManageComponent_1.UeMovementTickController.MovementPredictMode = !1)
     }
     static OnClear()
     {

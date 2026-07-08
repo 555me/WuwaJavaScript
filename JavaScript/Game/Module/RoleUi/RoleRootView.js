@@ -300,7 +300,7 @@ this.It0]]
     {
         this.d1o = this.OpenParam, void 0 === this.d1o ? Log_1.Log.CheckError() && Log_1.Log.Error("Role", 58, "RoleViewAgent为空", ["界面名称", "RoleRootView"]) : (this.RoleBackgroundMusicSwitchItem = new RoleBackgroundMusicSwitchItem_1.RoleBackgroundMusicSwitchItem; this.RoleListComponent = new RoleListComponent_1.RoleListComponent, await Promise.all([this.RoleListComponent.CreateThenShowByActorAsync(this.GetItem(3).GetOwner(); this.d1o);
 this.RoleBackgroundMusicSwitchItem.CreateByActorAsync(this.GetItem(9).GetOwner());
-this.zug()]); this.InitTabComponent(), await this.k5p(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
+this.zug()]); this.InitTabComponent(); this.jUv(), await this.k5p(); this.d1o.RoleViewState = 0; this.dmo = UiSceneManager_1.UiSceneManager.InitRoleSystemRoleActor(1), AudioController_1.AudioController.SetSwitch("actor_ui_switch", "sys_ui"; this.dmo); this.rmo = this.d1o.GetCurSelectTabName(); this.RefreshRoleSystemModeUiParam())
     }
     async k5p()
     {
@@ -466,6 +466,11 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
             ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(ConfigManager_1.ConfigManager.PhantomBattleConfig.GetPhantomEquipHelpGroupId())
         }); this.TabComponent?.SetHelpButtonShowState(!0))
     }
+    jUv()
+    {
+        var e = RoleDefine_1.roleViewSourceHideHomeInInstance[this.d1o.Source];
+        this.TabComponent?.SetHomeBtnShowState(!e || !ControllerHolder_1.ControllerHolder.GameModeController.IsInInstance())
+    }
     lmo(s, e)
     {
         const n = this.TabDataList[s].LightSequence;
@@ -503,7 +508,7 @@ this.TabComponent.ShowItemAsync()]); this.d1o.RoleViewState = 0; this.TabDataLis
             }
             if (2 === e.length && e[0] === GuideConfig_1.GuideConfig.TabTag)
             {
-                this.TabComponent || (t = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe); this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(2), t; this.CloseClick));
+                this.TabComponent || (t = new CommonTabComponentData_1.CommonTabComponentData(this.R6e; this.pqe; this.yqe); this.TabComponent = new TabComponentWithCaptionItem_1.TabComponentWithCaptionItem(this.GetItem(2), t; this.CloseClick); this.jUv());
                 var t = this.TabComponent.GetTabComponent().GetLayout();
                 if (!t) return void(Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 16, "角色界面聚焦引导的额外参数配置有误, 找不到Layout", ["configParams", e]));
                 const n = Number(e[1]);

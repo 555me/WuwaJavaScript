@@ -25,18 +25,20 @@ class KurotatoBoxDropMainView extends UiViewBase_1.UiViewBase
         this.eVi = new KurotatoCardInfoItem_1.KurotatoCardInfoItem;
         this.ldC = new ButtonItem_1.ButtonItem;
         this._dC = new ButtonItem_1.ButtonItem;
+        this.Uxv = !1;
         this.udC = () =>
         {
+            this.Uxv = !1;
             this.jcC();
             this.e_0()
         };
         this.cdC = () =>
         {
-            ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(!1)
+            this.xxv(!1)
         };
         this.mdC = () =>
         {
-            ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(!0)
+            this.xxv(!0)
         };
         this.Ngv = (e, t) =>
         {
@@ -96,6 +98,11 @@ this.gdC()])
         this.e_0();
         this.OcC.SetTitleLocalText("Kurotato_Reward_Title")
     }
+    OnBeforeShow()
+    {
+        this.OcC.HideAttrChangeFx();
+        this.udC()
+    }
     jcC()
     {
         var e = ModelManager_1.ModelManager.KurotatoModel;
@@ -105,7 +112,7 @@ this.gdC()])
         r = t.GetCharacterById(r);
         a = r?.RecommendedTags ?? [];
         r = r?.ExcludedRecommendItemIds ?? [];
-        const o = t.GetItemConfigByItemId(i)?.Tags ?? [];
+        const s = t.GetItemConfigByItemId(i)?.Tags ?? [];
         t = r.includes(i);
         this.eVi.Refresh(
         {
@@ -113,7 +120,7 @@ this.gdC()])
             SelectionId: 0,
             Cost: 0,
             HasBuy: !1,
-            IsRecommend: !t && a.some(e => o.includes(e)),
+            IsRecommend: !t && a.some(e => s.includes(e)),
             CardType: 1,
             HasLock: !1,
             ShowLock: !1
@@ -126,6 +133,10 @@ this.gdC()])
         t = e.GetChestRewardIndex();
         e = e.GetChestRewardCount();
         LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), "PrefabTextItem_1132806154_Text", t.toString(), e.toString())
+    }
+    async xxv(e)
+    {
+        this.Uxv || (this.Uxv = !0, await ControllerHolder_1.ControllerHolder.KurotatoController.RequestKurotatoChestRewardSelect(e)) || (this.Uxv = !1)
     }
 }
 exports.KurotatoBoxDropMainView = KurotatoBoxDropMainView;

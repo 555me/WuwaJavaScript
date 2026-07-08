@@ -28,10 +28,10 @@ class SheriffSubView extends ActivitySubViewBase_1.ActivitySubViewBase
         {
             var e = ModelManager_1.ModelManager.SheriffModel,
                 {
-                    Spent: i,
-                    AllNum: t
+                    Spent: t,
+                    AllNum: i
                 } = e.GetShopGoodsPriceInfo();
-            LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Sheriff_Shop_2", i, t);
+            LguiUtil_1.LguiUtil.TrySetLocalTextNew(this.GetText(2), "Sheriff_Shop_2", t, i);
             this.GetItem(3).SetUIActive(e.CheckShopRedDot())
         };
         this.jho = () =>
@@ -67,11 +67,11 @@ this.jho]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshGoods; this._Qm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshGoods; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnSheriffShopRedDotRefresh; this._Qm), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.zdp)
     }
     STv()
     {

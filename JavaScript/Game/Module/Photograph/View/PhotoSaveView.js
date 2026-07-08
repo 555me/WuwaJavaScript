@@ -192,7 +192,7 @@ this.LAr?.Num()]), !e || this.IAr <= 0 || this.TAr <= 0 || !this.LAr || (UE.Kuro
         };
         this.FQe = (e, t) =>
         {
-            this.CloseMe()
+            "PhotoSaveView" !== e && "NetWorkMaskView" !== e && this.CloseMe()
         }
     }
     OnRegisterComponent()

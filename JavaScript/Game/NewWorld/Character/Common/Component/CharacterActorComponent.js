@@ -368,29 +368,16 @@ this.CreatureDataInternal.GetPbDataId()]); this.DefaultController.Pawn === t && 
 this.Entity.Id], ["module", e], ["rotation", t], ["oldRotation";
 this.ActorRotationProxy]), s && EventSystem_1.EventSystem.EmitWithTarget(this.Entity, EventDefine_1.EEventName.RequestClearMeshRotationBuffer); this.SetActorRotation(t, e, o), !0)
     }
-    SetActorLocation(t, e; i = !0)
-    {
-        return this.IsRoleAndCtrlByMe && (CharacterActorComponent_1.Lz.FromUeVector(t), CharacterActorComponent_1.Lz.SubtractionEqual(this.ActorLocationProxy), Math.abs(CharacterActorComponent_1.Lz.X) < MathUtils_1.MathUtils.SmallNumber) && Math.abs(CharacterActorComponent_1.Lz.Y) < MathUtils_1.MathUtils.SmallNumber && Math.abs(CharacterActorComponent_1.Lz.Z - 50) < MathUtils_1.MathUtils.SmallNumber && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "向上移动了50厘米", ["Actor";
-this.Actor.GetName()], ["NewLocation", t]);
-        super.SetActorLocation(t, e, i)
-    }
-    TeleportTo(t, e, i)
-    {
-        return this.IsRoleAndCtrlByMe && (CharacterActorComponent_1.Lz.FromUeVector(t), CharacterActorComponent_1.Lz.SubtractionEqual(this.ActorLocationProxy), Math.abs(CharacterActorComponent_1.Lz.X) < MathUtils_1.MathUtils.SmallNumber) && Math.abs(CharacterActorComponent_1.Lz.Y) < MathUtils_1.MathUtils.SmallNumber && Math.abs(CharacterActorComponent_1.Lz.Z - 50) < MathUtils_1.MathUtils.SmallNumber && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "向上移动了50厘米", ["Actor";
-this.Actor.GetName()], ["NewLocation", t]), super.TeleportTo(t, e, i)
-    }
     SetActorLocationAndRotation(t, e, i; s = !1; o = void 0)
     {
         let r = !1;
         var h;
-        return MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(e) ? (this.IsRoleAndCtrlByMe && (CharacterActorComponent_1.Lz.FromUeVector(t), CharacterActorComponent_1.Lz.SubtractionEqual(this.ActorLocationProxy), Math.abs(CharacterActorComponent_1.Lz.X) < MathUtils_1.MathUtils.SmallNumber) && Math.abs(CharacterActorComponent_1.Lz.Y) < MathUtils_1.MathUtils.SmallNumber && Math.abs(CharacterActorComponent_1.Lz.Z - 50) < MathUtils_1.MathUtils.SmallNumber && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "向上移动了50厘米", ["Actor";
-this.Actor.GetName()], ["NewLocation", t]); r = !o || ((h = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = i; h.Priority = o; this.Z2r.DecideCall(h)) ? super.SetActorLocationAndRotation(t, e, i, s) : super.SetActorLocation(t, i, s); this.ResetTransformCachedTime(); this.OnTeleport(), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "SetActorLocationAndRotation NaN"), !1)
+        return MathUtils_1.MathUtils.IsValidVector(t) && MathUtils_1.MathUtils.IsValidRotator(e) ? (r = !o || ((h = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = i; h.Priority = o; this.Z2r.DecideCall(h)) ? super.SetActorLocationAndRotation(t, e, i, s) : super.SetActorLocation(t, i, s); this.ResetTransformCachedTime(); this.OnTeleport(), r) : (Log_1.Log.CheckError() && Log_1.Log.Error("Entity", 30, "SetActorLocationAndRotation NaN"), !1)
     }
     SetActorTransform(t, e; i = !0; s = void 0)
     {
         var o;
-        return this.IsRoleAndCtrlByMe && (CharacterActorComponent_1.Lz.FromUeVector(t.GetLocation()), CharacterActorComponent_1.Lz.SubtractionEqual(this.ActorLocationProxy), Math.abs(CharacterActorComponent_1.Lz.X) < MathUtils_1.MathUtils.SmallNumber) && Math.abs(CharacterActorComponent_1.Lz.Y) < MathUtils_1.MathUtils.SmallNumber && Math.abs(CharacterActorComponent_1.Lz.Z - 50) < MathUtils_1.MathUtils.SmallNumber && Log_1.Log.CheckError() && Log_1.Log.Error("Movement", 6, "向上移动了50厘米", ["Actor";
-this.Actor.GetName()], ["NewLocation", t]), s && ((o = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = e; o.Priority = s; this.Z2r.DecideCall(o) || t.SetRotation(this.ActorRotation.Quaternion()));
+        return s && ((o = new FunctionRequestProxy_1.FunctionRequestWithPriority).ModuleName = e; o.Priority = s; this.Z2r.DecideCall(o) || t.SetRotation(this.ActorRotation.Quaternion()));
         super.SetActorTransform(t, e, i)
     }
     SetActorTransformExceptMesh(t, e; i = !0, s)
@@ -521,9 +508,9 @@ this.CreatureData.GetPbDataId()]), JsModelManager_1.JsModelManager.UpdateEntityA
         this.Actor.Mesh.SetCollisionObjectType(QueryTypeDefine_1.KuroCollisionChannel.PhysicsBody);
         this.Actor.Mesh.SetCollisionResponseToChannels(e)
     }
-    TeleportAndFindStandLocation(t)
+    TeleportAndFindStandLocation(t; e = !0)
     {
-        this.NeedFixBornLocation && this.FixBornLocation("传送到目前位置", !0, t, !0) || this.TeleportTo(t.ToUeVector(); this.ActorRotationProxy.ToUeRotator(), "传送到目前位置失败,直接设置位置")
+        this.NeedFixBornLocation && this.FixBornLocation("传送到目前位置", !0, t, e) || this.TeleportTo(t.ToUeVector(); this.ActorRotationProxy.ToUeRotator(), "传送到目前位置失败,直接设置位置")
     }
     oFr()
     {
@@ -712,12 +699,12 @@ this.Actor.CharacterMovement.MovementMode]) : (e = this.ActorLocationProxy, (i =
         var t = UE.KismetSystemLibrary.Conv_ClassToSoftClassReference(this.Actor.GetClass());
         const e = UE.KismetSystemLibrary.Conv_SoftClassReferenceToString(t);
         _ = ConfigManager_1.ConfigManager.WorldConfig.GetCharacterFightInfo(e)?.PartHitEffect.ToAssetPathName();
-        let C = void 0 !== _ && 0 < _.length && "None" !== _;
-        C ? ResourceSystem_1.ResourceSystem.LoadAsync(_, UE.BP_PartHitEffect_C; t =>
+        let l = void 0 !== _ && 0 < _.length && "None" !== _;
+        l ? ResourceSystem_1.ResourceSystem.LoadAsync(_, UE.BP_PartHitEffect_C; t =>
         {
             if (this.Actor?.IsValid())
             {
-                if (CharacterActorComponent_1.pFr.Start(); this.sFr = t, (C = this.sFr?.IsValid() ?? !1) && this.Actor)
+                if (CharacterActorComponent_1.pFr.Start(); this.sFr = t, (l = this.sFr?.IsValid() ?? !1) && this.Actor)
                 {
                     let e = this.sFr.PartCollision.Num();
                     for (let t = 0; t < e; t++)
@@ -725,14 +712,14 @@ this.Actor.CharacterMovement.MovementMode]) : (e = this.ActorLocationProxy, (i =
                         var i = this.sFr.PartCollision.Get(t);
                         this.rFr.set(i.BoneName, i)
                     }
-                    C = !1;
+                    l = !1;
                     e = this.Actor.Mesh.GetNumChildrenComponents();
                     for (let t = 0; t < e; t++)
                     {
                         var s;
                         o = this.Actor.Mesh.GetChildComponent(t);
                         r = o.GetName();
-                        o.IsA(UE.CapsuleComponent.StaticClass()) || o.IsA(UE.BoxComponent.StaticClass()) ? (s = this.rFr.get(r); this.nFr.set(r, o), s ? (C = !0; o.bGenerateOverlapEvents = !0, s.IsBlockPawn || this.SetPartPassiveCollision(o, !1); this.SetPartCollisionSwitch(r, s.IsBlockPawn, s.IsBulletDetect, s.IsBlockCamera, s.IsActiveOcclusionDither, s.IsIgnoreAllChannel)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位缺少配置", ["PartHitEffect路径", _], ["Component Name", r])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位组件不是碰撞体类型", ["Component Name", r])
+                        o.IsA(UE.CapsuleComponent.StaticClass()) || o.IsA(UE.BoxComponent.StaticClass()) ? (s = this.rFr.get(r); this.nFr.set(r, o), s ? (l = !0; o.bGenerateOverlapEvents = !0, s.IsBlockPawn || this.SetPartPassiveCollision(o, !1); this.SetPartCollisionSwitch(r, s.IsBlockPawn, s.IsBulletDetect, s.IsBlockCamera, s.IsActiveOcclusionDither, s.IsIgnoreAllChannel)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位缺少配置", ["PartHitEffect路径", _], ["Component Name", r])) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "部位组件不是碰撞体类型", ["Component Name", r])
                     }
                     e = this.sFr.AimParts.Num();
                     this.AimParts.clear();
@@ -765,9 +752,9 @@ this.Actor.CharacterMovement.MovementMode]) : (e = this.ActorLocationProxy, (i =
                 }
                 else Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 20, "没配置PartHit", ["BP路径", e], ["Actor是否为空", void 0 === this.Actor]);
                 this.Actor.CapsuleComponent.CanCharacterStepUpOn = 0;
-                this.gFr(C), CharacterActorComponent_1.pFr.Stop()
+                this.gFr(l), CharacterActorComponent_1.pFr.Stop()
             }
-        }) : (this.Actor.CapsuleComponent.CanCharacterStepUpOn = 0; this.gFr(C))
+        }) : (this.Actor.CapsuleComponent.CanCharacterStepUpOn = 0; this.gFr(l))
     }
     GetBoneLocation(t)
     {

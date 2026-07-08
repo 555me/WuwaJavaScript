@@ -30,6 +30,8 @@ class PlotAutoSelectOptionComponent
         this.o40 = void 0;
         this.n40 = void 0;
         this.s40 = void 0;
+        this.uBv = void 0;
+        this.cBv = void 0;
         this.a40 = void 0;
         this.h40 = void 0;
         this.WSv = void 0;
@@ -50,6 +52,8 @@ class PlotAutoSelectOptionComponent
         this.o40 = t.GetCurrentContentDelegate;
         this.n40 = t.GetSelectedOptionDelegate;
         this.s40 = t.GetOptionItemsDelegate;
+        this.uBv = t.GetAudioRemainingTimeDelegate;
+        this.cBv = t.GetAutoSelectExtraWaitTimeDelegate;
         this.a40 = t.SelectOptionByIndexDelegate;
         this.h40 = t.SetTextureByPathDelegate;
         this.WSv = t.RefreshAutoPlayButtonDelegate;
@@ -103,7 +107,7 @@ class PlotAutoSelectOptionComponent
     }
     OnTick(t, i)
     {
-        0 === this.l40 || i || (this.yxm += t; this.J70()?.SetValue(Math.max(0, 1 - this.yxm / this.vxm)); this.yxm >= this.vxm && this.p40(!0))
+        0 === this.l40 || i || (this.yxm += t; this.dBv(); this.J70()?.SetValue(Math.max(0, 1 - this.yxm / this.vxm)); this.yxm >= this.vxm && this.p40(!0))
     }
     g40(t)
     {
@@ -117,8 +121,8 @@ class PlotAutoSelectOptionComponent
     }
     C40(t)
     {
-        var i, e, o;
-        return !(!this.y40(t) || ((i = this.E40(t)) ? (o = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AutoSelectOptionCharPerSec) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[PlotAutoSelectOption] 自动选择选项速度配置错误", ["AutoSelectOptionCharPerSec", o]), 1) : (e = this.I40(); o = Math.max(e / o * CommonDefine_1.MILLIONSECOND_PER_SECOND, MIN_AUTO_SELECT_WAIT_TIME); this.Wmt(2, i.OptionIndex, o), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 开启自动选择选项倒计时", ["id", t.Id], ["targetOptionIndex", i.OptionIndex], ["charCount", e], ["waitTime", o]), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotAutoSelectOption] 找不到可自动选择的选项", ["id", t.Id]), 1)))
+        var i, e, o, s, n, r;
+        return !(!this.y40(t) || ((i = this.E40(t)) ? (o = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.AutoSelectOptionCharPerSec) <= 0 ? (Log_1.Log.CheckError() && Log_1.Log.Error("Plot", 26, "[PlotAutoSelectOption] 自动选择选项速度配置错误", ["AutoSelectOptionCharPerSec", o]), 1) : (e = this.I40(); o = Math.max(e / o * CommonDefine_1.MILLIONSECOND_PER_SECOND, MIN_AUTO_SELECT_WAIT_TIME); s = this.mBv(); n = this.gBv(); r = Math.max(o, s) + n; this.Wmt(2, i.OptionIndex, r), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 26, "[PlotAutoSelectOption] 开启自动选择选项倒计时", ["id", t.Id], ["targetOptionIndex", i.OptionIndex], ["charCount", e], ["charWaitTime", o], ["audioRemainingTime", s], ["extraWaitTime", n], ["waitTime", r]), 0) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("Plot", 26, "[PlotAutoSelectOption] 找不到可自动选择的选项", ["id", t.Id]), 1)))
     }
     z70(t)
     {
@@ -196,6 +200,19 @@ class PlotAutoSelectOptionComponent
         let i = 0;
         for (const e of t) e.GetActive() && (i += e.GetDisplayCharLength());
         return i
+    }
+    mBv()
+    {
+        return Math.max(0; this.uBv?.() ?? 0)
+    }
+    gBv()
+    {
+        return Math.max(0; this.cBv?.() ?? 0)
+    }
+    dBv()
+    {
+        var t, i;
+        2 !== this.l40 || (i = this.mBv()) <= 0 || (t = this.vxm - this.yxm, (i = i + this.gBv()) <= t) || (this.vxm = this.yxm + i)
     }
     E40(t)
     {

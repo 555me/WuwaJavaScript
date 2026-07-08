@@ -174,9 +174,19 @@ class GolemHackingActivityData extends ActivityData_1.ActivityBaseData
     }
     CheckRedDot()
     {
-        for (var [t] of this.LevelGroup)
-            if (this.CheckGroupRedDot(t)) return !0;
+        var t;
+        o = this.SBv();
+        for ([t] of this.LevelGroup)
+            if ((t !== GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID || o) && this.CheckGroupRedDot(t)) return !0;
         return !1
+    }
+    SBv()
+    {
+        for (var [t, o] of this.LevelGroup)
+            if (t !== GolemHackingGameDefine_1.GOLEM_HACKING_BONUS_LEVEL_GROUP_ID)
+                for (const e of o.LevelGroup)
+                    if (this.LevelInfo.get(e).State !== Protocol_1.Aki.Protocol.bRp.Proto_GolemCrackFinished) return !1;
+        return !0
     }
     CheckGroupRedDot(t)
     {

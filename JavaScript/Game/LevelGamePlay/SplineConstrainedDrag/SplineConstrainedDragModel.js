@@ -34,7 +34,8 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
         this.LastPointerPosition = Vector_1.Vector.Create();
         this.TempPointerScreenDelta = Vector_1.Vector.Create();
         this.TempGamepadScreenDelta = Vector_1.Vector.Create();
-        this.TempActorScreenPos2D = new UE.Vector2D
+        this.TempActorScreenPos2D = new UE.Vector2D;
+        this.yxv = !1
     }
     OnInit()
     {
@@ -55,7 +56,7 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
         this.xev = void 0;
         this.scv = void 0;
         this.LastPointerPosition.Reset();
-        this.Pev = !1, 0 < this.l$0 && (this.l$0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !0
+        this.Pev = !1, 0 < this.l$0 && (this.l$0 = 0, UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1")), !(this.yxv = !1)
     }
     GetDragActorPlayActive()
     {
@@ -188,6 +189,14 @@ class SplineConstrainedDragModel extends ModelBase_1.ModelBase
     ReleaseForbidEvalDisable()
     {
         this.l$0 <= 0 || (this.l$0--; 0 === this.l$0 && UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "Animation.ForbiddenEvaluateTwice 1"))
+    }
+    SetDisableExit(t)
+    {
+        this.yxv = t
+    }
+    GetDisableExit()
+    {
+        return this.yxv
     }
 }
 exports.SplineConstrainedDragModel = SplineConstrainedDragModel;

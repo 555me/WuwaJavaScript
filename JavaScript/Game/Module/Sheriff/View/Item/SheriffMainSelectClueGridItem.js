@@ -5,10 +5,10 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.SheriffClueItem = exports.SheriffSelectClueItem = exports.SheriffQuestionTabItem = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../../Core/Common/Info");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 LguiUtil_1 = require("../../../Util/LguiUtil");
-Info_1 = require("../../../../../Core/Common/Info");
 class SheriffQuestionTabItem extends GridProxyAbstract_1.GridProxyAbstract
 {
     constructor(t)
@@ -30,6 +30,10 @@ class SheriffQuestionTabItem extends GridProxyAbstract_1.GridProxyAbstract
     OnStart()
     {
         this.GetExtendToggle(0).OnStateChange.Add(this.sui)
+    }
+    OnBeforeDestroy()
+    {
+        this.GetExtendToggle(0)?.OnStateChange.Remove(this.sui)
     }
     Refresh(t, i, s)
     {
@@ -72,7 +76,6 @@ class SheriffClueItem extends GridProxyAbstract_1.GridProxyAbstract
         this.CheckCanChangeCallback = void 0;
         this.CheckSelectCallback = void 0;
         this.CheckToggleEnable = void 0;
-        this.OnHoverItemCallback = void 0;
         this.sui = t =>
         {
             this.OnToggleStateChangedCallback?.(this.CurId; 1 === t)
@@ -88,7 +91,7 @@ class SheriffClueItem extends GridProxyAbstract_1.GridProxyAbstract
         };
         this.cDv = () =>
         {
-            Info_1.Info.IsInGamepad() && this.OnHoverItemCallback?.(this.RootItem)
+            Info_1.Info.IsInGamepad() && this.Proxy.OnHoverClue(this.GridIndex)
         }
     }
     OnRegisterComponent()
@@ -101,7 +104,12 @@ this.$I0]]
     {
         this.GetExtendToggle(0).OnStateChange.Add(this.sui);
         this.GetExtendToggle(0).CanExecuteChange.Bind(this.gke);
-        this.GetExtendToggle(0).OnHover.Add(this.cDv)
+        this.GetExtendToggle(0).OnPointEnterCallBack.Bind(this.cDv)
+    }
+    OnBeforeDestroy()
+    {
+        var t = this.GetExtendToggle(0);
+        t && (t.OnStateChange.Remove(this.sui), t.CanExecuteChange.Unbind(), t.OnPointEnterCallBack.Unbind())
     }
     Refresh(t, i, s)
     {

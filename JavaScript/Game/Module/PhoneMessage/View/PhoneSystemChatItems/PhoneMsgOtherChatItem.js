@@ -195,11 +195,12 @@ this.IFc]]
     }
     async PlayVoicePlayingAnimationAsync()
     {
+        this.SkipVoicePlayingAnimation();
         this.LevelSequencePlayer.PlaySequencePurely(SEQ_VOICE_PLAY);
         this.QIv = new CustomPromise_1.CustomPromise;
         this.vJ = TimerSystem_1.GameplayTimerSystem.Delay(() =>
         {
-            this.QIv.SetResult(!0);
+            this.QIv?.SetResult(!0);
             this.QIv = void 0;
             this.vJ = void 0;
             this.StopVoicePlayingAnimation()

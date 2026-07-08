@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.BabelTowerHardLevelRoleTeamPanel = void 0;
 const UE = require("ue");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
+ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
 UiPanelBase_1 = require("../../../../../Ui/Base/UiPanelBase");
 GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
@@ -20,7 +21,6 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase
         super(...arguments);
         this.OnRefreshCallBack = void 0;
         this.OnSelectModeChange = void 0;
-        this.OnTeamSelectComplete = void 0;
         this.OnPanelClose = void 0;
         this.Ivt = void 0;
         this.Brf = void 0;
@@ -49,17 +49,17 @@ class BabelTowerHardLevelRoleTeamPanel extends UiPanelBase_1.UiPanelBase
         {
             if (this.PGd)
             {
-                const a = [];
+                const r = [];
                 t.GetRoleDataMapWithTrial(!1).forEach(e =>
                 {
-                    a.push(e.ConfigId)
+                    r.push(e.ConfigId)
                 });
-                this.PGd.RoleList = a;
+                this.PGd.RoleList = r;
                 var i;
                 s = ModelManager_1.ModelManager.RoleSelectModel;
                 s.ClearData();
                 let e = 1;
-                for (const r of a) r <= 0 || (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(r)) && (s.SelectedRoleSet.add(r), s.RoleIndexMap.set(e, i), e++);
+                for (const a of r) a <= 0 || (i = ModelManager_1.ModelManager.RoleModel.GetRoleDataById(a)) && (s.SelectedRoleSet.add(a), s.RoleIndexMap.set(e, i), e++, ControllerHolder_1.ControllerHolder.RoleController.SynRoleSkillBranchNormalToGamePlay(a, "BabelTower"));
                 this.OnRefreshCallBack?.()
             }
         }

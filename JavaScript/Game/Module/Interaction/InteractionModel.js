@@ -256,7 +256,7 @@ class InteractionModel extends ModelBase_1.ModelBase
                     {
                         t = r[0];
                         break
-                    } t && this.U_i.delete(t), 0 < this.D_i.length || this.HasExternalInteractInfos() ? TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView() : TsInteractionUtils_1.TsInteractionUtils.CloseInteractHintView()
+                    } t && this.U_i.delete(t), 0 < this.D_i.length || this.HasExternalInteractInfos() ? TsInteractionUtils_1.TsInteractionUtils.UpdateInteractHintView() : TsInteractionUtils_1.TsInteractionUtils.CloseInteractHintView("InteractEntityIds为0, entityId:" + i)
             }
         }
     }
@@ -364,7 +364,7 @@ t.GetComponent(0)?.GetPbDataId()]), -1)
     }
     SetInteractionHintDisable(t)
     {
-        (this.L_i = t) && TsInteractionUtils_1.TsInteractionUtils.CloseInteractHintView()
+        (this.L_i = t) && TsInteractionUtils_1.TsInteractionUtils.CloseInteractHintView("外部设置交互界面隐藏")
     }
     get IsHideInteractHint()
     {

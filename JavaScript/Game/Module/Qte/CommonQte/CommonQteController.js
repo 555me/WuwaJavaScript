@@ -104,7 +104,8 @@ this.nx?.QteId], ["IsInQte";
 this.zEl], ["IsQteValid", e], ["ViewName", r], ["ItemName", a]), a && ((i = this.NXu.get(s)) && !i.IsDestroyOrDestroying && i.Destroy(); this.NXu.delete(s)), r && (UiManager_1.UiManager.CloseView(r); this.sS1.delete(r)), ModelManager_1.ModelManager.CommonQteModel?.ClearPreloadCache(s)
         });
         var t = o.Config;
-        return t && (t.ExtraConfig.IsBlockFightInput && this.kfc("CommonQteView"); this.PlayQteAudio(t.AudioConfig.AudioEventStart); this.AddExtraEffect(t.ExtraConfig); this.SetQteTimeDilation(t.BaseConfig.TimeDilation)), InputManager_1.InputManager.PauseImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteStart; this.nx.HandleId), !0
+        return t && (t.ExtraConfig.IsBlockFightInput && this.kfc("CommonQteView"); this.PlayQteAudio(t.AudioConfig.AudioEventStart); this.AddExtraEffect(t.ExtraConfig); this.SetQteTimeDilation(t.BaseConfig.TimeDilation));
+        this.zxv.has(s) || InputManager_1.InputManager.PauseImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteStart; this.nx.HandleId), !0
     }
     static StartQteGroup(t; e = void 0; i = void 0; o = 0; s = void 0)
     {
@@ -185,7 +186,7 @@ this.nx?.QteId], ["State";
 this.nx?.State]);
         this.ResetQteTimeDilation();
         var t = this.nx?.GetConfig();
-        if (t && (this.nx?.IsSuccess() ? this.PlayQteAudio(t.AudioConfig.AudioEventSuccess) : this.nx?.IsFail() && this.PlayQteAudio(t.AudioConfig.AudioEventFail)), InputManager_1.InputManager.ResumeImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteEnd; this.nx?.HandleId), ModelManager_1.ModelManager.CommonQteModel?.ClearQteHandleId(); this.nx instanceof CommonQteGroupContext_1.CommonQteGroupContext)
+        if (t && (this.nx?.IsSuccess() ? this.PlayQteAudio(t.AudioConfig.AudioEventSuccess) : this.nx?.IsFail() && this.PlayQteAudio(t.AudioConfig.AudioEventFail)); this.nx && this.zxv.has(this.nx.QteId) || InputManager_1.InputManager.ResumeImmersiveMouseMode("Qte"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.CommonQteEnd; this.nx?.HandleId), ModelManager_1.ModelManager.CommonQteModel?.ClearQteHandleId(); this.nx instanceof CommonQteGroupContext_1.CommonQteGroupContext)
         {
             t = this.nx.ContextMap;
             if (t)
@@ -439,6 +440,7 @@ CommonQteController.Pod = void 0;
 CommonQteController.CommonQteViewMapDebug = void 0;
 CommonQteController.CommonQteItemMapDebug = void 0;
 CommonQteController.XEv = !1;
+CommonQteController.zxv = new Set([9035003, 9035004, 9035011, 9035012, 9035013, 9035017, 9035018]);
 CommonQteController.Ilt = () =>
 {
     _a.IsInQte() && _a.nx?.IsActive() && _a.nx?.IsPending() && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("CommonQte", 67, "传送状态结束, 尝试恢复Qte时停", ["QteId", _a.nx.QteId]); _a.SetQteTimeDilation(_a.nx.Config.BaseConfig.TimeDilation))

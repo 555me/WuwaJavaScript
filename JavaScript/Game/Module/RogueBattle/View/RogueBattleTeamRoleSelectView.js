@@ -5,6 +5,8 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.RogueBattleTeamRoleSelectView = exports.RogueBattleTeamEditData = void 0;
 const UE = require("ue");
+Log_1 = require("../../../../Core/Common/Log");
+TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 ConfigManager_1 = require("../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
@@ -351,6 +353,26 @@ class RogueBattleTeamRoleSelectView extends UiViewBase_1.UiViewBase
             }
         }
         return o
+    }
+    GetGuideUiItemAndUiItemForShowEx(e)
+    {
+        Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "进入聚焦引导GetGuideUiItemAndUiItemForShowEx", ["configParams", e]);
+        var t = Number(e[0]);
+        if (0 !== t)
+        {
+            t = this.r1o(t);
+            if (t) return [t, t]
+        }
+        Log_1.Log.CheckError() && Log_1.Log.Error("Guide", 95, "聚焦引导extraParam项配置有误", ["configParams", e])
+    }
+    r1o(t)
+    {
+        const e = this.FLu.findIndex(e => e.RoleData.GetRoleId() === t);
+        var i;
+        if (!(e < 0)) return i = this.Flo?.GetGrid(e), TimerSystem_1.GameplayTimerSystem.Next(() =>
+        {
+            this.Flo.ScrollToGridIndex(e, !1)
+        }), i
     }
 }
 exports.RogueBattleTeamRoleSelectView = RogueBattleTeamRoleSelectView;

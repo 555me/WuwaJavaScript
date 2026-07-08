@@ -32,7 +32,6 @@ class SheriffMainSelectCluePanel extends UiTabViewBase_1.UiTabViewBase
         this.AllClueIds = [];
         this.kT0 = new Set;
         this.IsClueEnough = !0;
-        this.GamepadHoverItem = void 0;
         this.PT0 = i =>
         {
             var t;
@@ -64,8 +63,7 @@ class SheriffMainSelectCluePanel extends UiTabViewBase_1.UiTabViewBase
             return i.CheckSelectCallback = this.VT0;
             i.OnToggleStateChangedCallback = this.HT0;
             i.CheckCanChangeCallback = this.jT0;
-            i.CheckToggleEnable = this.$T0;
-            i.OnHoverItemCallback = this.dDv, i
+            i.CheckToggleEnable = this.$T0, i
         };
         this.VT0 = i =>
         {
@@ -98,10 +96,6 @@ this.kT0]); this.kT0.delete(i));
         this.VEv = () =>
         {
             this.Proxy?.ReplaySelectClueDialog()
-        };
-        this.dDv = i =>
-        {
-            this.GamepadHoverItem = i
         }
     }
     OnRegisterComponent()
@@ -123,8 +117,13 @@ this.VEv]]
     }
     OnBeforeShow()
     {
+        var i;
         this.UiViewSequence?.PlayOrReplaySequenceByName("Start");
-        this.Proxy.BackFromDetailClue ? this.Proxy.BackFromDetailClue = !1 : (this.Proxy.NeedRemainHoverItem && (this.Proxy.NeedRemainHoverItem = !1, void 0 !== this.GamepadHoverItem) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForViewByRootItem(this.GamepadHoverItem, "Group1", !0); this.GamepadHoverItem = void 0; this.kT0.clear(); this.CheckClueEnough(); this.RefreshQuestionTab(); this.RefreshQuestionPanel(); this.RefreshCluePanel())
+        this.Proxy.NeedRemainHoverItem && 0 <= this.Proxy.ConfirmClueIndex && (i = this.LT0.GetLayoutItemList()).length > this.Proxy.ConfirmClueIndex && (i = i[this.Proxy.ConfirmClueIndex].GetRootItem()) && ControllerHolder_1.ControllerHolder.UiNavigationNewController.SetNavigationFocusForViewByRootItem(i, "Group1", !0);
+        this.Proxy.NeedRemainHoverItem = !1;
+        this.Proxy.ConfirmClueIndex = -1;
+        this.Proxy.GamepadHoverIndex = -1;
+        this.Proxy.BackFromDetailClue ? this.Proxy.BackFromDetailClue = !1 : (this.kT0.clear(); this.CheckClueEnough(); this.RefreshQuestionTab(); this.RefreshQuestionPanel(); this.RefreshCluePanel())
     }
     CheckClueEnough()
     {

@@ -14,7 +14,6 @@ SmallItemGrid_1 = require("../../../../Common/SmallItemGrid/SmallItemGrid");
 GridProxyAbstract_1 = require("../../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
-BabelTowerController_1 = require("../BabelTowerController");
 BabelTowerDefine_1 = require("../BabelTowerDefine");
 MAX_ROLE_COUNT = 3;
 class RoleGridProxy extends GridProxyAbstract_1.GridProxyAbstract
@@ -24,23 +23,23 @@ class RoleGridProxy extends GridProxyAbstract_1.GridProxyAbstract
         super(...arguments);
         this.pAd = void 0
     }
-    async OnBeforeStartAsync()
+    OnStart()
     {
         var e = this.GetRootActor();
-        e && (this.pAd = new SmallItemGrid_1.SmallItemGrid, await this.pAd.CreateThenShowByActorAsync(e))
+        e && (this.pAd = new SmallItemGrid_1.SmallItemGrid; this.pAd.CreateThenShowByActor(e))
     }
     Refresh(e, i, t)
     {
-        var r, s;
-        this.pAd && (0 < e.RoleId ? (r = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e.RoleId); s = (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e.RoleId))?.GetRoleSkinId() ?? r?.SkinId ?? 0; s = {
+        var r;
+        this.pAd && (0 < e.RoleId ? (r = ConfigManager_1.ConfigManager.RoleConfig?.GetRoleConfig(e.RoleId); r = {
             Data: void 0,
             Type: 2,
             ItemConfigId: e.RoleId,
-            SkinId: s,
+            SkinId: 0,
             ElementId: r?.ElementId ?? 0,
             BottomTextId: "Text_LevelShow_Text",
             BottomTextParameter: [e.RoleLevel]
-        }; this.pAd.ApplyCharacterSmallItemGrid(s); this.pAd.GetItemGridExtendToggle()?.SetActive(!1)) : this.pAd.ApplyEmptyWithoutAddSmallItemGrid(
+        }; this.pAd.ApplyCharacterSmallItemGrid(r); this.pAd.GetItemGridExtendToggle()?.SetActive(!1)) : this.pAd.ApplyEmptyWithoutAddSmallItemGrid(
         {
             Type: 1
         }); this.pAd.SetExtendToggleEnable(!1))
@@ -55,8 +54,6 @@ class BabelTowerRankItem extends GridProxyAbstract_1.GridProxyAbstract
     constructor()
     {
         super(...arguments);
-        this.ShowAnonymous = !1;
-        this.ShowRoleList = !0;
         this.tFe = void 0;
         this.gLt = void 0;
         this.$8i = void 0;
@@ -72,21 +69,15 @@ class BabelTowerRankItem extends GridProxyAbstract_1.GridProxyAbstract
         this.BtnBindInfo = [[12;
 this.cIv]]
     }
-    async OnBeforeStartAsync()
+    OnStart()
     {
         this.tFe = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(8), () => new RoleGridProxy; this.GetItem(9)?.GetOwner());
-        var i = [];
-        for (let e = 0; e < MAX_ROLE_COUNT; e++) i.push(
-        {
-            RoleId: 0,
-            RoleLevel: 0
-        });
-        await this.tFe.RefreshByDataAsync(i);
-        this.gLt = new PlayerTitleItem_1.PlayerTitleItem, await this.gLt.CreateThenShowByActorAsync(this.GetItem(7).GetOwner())
+        this.gLt = new PlayerTitleItem_1.PlayerTitleItem;
+        this.gLt.CreateThenShowByActor(this.GetItem(7).GetOwner())
     }
     Refresh(e, i, t)
     {
-        (this.$8i = e).HasData ? (this.ksp(t + 1); this.qsp(e); this.HLu(e), e.IsMyRank ? this.GetButton(12)?.SetSelfInteractive(!1) : this.GetButton(12)?.SetSelfInteractive(!0)) : this.ShowLockState()
+        (this.$8i = e).HasData ? (this.ksp(t + 1); this.qsp(e); this.HLu(e); t = !e.IsMyRank && e.ShowName; this.GetButton(12)?.SetSelfInteractive(t)) : this.ShowLockState()
     }
     ShowLockState()
     {
@@ -120,33 +111,24 @@ this.cIv]]
     qsp(e)
     {
         var i;
-        e.HasData && ((i = this.GetText(6))?.SetUIActive(!0); e.ShowName || e.IsMyRank ? i?.SetText(e.Name) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "BabelRanking_Anonymous"), e.IsMyRank ? (i = BabelTowerController_1.BabelTowerController.GetBabelTowerData(); this._Ht(i.GetSelfHeadId()); i = i.GetSelfTitleInfo(); this.bAv(i.TitleId, i.TitleStarLevel)) : (this._Ht(e.HeadId); this.mGe(e)); this.GetText(10)?.SetText(e.PassStar.toString()); i = TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(e.PassTime); this.GetText(11)?.SetText(i))
+        e.HasData && ((i = this.GetText(6))?.SetUIActive(!0); e.ShowName ? i?.SetText(e.Name) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, "BabelRanking_Anonymous"); this._Ht(e.HeadId; e.ShowName); this.mGe(e); this.GetText(10)?.SetText(e.PassStar.toString()); i = TimeUtil_1.TimeUtil.GetTimeDataFormatWithHour(e.PassTime); this.GetText(11)?.SetText(i))
     }
     mGe(e)
     {
         var i;
-        this.gLt && (0 < e.TitleId ? (i = ModelManager_1.ModelManager.PersonalModel?.GetSex(); this.gLt.Refresh(e.TitleId, e.TitleStarLevel, i)) : this.gLt.SetUiActive(!1))
+        this.gLt && (e.ShowName && 0 < e.TitleId ? (i = ModelManager_1.ModelManager.PersonalModel?.GetSex(); this.gLt.Refresh(e.TitleId, e.TitleStarLevel, i)) : this.gLt.SetUiActive(!1))
     }
-    bAv(e, i)
+    _Ht(e; i = !0)
     {
-        var t;
-        this.gLt && (0 < e ? (t = ModelManager_1.ModelManager.PersonalModel?.GetSex(); this.gLt.Refresh(e, i, t)) : this.gLt.SetUiActive(!1))
-    }
-    _Ht(e)
-    {
-        const i = this.GetTexture(5);
-        var t;
-        i && (0 < e ? (t = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e, !1)) ? (i.SetUIActive(!1); this.SetTextureByPath(t.GetRoleHeadIconCircle(), i, void 0, () =>
+        const t = this.GetTexture(5);
+        t && (i ? 0 < e ? (i = ModelManager_1.ModelManager.PersonalModel.GetPlayerHeadData(e, !1)) && (t.SetUIActive(!1); this.SetTextureByPath(i.GetRoleHeadIconCircle(), t, void 0, () =>
         {
-            i.SetUIActive(!0)
-        })) : (t = ConfigManager_1.ConfigManager.RoleConfig.GetRoleHeadIcon(e)) ? (i.SetUIActive(!1); this.SetTextureByPath(t, i, void 0, () =>
-        {
-            i.SetUIActive(!0)
-        })) : i.SetUIActive(!1) : i.SetUIActive(!1))
+            t.SetUIActive(!0)
+        })) : t.SetUIActive(!1) : (e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath("T_IconRoleHeadCircle256_2031_UI"); this.SetTextureShowUntilLoaded(e, t, void 0)))
     }
     HLu(e)
     {
-        if (this.ShowRoleList)
+        if (e.ShowRoleList)
         {
             this.tFe?.SetActive(!0);
             var i = e.RoleIdList ?? [];
@@ -161,7 +143,7 @@ this.cIv]]
                 RoleId: 0,
                 RoleLevel: 0
             });
-            this.tFe && this.tFe.RefreshByDataDirectlySync(r)
+            this.tFe && this.tFe.RefreshByData(r)
         }
         else this.tFe?.SetActive(!1)
     }

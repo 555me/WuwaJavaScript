@@ -113,7 +113,7 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
                     if (o)
                         for (var [a, l] of o) r.AddInheritSourceItem(a, l);
                     t = ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.CurSubModel?.KscPlayerEntity;
-                    r.SetSummonerEntity(t)
+                    void 0 !== t?.SkillComp_ && r.SetSummonerEntity(t)
                 }
             else Log_1.Log.CheckDebug() && Log_1.Log.Debug("SurvivorsRogue", 20, "Potato实体类型非KSC_Entity_Weapon，跳过继承属性设置", ["creatureId", d.Uid], ["templateId", d.TemplateId], ["entityType", d.EntityType])
         }), ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.AsyncAddEntity(
@@ -208,15 +208,16 @@ class PotatoEntityRedirectFilter extends KscSubControllerBase_1.KscEntityRedirec
             if (r)
             {
                 var i = r.WaypointIds;
-                if (!i || t < 0 || t >= i.length) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "KurotatoSpawn.WayPointIds索引越界", ["creatureId", e.Uid], ["spawnConfigId", o], ["groupIndex", t], ["length", i?.length ?? 0]);
-                else
-                {
-                    var i = i[t];
-                    if (i) return {
-                        WaypointsId: i,
-                        Loop: !!((i = r.WaypointLoop) && t < i.length) && i[t]
+                if (i && 0 !== i.length)
+                    if (t < 0 || t >= i.length) Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "KurotatoSpawn.WayPointIds索引越界", ["creatureId", e.Uid], ["spawnConfigId", o], ["groupIndex", t], ["length", i.length]);
+                    else
+                    {
+                        var i = i[t];
+                        if (i) return {
+                            WaypointsId: i,
+                            Loop: !!((i = r.WaypointLoop) && t < i.length) && i[t]
+                        }
                     }
-                }
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("SurvivorsRogue", 20, "KurotatoSpawn配置不存在", ["creatureId", e.Uid], ["spawnConfigId", o])
         }

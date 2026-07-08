@@ -111,6 +111,10 @@ class KurotatoBattleData
     {
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount)
     }
+    GetUpgradeCount()
+    {
+        return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.UpgradeCount)
+    }
     GetComboKillCount()
     {
         return this.GetBehaviorTreeVarToNumber(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount)
@@ -140,6 +144,15 @@ class KurotatoBattleData
         var t;
         r = this.GetPlayerAttrSet();
         return r ? (t = (0, puerts_1.$ref)(0); r.GetLockedAttrValue(e, t), (0, puerts_1.$unref)(t)) : 0
+    }
+    AssignAllPlayerAttrListen(e)
+    {
+        var t = this.GetPlayerAttrSet();
+        return !!t && (t.AssignAllAttrListen(e), !0)
+    }
+    RemoveAllPlayerAttrListen(e)
+    {
+        this.GetPlayerAttrSet()?.RemoveAllAttrListen(e)
     }
 }
 exports.KurotatoBattleData = KurotatoBattleData;

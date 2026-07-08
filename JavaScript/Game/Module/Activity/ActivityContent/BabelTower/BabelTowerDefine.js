@@ -3,8 +3,9 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.babelTowerTextKey = exports.BabelTowerInstanceData = exports.babelTowerRankOutlineColors = exports.babelTowerRankDecoPath = exports.BABEL_TOWER_SETTLEMENT_DETERM_LINE_COUNT = void 0;
+exports.babelTowerTextKey = exports.BabelTowerInstanceData = exports.babelTowerRankOutlineColors = exports.babelTowerRankDecoPath = exports.BABEL_TOWER_TEAM_ROLE_SLOT_COUNT = exports.BABEL_TOWER_SETTLEMENT_DETERM_LINE_COUNT = void 0;
 exports.BABEL_TOWER_SETTLEMENT_DETERM_LINE_COUNT = 4;
+exports.BABEL_TOWER_TEAM_ROLE_SLOT_COUNT = 3;
 exports.babelTowerRankDecoPath = ["", "T_RankDeco1", "T_RankDeco2", "T_RankDeco3"];
 exports.babelTowerRankOutlineColors = {
     Rank1: "#cb9c38",

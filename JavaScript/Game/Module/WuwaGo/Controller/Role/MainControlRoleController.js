@@ -183,7 +183,7 @@ class MainControlRoleController extends WuWaGoRoleController_1.WuWaGoRoleControl
     {
         var i;
         e = ModelManager_1.ModelManager.WuWaGoModel;
-        e && ((i = Vector_1.Vector.Create()).DeepCopy(t), (e = e.GetGrid(i)) ? await this.jR0(e) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "播片提示步未命中格", ["coordinate", t.ToString()]))
+        e && ((i = Vector_1.Vector.Create()).DeepCopy(t), (e = e.GetGrid(i)) ? e.Id !== this.Role.StandGridId && await this.jR0(e) : Log_1.Log.CheckError() && Log_1.Log.Error("WuWaGo", 18, "播片提示步未命中格", ["coordinate", t.ToString()]))
     }
     async PlayHintInteractAsync()
     {

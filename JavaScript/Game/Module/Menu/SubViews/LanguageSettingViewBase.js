@@ -64,6 +64,10 @@ class LanguageSettingViewBase extends UiViewBase_1.UiViewBase
     }
     OnStart()
     {
+        this.CoverRoleLangToggle = this.GetExtendToggle(6);
+        this.CoverRoleTxt = this.GetText(7);
+        this.RoleLangDeleteHint = this.GetItem(4);
+        this.RoleLangDeleteHintTxt = this.GetText(5);
         this.lBi = this.OpenParam;
         this.MenuDataIns = this.lBi[0];
         this.lBi && this.lBi[1] && (LanguageSettingViewBase.xw1 = this.lBi[1]);
@@ -75,10 +79,6 @@ class LanguageSettingViewBase extends UiViewBase_1.UiViewBase
         this.InitScrollViewData();
         var e = this.GetText(0);
         LguiUtil_1.LguiUtil.SetLocalTextNew(e; this.MenuDataIns.FunctionName ?? "");
-        this.CoverRoleLangToggle = this.GetExtendToggle(6);
-        this.CoverRoleTxt = this.GetText(7);
-        this.RoleLangDeleteHint = this.GetItem(4);
-        this.RoleLangDeleteHintTxt = this.GetText(5);
         this.ChildPopView?.PopItem.OverrideBackBtnCallBack(() =>
         {
             this.eNt()

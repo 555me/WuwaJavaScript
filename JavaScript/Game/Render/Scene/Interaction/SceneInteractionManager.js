@@ -100,6 +100,10 @@ class SceneInteractionManager
         h = UE.LevelStreamingDynamic.LoadLevelInstance(h, l, i.op_ToVector(), r, f, u);
         return (0, puerts_1.$unref)(f) && h ? ((u = new SceneInteractionLevel_1.SceneInteractionLevel).Init(h, l, i, r, e, t, n, s, o, c, a); this.UniqueLevelInstanceId++; this.AllSceneInteractionInfos.set(e, u), e) : -1
     }
+    SetLevelStreamingPriority(e, t)
+    {
+        this.AllSceneInteractionInfos?.get(e)?.SetStreamingPriority(t)
+    }
     DestroySceneInteraction(e)
     {
         var t = this.AllSceneInteractionInfos.get(e);

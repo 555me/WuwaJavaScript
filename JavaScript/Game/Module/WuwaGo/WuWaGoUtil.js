@@ -161,16 +161,19 @@ class WuWaGoUtil
                 t.MarkActorWorldTransformDirty();
                 var r = e.MovementMode;
                 n = e.CustomMovementMode;
+                s = t.GetActorEnableCollision();
                 i.SetRootMotionMode(3);
                 try
                 {
+                    t.SetActorEnableCollision(!1);
                     e.SetMovementMode(5, 0);
                     e.Velocity = Vector_1.Vector.ZeroVector, await new WuWaGoMontagePlayer(i, o, a).Play()
                 }
                 finally
                 {
                     e.Velocity = Vector_1.Vector.ZeroVector, WuWaGoUtil.ResetRoleRootMotionState(t, "PlayMontageWithRootMotion.End");
-                    e.SetMovementMode(r, n)
+                    e.SetMovementMode(r, n);
+                    t.SetActorEnableCollision(s)
                 }
             }
         }

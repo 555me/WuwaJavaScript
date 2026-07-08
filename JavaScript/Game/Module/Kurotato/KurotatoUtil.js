@@ -63,7 +63,7 @@ class KurotatoUtil
                         c = KurotatoUtil.GetPropertyShowValue(n.Id, Math.abs(u));
                         let t = KurotatoUtil.sD0(u, c, e);
                         !e && r && (t = KurotatoUtil.WrapAttrValueColor(t, u, n.BasicValue));
-                        c = o ? "" + t + l : t;
+                        c = o ? l + " " + t : t;
                         a.push(
                         {
                             Icon: n.Icon,
@@ -130,7 +130,7 @@ class KurotatoUtil
                 if (n && !KurotatoUtil.mR0(u.Id, u.WeaponPropertyDescParam, r, o))
                 {
                     let t = KurotatoUtil.GetCardDesc(n, u.WeaponPropertyDescParam, r, o, !0);
-                    136 === u.Id && i && (n = KurotatoUtil.gR0(i.Type)) && (t += n), e.push(
+                    136 === u.Id && i && (n = KurotatoUtil.gR0(i.Type)) && (t += " " + n), e.push(
                     {
                         Icon: u.Icon,
                         Text: t,

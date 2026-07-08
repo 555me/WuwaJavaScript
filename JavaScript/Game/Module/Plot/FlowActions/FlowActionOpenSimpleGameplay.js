@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.FlowActionOpenSimpleGameplay = void 0;
 const LevelGeneralContextDefine_1 = require("../../../LevelGamePlay/LevelGeneralContextDefine");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
+ModelManager_1 = require("../../../Manager/ModelManager");
 UiManager_1 = require("../../../Ui/UiManager");
 ActivityControllerHolder_1 = require("../../Activity/ActivityControllerHolder");
 TsInteractionUtils_1 = require("../../Interaction/TsInteractionUtils");
@@ -41,11 +42,7 @@ class FlowActionOpenSimpleGameplay extends FlowActionBase_1.FlowActionBase
                 }, e.GameplayConfig.FinishOnClose ?? !1);
                 break;
             case "QteHourglass":
-                t = {
-                    Config: e.GameplayConfig,
-                    AutoStartQte: !1
-                };
-                UiManager_1.UiManager.OpenView("QteHourglassView", t);
+                ModelManager_1.ModelManager.QteHourglassModel.OpenGameplay(e.GameplayConfig);
                 this.FinishExecute(!0)
         }
     }

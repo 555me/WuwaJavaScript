@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.RoleDataWithBranch = exports.roleViewSourceHideRoleChange = exports.trialRoleHexColor = exports.ROLE_MUTE_NATURE_AUDIO_GROUP = exports.UI_CAMERA_TAG = exports.UI_SKELETAL_OBSERVER_TAG = exports.UI_SCENE_ROLE_TAG = exports.UI_ROLE_CAN_ROTATE_TABVIEW = exports.SkillEffect = exports.OneSkillEffect = exports.ArrayIntInt = exports.ROLE_CHANGEROLE_BLENDNAME = exports.ROLE_CAMERA_SETTING_NAME = exports.UI_ABP_PATH = exports.MUL_RATIO = exports.PROP_RATIO_PER = exports.ROBOT_DATA_MIN_ID = exports.STRENGTH_MAX_ID = exports.RESPONSE_PROFICIENCY_ID = exports.DEF_ATTR_ID = exports.CRIT_ATTR_ID = exports.ATTACK_ATTR_ID = exports.HP_ATTR_ID = void 0;
+exports.RoleDataWithBranch = exports.roleViewSourceHideHomeInInstance = exports.roleViewSourceHideRoleChange = exports.trialRoleHexColor = exports.ROLE_MUTE_NATURE_AUDIO_GROUP = exports.UI_CAMERA_TAG = exports.UI_SKELETAL_OBSERVER_TAG = exports.UI_SCENE_ROLE_TAG = exports.UI_ROLE_CAN_ROTATE_TABVIEW = exports.SkillEffect = exports.OneSkillEffect = exports.ArrayIntInt = exports.ROLE_CHANGEROLE_BLENDNAME = exports.ROLE_CAMERA_SETTING_NAME = exports.UI_ABP_PATH = exports.MUL_RATIO = exports.PROP_RATIO_PER = exports.ROBOT_DATA_MIN_ID = exports.STRENGTH_MAX_ID = exports.RESPONSE_PROFICIENCY_ID = exports.DEF_ATTR_ID = exports.CRIT_ATTR_ID = exports.ATTACK_ATTR_ID = exports.HP_ATTR_ID = void 0;
 const UE = require("ue");
 ModelManager_1 = require("../../Manager/ModelManager");
 exports.HP_ATTR_ID = 2;
@@ -59,6 +59,11 @@ exports.trialRoleHexColor = {
 exports.roleViewSourceHideRoleChange = {
     [0]: !1,
     1: !0,
+    2: !0
+};
+exports.roleViewSourceHideHomeInInstance = {
+    [0]: !1,
+    1: !1,
     2: !0
 };
 class RoleDataWithBranch

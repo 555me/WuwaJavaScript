@@ -166,32 +166,27 @@ this.EnableEntityLog]), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.A
     {
         return this.hPr.GetAllEntities()
     }
+    IsEntityNeedPreAwake(t)
+    {
+        if (t.EntityType !== Protocol_1.Aki.Protocol.kks.Proto_SceneItem) return !1;
+        if (t.ConfigType === Protocol_1.Aki.Protocol.rLs.lTs || t.ConfigType === Protocol_1.Aki.Protocol.rLs.Proto_Template) return !1;
+        var e = this.GetCompleteEntityData(t.PbDataId);
+        if (!e) return !1;
+        e = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(e.BlueprintType);
+        if (!e) return !1;
+        if (e.EntityType === "SceneAura".toString())
+        {
+            t = StaticSceneUtils_1.StaticSceneUtils.GetActorRefByPbDataId(t.PbDataId);
+            if (t)
+                for (const i of t)
+                    if (i.ActorName?.startsWith("KuroPostProcessVolume")) return !0
+        }
+        return e.EntityType === "Portal".toString() || e.EntityType === "NoRenderPortal".toString() || e.EntityType === "NoRenderPortalWithInteract".toString()
+    }
     GetAllEntitiesNeedToPreAwake()
     {
         var t = [];
-        for (const e of this.hPr.GetAllEntities()) ! function t(e)
-        {
-            if (e.EntityType === Protocol_1.Aki.Protocol.kks.Proto_SceneItem && e.ConfigType !== Protocol_1.Aki.Protocol.rLs.lTs && e.ConfigType !== Protocol_1.Aki.Protocol.rLs.Proto_Template)
-            {
-                var i = ModelManager_1.ModelManager.CreatureModel.GetCompleteEntityData(e.PbDataId);
-                if (i)
-                {
-                    i = i.BlueprintType;
-                    i = BlueprintConfigByBlueprintType_1.configBlueprintConfigByBlueprintType.GetConfig(i);
-                    if (i)
-                    {
-                        if (i.EntityType === "SceneAura".toString())
-                        {
-                            e = StaticSceneUtils_1.StaticSceneUtils.GetActorRefByPbDataId(e.PbDataId);
-                            if (e)
-                                for (const r of e)
-                                    if (r.ActorName?.startsWith("KuroPostProcessVolume")) return 1
-                        }
-                        return i.EntityType === "Portal".toString() || i.EntityType === "NoRenderPortal".toString() || i.EntityType === "NoRenderPortalWithInteract".toString()
-                    }
-                }
-            }
-        }(e) || t.push(e);
+        for (const e of this.hPr.GetAllEntities()) this.IsEntityNeedPreAwake(e) && t.push(e);
         return t
     }
     GetEntitiesInRange(t, e, i; r = !0; n = !1)

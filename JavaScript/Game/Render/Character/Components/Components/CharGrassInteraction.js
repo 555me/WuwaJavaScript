@@ -45,13 +45,14 @@ class CharGrassInteraction extends CharRenderBase_1.CharRenderBase
     {
         if (!this.IsOnMobile)
         {
-            const e = this.RenderComponent.GetCachedOwner();
-            if (e && (e instanceof TsBaseCharacter_1.default || e instanceof TsBaseVehicle_1.default) && (this.OwnerCapsule = e.CapsuleComponent; this.OwnerSkeletal = e.Mesh); this.OwnerCapsule && this.OwnerSkeletal)
+            const h = this.RenderComponent.GetCachedOwner();
+            if (h && (h instanceof TsBaseCharacter_1.default || h instanceof TsBaseVehicle_1.default) && (this.OwnerCapsule = h.CapsuleComponent; this.OwnerSkeletal = h.Mesh); this.OwnerCapsule && this.OwnerSkeletal)
             {
-                if (-1 !== this.OwnerSkeletal.GetBoneIndex(refBoneName) && (this.M4a = this.E4a(); this.S4a = !0); this.BaseBias = new UE.Vector(i.X, i.Y, i.Z - this.OwnerCapsule.CapsuleHalfHeight), !this.GrassInteractionComponent)
+                var e = this.GetRenderingComponent().GetRenderType();
+                if (0 !== e && 1 !== e || -1 === this.OwnerSkeletal.GetBoneIndex(refBoneName) || (this.M4a = this.E4a(); this.S4a = !0); this.BaseBias = new UE.Vector(i.X, i.Y, i.Z - this.OwnerCapsule.CapsuleHalfHeight), !this.GrassInteractionComponent)
                 {
-                    const e = this.GetRenderingComponent().GetOwner();
-                    this.GrassInteractionComponent = e.AddComponentByClass(UE.KuroGrassInteractionSphereComponent.StaticClass(), !1, new UE.Transform(this.BaseBias), !1)
+                    const h = this.GetRenderingComponent().GetOwner();
+                    this.GrassInteractionComponent = h.AddComponentByClass(UE.KuroGrassInteractionSphereComponent.StaticClass(), !1, new UE.Transform(this.BaseBias), !1)
                 }
                 this.GrassInteractionComponent.Radius = t;
                 this.GrassInteractionComponent.bEnabled = s;

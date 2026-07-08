@@ -505,7 +505,7 @@ this.uJi]); this.fJi = _), m) Log_1.Log.CheckDebug() && Log_1.Log.Debug("Plot", 
                                             Context: "[PlotTemplate.SetupTemplateActor]"
                                         })
                                     }
-                                    l.TeleportAndFindStandLocation(r);
+                                    l.TeleportAndFindStandLocation(r, !1);
                                     l.SetActorRotation(a.ToUeRotator(), "剧情演出.SetupTemplateActor", !1);
                                     l.SetInputRotator(a.ToUeRotator())
                                 }

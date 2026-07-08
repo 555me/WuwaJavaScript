@@ -4,10 +4,13 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.CameraGravityController = exports.CameraGravityConfig = void 0;
-const Log_1 = require("../../../Core/Common/Log");
+const UE = require("ue");
+Log_1 = require("../../../Core/Common/Log");
+Macro_1 = require("../../../Core/Preprocessor/Macro");
 MathCommon_1 = require("../../../Core/Utils/Math/MathCommon");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
+GlobalData_1 = require("../../GlobalData");
 GravityUtils_1 = require("../../Utils/GravityUtils");
 CameraControllerBase_1 = require("./CameraControllerBase");
 CameraGravity_1 = require("./CameraGravityController/CameraGravity");
@@ -22,6 +25,9 @@ ECameraGravityMap = {
     1: CameraGravity_1.FixedCameraGravity,
     2: CameraGravity_1.TargetCameraGravity
 };
+CAMERA_GRAVITY_DEBUG_LINE_LENGTH = 300;
+CAMERA_GRAVITY_DEBUG_LINE_SIZE = 6;
+CAMERA_GRAVITY_DEBUG_GRAVITY_FORWARD_ARROW_SIZE = 300;
 class CameraGravityConfig
 {
     constructor()
@@ -69,7 +75,9 @@ class CameraGravityController extends CameraControllerBase_1.CameraControllerBas
         this.Iwv = void 0;
         this.Twv = void 0;
         this.Rwv = new CameraGravity_1.CameraGravityDirectionConfig;
-        this.Chv = void 0
+        this.Chv = void 0;
+        this.lBv = Vector_1.Vector.Create();
+        this._Bv = Vector_1.Vector.Create()
     }
     Name()
     {
@@ -94,14 +102,21 @@ class CameraGravityController extends CameraControllerBase_1.CameraControllerBas
         this.Twv?.Update(r);
         this.Twv?.IsFinished && this.Iwv && (this.Iwv = void 0)
     }
+    DrawCameraGravityDebugArrow(r, t)
+    {
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && CameraGravityLerpExecutor_1.BaseCameraGravityLerpExecutor.Debug && (this.lBv.DeepCopy(r); this.lBv.Normalize()) && (this.lBv.MultiplyEqual(CAMERA_GRAVITY_DEBUG_LINE_LENGTH); this._Bv.DeepCopy(this.Camera.PlayerLocation); this._Bv.AdditionEqual(this.lBv), UE.KismetSystemLibrary.D_DrawDebugArrow(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(); this._Bv.ToUeVector(), CAMERA_GRAVITY_DEBUG_GRAVITY_FORWARD_ARROW_SIZE, t, 0, CAMERA_GRAVITY_DEBUG_LINE_SIZE))
+    }
+    DrawCameraGravityDebugLine(r, t)
+    {
+        Macro_1.NOT_SHIPPING_ENVIRONMENT && CameraGravityLerpExecutor_1.BaseCameraGravityLerpExecutor.Debug && (this.lBv.DeepCopy(r); this.lBv.Normalize()) && (this.lBv.MultiplyEqual(CAMERA_GRAVITY_DEBUG_LINE_LENGTH); this._Bv.DeepCopy(this.Camera.PlayerLocation); this._Bv.AdditionEqual(this.lBv), UE.KismetSystemLibrary.D_DrawDebugLine(GlobalData_1.GlobalData.World; this.Camera.PlayerLocation.ToUeVector(); this._Bv.ToUeVector(), t, 0, CAMERA_GRAVITY_DEBUG_LINE_SIZE))
+    }
     Lwv()
     {
         this.Ewv.LerpTime = 0;
         this.Ewv.LerpTimeCurve = void 0;
         this.Ewv.LerpAngleWhenFinish = !1;
         var r = Math.max(this.GravityLerpAngleVelocity, 0);
-        MathUtils_1.MathUtils.IsNearlyZero(this.EnableGravityLerp) ? (this.Ewv.LerpMode = 0; this.Ewv.LerpAngleVelocity = 0) : (this.Ewv.LerpMode = 2; this.Ewv.LerpAngleVelocity = r), Log_1.Log.CheckInfo() && Log_1.Log.Info("Camera", 57, "[CameraGravity]刷新默认的重力方向插值配置", ["DefaultCameraGravityLerpConfig";
-this.Ewv.ToString()])
+        MathUtils_1.MathUtils.IsNearlyZero(this.EnableGravityLerp) ? (this.Ewv.LerpMode = 0; this.Ewv.LerpAngleVelocity = 0) : (this.Ewv.LerpMode = 2; this.Ewv.LerpAngleVelocity = r)
     }
     wwv(r)
     {
@@ -176,7 +191,7 @@ this.GetCurrentCameraGravityMode()])
     }
     IsInNormalGravityMode()
     {
-        return 0 === this.Camera.GravityMode || MathUtils_1.MathUtils.IsNearlyEqual(this.Camera.GravityDirect.Z, -1, MathCommon_1.MathCommon.KindaSmallNumber)
+        return 0 === this.Camera.GravityMode || MathUtils_1.MathUtils.IsNearlyEqual(this.Camera.GravityDirect.Z, -1, MathCommon_1.MathCommon.SmallNumber)
     }
 }(exports.CameraGravityController = CameraGravityController).TempCameraGravityConfig = new CameraGravityConfig;
 //# sourceMappingURL=CameraGravityController.js.map

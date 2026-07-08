@@ -1,4 +1,5 @@
 "use strict";
+var _a;
 Object.defineProperty(exports, "__esModule",
 {
     value: !0
@@ -59,17 +60,18 @@ class KscEnv
     {
         KscEnv.vYd = s
     }
-}(exports.KscEnv = KscEnv).Started = !1;
+}
+exports.KscEnv = KscEnv, (_a = KscEnv).Started = !1;
 KscEnv.P0d = void 0;
 KscEnv.vYd = void 0;
 KscEnv.OAd = void 0;
 KscEnv.ljd = 0;
 KscEnv.BatchRemove = s =>
 {
-    ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.BatchRemove(s)
+    _a.Started && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.BatchRemove(s)
 };
 KscEnv.LandFireSpawn = s =>
 {
-    ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.LandFireSpawn(s)
+    _a.Started && ControllerHolder_1.ControllerHolder.KuroSimpleCombatController.LandFireSpawn(s)
 };
 //# sourceMappingURL=KscEnv.js.map

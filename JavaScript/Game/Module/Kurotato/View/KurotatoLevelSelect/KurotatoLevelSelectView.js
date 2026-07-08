@@ -303,7 +303,7 @@ this.OTp]]
     NTp()
     {
         var t = this.ATp.HasArchivedData;
-        t = (this.GetItem(14)?.SetUIActive(this.ATp.IsUnLock); this.GetItem(19)?.SetUIActive(!this.ATp.IsUnLock); this.GetItem(16)?.SetUIActive(t); this.GetItem(18)?.SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17), "Kurotato_Level_Select_Progress"; this.ATp.ArchiveWave; this.ATp.TotalWave), t ? "Kurotato_Level_Select_Continue" : "Kurotato_Level_Select_Start");
+        t = (this.GetItem(14)?.SetUIActive(this.ATp.IsUnLock); this.GetItem(19)?.SetUIActive(!this.ATp.IsUnLock); this.GetItem(16)?.SetUIActive(t); this.GetItem(18)?.SetUIActive(!t), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(17); this.ATp.IsArchiveSpecialWave ? "Kurotato_Special_Boss_Prograss" : "Kurotato_Level_Select_Progress"; this.ATp.ArchiveWave; this.ATp.TotalWave), t ? "Kurotato_Level_Select_Continue" : "Kurotato_Level_Select_Start");
         this.I8a?.SetLocalTextNew(t)
     }
     beu()

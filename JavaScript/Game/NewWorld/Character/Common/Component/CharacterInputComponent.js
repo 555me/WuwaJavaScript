@@ -529,6 +529,10 @@ let CharacterInputComponent = CharacterInputComponent_1 = class CharacterInputCo
     {
         ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? this.H6r.push(new InputEvent(t, 1, i)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "该战斗输入被禁用，不执行按下操作", ["action", t])
     }
+    ForcePushPressEvent(t, i)
+    {
+        this.H6r.push(new InputEvent(t, 1, i))
+    }
     HandleReleaseEvent(t, i)
     {
         ModelManager_1.ModelManager.BattleInputModel?.GetInputEnable(t) ? (this.H6r.push(new InputEvent(t, 2, i)), CharacterInputComponent_1.T8r.set(t, !1)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Battle", 17, "该战斗输入被禁用，不执行放开操作", ["action", t])

@@ -86,10 +86,22 @@ class WorldMapExtraUiPanel extends UiPanelBase_1.UiPanelBase
     {
         return !1
     }
+    GetIsMapRangeVisible()
+    {
+        return !1
+    }
+    GetIsMultiMapVisible()
+    {
+        return !1
+    }
     GetStartSequenceInfo()
     {}
     GetBackgroundMusicAudioEvent()
     {}
+    SetOpenParam(e)
+    {
+        this.OpenParam = e
+    }
 }
 exports.WorldMapExtraUiPanel = WorldMapExtraUiPanel;
 //# sourceMappingURL=WorldMapExtraUiPanel.js.map

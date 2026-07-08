@@ -35,6 +35,7 @@ class RangeComponentConfigHelper
             {
                 case "AllCharacter":
                 case "DynamicEntityMatch":
+                case "SpecificBp":
                     return !0;
                 case "Player":
                     return !!o.ChangeRoleTrigger;

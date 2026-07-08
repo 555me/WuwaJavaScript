@@ -49,7 +49,7 @@ class AoiController extends ControllerBase_1.ControllerBase
                 else
                 {
                     const i = ControllerHolder_1.ControllerHolder.CreatureController.CreateEntity(e, "AOI");
-                    i?.Valid && ModelManager_1.ModelManager.GameModeModel.MapDone && ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i)
+                    i?.Valid && (ModelManager_1.ModelManager.GameModeModel.MapDone ? ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i) : (e = (l = ModelManager_1.ModelManager.GameModeModel).LoadingPhase, l.PreAwakeEntityDuringLoad && 12 <= e && e <= 13 && ModelManager_1.ModelManager.CreatureModel.IsEntityNeedPreAwake(i) && ControllerHolder_1.ControllerHolder.CreatureController.LoadEntityAsync(i, void 0, !0)))
                 }
             }
             else r.IsFinished = !0

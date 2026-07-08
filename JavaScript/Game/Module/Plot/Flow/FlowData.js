@@ -63,7 +63,8 @@ class FlowContext
         this.FlowStateId = t.StateId;
         this.Pos = t.Pos;
         this.KeepMainRolePose = t.KeepMainRolePose;
-        this.SeamlessPlot = t.Seamless, t.PreloadSequenceUiData && (this.NeedPreloadUiSequenceData = [...t.PreloadSequenceUiData]);
+        this.SeamlessPlot = t.Seamless;
+        this.IsServerEnd = t.IsServerEnd, t.PreloadSequenceUiData && (this.NeedPreloadUiSequenceData = [...t.PreloadSequenceUiData]);
         this.PromptStyle = t.PromptStyle;
         this.Callback = t.Callback
     }

@@ -16,14 +16,11 @@ ModelManager_1 = require("../../../../Manager/ModelManager");
 UiManager_1 = require("../../../../Ui/UiManager");
 RoleDefine_1 = require("../../../RoleUi/RoleDefine");
 ActivityData_1 = require("../../ActivityData");
-MAX_ROLE_COUNT = 3;
 class BabelTowerData extends ActivityData_1.ActivityBaseData
 {
     constructor()
     {
         super(...arguments);
-        this.ue1 = [];
-        this.YTf = void 0;
         this.lIv = new Map;
         this._Iv = 0;
         this.NormalLevelDataMap = new Map;
@@ -34,184 +31,185 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData
         this.DeTermUnlock = new Map;
         this.RoleLockData = new Map;
         this.CurrentItemCount = 0;
-        this.SelfShowNameCache = void 0;
         this.Aav = [];
         this.Uav = void 0
     }
-    PhraseEx(t)
+    PhraseEx(e)
     {
         this.HardLevelDataMap.clear();
         this.NormalLevelDataMap.clear();
         this.RoleLockData.clear();
-        this.UpdateLevelInfosAndNotify(t.OX_.QX_);
+        this.UpdateLevelInfosAndNotify(e.OX_.QX_);
         this.NormalQuest.clear();
-        for (const e of t.OX_.E$s) this.NormalQuest.set(e.s5n, e);
+        for (const t of e.OX_.E$s) this.NormalQuest.set(t.s5n, t);
         this.DailyQuest.clear();
-        for (const r of t.OX_.YX_) this.DailyQuest.set(r.s5n, r);
+        for (const r of e.OX_.YX_) this.DailyQuest.set(r.s5n, r);
         this.BuffUnlock.clear();
-        for (const i of t.OX_.XX_) this.BuffUnlock.set(i.WX_, i.$X_);
+        for (const i of e.OX_.XX_) this.BuffUnlock.set(i.WX_, i.$X_);
         this.DeTermUnlock.clear();
-        for (const a of t.OX_.KX_) this.DeTermUnlock.set(a.HX_, a.$X_);
-        this.CurrentItemCount = t.OX_.lbc, UiManager_1.UiManager.IsViewOpen("BabelTowerQuestView") && UiManager_1.UiManager.CloseView("BabelTowerQuestView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
+        for (const o of e.OX_.KX_) this.DeTermUnlock.set(o.HX_, o.$X_);
+        this.CurrentItemCount = e.OX_.lbc, UiManager_1.UiManager.IsViewOpen("BabelTowerQuestView") && UiManager_1.UiManager.CloseView("BabelTowerQuestView"), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Id)
     }
-    UpdateLevelInfosAndNotify(t)
+    UpdateLevelInfosAndNotify(e)
     {
-        for (const e of t)(ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e.ELl).IsDifficult ? this.HardLevelDataMap : this.NormalLevelDataMap).set(e.ELl, e);
-        this.RoleLockData.set(e.ELl, e.FX_);
+        var t = new Set;
+        for (const r of e) ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(r.ELl).IsDifficult ? (this.HardLevelDataMap.set(r.ELl, r), t.add(1)) : (this.NormalLevelDataMap.set(r.ELl, r), t.add(0));
+        this.RoleLockData.set(r.ELl, r.FX_);
         this.UpdateAllLevelRoleIds();
-        for (const r of t) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BabelTowerLevelRedDotUpdate, r.ELl)
+        for (const i of e) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BabelTowerLevelRedDotUpdate, i.ELl);
+        for (const o of t) EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.BabelTowerDifficultyRedDotUpdate, o)
     }
     UpdateAllLevelRoleIds()
     {
-        const e = e =>
+        const t = t =>
         {
-            if (e)
-                for (let t = 0; t < e.length; t++) e[t] = this.CheckMainCharacterCorrect(e[t])
+            if (t)
+                for (let e = 0; e < t.length; e++) t[e] = this.CheckMainCharacterCorrect(t[e])
         };
-        this.NormalLevelDataMap.forEach(t =>
+        this.NormalLevelDataMap.forEach(e =>
         {
-            e(t.VX_), e(t.xt1)
+            t(e.VX_), t(e.xt1)
         });
-        this.HardLevelDataMap.forEach(t =>
+        this.HardLevelDataMap.forEach(e =>
         {
-            e(t.VX_), e(t.xt1)
+            t(e.VX_), t(e.xt1)
         })
     }
-    CheckMainCharacterCorrect(t)
+    CheckMainCharacterCorrect(e)
     {
-        var e, r, i;
-        return t <= 0 ? t : (e = ModelManager_1.ModelManager.RoleModel, t < RoleDefine_1.ROBOT_DATA_MIN_ID ? e.IsMainRole(t) ? e.GetCurSelectMainRoleId() ?? t : t : (i = (r = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(t))?.ParentId ?? 0) <= 0 || !e.IsMainRole(i) ? t : ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(r.GroupId)?.Id ?? 0)
+        var t, r, i;
+        return e <= 0 ? e : (t = ModelManager_1.ModelManager.RoleModel, e < RoleDefine_1.ROBOT_DATA_MIN_ID ? t.IsMainRole(e) ? t.GetCurSelectMainRoleId() ?? e : e : (i = (r = ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfig(e))?.ParentId ?? 0) <= 0 || !t.IsMainRole(i) ? e : ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleConfigByGroupId(r.GroupId)?.Id ?? 0)
     }
     GetNextLevelOpenTimeText()
     {
-        var t, e;
+        var e, t;
         r = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        for ([, t] of this.NormalLevelDataMap)
+        for ([, e] of this.NormalLevelDataMap)
         {
-            var i = MathUtils_1.MathUtils.LongToNumber(t.yzs);
+            var i = MathUtils_1.MathUtils.LongToNumber(e.yzs);
             if (r < i) return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((i - r) * TimeUtil_1.TimeUtil.Millisecond).CountDownText
         }
-        for ([, e] of this.HardLevelDataMap)
+        for ([, t] of this.HardLevelDataMap)
         {
-            var a = MathUtils_1.MathUtils.LongToNumber(e.yzs);
-            if (r < a) return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((a - r) * TimeUtil_1.TimeUtil.Millisecond).CountDownText
+            var o = MathUtils_1.MathUtils.LongToNumber(t.yzs);
+            if (r < o) return TimeUtil_1.TimeUtil.GetRemainTimeDataFormat((o - r) * TimeUtil_1.TimeUtil.Millisecond).CountDownText
         }
     }
     GetNormalLevelPassText()
     {
-        var t;
-        e = this.NormalLevelDataMap.size;
+        var e;
+        t = this.NormalLevelDataMap.size;
         let r = 0;
-        for ([, t] of this.NormalLevelDataMap) t.dMs && r++;
-        return r + "/" + e
+        for ([, e] of this.NormalLevelDataMap) e.dMs && r++;
+        return r + "/" + t
     }
     GetHardLevelStarText()
     {
-        let t = 0;
-        for (var [, e] of this.HardLevelDataMap) t += e.jX_;
-        return t + ""
+        let e = 0;
+        for (var [, t] of this.HardLevelDataMap) e += t.jX_;
+        return e + ""
     }
-    GetBuffIsLock(t)
+    GetBuffIsLock(e)
     {
-        return !this.BuffUnlock.get(t)
+        return !this.BuffUnlock.get(e)
     }
-    GetBuffIsUse(t)
+    GetBuffIsUse(e)
     {
-        for (var [e, r] of this.HardLevelDataMap)
-            if (r.Dt1.includes(t)) return e;
+        for (var [t, r] of this.HardLevelDataMap)
+            if (r.Dt1.includes(e)) return t;
         return -1
     }
-    GetDeTermIsLock(t)
+    GetDeTermIsLock(e)
     {
-        return !this.DeTermUnlock.get(t)
+        return !this.DeTermUnlock.get(e)
     }
-    GetDeTermIsUse(t, e)
+    GetDeTermIsUse(e, t)
     {
-        t = this.NormalLevelDataMap.get(t) ?? this.HardLevelDataMap.get(t);
-        return !!t && t.GX_.includes(e)
+        e = this.NormalLevelDataMap.get(e) ?? this.HardLevelDataMap.get(e);
+        return !!e && e.GX_.includes(t)
     }
-    GetLevelInfo(t)
+    GetLevelInfo(e)
     {
-        return this.NormalLevelDataMap.get(t) ?? this.HardLevelDataMap.get(t)
+        return this.NormalLevelDataMap.get(e) ?? this.HardLevelDataMap.get(e)
     }
     GetQuestAnyRedDot()
     {
-        for (var [, t] of this.DailyQuest)
-            if (t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0;
-        for (var [, e] of this.NormalQuest)
+        for (var [, e] of this.DailyQuest)
             if (e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0;
+        for (var [, t] of this.NormalQuest)
+            if (t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0;
         return !1
     }
-    GetDifficultyNewLevelRedDot(t)
+    GetDifficultyNewLevelRedDot(e)
     {
-        var e = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        if (0 === t)
+        var t = TimeUtil_1.TimeUtil.GetServerTimeStamp();
+        if (0 === e)
             for (var [r, i] of this.NormalLevelDataMap)
             {
                 i = MathUtils_1.MathUtils.LongToNumber(i.yzs);
-                if (i <= e)
+                if (i <= t)
                     if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(r) ?? !1)) return !0
             }
         else
-            for (var [a, o] of this.HardLevelDataMap)
+            for (var [o, a] of this.HardLevelDataMap)
             {
-                o = MathUtils_1.MathUtils.LongToNumber(o.yzs);
-                if (o <= e)
-                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(a) ?? !1)) return !0
+                a = MathUtils_1.MathUtils.LongToNumber(a.yzs);
+                if (a <= t)
+                    if (!(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(o) ?? !1)) return !0
             }
         return !1
     }
-    GetNewLevelRedDot(t)
+    GetNewLevelRedDot(e)
     {
-        var e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t).IsDifficult;
+        var t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e).IsDifficult;
         let r = !1;
         var i = TimeUtil_1.TimeUtil.GetServerTimeStamp();
-        return (r = e ? MathUtils_1.MathUtils.LongToNumber(this.HardLevelDataMap.get(t).yzs) <= i : MathUtils_1.MathUtils.LongToNumber(this.NormalLevelDataMap.get(t).yzs) <= i) && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(t) ?? !1)
+        return (r = t ? MathUtils_1.MathUtils.LongToNumber(this.HardLevelDataMap.get(e).yzs) <= i : MathUtils_1.MathUtils.LongToNumber(this.NormalLevelDataMap.get(e).yzs) <= i) && !(LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.BabelTowerNewLevelHasClick)?.get(e) ?? !1)
     }
     GetNewLevel()
     {
-        let t = 0;
-        var e, r, i, a;
-        o = TimeUtil_1.TimeUtil.GetServerTimeStamp();
+        let e = 0;
+        var t, r, i, o;
+        a = TimeUtil_1.TimeUtil.GetServerTimeStamp();
         let s = 0;
-        for ([e, r] of this.NormalLevelDataMap)
+        for ([t, r] of this.NormalLevelDataMap)
         {
             var n = MathUtils_1.MathUtils.LongToNumber(r.yzs);
-            n <= o && t < n && (s = e; t = n)
+            n <= a && e < n && (s = t; e = n)
         }
-        for ([i, a] of this.HardLevelDataMap)
+        for ([i, o] of this.HardLevelDataMap)
         {
-            var l = MathUtils_1.MathUtils.LongToNumber(a.yzs);
-            l <= o && t < l && (s = i; t = l)
+            var f = MathUtils_1.MathUtils.LongToNumber(o.yzs);
+            f <= a && e < f && (s = i; e = f)
         }
         return s
     }
-    GetQuestTabRedDot(t)
+    GetQuestTabRedDot(e)
     {
-        for (var [e, r] of this.NormalQuest)
+        for (var [t, r] of this.NormalQuest)
         {
-            e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerNormalQuest(e);
-            e = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(e.LevelId);
-            if (e.IsDifficult && 1 === t)
+            t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerNormalQuest(t);
+            t = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(t.LevelId);
+            if (t.IsDifficult && 1 === e)
             {
                 if (r.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
             }
-            else if (!e.IsDifficult && 0 === t && r.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
+            else if (!t.IsDifficult && 0 === e && r.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish) return !0
         }
         return !1
     }
     GetDailyDeTerm()
     {
-        var t, e, r;
+        var e, t, r;
         i = [];
-        for ([t, e] of this.DailyQuest) e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDailyQuest(t), i.push(...r.ShowDeTerm));
+        for ([e, t] of this.DailyQuest) t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDailyQuest(e), i.push(...r.ShowDeTerm));
         return i
     }
     GetDailyLevel()
     {
-        var t, e, r;
+        var e, t, r;
         i = [];
-        for ([t, e] of this.DailyQuest) e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDailyQuest(t), i.push(r.JumpToLevelId));
+        for ([e, t] of this.DailyQuest) t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskRunning && (r = ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerDailyQuest(e), i.push(r.JumpToLevelId));
         return i
     }
     GetExDataRedPointShowState()
@@ -221,37 +219,37 @@ class BabelTowerData extends ActivityData_1.ActivityBaseData
     GetExDataFinishShowState()
     {
         if (this.NormalQuest.size <= 0 && this.DailyQuest.size <= 0) return !1;
-        for (const t of this.NormalQuest.values())
-            if (t.H6n !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken) return !1;
-        for (const e of this.DailyQuest.values())
+        for (const e of this.NormalQuest.values())
             if (e.H6n !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken) return !1;
+        for (const t of this.DailyQuest.values())
+            if (t.H6n !== Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken) return !1;
         return !0
     }
     GetNormalQuestCount()
     {
-        let t = 0;
-        for (var [, e] of this.NormalQuest) e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken && t++;
-        return [t;
+        let e = 0;
+        for (var [, t] of this.NormalQuest) t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskTaken && e++;
+        return [e;
 this.NormalQuest.size]
     }
     GetFinishedTaskIds()
     {
-        var t, e;
+        var e, t;
         r = [];
-        for ([t, e] of this.NormalQuest) e.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish && r.push(t);
+        for ([e, t] of this.NormalQuest) t.H6n === Protocol_1.Aki.Protocol.I$s.Proto_ActivityTaskFinish && r.push(e);
         return r
     }
-    SetRawFriendData(t)
+    SetRawFriendData(e)
     {
-        this.Aav = t
+        this.Aav = e
     }
     GetRawFriendData()
     {
         return this.Aav
     }
-    SetRawSelfData(t)
+    SetRawSelfData(e)
     {
-        this.Uav = t
+        this.Uav = e
     }
     GetRawSelfData()
     {
@@ -259,134 +257,83 @@ this.NormalQuest.size]
     }
     GetSelfShowName()
     {
-        return this.Uav ? this.Uav.lnc ?? !0 : this.SelfShowNameCache ?? !0
+        return this.Uav?.lnc ?? !0
     }
-    SetSelfShowName(t)
+    SetSelfShowName(e)
     {
-        this.SelfShowNameCache = t;
-        this.Uav && (this.Uav.lnc = t)
+        this.Uav && (this.Uav.lnc = e)
     }
     GetAllRankLevelIds()
     {
-        var t = [-1];
-        for (const e of ConfigManager_1.ConfigManager.BabelTowerConfig.GetAllBabelTowerDifficultLevel(this.Id)) t.push(e.Id);
-        return t.sort((t, e) => t - e), t
+        var e = [-1];
+        for (const t of ConfigManager_1.ConfigManager.BabelTowerConfig.GetAllBabelTowerDifficultLevel(this.Id)) e.push(t.Id);
+        return e.sort((e, t) => e - t), e
     }
-    PatchSelfDataWithLocalLevelData()
+    GetLevelPassTime(t)
     {
-        if (this.Uav)
-            for (const [r, i] of this.HardLevelDataMap)
-                if (i.dMs)
-                {
-                    var e = this.Uav.mPc ?? [];
-                    let t = e.find(t => t.e8n === r);
-                    t || (t = {
-                        e8n: r,
-                        rxs: 0,
-                        Y2s: 0,
-                        Eh0: []
-                    }, e.push(t));
-                    t.rxs = i.jX_ ?? 0;
-                    t.Y2s = i.eRv ?? 0;
-                    t.Eh0 = (i.xt1 ?? []).map(t => (
-                    {
-                        Q6n: t,
-                        Ebs: 0
-                    }));
-                    this.Uav.mPc = e
-                }
+        var e = this.Uav;
+        return e?.mPc ? e.mPc.find(e => e.e8n === t)?.Y2s ?? 0 : 0
     }
-    GetLevelPassTime(e)
+    ClearMyRankData()
     {
-        var t = this.Uav;
-        return t?.mPc ? t.mPc.find(t => t.e8n === e)?.Y2s ?? 0 : 0
-    }
-    SetRankDataList(t)
-    {
-        this.ue1 = t
-    }
-    SetMyRankData(t)
-    {
-        this.YTf = t
-    }
-    GetRankDataList()
-    {
-        return this.ue1
-    }
-    GetMyRankData()
-    {
-        return this.YTf
-    }
-    ClearRankData()
-    {
-        this.ue1 = [];
-        this.YTf = void 0;
-        this.Aav = [];
         this.Uav = void 0
     }
-    SaveOldRankData(t, e, r)
+    SaveOldRankData(e, t, r)
     {
-        this.lIv.set(t, e);
+        this.lIv.set(e, t);
         this._Iv = r
     }
-    GetOldLevelRank(t)
+    CacheAllOldRanks()
     {
-        return this.lIv.get(t) ?? 0
+        for (const e of this.HardLevelDataMap.keys()) this.lIv.set(e; this.CalcMyRankFromRawData(!0, e));
+        this._Iv = this.CalcMyRankFromRawData(!1, -1)
+    }
+    GetOldLevelRank(e)
+    {
+        return this.lIv.get(e) ?? -1
     }
     GetOldTotalRank()
     {
         return this._Iv
     }
-    IsRankImproved(t)
+    CalcMyRankFromRawData(a, s)
     {
-        var e = this.GetOldLevelRank(t);
-        t = this.CalcMyRankFromRawData(!0, t);
-        return 0 < t && (0 === e || t < e)
-    }
-    CalcMyRankFromRawData(o, s)
-    {
-        var t = this.Aav;
-        const e = this.Uav;
-        var r = [];
-        for (const i of t) r.push(
+        if (!this.Uav) return -1;
+        var e = e =>
         {
-            Proto: i,
-            IsSelf: !1
-        });
-        e && r.push(
-        {
-            Proto: e,
-            IsSelf: !0
-        });
-        const n = (() =>
-        {
-            var t = this.HardLevelDataMap.get(s);
-            if (t && t.dMs) return [t.jX_ ?? 0, t.eRv ?? Number.MAX_SAFE_INTEGER];
-            if (e)
+            var t;
+            e = e.mPc;
+            if (a) return (t = e.find(e => e.e8n === s)) ?
             {
-                t = (e.mPc ?? []).find(t => t.e8n === s);
-                if (t) return [t.rxs ?? 0, t.Y2s ?? Number.MAX_SAFE_INTEGER]
-            }
-            return [0, 0]
-        })();
-        a = t =>
-        {
-            if (t.IsSelf) return n;
-            var e;
-            t = t.Proto.mPc ?? [];
-            if (o) return (e = t.find(t => t.e8n === s)) ? [e.rxs ?? 0, e.Y2s ?? Number.MAX_SAFE_INTEGER] : [0, 0];
+                Star: t.rxs,
+                Time: t.Y2s
+            } :
+            {
+                Star: 0,
+                Time: 0
+            };
             let r = 0;
             i = 0;
-            for (const a of t) ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(a.e8n)?.IsDifficult && (r += a.rxs ?? 0, i += a.Y2s ?? 0);
-            return [r, i]
+            for (const o of e) r += o.rxs, i += o.Y2s;
+            return {
+                Star: r,
+                Time: i
+            }
         };
-        r.sort((t, e) =>
+        t = e(this.Uav);
+        if (t.Time <= 0) return -1;
+        var r = this.Uav.W5n;
+        let i = 0;
+        for (const n of this.Aav)
         {
-            var [t, r] = a(t), [e, i] = a(e);
-            return t !== e ? e - t : r - i
-        });
-        t = r.findIndex(t => t.IsSelf);
-        return t < 0 || a(r[t])[0] <= 0 ? 0 : t + 1
+            var o = e(n);
+            if (!(o.Time <= 0))
+            {
+                let e = !1;
+                (e = o.Star !== t.Star ? o.Star > t.Star : o.Time !== t.Time ? o.Time < t.Time : n.W5n < r) && i++
+            }
+        }
+        return i + 1
     }
     GetSelfHeadId()
     {
@@ -394,61 +341,18 @@ this.NormalQuest.size]
     }
     GetSelfTitleInfo()
     {
-        var t = ModelManager_1.ModelManager.PersonalModel;
-        if (t)
+        var e = ModelManager_1.ModelManager.PersonalModel;
+        if (e)
         {
-            var e = t.GetDressedPlayerTitleId();
-            if (0 < e) return {
-                TitleId: e,
-                TitleStarLevel: t.GetDressedPlayerTitleLevel()
+            var t = e.GetDressedPlayerTitleId();
+            if (0 < t) return {
+                TitleId: t,
+                TitleStarLevel: e.GetDressedPlayerTitleLevel()
             }
         }
         return {
             TitleId: this.Uav?.w8d ?? 0,
             TitleStarLevel: this.Uav?.L8d ?? 0
-        }
-    }
-    GetSelfRankDataFromLocalLevelData(t)
-    {
-        let r = 0;
-        i = 0;
-        const a = new Set;
-        var e, o;
-        s = t =>
-        {
-            if (t.dMs)
-            {
-                r += t.jX_ ?? 0, i += t.eRv ?? 0;
-                for (const e of t.xt1 ?? []) 0 < e && a.add(e)
-            }
-        };
-        if (-1 === t)
-            for (var [, n] of this.HardLevelDataMap) s(n);
-        else
-        {
-            var l = this.HardLevelDataMap.get(t) ?? this.NormalLevelDataMap.get(t);
-            l && s(l)
-        }
-        if (!(r <= 0)) return e = (l = Array.from(a).slice(0, MAX_ROLE_COUNT)).map(t =>
-        {
-            return (ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(t))?.GetLevelData().GetLevel() ?? 0
-        });
-        o = this.GetSelfTitleInfo(),
-        {
-            Ranking: 0,
-            Name: ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerName() ?? "",
-            ShowName: this.GetSelfShowName(),
-            HeadId: this.GetSelfHeadId(),
-            TowerLevel: -1 === t ? 0 : t,
-            PassStar: r,
-            PassTime: i,
-            RoleIdList: l,
-            RoleLevelList: e,
-            IsMyRank: !0,
-            HasData: !0,
-            TitleId: o.TitleId,
-            TitleStarLevel: o.TitleStarLevel,
-            PlayerId: ModelManager_1.ModelManager.PlayerInfoModel?.GetId() ?? 0
         }
     }
 }

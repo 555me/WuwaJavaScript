@@ -37,6 +37,10 @@ this.Id]); this.ForceClose())
     {
         return !1
     }
+    get RedPointShowState()
+    {
+        return !!this.CheckIfInShowTime() && !this.IsHiddenByConfig() && (!!this.GetIfFirstOpen() || this.GetExDataRedPointShowState())
+    }
 }
 exports.DirectTrainActivityData = DirectTrainActivityData;
 //# sourceMappingURL=DirectTrainActivityData.js.map

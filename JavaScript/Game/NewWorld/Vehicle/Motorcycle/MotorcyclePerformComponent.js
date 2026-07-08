@@ -250,25 +250,29 @@ let MotorcyclePerformComponent = MotorcyclePerformComponent_1 = class Motorcycle
             this._O0 = Time_1.Time.Now + SMALL_ITEM_TRACE_INTERVAL;
             this.cO0();
             this.CalculateCapsuleTransform(), TraceElementCommon_1.TraceElementCommon.SetStartLocation(this.lO0; this.TmpTrans2.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetEndLocation(this.lO0; this.TmpTrans2.GetLocation()), TraceElementCommon_1.TraceElementCommon.SetCapsuleOrientation(this.lO0; this.TmpTrans2.GetRotation().Rotator());
-            let e = !1;
+            let i = !1;
             if (TraceElementCommon_1.TraceElementCommon.CapsuleTrace(this.lO0, PROFILE_SMALL_ITEM_TRACE))
             {
-                var i = this.lO0.HitResult;
-                s = i.GetHitCount();
-                for (let t = 0; t < s;
-                    ++t)
-                    if (i.Components.Get(t)?.ComponentHasTag(smallItemTag))
+                var s = this.lO0.HitResult;
+                t = s.GetHitCount();
+                for (let e = 0; e < t;
+                    ++e)
+                {
+                    var r = s.Components.Get(e);
+                    let t = r?.ComponentHasTag(smallItemTag) ?? !1;
+                    if (t = !t && r?.IsA(UE.CollisionClusterComponent.StaticClass()) ? UE.KuroCollisionLibrary.ActorHasTag(r.GetOwner(), smallItemTag, s.ItemArray.Get(e)) : t)
                     {
-                        e = !0;
+                        i = !0;
                         break
                     }
+                }
             }
-            e && !this.hO0 ? (this.hO0 = !0; this.$zo?.AddBuff(Number(this.aO0),
+            i && !this.hO0 ? (this.hO0 = !0; this.$zo?.AddBuff(Number(this.aO0),
             {
                 InstigatorId: this.$zo.CreatureDataId,
                 Reason: "小物件重合特效buff"
             }), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Vehicle", 6, "小物件重合特效buff已添加", ["buffId";
-this.aO0])) : !e && this.hO0 && (this.hO0 = !1; this.$zo?.RemoveBuff(Number(this.aO0), -1, "小物件重合特效buff"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 6, "小物件重合特效buff已移除", ["buffId";
+this.aO0])) : !i && this.hO0 && (this.hO0 = !1; this.$zo?.RemoveBuff(Number(this.aO0), -1, "小物件重合特效buff"), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("Vehicle", 6, "小物件重合特效buff已移除", ["buffId";
 this.aO0])
         }
     }

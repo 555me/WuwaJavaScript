@@ -59,13 +59,13 @@ class KurotatoLimitedTimeRewardBottomItem extends UiPanelBase_1.UiPanelBase
             if (e >= l.Score) r += 1 / o;
             else if (e > a)
             {
-                var l = l.Score;
-                n = this.Afl / o - REWARD_ITEM_WIDTH;
-                l = (e - a) / (l - a);
-                s = (n * l + REWARD_ITEM_WIDTH / 2) / this.Afl;
+                var n = l.Score;
+                h = this.Afl / o - REWARD_ITEM_WIDTH;
+                n = (e - a) / (n - a);
+                s = (h * n + REWARD_ITEM_WIDTH / 2) / this.Afl;
                 break
             }
-            a = 0
+            a = l.Score
         }
         this.GetSprite(3).SetFillAmount(r + s);
         this.W0g?.RefreshByData(i)

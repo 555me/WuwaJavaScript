@@ -387,14 +387,14 @@ this.TeleportContext.TransitionConfigId], ["Type", o.Type])
     {
         ModelManager_1.ModelManager.LoadingModel?.SetSpecialCustomLoadingInfo(o), await LevelLoadingController_1.LevelLoadingController.WaitOpenLoading(6, 1)
     }
-    static async PlayTransitionSpecial(o, e)
+    static async PlayTransitionSpecial(o, e, a)
     {
         if (o)
         {
             ControllerHolder_1.ControllerHolder.BlackScreenFadeController.NeedGuarantee = !1;
             try
             {
-                await ControllerHolder_1.ControllerHolder.SpecialTransitionController.OpenSpecialTransitionLoadingByTeleportPb(o)
+                await ControllerHolder_1.ControllerHolder.SpecialTransitionController.OpenSpecialTransitionLoadingByTeleportPb(o, void 0, a)
             }
             catch (o)
             {

@@ -565,6 +565,7 @@ class MotorcycleDiyModel extends ModelBase_1.ModelBase
     }
     IsEquipDefaultSkin()
     {
+        if (this.mEg <= 0) return !1;
         let t = !1;
         var e = ConfigManager_1.ConfigManager.MotorDiyConfig.GetMotorSkinConfig(this.mEg);
         return t = e && e.DefaultFlag ? !0 : t

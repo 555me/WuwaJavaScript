@@ -11,6 +11,8 @@ Protocol_1 = require("../../../Core/Define/Net/Protocol");
 ControllerBase_1 = require("../../../Core/Framework/ControllerBase");
 Net_1 = require("../../../Core/Net/Net");
 MathUtils_1 = require("../../../Core/Utils/MathUtils");
+EventDefine_1 = require("../../Common/Event/EventDefine");
+EventSystem_1 = require("../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
@@ -22,9 +24,37 @@ UiManager_1 = require("../../Ui/UiManager");
 DollGrabDefine_1 = require("./DollGrabDefine");
 class DollGrabShowcaseController extends ControllerBase_1.ControllerBase
 {
+    static get Dhp()
+    {
+        if (this.vjp)
+        {
+            var e = this.vjp.BindInfiniteModeDollGrabEntityId;
+            if (e)
+            {
+                e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e);
+                if (e && e.Entity)
+                {
+                    e = e.Entity.GetComponent(374);
+                    if (e) return e
+                }
+            }
+        }
+    }
     static get DeliveryRewards()
     {
         if (this.vjp) return this.vjp.DeliveryRewards
+    }
+    static get ConditionId()
+    {
+        return this.Dhp?.ConditionId ?? 0
+    }
+    static get IsEndlessMode()
+    {
+        return this.Dhp?.IsEndlessMode ?? !1
+    }
+    static get CurrentScoreRewardData()
+    {
+        return this.Dhp?.CurrentScoreRewardData
     }
     static OnInit()
     {
@@ -53,8 +83,8 @@ e.ShowcaseEntityId]))
     }
     static OpenAllViewCamera(e)
     {
-        var t, r, o;
-        this.vjp && ((t = this.vjp.Entity.GetComponent(219)) ? (r = this.vjp.AllViewCameraInfo) && (MathUtils_1.MathUtils.CommonTempVector.Set(r.PosAndRot.X ?? 0, r.PosAndRot.Y ?? 0, r.PosAndRot.Z ?? 0), MathUtils_1.MathUtils.CommonTempRotator.Set(r.PosAndRot.Pitch ?? 0, r.PosAndRot.A ?? 0, r.PosAndRot.Roll ?? 0); o = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.CineCamera; r = LguiUtil_1.LguiUtil.AdaptFieldOfViewByViewport(r.Fov ?? 0, o?.AspectRatio ?? DollGrabDefine_1.BASE_ASPECT_RATIO); o = new DollGrabDefine_1.DollGrabCameraConfig(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator, .5, .5, !0, !0, r), ModelManager_1.ModelManager.DollGrabModel.ExecuteAdjustPlayerCamera(t, o, DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemActorComponent组件"))
+        var t, r, i;
+        this.vjp && ((t = this.vjp.Entity.GetComponent(219)) ? (r = this.vjp.AllViewCameraInfo) && (MathUtils_1.MathUtils.CommonTempVector.Set(r.PosAndRot.X ?? 0, r.PosAndRot.Y ?? 0, r.PosAndRot.Z ?? 0), MathUtils_1.MathUtils.CommonTempRotator.Set(r.PosAndRot.Pitch ?? 0, r.PosAndRot.A ?? 0, r.PosAndRot.Roll ?? 0); i = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.CineCamera; r = LguiUtil_1.LguiUtil.AdaptFieldOfViewByViewport(r.Fov ?? 0, i?.AspectRatio ?? DollGrabDefine_1.BASE_ASPECT_RATIO); i = new DollGrabDefine_1.DollGrabCameraConfig(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator, .5, .5, !0, !0, r), ModelManager_1.ModelManager.DollGrabModel.ExecuteAdjustPlayerCamera(t, i, DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON, e)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemActorComponent组件"))
     }
     static async OpenFocusViewCamera(e)
     {
@@ -67,11 +97,11 @@ e.ShowcaseEntityId]))
                 var r = ControllerHolder_1.ControllerHolder.CameraController.MainModel.SceneCamera.DisplayComponent.CineCamera;
                 r = LguiUtil_1.LguiUtil.AdaptFieldOfViewByViewport(e.Fov ?? 0, r?.AspectRatio ?? DollGrabDefine_1.BASE_ASPECT_RATIO);
                 e = (Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 10, "[OpenFocusViewCamera] FOV适配屏幕分辨率", ["ConfigFov", e.Fov ?? 0], ["RealFov", r]), new DollGrabDefine_1.DollGrabCameraConfig(MathUtils_1.MathUtils.CommonTempVector, MathUtils_1.MathUtils.CommonTempRotator, .5, .5, !0, !0, r));
-                const o = new CustomPromise_1.CustomPromise;
+                const i = new CustomPromise_1.CustomPromise;
                 ModelManager_1.ModelManager.DollGrabModel.ExecuteAdjustPlayerCamera(t, e, DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON, () =>
                 {
-                    o.SetResult()
-                }), await o.Promise
+                    i.SetResult()
+                }), await i.Promise
             }
             else Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[DollGrabShowcase] 娃娃展示柜实体没有SceneItemActorComponent组件")
         }
@@ -104,23 +134,23 @@ e.ShowcaseEntityId]))
     static OnNotifyDollDelivery(e)
     {
         var t, r;
-        o = new Map;
+        i = new Map;
         for (const n of e.$fp)
         {
-            var i = DollGrabItemsCsvById_1.configDollGrabItemsCsvById.GetConfig(n);
-            i ? (o.has(i.ShowcaseBelongType) || o.set(i.ShowcaseBelongType, []), o.get(i.ShowcaseBelongType).push(n)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[OnNotifyDollDelivery] 交付娃娃信息配置缺失", ["ItemId", n])
+            var o = DollGrabItemsCsvById_1.configDollGrabItemsCsvById.GetConfig(n);
+            o ? (i.has(o.ShowcaseBelongType) || i.set(o.ShowcaseBelongType, []), i.get(o.ShowcaseBelongType).push(n)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[OnNotifyDollDelivery] 交付娃娃信息配置缺失", ["ItemId", n])
         }
-        for ([t, r] of o) this.AKp.has(t) ? this.AKp.get(t).OnNotifyDollDeliveryInfos(r, !0) : this.DKp.has(t) ? this.DKp.get(t).push(...r) : this.DKp.set(t, r);
-        for (const h of e.QSs)
+        for ([t, r] of i) this.AKp.has(t) ? this.AKp.get(t).OnNotifyDollDeliveryInfos(r, !0) : this.DKp.has(t) ? this.DKp.get(t).push(...r) : this.DKp.set(t, r);
+        for (const c of e.QSs)
         {
-            var a = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(h);
+            var a = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(c);
             if (a)
                 for (var [l, s] of a)
                 {
                     l = new RewardItemData_1.RewardItemData(l, s);
                     ModelManager_1.ModelManager.DollGrabModel.DollDeliveryRewardData.push(l)
                 }
-            else Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[OnNotifyDollDelivery] 交付掉落信息配置缺失", ["DropId", h])
+            else Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[OnNotifyDollDelivery] 交付掉落信息配置缺失", ["DropId", c])
         }
     }
     static OnClickDelivery()
@@ -128,7 +158,7 @@ e.ShowcaseEntityId]))
         var e;
         this.vjp && ((e = Protocol_1.Aki.Protocol.P3p.create()).Hfp = this.vjp.PdDataId, Net_1.Net.Call(17521, e; e =>
         {
-            void 0 !== e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[OnClickDelivery] 交付请求失败", ["errorCode", e.Q4n])
+            void 0 !== e && e.Q4n !== Protocol_1.Aki.Protocol.Q4n.KRs && (Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[OnClickDelivery] 交付请求失败", ["errorCode", e.Q4n]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDeliveryFinish, !1))
         }))
     }
     static RegisterShowcase(e)
@@ -146,14 +176,6 @@ e.ShowcaseEntityId]))
     static GetCollectData()
     {
         if (this.vjp) return this.vjp.GetCollectData()
-    }
-    static GetBindEndlessDollGrabMachineEntity()
-    {
-        if (this.vjp && this.vjp.BindInfiniteModeDollGrabEntityId)
-        {
-            var e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(this.vjp.BindInfiniteModeDollGrabEntityId);
-            if (e && e.Entity) return e
-        }
     }
     static async StartDollGrabDeliveryView(e)
     {

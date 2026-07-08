@@ -18,6 +18,7 @@ class KurotatoModel extends ModelBase_1.ModelBase
     {
         super(...arguments);
         this.RcC = -1;
+        this.Lxv = -1;
         this.zh0 = !1;
         this.yxd = 0;
         this.gUp = 0;
@@ -36,9 +37,11 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.xcC = new Map;
         this.BcC = [];
         this.nD0 = new Map;
+        this.Ixv = new Map;
         this.kcC = 0;
         this.dFe = 10001;
         this.AUv = Protocol_1.Aki.Protocol.Hz0.Proto_KurotatoNextWaveTypeDefault;
+        this.Txv = 0;
         this.HideShopNotBuyConfirmBox = !1;
         this.HideSellWeaponConfirmBox = !1;
         this.S$p = void 0;
@@ -56,11 +59,12 @@ class KurotatoModel extends ModelBase_1.ModelBase
     ClearInGameData()
     {
         this.RcC = -1;
+        this.Lxv = -1;
         this.zh0 = !1;
         this.yxd = 0;
         this.gUp = 0;
         this.nD0.clear();
-        this.j0v = !1;
+        this.Ixv.clear();
         this.BattleData.Clear();
         this.bcC = 0;
         this.LcC = !1;
@@ -76,26 +80,36 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.BcC = [];
         this.kcC = 0;
         this.dFe = 10001;
-        this.AUv = Protocol_1.Aki.Protocol.Hz0.Proto_KurotatoNextWaveTypeDefault
+        this.AUv = Protocol_1.Aki.Protocol.Hz0.Proto_KurotatoNextWaveTypeDefault;
+        this.Txv = 0
     }
     SetStepData(t)
     {
-        switch (this.zh0 = t.g9n, t._wd && (this.RcC = 0), t.fJg && (this.RcC = 1), t.gJg && (this.RcC = 2), t.CJg && (this.RcC = 3), t.pJg && (this.RcC = 4), t.xAd && (this.RcC = 5), t.UAd && (this.RcC = 6); this.RcC)
+        this.zh0 = t.g9n;
+        let e = this.RcC;
+        switch (t._wd && (e = 0), t.fJg && (e = 1), t.gJg && (e = 2), t.CJg && (e = 3), t.pJg && (e = 4), t.xAd && (e = 5), (e = t.UAd ? 6 : e) !== this.RcC && (this.Lxv = this.RcC; this.RcC = e); this.RcC)
         {
             case 0:
                 this.bcC = t._wd.SJg;
                 this.gUp = this.BattleData.GetRoleLevel();
+                this.ClearUpgradeRewardData();
+                this.ClearChestRewardData();
+                this.ClearShopData();
                 break;
             case 1:
                 break;
             case 2:
-                this.LcC = t.gJg.TJg
+                this.LcC = t.gJg.TJg, t.g9n && this.ClearShopData()
         }
         EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnStepChanged; this.RcC)
     }
     GetStep()
     {
         return this.RcC
+    }
+    GetPrevStep()
+    {
+        return this.Lxv
     }
     GetIsStepStart()
     {
@@ -133,9 +147,28 @@ class KurotatoModel extends ModelBase_1.ModelBase
     {
         return 1 === this.BattleData.GetBatchType()
     }
-    SetNextWaveType(t)
+    GetIsCurWaveElite()
     {
-        this.AUv = t
+        var t = ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveByLevelId(this.yxd) ?? [];
+        const e = this.BattleData.GetBatch();
+        return t.find(t => t.Wave === e)?.IsPowerWave ?? !1
+    }
+    GetIsCurWaveBoss()
+    {
+        var t = ConfigManager_1.ConfigManager.KurotatoConfig;
+        e = t.GetWaveByLevelId(this.yxd) ?? [];
+        const s = this.BattleData.GetBatch();
+        e = e.find(t => t.Wave === s);
+        return !!e && t.WaveHasRiskType(e, 3)
+    }
+    SetNextWaveType(t, e)
+    {
+        this.AUv = t;
+        this.Txv = e
+    }
+    GetNextWaveNum()
+    {
+        return this.Txv
     }
     GetIsNextWaveSpecial()
     {
@@ -199,21 +232,34 @@ class KurotatoModel extends ModelBase_1.ModelBase
         s = e.GetCharacterById(this.GetRoleId());
         if (!s || (s.ExcludedRecommendWeaponIds ?? []).includes(t)) return !1;
         t = e.GetWeaponConfigByWeaponId(t);
-        const i = (t ? e.GetWeaponGroupById(t.GroupId) : void 0)?.Tags ?? [];
-        return (s.RecommendedTags ?? []).some(t => i.includes(t))
+        const r = (t ? e.GetWeaponGroupById(t.GroupId) : void 0)?.Tags ?? [];
+        return (s.RecommendedTags ?? []).some(t => r.includes(t))
     }
     IsRecommendItem(t)
     {
         var e = ConfigManager_1.ConfigManager.KurotatoConfig;
         s = e.GetCharacterById(this.GetRoleId());
         if (!s || (s.ExcludedRecommendItemIds ?? []).includes(t)) return !1;
-        const i = e.GetItemConfigByItemId(t)?.Tags ?? [];
-        return (s.RecommendedTags ?? []).some(t => i.includes(t))
+        const r = e.GetItemConfigByItemId(t)?.Tags ?? [];
+        return (s.RecommendedTags ?? []).some(t => r.includes(t))
     }
     ClearShopData()
     {
         this.TAu = [];
         this.kcC = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnShopDataChanged)
+    }
+    ClearUpgradeRewardData()
+    {
+        this.wcC = [];
+        this.J10 = 0;
+        this.Z10 = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
+    }
+    ClearChestRewardData()
+    {
+        this.PcC = 0;
+        this.AcC = 0;
+        this.DcC = 0;
+        this.UcC = 0, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnChestRewardDataChanged)
     }
     GetHoldItemData()
     {
@@ -246,34 +292,34 @@ class KurotatoModel extends ModelBase_1.ModelBase
         var t = new Set;
         e = new Set;
         s = new Set;
-        i = {
+        r = {
             UpgradeSelectionIds: t,
             ArrowIncIds: e,
             BagPairArrowIncIds: s
         };
-        r = ConfigManager_1.ConfigManager.KurotatoConfig;
+        i = ConfigManager_1.ConfigManager.KurotatoConfig;
         a = this.GetShopData();
         n = a.some(t => void 0 !== t.wJg && !t.LJg && this.IsRecommendWeapon(t.wJg.zys));
         if (this.IsWeaponBagFull() && n)
         {
-            var o;
-            h = new Map;
+            var h;
+            o = new Map;
             for (const d of this.GetHoldWeaponData())
             {
-                var l = r.GetWeaponConfigByWeaponId(d.WeaponId);
-                if (l && !(l.Quality >= r.GetMaxQualityByGroupId(l.GroupId)))
+                var u = i.GetWeaponConfigByWeaponId(d.WeaponId);
+                if (u && !(u.Quality >= i.GetMaxQualityByGroupId(u.GroupId)))
                 {
-                    var u = l.GroupId + "_" + l.Quality;
-                    let t = h.get(u);
+                    var l = u.GroupId + "_" + u.Quality;
+                    let t = o.get(l);
                     t || (t = {
-                        Quality: l.Quality,
+                        Quality: u.Quality,
                         BagIncIds: [],
                         RecommendSelectionIds: []
-                    }, h.set(u, t)), t.BagIncIds.push(d.IncId)
+                    }, o.set(l, t)), t.BagIncIds.push(d.IncId)
                 }
             }
-            for (const v of a) void 0 === v.wJg || v.LJg || (o = v.wJg.zys; this.IsRecommendWeapon(o) && (o = r.GetWeaponConfigByWeaponId(o)) && h.get(o.GroupId + "_" + o.Quality)?.RecommendSelectionIds.push(v.IJg));
-            n = [...h.values()];
+            for (const v of a) void 0 === v.wJg || v.LJg || (h = v.wJg.zys; this.IsRecommendWeapon(h) && (h = i.GetWeaponConfigByWeaponId(h)) && o.get(h.GroupId + "_" + h.Quality)?.RecommendSelectionIds.push(v.IJg));
+            n = [...o.values()];
             a = n.filter(t => 0 < t.RecommendSelectionIds.length).sort((t, e) => t.Quality - e.Quality);
             n = n.filter(t => 0 === t.RecommendSelectionIds.length && 2 <= t.BagIncIds.length).sort((t, e) => t.Quality - e.Quality);
             for (const S of a)
@@ -283,9 +329,9 @@ class KurotatoModel extends ModelBase_1.ModelBase
                 for (const c of S.RecommendSelectionIds) t.add(c)
             }
             if (!(0 < e.size))
-                for (const I of n) 2 - e.size < 2 || (e.add(I.BagIncIds[0]), e.add(I.BagIncIds[1]), s.add(I.BagIncIds[0]), s.add(I.BagIncIds[1]))
+                for (const C of n) 2 - e.size < 2 || (e.add(C.BagIncIds[0]), e.add(C.BagIncIds[1]), s.add(C.BagIncIds[0]), s.add(C.BagIncIds[1]))
         }
-        return i
+        return r
     }
     IsWeaponBagFull()
     {
@@ -298,29 +344,51 @@ class KurotatoModel extends ModelBase_1.ModelBase
     }
     GetWeaponBuildLevelByBuildId(s)
     {
-        const i = ConfigManager_1.ConfigManager.KurotatoConfig;
+        const r = ConfigManager_1.ConfigManager.KurotatoConfig;
         return this.BcC.reduce((t, e) =>
         {
-            e = i.GetWeaponConfigByWeaponId(e.WeaponId).GroupId;
-            return i.GetWeaponGroupById(e).WeaponBuildIds.includes(s) ? t + 1 : t
+            e = r.GetWeaponConfigByWeaponId(e.WeaponId).GroupId;
+            return r.GetWeaponGroupById(e).WeaponBuildIds.includes(s) ? t + 1 : t
         }, 0)
     }
     SetRoleId(t)
     {
         this.dFe = t
     }
-    SetSystemPropertyValues(t)
+    SetSystemPropertyValues(t, e)
     {
         this.nD0.clear();
-        this.UpdateSystemPropertyValues(t)
+        this.UpdateSystemPropertyValues(t, e)
     }
-    UpdateSystemPropertyValues(t)
+    UpdateSystemPropertyValues(t, e)
     {
-        for (var [e, s] of Object.entries(t)) this.nD0.set(Number(e), s)
+        for (var [s, r] of Object.entries(t)) this.nD0.set(Number(s), r);
+        this.Ixv.clear();
+        for (var [i, a] of Object.entries(e)) this.Ixv.set(Number(i), a)
     }
     GetSystemPropertyValue(t)
     {
         return this.nD0.get(t) ?? 0
+    }
+    IsSystemPropertyLocked(t)
+    {
+        return this.Ixv.has(t)
+    }
+    GetSystemPropertyLockedValue(t)
+    {
+        return this.Ixv.get(t) ?? 0
+    }
+    GetPropertyValue(t)
+    {
+        return ConfigManager_1.ConfigManager.KurotatoConfig.IsServerCtrlProperty(t) ? this.GetSystemPropertyValue(t) : this.BattleData.GetPlayerPropertyValue(t)
+    }
+    IsPropertyLocked(t)
+    {
+        return ConfigManager_1.ConfigManager.KurotatoConfig.IsServerCtrlProperty(t) ? this.IsSystemPropertyLocked(t) : this.BattleData.IsPlayerPropertyLocked(t)
+    }
+    GetPropertyLockedValue(t)
+    {
+        return ConfigManager_1.ConfigManager.KurotatoConfig.IsServerCtrlProperty(t) ? this.GetSystemPropertyLockedValue(t) : this.BattleData.GetPlayerPropertyLockedValue(t)
     }
     SetUpgradeRewardData(t)
     {
@@ -329,12 +397,12 @@ class KurotatoModel extends ModelBase_1.ModelBase
         this.J10 = t.I9n;
         this.Z10 = t.EJg, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnUpgradeRewardDataChanged)
     }
-    SetChestRewardData(t, e, s, i)
+    SetChestRewardData(t, e, s, r)
     {
         this.PcC = t;
         this.AcC = e;
         this.DcC = s;
-        this.UcC = i, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnChestRewardDataChanged)
+        this.UcC = r, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.KurotatoOnChestRewardDataChanged)
     }
     SetShopData(t)
     {
@@ -376,9 +444,9 @@ class KurotatoModel extends ModelBase_1.ModelBase
             SellPrice: t.Lpp,
             PreWaveDealtDamage: t.Rpp
         })) ?? [];
-        i = new Map;
+        r = new Map;
         if (t.oNp)
-            for (var [r, a] of Object.entries(t.oNp)) i.set(Number(r), a);
+            for (var [i, a] of Object.entries(t.oNp)) r.set(Number(i), a);
         this.S$p = {
             IsPass: t.JX_,
             CompletionTime: t.pgp,
@@ -386,7 +454,7 @@ class KurotatoModel extends ModelBase_1.ModelBase
             WeaponPanelData: s,
             PassWaveCount: t.ygp,
             CumulativeKills: t.Sgp,
-            PropertyMap: i,
+            PropertyMap: r,
             UnlockWeapons: t.yEp,
             UnlockItems: t.SEp,
             UnlockRoles: t.dr0

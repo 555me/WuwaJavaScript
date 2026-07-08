@@ -41,7 +41,7 @@ class WuWaGoNormalGameMode extends WuWaGoGameModeBase_1.WuWaGoGameModeBase
     {
         ModelManager_1.ModelManager.WuWaGoModel.EnableDebug && this.IJo(this.GameData);
         this.Duv();
-        this.IsDeathSequenceActive || this.RoundManager.Tick(o)
+        this.IsDeathSequenceActive || this.IsCinematicPlaying || this.RoundManager.Tick(o)
     }
     Uuv()
     {

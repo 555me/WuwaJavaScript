@@ -6,11 +6,13 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.LevelEventExecClientBattleAction = void 0;
 const Log_1 = require("../../../Core/Common/Log");
+Time_1 = require("../../../Core/Common/Time");
 TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 GameplayTagUtils_1 = require("../../../Core/Utils/GameplayTagUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
 Global_1 = require("../../Global");
+InputEnums_1 = require("../../Input/InputEnums");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 FollowUtils_1 = require("../../NewWorld/Character/Common/Component/Abilities/Follow/FollowUtils");
@@ -90,6 +92,16 @@ this.ActionGuid])
                 }, () =>
                 {
                     this.FinishExecute(!1)
+                });
+                break;
+            case "RoboSoldierSpecialHookSkill":
+                LevelEventExecClientBattleAction.HandleRobotSpecialHookSkill(n.ClientBattleOption, () =>
+                {
+                    this.FinishExecute(!0)
+                }, () =>
+                {
+                    this.FinishExecute(!1), Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] HandleRoboSoldierSpecialHookSkill执行失败", ["ActionGuid";
+this.ActionGuid])
                 })
         }
         else this.FinishExecute(!1)
@@ -123,8 +135,8 @@ this.ActionGuid])
                     (a?.Entity?.GetComponent(43))?.EnterKiteOnlyMonster(o, t, n);
                     break;
                 case "FixedPointHook":
-                    var r = a?.Entity?.GetComponent(60);
-                    r && (r.InteractingTarget = o, r.ForceLockTarget(o, "LevelEventExecClientBattleAction")), (a?.Entity?.GetComponent(45))?.BeginSkill(210001,
+                    var v = a?.Entity?.GetComponent(60);
+                    v && (v.InteractingTarget = o, v.ForceLockTarget(o, "LevelEventExecClientBattleAction")), (a?.Entity?.GetComponent(45))?.BeginSkill(210001,
                     {
                         Reason: "HandleMonsterNpcInteract行为触发怪物定点钩索",
                         Target: l?.Entity
@@ -175,6 +187,13 @@ this.ActionGuid])
         {
             this.mQ1(t, n)
         }, EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeSelectedExploreId; this.JNf)) : this.mQ1(t, n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 与当前目标相同", ["PbDataId", e]), n?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 未找到已经激活的探索组件"), n?.()) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 行为传入的实体未找到钩锁组件", ["PbDataId", e]), n?.())
+    }
+    static HandleRobotSpecialHookSkill(e, t, n)
+    {
+        var l;
+        e = e.HookEntityId;
+        o = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)?.Entity?.GetComponent(93);
+        (o ? (l = ModelManager_1.ModelManager.ExploreModel.GetActiveExploreComponent()) ? (l.ForceLockTarget(o, "LevelEventExecClientBattleAction.HandleRobotSpecialHookSkill"), (l = Global_1.Global.BaseCharacter?.CharacterActorComponent?.Entity?.GetComponent(70)) ? (l.ForcePushPressEvent(InputEnums_1.EInputAction.幻象1, Time_1.Time.WorldTimeSeconds), t) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 玩家角色未找到CharacterInputComponent"), n)) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 未找到已经激活的探索组件"), n) : (Log_1.Log.CheckError() && Log_1.Log.Error("LevelEvent", 79, "[LevelEventExecClientBattleAction] 机兵钩锁特殊交互: 行为传入的实体未找到钩锁组件", ["PbDataId", e]), n))?.()
     }
     static HandleMotorSkill(e, t, n, l)
     {

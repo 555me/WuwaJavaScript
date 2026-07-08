@@ -106,8 +106,8 @@ class SeasonModel extends ModelBase_1.ModelBase
     RegisterVolume(e)
     {
         var t;
-        i = e.SeasonAreaId;
-        0 !== i && ((t = this.Tlv.get(i)) && t !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Season", 18, "同一 SeasonAreaId 配到多个 volume", ["areaId", i]); this.Tlv.set(i, e))
+        s = e.SeasonAreaId;
+        0 !== s && ((t = this.Tlv.get(s)) && t !== e && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Season", 18, "同一 SeasonAreaId 配到多个 volume", ["areaId", s]); this.Tlv.set(s, e))
     }
     UnregisterVolume(e)
     {
@@ -138,15 +138,15 @@ class SeasonModel extends ModelBase_1.ModelBase
     {
         return this.Llv.has(e)
     }
-    PushSwitchJob(e, t, i, s)
+    PushSwitchJob(e, t, s, i)
     {
         this.Ilv.push(
         {
             TargetSeason: e.Season,
             TargetValue: t,
             Speed: e.TransitionSpeed,
-            RemainDistance: i,
-            OnComplete: s
+            RemainDistance: s,
+            OnComplete: i
         })
     }
     PeekSwitchHead()
@@ -165,9 +165,6 @@ class SeasonModel extends ModelBase_1.ModelBase
     ResetRuntime()
     {
         this.Ibv(!1);
-        this.kke = 0;
-        this.vlv = void 0;
-        this.tMv = void 0;
         this.ylv = 0;
         this.Slv = void 0;
         this.Mlv = void 0;
@@ -179,12 +176,12 @@ class SeasonModel extends ModelBase_1.ModelBase
     }
     Ibv(e)
     {
-        for (const i of this.Ilv)
+        for (const s of this.Ilv)
         {
-            var t = i.OnComplete;
+            var t = s.OnComplete;
             if (t)
             {
-                i.OnComplete = void 0;
+                s.OnComplete = void 0;
                 try
                 {
                     t(e)

@@ -19,6 +19,8 @@ LguiUtil_1 = require("../../../../Util/LguiUtil");
 LoopScrollView_1 = require("../../../../Util/ScrollView/LoopScrollView");
 BabelTowerController_1 = require("../BabelTowerController");
 BabelTowerRankItem_1 = require("./BabelTowerRankItem");
+BabelTowerRankItemData_1 = require("./BabelTowerRankItemData");
+TOTAL_RANK_LEVEL_ID = -1;
 class BabelTowerRankView extends UiViewBase_1.UiViewBase
 {
     constructor()
@@ -29,57 +31,40 @@ class BabelTowerRankView extends UiViewBase_1.UiViewBase
         this.GAg = void 0;
         this.s60 = !1;
         this.a60 = [];
+        this.rxv = new BabelTowerRankItemData_1.BabelTowerRankItemData;
         this.h60 = void 0;
-        this.l60 = -1;
+        this.l60 = TOTAL_RANK_LEVEL_ID;
         this.zlv = void 0;
         this.GetExtraPopFrameType = () => 16;
-        this.Fr1 = t =>
+        this.Fr1 = e =>
         {
-            "PersonalRootView" === t && UiManager_1.UiManager.CloseView("BabelTowerRankView")
+            "PersonalRootView" === e && UiManager_1.UiManager.CloseView("BabelTowerRankView")
         };
-        this.PAv = () =>
+        this.u60 = e =>
         {
-            this.n60 && this.sDv()
-        };
-        this.AAv = () =>
-        {
-            this.n60 && this.DAv()
-        };
-        this.u60 = t =>
-        {
-            t = 1 === t;
-            this.s60 = t;
-            this.n60.SetSelfShowName(!this.s60), BabelTowerController_1.BabelTowerController.SetShowNameRequest(this.n60.Id, !this.s60), t ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelRanking_Anonymousopen") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelRanking_Anonymousstop");
+            e = 1 === e;
+            this.s60 = e;
+            this.n60.SetSelfShowName(!this.s60), BabelTowerController_1.BabelTowerController.SetShowNameRequestAsync(this.n60.Id, !this.s60), e ? ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelRanking_Anonymousopen") : ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("BabelRanking_Anonymousstop");
             this.c_v()
         };
-        this.Bav = t =>
+        this.Bav = e =>
         {
-            return -1 === t ? new LguiUtil_1.TableTextArgNew("BabelRanking_guanqia") : (t = ConfigManager_1.ConfigManager.BabelTowerConfig?.GetBabelTowerLevelConfig(t), new LguiUtil_1.TableTextArgNew(t?.NameText))
+            return e === TOTAL_RANK_LEVEL_ID ? new LguiUtil_1.TableTextArgNew("BabelRanking_guanqia") : (e = ConfigManager_1.ConfigManager.BabelTowerConfig?.GetBabelTowerLevelConfig(e), new LguiUtil_1.TableTextArgNew(e?.NameText))
         };
-        this.y1g = (t, e) =>
+        this.y1g = (e, t) =>
         {
-            this.l60 = e;
+            this.l60 = t;
             this.d60()
         };
-        this.Bqe = () =>
-        {
-            var t = new BabelTowerRankItem_1.BabelTowerRankItem;
-            return t.ShowAnonymous = this.s60;
-            t.ShowRoleList = -1 !== this.l60, t
-        }
+        this.Bqe = () => new BabelTowerRankItem_1.BabelTowerRankItem
     }
     OnAddEventListener()
     {
-        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.Fr1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo; this.PAv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnHeadIconChange; this.AAv), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnPlayerTitleChange; this.AAv)
+        super.OnAddEventListener(), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OpenView; this.Fr1)
     }
     OnRemoveEventListener()
     {
-        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.Fr1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo; this.PAv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnHeadIconChange; this.AAv), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnPlayerTitleChange; this.AAv)
-    }
-    DAv()
-    {
-        var t = this.kav(this.l60);
-        this.GAg && t.MyRankData && (this.GAg.ShowAnonymous = !1; this.GAg.Refresh(t.MyRankData, !1, t.MyRankIndex))
+        super.OnRemoveEventListener(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OpenView; this.Fr1)
     }
     OnRegisterComponent()
     {
@@ -87,102 +72,66 @@ class BabelTowerRankView extends UiViewBase_1.UiViewBase
     }
     OnBeforeShow()
     {
-        var t = this.OpenParam;
-        void 0 !== t && (this.l60 = t);
-        this.zlv && this.n60 && (t = !this.n60.GetSelfShowName(); this.s60 = t; this.zlv.SetToggleState(t ? 1 : 0))
+        var e = this.OpenParam;
+        void 0 !== e && (this.l60 = e);
+        this.zlv && this.n60 && (e = !this.n60.GetSelfShowName(); this.s60 = e; this.zlv.SetToggleState(e ? 1 : 0))
     }
     async OnBeforeStartAsync()
     {
-        var t = this.OpenParam;
-        t = (void 0 !== t && (this.l60 = t); this.n60 = BabelTowerController_1.BabelTowerController.GetBabelTowerData(), await BabelTowerController_1.BabelTowerController.RequestRankDataList(this.n60); this.d60(); this.GetItem(1));
-        t = (t && (this.zlv = new TogTabItemSubComponent, await this.zlv.CreateThenShowByActorAsync(t.GetOwner()); this.zlv.OnToggleStateChange = this.u60); this.s60 = !this.n60.GetSelfShowName(); this.zlv?.SetToggleState(this.s60 ? 1 : 0), await this.aHi(); this.n60?.GetRawSelfData());
+        var e = this.OpenParam;
+        e = (void 0 !== e && (this.l60 = e); this.n60 = BabelTowerController_1.BabelTowerController.GetBabelTowerData(), await BabelTowerController_1.BabelTowerController.RequestRankDataList(this.n60); this.GetItem(1));
+        e && (this.zlv = new TogTabItemSubComponent, await this.zlv.CreateThenShowByActorAsync(e.GetOwner()); this.zlv.OnToggleStateChange = this.u60);
+        this.s60 = !this.n60.GetSelfShowName();
+        this.zlv?.SetToggleState(this.s60 ? 1 : 0);
         this.GAg = new BabelTowerRankItem_1.BabelTowerRankItem, await this.GAg.CreateThenShowByActorAsync(this.GetItem(4).GetOwner());
-        this.GetItem(3)?.SetUIActive(!1), t ? this.GAg.ShowAnonymous = this.s60 : this.GAg.ShowLockState();
+        this.GetItem(3)?.SetUIActive(!1);
+        this.OAg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(3).GetOwner(); this.Bqe), await this.aHi();
         this.d60()
     }
     async aHi()
     {
-        this.h60 = new CommonDropDown_1.CommonDropDown(this.GetItem(0); t => new OneTextDropDownItem_1.OneTextDropDownItem(t); t => new OneTextTitleItem_1.OneTextTitleItem(t));
+        this.h60 = new CommonDropDown_1.CommonDropDown(this.GetItem(0); e => new OneTextDropDownItem_1.OneTextDropDownItem(e); e => new OneTextTitleItem_1.OneTextTitleItem(e));
         this.h60.SetOnSelectCall(this.y1g.bind(this));
         this.h60.SetShowType(0), await this.h60.Init();
-        var t = this.n60?.GetAllRankLevelIds() ?? [];
-        e = t.indexOf(this.l60);
-        this.h60.InitScroll(t; this.Bav, Math.max(0, e));
-        this.d60()
+        var e = this.n60?.GetAllRankLevelIds() ?? [];
+        t = e.indexOf(this.l60);
+        this.h60.InitScroll(e; this.Bav, Math.max(0, t))
     }
     d60()
     {
-        var t = this.kav(this.l60);
-        e = (this.a60 = t.RankList, -1 !== this.l60);
-        this.GAg && (this.GAg.ShowRoleList = e, t.MyRankData ? (this.GAg.ShowAnonymous = !1; this.GAg.Refresh(t.MyRankData, !1, t.MyRankIndex)) : this.GAg.ShowLockState());
-        0 === this.a60.length ? (this.GetItem(2)?.SetUIActive(!1); this.OAg && this.OAg.SetTargetRootComponentActive(!1)) : (this.GetItem(2)?.SetUIActive(!0); this.OAg ? this.OAg.SetTargetRootComponentActive(!0) : this.OAg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(3).GetOwner(); this.Bqe, !0); this.OAg.RefreshByDataAsync(this.a60); this.Jlv(e))
-    }
-    Jlv(e)
-    {
-        if (this.OAg && !(this.OAg.GetDisplayGridNum() <= 0))
-        {
-            var i = this.OAg.GetDisplayGridStartIndex();
-            s = this.OAg.GetDisplayGridEndIndex();
-            if (!(i < 0 || s < 0))
-                for (let t = i; t <= s; t++)
-                {
-                    var n;
-                    r = this.OAg.UnsafeGetGridProxy(t, !1);
-                    r && (r.ShowRoleList = e; r.ShowAnonymous = this.s60; n = this.OAg.TryGetCachedData(t)) && r.Refresh(n, !1, t)
-                }
-        }
-    }
-    kav(t)
-    {
-        var e = [];
-        i = this.n60?.GetRawFriendData() ?? [];
-        s = this.n60?.GetRawSelfData();
-        if (-1 === t)
-        {
-            for (const a of i)
-            {
-                var n = BabelTowerController_1.BabelTowerController.ConvertProtoToRankData(a, e.length + 1, !1);
-                n && e.push(n)
-            }
-            const o = this.aDv(s, -1, !1);
-            return o && e.findIndex(t => t.IsMyRank) < 0 && e.push(o);
-            this.hDv(e, o)
-        }
-        var r = t;
-        for (const l of i)
-        {
-            var h = BabelTowerController_1.BabelTowerController.ConvertProtoToRankDataByLevel(l, r);
-            h && e.push(h)
-        }
-        const o = this.aDv(s, r, !0);
-        return o && e.findIndex(t => t.IsMyRank) < 0 && e.push(o);
-        this.hDv(e, o)
-    }
-    aDv(t, e, i)
-    {
-        var s = this.n60?.GetSelfRankDataFromLocalLevelData(e);
-        return s || (t ? ((s = i ? BabelTowerController_1.BabelTowerController.ConvertProtoToRankDataByLevel(t, e) : BabelTowerController_1.BabelTowerController.ConvertProtoToRankData(t, 0, !0)) && (s.IsMyRank = !0), s) : void 0)
-    }
-    hDv(e, t)
-    {
-        e.sort((t, e) => t.PassStar !== e.PassStar ? e.PassStar - t.PassStar : t.PassTime - e.PassTime);
-        for (let t = 0; t < e.length; t++) e[t].Ranking = t + 1;
-        return {
-            RankList: e,
-            MyRankData: t,
-            MyRankIndex: e.findIndex(t => t.IsMyRank)
-        }
+        this.oxv();
+        this.nxv();
+        this.Esi()
     }
     c_v()
     {
-        var t = this.kav(this.l60);
-        t = (this.a60 = t.RankList, -1 !== this.l60);
-        0 === this.a60.length ? this.GetItem(2)?.SetUIActive(!1) : (this.GetItem(2)?.SetUIActive(!0); this.OAg || (this.OAg = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(2); this.GetItem(3).GetOwner(); this.Bqe, !0)); this.OAg.RefreshByDataAsync(this.a60); this.Jlv(t))
+        this.oxv();
+        this.Esi()
     }
-    sDv()
+    sxv(e, t, i)
     {
-        var t;
-        this.GAg && this.n60 && (this.GAg.ShowRoleList = -1 !== this.l60; this.GAg.ShowAnonymous = !1, (t = this.n60.GetSelfRankDataFromLocalLevelData(this.l60)) ? this.GAg.Refresh(t, !1, 0) : this.GAg.ShowLockState())
+        var s = new BabelTowerRankItemData_1.BabelTowerRankItemData;
+        if (s.IsMyRank = i, BabelTowerController_1.BabelTowerController.ConvertProtoToRankData(t, s; this.l60)) return e.push(s), s
+    }
+    oxv()
+    {
+        var t = this.a60;
+        t.length = 0;
+        for (const i of this.n60?.GetRawFriendData() ?? []) this.sxv(t, i, !1);
+        var e = this.n60?.GetRawSelfData();
+        e && this.sxv(t, e, !0), t.sort((e, t) => e.PassStar !== t.PassStar ? t.PassStar - e.PassStar : e.PassTime !== t.PassTime ? e.PassTime - t.PassTime : e.PlayerId - t.PlayerId);
+        for (let e = 0; e < t.length; e++) t[e].Ranking = e + 1
+    }
+    nxv()
+    {
+        var e;
+        this.GAg && ((e = this.a60.findIndex(e => e.IsMyRank)) < 0 ? this.GAg.ShowLockState() : (this.rxv.CopyFrom(this.a60[e]); this.rxv.ShowName = !0; this.GAg.Refresh(this.rxv, !1, e)))
+    }
+    Esi()
+    {
+        var e = 0 < this.a60.length;
+        this.GetItem(2)?.SetUIActive(e);
+        this.OAg.SetTargetRootComponentActive(e), e && this.OAg.RefreshByData(this.a60)
     }
 }
 exports.BabelTowerRankView = BabelTowerRankView;
@@ -192,9 +141,9 @@ class TogTabItemSubComponent extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.OnToggleStateChange = void 0;
-        this.Zlv = t =>
+        this.Zlv = e =>
         {
-            this.OnToggleStateChange?.(t)
+            this.OnToggleStateChange?.(e)
         }
     }
     OnRegisterComponent()
@@ -203,9 +152,9 @@ class TogTabItemSubComponent extends UiPanelBase_1.UiPanelBase
     }
     OnStart()
     {
-        var t = this.GetTabToggle();
-        t = (t && t.OnStateChange.Add(this.Zlv); this.GetTabText());
-        t && LguiUtil_1.LguiUtil.SetLocalTextNew(t, "BabelRanking_Anonymouskey")
+        var e = this.GetTabToggle();
+        e = (e && e.OnStateChange.Add(this.Zlv); this.GetTabText());
+        e && LguiUtil_1.LguiUtil.SetLocalTextNew(e, "BabelRanking_Anonymouskey")
     }
     GetTabToggle()
     {
@@ -215,10 +164,10 @@ class TogTabItemSubComponent extends UiPanelBase_1.UiPanelBase
     {
         return this.GetText(1)
     }
-    SetToggleState(t)
+    SetToggleState(e)
     {
-        var e = this.GetTabToggle();
-        e && e.SetToggleState(t)
+        var t = this.GetTabToggle();
+        t && t.SetToggleState(e)
     }
 }
 //# sourceMappingURL=BabelTowerRankView.js.map

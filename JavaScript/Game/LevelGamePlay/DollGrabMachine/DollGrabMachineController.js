@@ -53,14 +53,6 @@ class DollGrabMachineController extends ControllerBase_1.ControllerBase
     {
         return this.Dhp?.HasGrabbingActor ?? !1
     }
-    static get ConditionId()
-    {
-        return this.Dhp?.ConditionId ?? 0
-    }
-    static get CurrentScoreRewardData()
-    {
-        return this.Dhp?.CurrentScoreRewardData
-    }
     static get ClawState()
     {
         return this.Dhp?.ClawState?.ClawState
@@ -93,7 +85,7 @@ class DollGrabMachineController extends ControllerBase_1.ControllerBase
     static StartDollGrabMachine(e)
     {
         var t = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e.TargetDollGrabMachineId);
-        t && t.Entity ? (this.Dhp = t.Entity.GetComponent(374); this.Dhp ? t.Entity.GetComponent(219) ? (this.Dhp.StartDissolve(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("DollGrabMachineView"), UiManager_1.UiManager.OpenView("DollGrabMachineView"); t = this.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, t, !0), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachineInternal] 娃娃机实体没有SceneItemActorComponent组件") : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 娃娃机实体没有SceneItemDollGrabMachineComponent组件", ["entityId", e.TargetDollGrabMachineId])) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 娃娃机实体不存在", ["entityId", e.TargetDollGrabMachineId])
+        t && t.Entity ? (this.Dhp = t.Entity.GetComponent(374); this.Dhp ? (EventSystem_1.EventSystem.HasWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.Sxv) || EventSystem_1.EventSystem.AddWithTarget(t, EventDefine_1.EEventName.RemoveEntity; this.Sxv), t.Entity.GetComponent(219) ? (this.Dhp.StartDissolve(), TsInteractionUtils_1.TsInteractionUtils.RegisterOpenViewName("DollGrabMachineView"); this.IsEndlessMode && ControllerHolder_1.ControllerHolder.GuideController.TryStartGuide(DollGrabDefine_1.GUIDE_GROUP_ID_ENDLESS_MODE) ? (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupFinished; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupBreak; this.dDe), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.GuideGroupRest; this.dDe)) : this.dDe(DollGrabDefine_1.GUIDE_GROUP_ID_ENDLESS_MODE), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s) || EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s)) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachineInternal] 娃娃机实体没有SceneItemActorComponent组件")) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 娃娃机实体没有SceneItemDollGrabMachineComponent组件", ["entityId", e.TargetDollGrabMachineId])) : Log_1.Log.CheckError() && Log_1.Log.Error("DollGrabMachine", 93, "[StartDollGrabMachine] 娃娃机实体不存在", ["entityId", e.TargetDollGrabMachineId])
     }
     static RegisterTick(e)
     {
@@ -203,7 +195,7 @@ this.Dhp.ClawMoveDirection.Y])
     {
         var e;
         EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.fLp) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnDollGrabMachineRemainingTimeAdd; this.fLp);
-        this.Dhp && this.Dhp.Entity && (this.Dhp.StopDissolve(); e = this.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, e, !1)), UiManager_1.UiManager.CloseView("DollGrabMachineView"), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), ModelManager_1.ModelManager.DollGrabModel.ExecuteRestorePlayerCamera(DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON, () =>
+        this.Dhp && this.Dhp.Entity && (this.Dhp.StopDissolve(); e = this.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, e, !1); e = ModelManager_1.ModelManager.CreatureModel.GetEntityByPbDataId(e)) && EventSystem_1.EventSystem.HasWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.Sxv) && EventSystem_1.EventSystem.RemoveWithTarget(e, EventDefine_1.EEventName.RemoveEntity; this.Sxv), UiManager_1.UiManager.CloseView("DollGrabMachineView"), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnTeamLivingStateChange; this.t$s), ModelManager_1.ModelManager.DollGrabModel.ExecuteRestorePlayerCamera(DollGrabDefine_1.DOLL_GRAB_MACHINE_CAMERA_REASON, () =>
         {
             this.mvv()
         })
@@ -276,6 +268,10 @@ DollGrabMachineController.p10 = () =>
 {
     for (const e of _a.C10) e.OnClawSequenceLoaded()
 };
+DollGrabMachineController.dDe = e =>
+{
+    e === DollGrabDefine_1.GUIDE_GROUP_ID_ENDLESS_MODE && (EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupFinished, _a.dDe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupFinished, _a.dDe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupBreak, _a.dDe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupBreak, _a.dDe), EventSystem_1.EventSystem.Has(EventDefine_1.EEventName.GuideGroupRest, _a.dDe) && EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.GuideGroupRest, _a.dDe), UiManager_1.UiManager.OpenView("DollGrabMachineView"); e = _a.Dhp.Entity.GetComponent(0).GetPbDataId(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineGameplayStateChanged, e, !0))
+};
 DollGrabMachineController.Uhp = () =>
 {
     var e = Protocol_1.Aki.Protocol.Nfp.create();
@@ -320,5 +316,9 @@ DollGrabMachineController.vvv = () =>
 }, DollGrabMachineController.t$s = (e, t, i) =>
 {
     e && 1 === t && 2 === i && (_a.PreExitDollGrabMachine("Exception"), Log_1.Log.CheckInfo()) && Log_1.Log.Info("DollGrabMachine", 93, "OnTeamLivingStateChange 角色死亡，关闭抓娃娃机")
+};
+DollGrabMachineController.Sxv = (e, t) =>
+{
+    t.Entity === _a.Dhp.Entity && (Log_1.Log.CheckInfo() && Log_1.Log.Info("DollGrabMachine", 93, "OnDollGrabEntityDestroy 实体销毁，关闭抓娃娃机"), ControllerHolder_1.ControllerHolder.DollGrabMachineController.PreExitDollGrabMachine("Exception"), EventSystem_1.EventSystem.RemoveWithTarget(t, EventDefine_1.EEventName.RemoveEntity, _a.Sxv))
 };
 //# sourceMappingURL=DollGrabMachineController.js.map

@@ -123,7 +123,7 @@ class PhoneMsgController extends ControllerBase_1.ControllerBase
         var e = new Protocol_1.Aki.Protocol.Iaf;
         Net_1.Net.Call(27935, e; e =>
         {
-            e && (e.Faf && (ModelManager_1.ModelManager.PhoneMsgModel.InitChatShow(e.Vaf, e.jaf, e.Naf, e.Haf), ModelManager_1.ModelManager.PhoneMsgModel.AddMessages(e.Faf, void 0, !1)), e.cy0) && ModelManager_1.ModelManager.PhoneMsgModel.UpdateNewPartnerAndSpeakerSet(e.cy0)
+            e && (e.Faf && (ModelManager_1.ModelManager.PhoneMsgModel.InitChatShow(e.Vaf, e.jaf, e.Naf, e.Haf), ModelManager_1.ModelManager.PhoneMsgModel.AddMessages(e.Faf, void 0, !1, !1)), e.cy0) && ModelManager_1.ModelManager.PhoneMsgModel.UpdateNewPartnerAndSpeakerSet(e.cy0)
         })
     }
     static async SetOneMessageAsReadAsync(e)

@@ -188,13 +188,13 @@ let RoleDriveVehicleComponent = class RoleDriveVehicleComponent extends Characte
     ListenAutoLeave()
     {
         super.ListenAutoLeave();
-        this.BuffComp?.HasBuffAuthority() && (this.TagComp?.AddTagAddOrRemoveListener(-648310348; this.lFm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange; this.OYm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim; this.OnCharBeHitAnim));
+        this.BuffComp?.HasBuffAuthority() && (this.TagComp?.AddTagAddOrRemoveListener(-648310348; this.lFm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange; this.OYm), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim; this.OnCharBeHitAnim), EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSetHitRotator; this.OnCharBeHitAnim));
         this.ActorComp?.IsRoleAndCtrlByMe && EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead), "Motorcycle" === this.VehicleType && this.TagComp?.AddTagAddOrRemoveListener(379437700; this.OnBanMotorTag)
     }
     RemoveListenAutoLeave()
     {
         super.RemoveListenAutoLeave();
-        this.BuffComp?.HasBuffAuthority() && (this.TagComp?.RemoveTagAddOrRemoveListener(-648310348; this.lFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange; this.OYm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim; this.OnCharBeHitAnim)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead), "Motorcycle" === this.VehicleType && this.TagComp?.RemoveTagAddOrRemoveListener(379437700; this.OnBanMotorTag)
+        this.BuffComp?.HasBuffAuthority() && (this.TagComp?.RemoveTagAddOrRemoveListener(-648310348; this.lFm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharAfterFrozenChange; this.OYm), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeHitAnim; this.OnCharBeHitAnim), EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharBeforeSetHitRotator; this.OnCharBeHitAnim)), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.CharOnRoleDeadTargetSelf; this.OnRoleDead), "Motorcycle" === this.VehicleType && this.TagComp?.RemoveTagAddOrRemoveListener(379437700; this.OnBanMotorTag)
     }
     _Fm()
     {

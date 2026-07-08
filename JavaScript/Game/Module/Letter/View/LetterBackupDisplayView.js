@@ -16,6 +16,11 @@ LetterBlackScreenSuppressor_1 = require("./LetterBlackScreenSuppressor");
 LetterPanel_1 = require("./LetterPanel");
 LETTER_BACKUP_TITLE_TID = "Text_LetterBackupDisplay_Title";
 
+function buildLetterTitleTid(e)
+{
+    return `WriteLetter_${e}_Title`
+}
+
 function buildSyntheticTalkItems(e)
 {
     if (!e || 0 === e.size) return [];
@@ -41,7 +46,6 @@ function normalizeOpenParam(e)
         if ("number" == typeof e.LetterId && !Number.isNaN(e.LetterId)) return {
             LetterId: e.LetterId,
             Items: e.Items,
-            TitleText: e.TitleText,
             LetterStyle: e.LetterStyle
         }
 }
@@ -69,10 +73,10 @@ class LetterBackupDisplayView extends UiViewBase_1.UiViewBase
         if (t)
         {
             var r = WriteLetterById_1.configWriteLetterById.GetConfig(t.LetterId);
-            r = t.TitleText ?? r?.Title;
+            r = void 0 !== r && !!r.Title;
             i = this.GetItem(0);
-            i = (i && (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(i), r ? this.lqe.SetTitle(r) : this.lqe.SetTitleLocalText(LETTER_BACKUP_TITLE_TID); this.lqe.SetHelpBtnActive(!1); this.lqe.SetCloseCallBack(this.I5t)); this.GetText(1));
-            r = (i && (r ? i.SetText(r) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, LETTER_BACKUP_TITLE_TID)); this.GetItem(2));
+            i = (i && (this.lqe = new PopupCaptionItem_1.PopupCaptionItem(i), r ? this.lqe.SetTitleLocalText(buildLetterTitleTid(t.LetterId)) : this.lqe.SetTitleLocalText(LETTER_BACKUP_TITLE_TID); this.lqe.SetHelpBtnActive(!1); this.lqe.SetCloseCallBack(this.I5t)); this.GetText(1));
+            r = (i && (r ? LguiUtil_1.LguiUtil.SetLocalTextNew(i, buildLetterTitleTid(t.LetterId)) : LguiUtil_1.LguiUtil.SetLocalTextNew(i, LETTER_BACKUP_TITLE_TID)); this.GetItem(2));
             if (r)
             {
                 this.sp0 = new LetterPanel_1.LetterPanel, await this.sp0.CreateThenShowByActorAsync(r.GetOwner());

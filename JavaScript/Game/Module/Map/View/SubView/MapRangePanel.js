@@ -45,11 +45,10 @@ class MapRangePanel
             Gravity: this.Map.MapGravity
         }
     }
-    async SetRangeComponentHide()
+    async SetRangeComponentHide(e = !0)
     {
         await this.BNl();
-        this.jnn?.SetUiActive(!1);
-        ModelManager_1.ModelManager.WorldMapModel.MapRangeInfo = void 0
+        this.jnn?.SetUiActive(!1), e && (ModelManager_1.ModelManager.WorldMapModel.MapRangeInfo = void 0)
     }
     async BNl()
     {
@@ -58,7 +57,7 @@ class MapRangePanel
     CheckExploreMarkRangeInfo()
     {
         var e = ModelManager_1.ModelManager.WorldMapModel.MapRangeInfo;
-        e && e.MapId === this.Map.MapId && e.Gravity === this.Map.MapGravity && (this.Fx_() ? this.SetRangeComponentHide() : this.SetRangeComponentShow(e.Position, e.Width, e.Height))
+        e && e.MapId === this.Map.MapId && e.Gravity === this.Map.MapGravity && (this.Fx_() ? this.SetRangeComponentHide() : ModelManager_1.ModelManager.WorldMapModel.IsMapRangeVisible ? this.SetRangeComponentShow(e.Position, e.Width, e.Height) : this.SetRangeComponentHide(!1))
     }
     MiniMapUpdate()
     {

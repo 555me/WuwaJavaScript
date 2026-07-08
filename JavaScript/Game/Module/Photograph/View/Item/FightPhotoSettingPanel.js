@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.FightPhotoSettingPanel = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../../Core/Common/Info");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
 LguiUtil_1 = require("../../../Util/LguiUtil");
 FightPhotoDropDownItem_1 = require("./FightPhotoDropDownItem");
@@ -37,7 +38,8 @@ class FightPhotoSettingPanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanel
             o = this.GetItem(2);
             r = this.GetItem(3);
             a = (i.SetUIActive(!0); o.SetUIActive(!0); r.SetUIActive(!0), []);
-            for (const h of t) a.push(this.WD0(h.Id, h.UiType, e, i, o, r));
+            h = 8 === Info_1.Info.PlatformType;
+            for (const n of t) h && !n.IsShowInPS5 || a.push(this.WD0(n.Id, n.UiType, e, i, o, r));
             await Promise.all(a);
             i.SetUIActive(!1);
             o.SetUIActive(!1);
@@ -50,16 +52,16 @@ class FightPhotoSettingPanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanel
         switch (e)
         {
             case 1:
-                var s = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), i);
-                await (h = new FightPhotoDropDownItem_1.FightPhotoDropDownItem).CreateThenShowByActorAsync(s);
+                var n = LguiUtil_1.LguiUtil.DuplicateActor(o.GetOwner(), i);
+                await (h = new FightPhotoDropDownItem_1.FightPhotoDropDownItem).CreateThenShowByActorAsync(n);
                 break;
             case 0:
-                s = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
-                await (h = new FightPhotoSliderItem_1.FightPhotoSliderItem).CreateThenShowByActorAsync(s);
+                n = LguiUtil_1.LguiUtil.DuplicateActor(r.GetOwner(), i);
+                await (h = new FightPhotoSliderItem_1.FightPhotoSliderItem).CreateThenShowByActorAsync(n);
                 break;
             case 2:
-                s = LguiUtil_1.LguiUtil.DuplicateActor(a.GetOwner(), i);
-                await (h = new FightPhotoScrollItem_1.FightPhotoScrollItem).CreateThenShowByActorAsync(s)
+                n = LguiUtil_1.LguiUtil.DuplicateActor(a.GetOwner(), i);
+                await (h = new FightPhotoScrollItem_1.FightPhotoScrollItem).CreateThenShowByActorAsync(n)
         }
         h && (h.Initialize(t); this.kKi.set(t, h))
     }

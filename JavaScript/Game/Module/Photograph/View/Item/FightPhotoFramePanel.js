@@ -52,7 +52,7 @@ class FightPhotoFramePanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanelBa
     moc(e)
     {
         e = this.BD0?.GetItemByKey(e);
-        e && 0 !== this.BD0.IsItemInViewport(e, 0) && this.BD0.ScrollTo(e)
+        e && this.BD0.LateScrollTo(e)
     }
 }
 exports.FightPhotoFramePanel = FightPhotoFramePanel;

@@ -33,7 +33,7 @@ class SurvivorsRoguePlayerTrackerMarker extends UiPanelBase_1.UiPanelBase
     get Umt()
     {
         var e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
-        if (this.CharacterActorComponent || (this.CharacterActorComponent = e?.Entity.GetComponent(3); this.Offset = this.CharacterActorComponent ? Vector_1.Vector.Create(0, 0, 2 * this.CharacterActorComponent.HalfHeight + 60) : Vector_1.Vector.Create(0, 0, 0)); this.CharacterActorComponent)
+        if (this.CharacterActorComponent?.Actor?.IsValid() || (this.CharacterActorComponent = e?.Entity.GetComponent(3); this.Offset = this.CharacterActorComponent ? Vector_1.Vector.Create(0, 0, 2 * this.CharacterActorComponent.HalfHeight + 60) : Vector_1.Vector.Create(0, 0, 0)); this.CharacterActorComponent?.Actor?.IsValid())
         {
             var e = Vector_1.Vector.Create();
             r = Vector_1.Vector.Create();

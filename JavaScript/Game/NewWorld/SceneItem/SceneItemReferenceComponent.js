@@ -198,7 +198,7 @@ this.MTd.length]); this.UU_(0).OnActorRemove(); this.rMn?.RemoveVolume(e.toStrin
     }
     _Mn()
     {
-        if (this.Xvn.clear(); this.Lo.ActorRefGroups.length || this.Lo.VolumesRef?.length)
+        if (this.Xvn.clear(); this.Lo.ActorRefGroups.length || this.Lo.VolumesRef?.length || this.Lo.LiftFloorSeqMarks)
         {
             var e = this.Hte.CreatureData.GetPbDataId();
             t = StaticSceneUtils_1.StaticSceneUtils.GetActorRefByPbDataId(e);

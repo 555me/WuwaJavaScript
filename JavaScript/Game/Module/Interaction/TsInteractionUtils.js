@@ -108,14 +108,14 @@ this.WaitOpenViewName]), !1;
         var e = await UiManager_1.UiManager.OpenViewAsync("InteractionHintView");
         return TsInteractionUtils.G_i = void 0 !== e, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试打开交互界面，完成打开交互界面", ["bSuccess", TsInteractionUtils.G_i]), TsInteractionUtils.G_i
     }
-    static CloseInteractHintView()
+    static CloseInteractHintView(e = "Unknown")
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面");
-        this.IsInteractHintViewOpened() ? UiManager_1.UiManager.IsViewDestroying("InteractionHintView") ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面时，交互界面已经在关闭中") : UiManager_1.UiManager.CloseViewAsync("InteractionHintView").then(() =>
+        this.IsInteractHintViewOpened() ? UiManager_1.UiManager.IsViewDestroying("InteractionHintView") ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面时，交互界面已经在关闭中") : ("Unknown" !== e && Log_1.Log.CheckInfo() && Log_1.Log.Info("Interaction", 93, "[InteractionDebug]尝试关闭交互界面", ["reason", e]), UiManager_1.UiManager.CloseViewAsync("InteractionHintView").then(() =>
         {
             TsInteractionUtils.G_i = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面完成")
         }, () =>
-        {}) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面时，检测到交互界面没有打开")
+        {})) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Interaction", 36, "[InteractionDebug]尝试关闭交互界面时，检测到交互界面没有打开")
     }
     static RegisterWaitOpenViewName(e)
     {
@@ -268,7 +268,7 @@ TsInteractionUtils.O_i = (e, t) =>
     e === TsInteractionUtils.WaitOpenViewName && TsInteractionUtils.N_i()
 }, TsInteractionUtils.$Ge = e =>
 {
-    e === TsInteractionUtils.k_i && (_a.k_i = void 0, EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, _a.$Ge))
+    e === TsInteractionUtils.k_i && (_a.k_i = void 0, InputDistributeController_1.InputDistributeController.RefreshInputTag(), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.CloseView, _a.$Ge))
 };
 TsInteractionUtils.hMe = () =>
 {

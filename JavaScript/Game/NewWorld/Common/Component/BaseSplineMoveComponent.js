@@ -453,7 +453,7 @@ this.ActorComp.Owner.GetName()]), i && i.StopGravityByPriority(1, !0; this.CalcG
     CalcGravitySwitchSmoothTime(t, i)
     {
         var s = this.CurrentSplineMoveParams?.Config?.GravitySwitchAngularVelocity;
-        return void 0 === s || s <= 0 ? -1 : (t = MathUtils_1.MathUtils.Clamp(t.DotProduct(i), -1, 1), Math.acos(t) * MathUtils_1.MathUtils.RadToDeg / s)
+        return void 0 === s || s <= 0 ? -1 : (t = MathUtils_1.MathUtils.Clamp(t.DotProduct(i), -1, 1), Math.acos(t) * MathUtils_1.MathUtils.RadToDeg / s * MathUtils_1.MathUtils.SecondToMillisecond)
     }
     CheckAutoExitCurrentSpline()
     {

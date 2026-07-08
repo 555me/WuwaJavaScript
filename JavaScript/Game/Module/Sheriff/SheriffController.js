@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.SheriffController = void 0;
 const Protocol_1 = require("../../../Core/Define/Net/Protocol");
 Net_1 = require("../../../Core/Net/Net");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
@@ -24,7 +25,6 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
         super(...arguments);
         this.ActivityId = 0;
         this.ZoneConfigMap = new Map;
-        this.CacheZoneData = new Set;
         this.CTv = (e, t, i) =>
         {
             e.s5n !== ModelManager_1.ModelManager.SheriffModel.GetShopCurrencyId() || t <= i || ModelManager_1.ModelManager.SheriffModel.ReArmShopRedDot()
@@ -37,25 +37,18 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
         {
             ModelManager_1.ModelManager.SheriffModel.UpdateCriminalInfo(e.Vi0)
         };
+        this.uxv = e =>
+        {
+            ModelManager_1.ModelManager.SheriffModel.UpdateZoneItemCount(e.Fi0, MathUtils_1.MathUtils.LongToNumber(e.n9n)), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshGoods, 0, ModelManager_1.ModelManager.SheriffModel.ShopId, 0)
+        };
         this.Jo0 = (e, t) =>
         {
             if (0 === this.ZoneConfigMap.size)
                 for (const i of ConfigManager_1.ConfigManager.SheriffConfig.GetZoneConfigAll()) this.ZoneConfigMap.set(i.AnomalyFuncId, i.Id);
-            if (this.ZoneConfigMap.has(e) && t)
-                if (this.GetActivityData())
-                {
-                    t = new Protocol_1.Aki.Protocol.bi0;
-                    const r = this.ZoneConfigMap.get(e);
-                    t.Hi0 = [r], Net_1.Net.Call(27179, t; e =>
-                    {
-                        ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24703) || ModelManager_1.ModelManager.SheriffModel.UpdateZoneInfo(e.ji0)
-                    })
-                }
-            else
+            this.ZoneConfigMap.has(e) && t && (t = new Protocol_1.Aki.Protocol.bi0; e = this.ZoneConfigMap.get(e); t.Hi0 = [e], Net_1.Net.Call(27179, t; e =>
             {
-                const r = this.ZoneConfigMap.get(e);
-                void this.CacheZoneData.add(r)
-            }
+                ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24703) || ModelManager_1.ModelManager.SheriffModel.UpdateZoneInfo(e.ji0)
+            }))
         }
     }
     OnOpenView(e)
@@ -70,9 +63,7 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnCreateActivityData(e)
     {
-        this.ActivityId = e.s5n;
-        e = new SheriffActivityData_1.SheriffActivityData;
-        return 0 < this.CacheZoneData.size && this.ST0(e), e
+        return this.ActivityId = e.s5n, new SheriffActivityData_1.SheriffActivityData
     }
     GetActivityData()
     {
@@ -93,11 +84,11 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
     }
     OnRegisterNetEvent()
     {
-        Net_1.Net.Register(20335; this.Yo0), Net_1.Net.Register(28580; this.zo0)
+        Net_1.Net.Register(20335; this.Yo0), Net_1.Net.Register(28580; this.zo0), Net_1.Net.Register(28698; this.uxv)
     }
     OnUnRegisterNetEvent()
     {
-        Net_1.Net.UnRegister(20335), Net_1.Net.UnRegister(28580)
+        Net_1.Net.UnRegister(20335), Net_1.Net.UnRegister(28580), Net_1.Net.UnRegister(28698)
     }
     OpenAnalysisClueView(e)
     {
@@ -108,14 +99,6 @@ class SheriffController extends ActivityControllerBase_1.ActivityControllerBase
         var r = Protocol_1.Aki.Protocol.wJn.create();
         e = (r.h5n = Protocol_1.Aki.Protocol.h3s.Proto_SheriffInference; r.a5n = "" + e; r.Bi0 = new Protocol_1.Aki.Protocol.Wi0; r.Bi0.xi0 = new Protocol_1.Aki.Protocol.$i0; r.Bi0.xi0.Di0 = t; r.Bi0.xi0.ax1 = i, await Net_1.Net.CallAsync(29133, r));
         return !(!e || e.BEs !== Protocol_1.Aki.Protocol.Q4n.KRs && (ControllerHolder_1.ControllerHolder.ErrorCodeController.OpenErrorCodeTipView(e.BEs, 28156), 1))
-    }
-    ST0(e)
-    {
-        var t;
-        0 !== this.CacheZoneData.size && ((t = new Protocol_1.Aki.Protocol.bi0).Hi0 = Array.from(this.CacheZoneData); this.CacheZoneData.clear(), Net_1.Net.Call(27179, t; e =>
-        {
-            ControllerHolder_1.ControllerHolder.ErrorCodeController.CheckErrorCode(e, 24703) || ModelManager_1.ModelManager.SheriffModel.UpdateZoneInfo(e.ji0)
-        }))
     }
     ReadTerminalFirstOpenRedDot()
     {

@@ -25,7 +25,7 @@ CameraUtility_1 = require("./CameraUtility");
 SECOND_TO_MILLISECOND = 1e3;
 CONSTRAIN_ASPECT_RATIO = 1.76;
 constrainAspectRatioGameplayTag = 1831918996;
-separateCameraDisabledVars = ["r.NGX.DLSS.Enable", "r.Streamline.DLSSG.Enable", "r.FidelityFX.FSR3.Enabled", "r.FidelityFX.FI.Enabled", "r.Xess.Enabled", "r.XeFG.Enabled"];
+separateCameraDisabledVars = ["r.NGX.DLSS.Enable", "r.Streamline.DLSSG.Enable", "r.FidelityFX.FSR3.Enabled", "r.FidelityFX.FI.Enabled", "r.Xess.Enabled", "r.XeFG.Enabled", "r.VolumetricCloud.MinMaxDepth"];
 class CameraController extends ControllerBase_1.ControllerBase
 {
     static get MainModel()
@@ -440,6 +440,10 @@ this.xbv.length]), void(this.xbv.length = 0);
         {
             ModelManager_1.ModelManager.CameraModel.DestroySeparateCameraModel(e.CameraName)
         }), CameraController.bUv()
+    }
+    static OnLeaveLevel()
+    {
+        return CameraController.RestoreSeparateCamera("OnLeaveLevel"), !0
     }
     static OnClear()
     {

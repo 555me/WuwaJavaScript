@@ -22,7 +22,7 @@ class LevelConditionCheckPlayerRelativeAngle extends LevelGeneralBase_1.LevelCon
             {
                 if (!n) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 79, "上下文不合法"), !1;
                 if (!n.EntityId) return Log_1.Log.CheckError() && Log_1.Log.Error("LevelCondition", 31, "LevelConditionCheckPlayerRelativeAngle: entityId为空", ["pbDataId", i]), !1;
-                e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n.EntityId)?.Entity, Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelCondition", 79, "LevelConditionCheckPlayerRelativeAngle: 没有配置目标实体, 尝试读取上下文实体", ["EntityId", n.EntityId])
+                e = ModelManager_1.ModelManager.CreatureModel.GetEntityById(n.EntityId)?.Entity
             }
             if (e && e.Valid)
             {
@@ -39,8 +39,8 @@ class LevelConditionCheckPlayerRelativeAngle extends LevelGeneralBase_1.LevelCon
                         {
                             l.DeepCopy(r.ActorLocationProxy), l.SubtractionEqual(n.ActorLocationProxy), l.Normalize();
                             var a = Math.acos(t.DotProduct(l)) * (180 / Math.PI);
-                            for (const L of o.ValidAngleRanges)
-                                if (a >= L.Min && a <= L.Max) return !0
+                            for (const d of o.ValidAngleRanges)
+                                if (a >= d.Min && a <= d.Max) return !0
                         }
                         else Log_1.Log.CheckWarn() && Log_1.Log.Warn("LevelCondition", 31, "LevelConditionCheckPlayerRelativeAngle: 当前角色实体缺少BaseActorComponent组件")
                     }

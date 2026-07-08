@@ -25,9 +25,10 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         this.IdC = new KurotatoItemInfoTipPanel_1.KurotatoItemInfoTipPanel;
         this.Mcg = void 0;
         this.Scg = [];
+        this.bxv = t => this.f6m === t.Type && (0 === t.Type ? this.KO1 === (this.IdC.IsOutside ? t.Id : t.IncId) : this.KO1 === t.Id);
         this.ywf = (t, e) =>
         {
-            e && (this.Xpt?.SetSelected(!1); e = t.Data; this.f6m = e.Type; 0 === e.Type ? (this.KO1 = this.IdC.IsOutside ? e.Id : e.IncId; this.I10 = e.PreWaveDealtDamage) : (this.KO1 = e.Id; this.I10 = void 0); this.Xpt = t; this.bdC())
+            e && (this.Xpt?.SetSelected(!1); e = t.Data; this.f6m = e.Type; 0 === e.Type ? (this.KO1 = this.IdC.IsOutside ? e.Id : e.IncId; this.I10 = e.PreWaveDealtDamage) : (this.KO1 = e.Id; this.I10 = void 0), (this.Xpt = t).SetSelected(!0); this.bdC())
         }
     }
     OnRegisterComponent()
@@ -62,8 +63,8 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         const i = ConfigManager_1.ConfigManager.KurotatoConfig;
         this.Scg.length = 0;
         let t = !1;
-        const r = new Map;
-        var s = e ? (e.vJg?.RJg ?? []).map(t => (
+        const s = new Map;
+        var r = e ? (e.vJg?.RJg ?? []).map(t => (
         {
             ItemId: t.L8n,
             Count: t.m9n
@@ -75,11 +76,11 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
             SellPrice: t.Lpp,
             PreWaveDealtDamage: t.Rpp
         })) : ModelManager_1.ModelManager.KurotatoModel.GetHoldWeaponData();
-        a = (s.sort((t, e) =>
+        a = (r.sort((t, e) =>
         {
-            r.has(t.ItemId) || r.set(t.ItemId; i.GetItemConfigByItemId(t.ItemId).Quality), r.has(e.ItemId) || r.set(e.ItemId; i.GetItemConfigByItemId(e.ItemId).Quality);
-            t = r.get(t.ItemId) ?? 0;
-            return (r.get(e.ItemId) ?? 0) - t
+            s.has(t.ItemId) || s.set(t.ItemId; i.GetItemConfigByItemId(t.ItemId).Quality), s.has(e.ItemId) || s.set(e.ItemId; i.GetItemConfigByItemId(e.ItemId).Quality);
+            t = s.get(t.ItemId) ?? 0;
+            return (s.get(e.ItemId) ?? 0) - t
         }), ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig()?.WeaponCount ?? e.length);
         o = new GridTitleItemData;
         o.Data = ["Kurotato_prefabTilte_weapon", e.length + "/" + a];
@@ -87,33 +88,34 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
         for (const d of e)
         {
             t || (t = !0; this.KO1 = this.IdC.IsOutside ? d.WeaponId : d.IncId; this.f6m = 0; this.I10 = d.PreWaveDealtDamage);
-            var n = new OverviewGridItemData;
-            n.Data = {
+            var h = new OverviewGridItemData;
+            h.Data = {
                 Type: 0,
                 Id: d.WeaponId,
                 IncId: d.IncId,
                 Count: 1,
                 PreWaveDealtDamage: d.PreWaveDealtDamage
             };
-            n.OnClickCb = this.ywf;
-            this.Scg.push(n)
+            h.OnClickCb = this.ywf;
+            h.IsSelectedCb = this.bxv;
+            this.Scg.push(h)
         }
         for (let t = e.length; t < a; t++)
         {
-            var h = new OverviewGridItemData;
-            h.Data = {
+            var n = new OverviewGridItemData;
+            n.Data = {
                 Type: -1,
                 Id: 0,
                 IncId: 0,
                 Count: 0
             };
-            this.Scg.push(h)
+            this.Scg.push(n)
         }
         o = new GridTitleItemData;
-        e = s.reduce((t, e) => t + e.Count, 0);
+        e = r.reduce((t, e) => t + e.Count, 0);
         o.Data = ["Kurotato_prefabTilte_item", e.toString()];
         this.Scg.push(o);
-        for (const c of s)
+        for (const c of r)
         {
             t || (t = !0; this.KO1 = c.ItemId; this.f6m = 1);
             var l = new OverviewGridItemData;
@@ -124,9 +126,10 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
                 Count: c.Count
             };
             l.OnClickCb = this.ywf;
+            l.IsSelectedCb = this.bxv;
             this.Scg.push(l)
         }
-        s.length <= 0 && this.Scg.push(new OverviewEmptyGridData)
+        r.length <= 0 && this.Scg.push(new OverviewEmptyGridData)
     }
     OnStart()
     {
@@ -136,12 +139,18 @@ class KurotatoWeaponOverviewTabView extends UiTabViewBase_1.UiTabViewBase
     EyC()
     {
         this.Xpt = void 0;
+        let e = !1;
         for (let t = 0; t < this.Scg.length; t++)
         {
-            var e;
-            if (this.Scg[t] instanceof OverviewGridItemData) return (e = this.Mcg?.GetProxyByGridIndex(t)).SetSelected(!0), void(this.Xpt = e)
+            var i = this.Scg[t];
+            if (i instanceof OverviewGridItemData && (e = !0; this.bxv(i.Data)))
+            {
+                this.Xpt = this.Mcg?.GetProxyByGridIndex(t);
+                break
+            }
         }
-        this.Xpt ? (this.GetMultiTemplateScrollViewComponent(0).RootUIComp.SetUIActive(!1); this.GetItem(3).SetUIActive(!0)) : (this.GetMultiTemplateScrollViewComponent(0).RootUIComp.SetUIActive(!0); this.GetItem(3).SetUIActive(!1))
+        this.GetMultiTemplateScrollViewComponent(0).RootUIComp.SetUIActive(e);
+        this.GetItem(3).SetUIActive(!e)
     }
     bdC()
     {
@@ -183,7 +192,8 @@ class WeaponGridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
         super(...arguments);
         this.Data = void 0;
         this.Q$l = new KurotatoWeaponMediumItemGrid_1.KurotatoWeaponMediumItemGrid;
-        this.OnClickCb = void 0
+        this.OnClickCb = void 0;
+        this.IsSelectedCb = void 0
     }
     OnRegisterComponent()
     {
@@ -193,15 +203,16 @@ class WeaponGridItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     {
         this.Q$l.CreateThenShowByActor(this.GetItem(0).GetOwner())
     }
-    SetSelected(t)
+    SetSelected(t; e = !1)
     {
-        this.Q$l.SetSelected(t)
+        this.Q$l.Refresh(this.Data);
+        this.Q$l.SetSelected(t, e)
     }
     Refresh(t)
     {
         var e = -1 === (this.Data = t).Type;
         this.GetItem(0).SetUIActive(!e);
-        this.GetItem(1).SetUIActive(e), e || (this.Q$l.Refresh(t); this.Q$l.BindCallback(t =>
+        this.GetItem(1).SetUIActive(e), e ? this.SetSelected(!1, !0) : (this.Q$l.Refresh(t); this.SetSelected(this.IsSelectedCb?.(t) ?? !1, !0); this.Q$l.BindCallback(t =>
         {
             this.OnClickCb?.(1 === t)
         }))
@@ -212,7 +223,8 @@ class OverviewGridItemData
     constructor()
     {
         this.Data = void 0;
-        this.OnClickCb = void 0
+        this.OnClickCb = void 0;
+        this.IsSelectedCb = void 0
     }
     GetTemplateIndex()
     {
@@ -224,7 +236,8 @@ class OverviewGridItemData
         return e.OnClickCb = t =>
         {
             this.OnClickCb(e, t)
-        }, e
+        };
+        e.IsSelectedCb = this.IsSelectedCb, e
     }
 }
 class EmptyGrid extends SyncGridProxyAbstract_1.SyncGridProxyAbstract

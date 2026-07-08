@@ -66,10 +66,13 @@ let SceneCameraPlayerComponent = class SceneCameraPlayerComponent extends Entity
     {
         t === this.ZPr.CurSceneSubCamera && this.ZPr.UpdateViewTarget(void 0, e)
     }
-    EnterFixSceneSubCamera(t, e, i, r, s, a, o; h = 0; n = 0; l = 0; d = 0; C = !1; u = void 0; c = !1; v = void 0; m = ""; _ = !1)
+    EnterFixSceneSubCamera(t, e, i, r, s, a, o; h = 0; n = 0; l = 0; d = 0; C = !1; u = void 0; c = !1; v = void 0; m = ""; _ = !1,
     {
-        var S;
-        !_ && ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || (this.BL0.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1), (S = this.ZPr.GetUnBoundSceneCamera(a)).FadeIn = r; S.FadeInFunc = h; S.FadeInExp = n; S.FadeOut = s; S.FadeOutFunc = l; S.FadeOutExp = d, S.Camera.GetCineCameraComponent().SetFieldOfView(i); S.Camera.CameraComponent.bConstrainAspectRatio = !1; S.IsCameraAberrationEnable = C; S.CameraAberrationView = u; S.StartRotation = e; S.CanAcceptInput = c; S.EnableInPlotMode = _; S.FixInputData = v, S.Camera.D_K2_SetActorTransform(new UE.TransformDouble(e.ToUeRotator(), t.ToUeVector(), new UE.VectorDouble(1, 1, 1)), !1, void 0, !0); 2 === a && "" !== m ? this.rc0.has(m) ? this.rc0.get(m).push(S) : this.rc0.set(m, [S]) : this.fxr.push(S); 3 === this.BL0.CameraMode ? this.EnterSceneSubCamera(S, o) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 0"), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, r, h, n, o, !1; this.BL0.CameraName); this.ZPr?.EnableExtraCameraAction()))
+        MustCallback: S = !1
+    } = {})
+    {
+        var b;
+        !_ && ModelManager_1.ModelManager.PlotModel.IsInHighLevelPlot() || (this.BL0.FightCamera.LogicComponent.SetIsDitherEffectEnable(!1), (b = this.ZPr.GetUnBoundSceneCamera(a)).FadeIn = r; b.FadeInFunc = h; b.FadeInExp = n; b.FadeOut = s; b.FadeOutFunc = l; b.FadeOutExp = d, b.Camera.GetCineCameraComponent().SetFieldOfView(i); b.Camera.CameraComponent.bConstrainAspectRatio = !1; b.IsCameraAberrationEnable = C; b.CameraAberrationView = u; b.StartRotation = e; b.CanAcceptInput = c; b.EnableInPlotMode = _; b.FixInputData = v, b.Camera.D_K2_SetActorTransform(new UE.TransformDouble(e.ToUeRotator(), t.ToUeVector(), new UE.VectorDouble(1, 1, 1)), !1, void 0, !0); 2 === a && "" !== m ? this.rc0.has(m) ? this.rc0.get(m).push(b) : this.rc0.set(m, [b]) : this.fxr.push(b); 3 === this.BL0.CameraMode ? this.EnterSceneSubCamera(b, o) : (UE.KismetSystemLibrary.ExecuteConsoleCommand(GlobalData_1.GlobalData.World, "r.Shadow.EnableCSMStable 0"), ControllerHolder_1.ControllerHolder.CameraController.EnterCameraMode(3, r, h, n, o, S; this.BL0.CameraName); this.ZPr?.EnableExtraCameraAction()))
     }
     ExitFixSceneSubCamera(t = void 0; e = !0)
     {

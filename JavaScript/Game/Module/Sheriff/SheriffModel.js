@@ -8,6 +8,7 @@ const Log_1 = require("../../../Core/Common/Log");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
 ModelBase_1 = require("../../../Core/Framework/ModelBase");
 Vector_1 = require("../../../Core/Utils/Math/Vector");
+MathUtils_1 = require("../../../Core/Utils/MathUtils");
 StringUtils_1 = require("../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
@@ -26,6 +27,7 @@ class SheriffModel extends ModelBase_1.ModelBase
         this.ClueListMap = new Map;
         this.AnomalyInfoMap = new Map;
         this.CriminalInfoMap = new Map;
+        this.ZoneItemCountMap = new Map;
         this.GmAnomalyStateMap = new Map;
         this.LastCacheAnomaly = 0;
         this.LastCacheClue = 0;
@@ -55,6 +57,11 @@ class SheriffModel extends ModelBase_1.ModelBase
     {
         e = ConfigManager_1.ConfigManager.SheriffConfig.GetAnomalyConfigById(e);
         return void 0 !== ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeByConfigId(Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay, e.MainBTId)
+    }
+    IsBehaviorTreeTracking(e)
+    {
+        e = ConfigManager_1.ConfigManager.SheriffConfig.GetAnomalyConfigById(e);
+        return ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTreeByConfigId(Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay, e.MainBTId)?.IsTracking() ?? !1
     }
     GetCurrentBehaviorTreeNodeText(e)
     {
@@ -97,6 +104,12 @@ class SheriffModel extends ModelBase_1.ModelBase
             AllNum: o,
             Held: r
         }
+    }
+    GetShopItemCount()
+    {
+        let e = 0;
+        for (const r of this.ZoneItemCountMap.values()) e += r;
+        return e
     }
     GetShopCurrencyId()
     {
@@ -144,7 +157,12 @@ class SheriffModel extends ModelBase_1.ModelBase
     UpdateZoneInfo(e)
     {
         for (const r of e) this.UpdateAnomalyInfo(r.Ni0, r.Fi0);
-        this.UpdateCriminalInfo(r.Vi0, r.Fi0)
+        this.UpdateCriminalInfo(r.Vi0, r.Fi0);
+        this.ZoneItemCountMap.set(r.Fi0, MathUtils_1.MathUtils.LongToNumber(r.n9n))
+    }
+    UpdateZoneItemCount(e, r)
+    {
+        this.ZoneItemCountMap.set(e, r)
     }
     UpdateAnomalyInfo(r, t)
     {

@@ -189,6 +189,10 @@ class SilentAreaDetection
     {
         return this.instancedungeonentranceid()
     }
+    get JumpWithSubDungeonId()
+    {
+        return this.jumpwithsubdungeonid()
+    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -483,6 +487,11 @@ class SilentAreaDetection
     instancedungeonentranceid()
     {
         var t = this.J7.__offset(this.z7, 82);
+        return t ? this.J7.readInt32(this.z7 + t) : 0
+    }
+    jumpwithsubdungeonid()
+    {
+        var t = this.J7.__offset(this.z7, 84);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
 }

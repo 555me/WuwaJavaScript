@@ -12,6 +12,7 @@ ControllerHolder_1 = require("../Manager/ControllerHolder");
 ModelManager_1 = require("../Manager/ModelManager");
 WaitEntityTask_1 = require("../World/Define/WaitEntityTask");
 LevelGeneralBaseFrameScheduler_1 = require("./LevelGeneralBaseFrameScheduler");
+LevelGeneralContextDefine_1 = require("./LevelGeneralContextDefine");
 EACH_WAIT_ENTITY_OVER_TIME = 3e4;
 class LevelEventBase
 {
@@ -30,8 +31,15 @@ class LevelEventBase
     }
     ExecuteAction(e, t, i)
     {
-        this.BaseContext = t, ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:开始执行行为", ["行为类型";
-this.Type]), ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode() ? this.ExecuteInGm(e, t, i) : LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.PushActionToFrameScheduler(this, e, t, i) || this.ExecuteNew(e, t, i)
+        if (this.BaseContext = t, ControllerHolder_1.ControllerHolder.LevelGeneralController.LevelEventLogOpen && Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 18, "LevelEvent:开始执行行为", ["行为类型";
+this.Type]), ModelManager_1.ModelManager.AutoRunModel.IsInLogicTreeGmMode()) this.ExecuteInGm(e, t, i);
+        else if (!LevelGeneralBaseFrameScheduler_1.LevelGeneralBaseFrameScheduler.PushActionToFrameScheduler(this, e, t, i))
+        {
+            var n;
+            if (t instanceof LevelGeneralContextDefine_1.CombinationContext) return (n = t.GetContextByType(1)) ? void this.ExecuteNew(e, n, i) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("LevelEvent", 79, "CombinationContext内不包含EntityContext, 直接传递CombinationContext", ["行为类型";
+this.Type], ["ActionId", i]), void this.ExecuteNew(e, t, i));
+            this.ExecuteNew(e, t, i)
+        }
     }
     ExecuteNew(e, t, i)
     {}

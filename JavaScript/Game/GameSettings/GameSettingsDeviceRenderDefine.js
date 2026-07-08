@@ -3,13 +3,14 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.WHOLE_SHADOW_CACHE_DELAY_TIME = exports.mainPlayerRealShadow = exports.maxDecalShadowDistanceWithGameGraphQualityMobile = exports.maxDecalShadowDistanceWithGameGraphQualityPc = exports.maxRoleShadowDistanceWithGameGraphQualityMobile = exports.maxRoleShadowDistanceWithGameGraphQualityPc = exports.maxRoleShadowNumWithGameGraphQualityMobile = exports.maxRoleShadowNumWithGameGraphQualityPc = exports.HD_SCREEN_HEIGHT = exports.HD_SCREEN_WIDTH = exports.PERFORMENCELIMIT_SEQ_TAIL = exports.frameRateListOpenHarmony = exports.frameRateListAndroidForRedMagicHigh = exports.frameRateListAndroidForRedMagicLow = exports.frameRateListAndroid = exports.frameRateListIos = exports.frameRateListPc = void 0;
+exports.WHOLE_SHADOW_CACHE_DELAY_TIME = exports.mainPlayerRealShadow = exports.maxDecalShadowDistanceWithGameGraphQualityMobile = exports.maxDecalShadowDistanceWithGameGraphQualityPc = exports.maxRoleShadowDistanceWithGameGraphQualityMobile = exports.maxRoleShadowDistanceWithGameGraphQualityPc = exports.maxRoleShadowNumWithGameGraphQualityMobile = exports.maxRoleShadowNumWithGameGraphQualityPc = exports.HD_SCREEN_HEIGHT = exports.HD_SCREEN_WIDTH = exports.PERFORMENCELIMIT_SEQ_TAIL = exports.frameRateListXSX = exports.frameRateListOpenHarmony = exports.frameRateListAndroidForRedMagicHigh = exports.frameRateListAndroidForRedMagicLow = exports.frameRateListAndroid = exports.frameRateListIos = exports.frameRateListPc = void 0;
 exports.frameRateListPc = [30, 45, 60, 120];
 exports.frameRateListIos = [30, 60, 120];
 exports.frameRateListAndroid = [24, 30, 45, 60];
 exports.frameRateListAndroidForRedMagicLow = [30, 60, 90];
 exports.frameRateListAndroidForRedMagicHigh = [30, 60, 120];
 exports.frameRateListOpenHarmony = [24, 30, 45, 60];
+exports.frameRateListXSX = [60, 90, 120];
 exports.PERFORMENCELIMIT_SEQ_TAIL = "_Seq";
 exports.HD_SCREEN_WIDTH = 2e3;
 exports.HD_SCREEN_HEIGHT = 1100;

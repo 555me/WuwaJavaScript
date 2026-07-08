@@ -164,11 +164,6 @@ this.Ath], [13;
 this.tQ1], [5;
 this.Qsf]]
     }
-    OnBeforeCreate()
-    {
-        var e = this.OpenParam?.ChallengeId;
-        void 0 === e ? Log_1.Log.CheckError() && Log_1.Log.Error("PhantomArena", 87, "PhantomArenaMapEntrancePanel:OpenParam.challengeId undefined") : this.YUi = this.fIg(e)
-    }
     fIg(e)
     {
         return ConfigManager_1.ConfigManager.PhantomArenaConfig?.GetPhantomBattleChallenge(e).MapId ?? 0
@@ -396,6 +391,12 @@ this.OpenParam.ChallengeId]); this.o71(this.OpenParam.ChallengeId; this.OpenPara
     GetExtraMarkTypes()
     {
         return [45, 1]
+    }
+    SetOpenParam(e)
+    {
+        super.SetOpenParam(e);
+        e = e.ChallengeId;
+        this.YUi = this.fIg(e)
     }
 }
 exports.PhantomArenaMapEntrancePanel = PhantomArenaMapEntrancePanel;

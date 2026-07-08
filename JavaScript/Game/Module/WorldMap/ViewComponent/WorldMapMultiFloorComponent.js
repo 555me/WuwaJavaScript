@@ -66,20 +66,21 @@ class WorldMapMultiFloorComponent extends MapComponent_1.MapComponent
     }
     InitMultiMap()
     {
+        var e, t, i;
         this.Eal = !1;
-        this.MultiMapFloorContainer.SetUIActive(!1);
-        var e;
-        t = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId();
-        i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(t);
-        i && (e = i.GroupId; i = i.Floor; this.SelectMultiMapFloor(t, e, i, !1))
+        this.MultiMapFloorContainer.SetUIActive(!1), ModelManager_1.ModelManager.WorldMapModel.IsMultiMapVisible && (e = ModelManager_1.ModelManager.AreaModel.GetCurrentAreaId(); i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigByAreaId(e)) && (t = i.GroupId; i = i.Floor; this.SelectMultiMapFloor(e, t, i, !1))
     }
     UpdateMultiMap()
     {
-        var e = this.NYa.Map.GetWorldMapCenterPosition();
-        let t = 0;
-        this.NYa.ClickedItem?.IsMultiMap() ? (i = this.NYa.ClickedItem.GetMultiMapId(), (i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(i)) && (t = 0 < i.Area.length ? i.Area[0] : 0)) : void 0 !== e && (t = this.NYa.Map.GetMultiMapAreaIdByPosition(e));
-        var i = void 0 !== e ? this.NYa.Map.GetSubMapGroupByPosition(e) : 0;
-        this.SelectedMultiMapGroupId === i || void 0 !== this.SelectedMultiMapFloorId && 0 !== this.SelectedMultiMapFloorId || (0 === i ? this.SelectMultiMapFloor(t, void 0, void 0) : this.SelectMultiMapFloor(t, i, 0)), void 0 !== e && this.NYa.Map.UpdateCurrentAreaMapGroupId(e)
+        if (ModelManager_1.ModelManager.WorldMapModel.IsMultiMapVisible)
+        {
+            var t = this.NYa.Map.GetWorldMapCenterPosition();
+            let e = 0;
+            this.NYa.ClickedItem?.IsMultiMap() ? (i = this.NYa.ClickedItem.GetMultiMapId(), (i = ConfigManager_1.ConfigManager.MapConfig.GetSubMapConfigById(i)) && (e = 0 < i.Area.length ? i.Area[0] : 0)) : void 0 !== t && (e = this.NYa.Map.GetMultiMapAreaIdByPosition(t));
+            var i = void 0 !== t ? this.NYa.Map.GetSubMapGroupByPosition(t) : 0;
+            this.SelectedMultiMapGroupId === i || void 0 !== this.SelectedMultiMapFloorId && 0 !== this.SelectedMultiMapFloorId || (0 === i ? this.SelectMultiMapFloor(e, void 0, void 0) : this.SelectMultiMapFloor(e, i, 0)), void 0 !== t && this.NYa.Map.UpdateCurrentAreaMapGroupId(t)
+        }
+        else void 0 === this.SelectedMultiMapGroupId && void 0 === this.SelectedMultiMapFloorId || this.DeSelectMultiMapFloor()
     }
     Tal()
     {

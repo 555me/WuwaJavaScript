@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.GuideFocusItem = void 0;
 const UE = require("ue");
+Info_1 = require("../../../../Core/Common/Info");
 Log_1 = require("../../../../Core/Common/Log");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 EventDefine_1 = require("../../../Common/Event/EventDefine");
@@ -20,6 +21,7 @@ UiNavigationNewController_1 = require("../../UiNavigation/New/UiNavigationNewCon
 LguiUtil_1 = require("../../Util/LguiUtil");
 GuideFocusItemText_1 = require("./GuideFocusItemText");
 CANVAS_CLIP_FEATHER = 10;
+GUIDE_CURSOR_FOLLOW_THRESHOLD = .5;
 class GuideFocusItem extends UiPanelBase_1.UiPanelBase
 {
     constructor(e, t, i)
@@ -41,6 +43,9 @@ class GuideFocusItem extends UiPanelBase_1.UiPanelBase
         this.Iwm = new UE.Vector2D(0, 0);
         this.Twm = new UE.Vector(0, 0, 0);
         this.eXg = !1;
+        this.OUv = void 0;
+        this.FUv = new UE.Vector2D(0, 0);
+        this.NUv = !1;
         this.Fr = () =>
         {
             GuideFocusItem.IsOpenLog && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Guide", 16, "OnButtonClick enter");
@@ -173,13 +178,15 @@ this.Fr]]
     }
     OnBeforeShow()
     {
-        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt) : UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : this.Nzt?.FocusListenerDelegate.Bind(() =>
+        this.Owner?.Config?.UseMask ? (ControllerHolder_1.ControllerHolder.GuideController.CheckHasNewTagInHookNameForShow(this.Owner.Config) ? (this.OUv = this.wzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.wzt)) : (this.OUv = this.xzt, UiNavigationNewController_1.UiNavigationNewController.SetNavigationFocusForGuide(this.xzt)), UiNavigationGlobalData_1.UiNavigationGlobalData.AddBlockListenerFocusTag("GuideFocus")) : this.Nzt?.FocusListenerDelegate.Bind(() =>
         {
             this.kzt()
         })
     }
     OnAfterHide()
     {
+        this.OUv = void 0;
+        this.NUv = !1;
         this.Owner?.Config?.UseMask ? (UiNavigationGlobalData_1.UiNavigationGlobalData.DeleteBlockListenerFocusTag("GuideFocus"), UiNavigationNewController_1.UiNavigationNewController.ResetNavigationFocusForGuide()) : this.Nzt?.FocusListenerDelegate.Unbind()
     }
     OnAfterShow()
@@ -205,7 +212,27 @@ this.Fr]]
     }
     OnTick(e)
     {
-        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.Pzt?.OnTick(e))
+        this.IsShowOrShowing && this.RootItem?.IsValid() && this.xzt?.IsValid() && (this.ApplyButtonFollow(); this.ApplyBgFollow(); this.VUv(); this.Pzt?.OnTick(e))
+    }
+    VUv()
+    {
+        if (Info_1.Info.IsInGamepad())
+        {
+            var e = this.OUv;
+            if (e?.IsValid())
+            {
+                var t = e.GetPositionInViewportWithPivot(!0, new UE.Vector2D(.5, .5));
+                if (this.NUv)
+                {
+                    var i = Math.abs(t.X - this.FUv.X);
+                    o = Math.abs(t.Y - this.FUv.Y);
+                    if (i < GUIDE_CURSOR_FOLLOW_THRESHOLD && o < GUIDE_CURSOR_FOLLOW_THRESHOLD) return
+                }
+                this.FUv.X = t.X;
+                this.FUv.Y = t.Y;
+                this.NUv = !0, UiNavigationNewController_1.UiNavigationNewController.RefreshNavigationMousePositionForGuide(e)
+            }
+        }
     }
     OnDurationChange(e)
     {

@@ -42,7 +42,6 @@ class KurotatoSettleView extends UiViewBase_1.UiViewBase
         this.T_p = 0;
         this.E$p = 0;
         this.f$a = "";
-        this.Sai = 0;
         this.bB0 = !1;
         this.OWe = () => new AttributeItem;
         this.t1o = () => new SkillItem;
@@ -87,9 +86,8 @@ this.Y_p()])
         var t = ModelManager_1.ModelManager.KurotatoModel.GetSettlementData();
         t = 0 < (t?.UnlockRoles?.length ?? 0) || 0 < (t?.UnlockWeapons?.length ?? 0) || 0 < (t?.UnlockItems?.length ?? 0);
         t = (this.T_p = t ? 0 : 1, ModelManager_1.ModelManager.KurotatoModel.GetCurLevelId());
-        e = (this.E$p = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetNextLevelId(t) ?? 0; this.f$a = TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp())), ModelManager_1.ModelManager.KurotatoModel.GetActivityConfig());
-        e = (this.Sai = e.ShareId, ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(t));
-        this.bB0 = e?.IsEndless ?? !1
+        t = (this.E$p = ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetNextLevelId(t) ?? 0; this.f$a = TimeUtil_1.TimeUtil.DateFormat2(new Date(TimeUtil_1.TimeUtil.GetServerTimeStamp())), ActivityControllerHolder_1.ActivityControllerHolder.KurotatoActivityController.GetActivityData()?.GetKurotatoLevelData(t));
+        this.bB0 = t?.IsEndless ?? !1
     }
     async K_p()
     {
@@ -153,7 +151,7 @@ this.Y_p()])
             var e = i ? i.get(t.Id) : void 0;
             return {
                 AttrId: t.Id,
-                Value: e ?? ModelManager_1.ModelManager.KurotatoModel.BattleData.GetPlayerPropertyValue(t.Id),
+                Value: e ?? ModelManager_1.ModelManager.KurotatoModel.GetSystemPropertyValue(t.Id),
                 IsRecommend: !1
             }
         });
@@ -201,11 +199,8 @@ this.Y_p()])
     }
     OWt()
     {
-        var t = ControllerHolder_1.ControllerHolder.ChannelController.CouldShare() && 0 < this.Sai;
-        t = this.bB0 && t;
-        e = t && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.Sai);
-        this.GetButton(1)?.RootUIComp.SetUIActive(t);
-        this.GetItem(20)?.SetUIActive(e);
+        this.GetButton(1)?.RootUIComp.SetUIActive(this.bB0);
+        this.GetItem(20)?.SetUIActive(!1);
         this.GetItem(15).SetUIActive(!1);
         this.GetText(17)?.SetUIActive(!1);
         this.GetText(18)?.SetUIActive(!1);
@@ -218,10 +213,9 @@ this.Y_p()])
     }
     TJu(t)
     {
-        var e = this.bB0 && 0 < this.Sai && ModelManager_1.ModelManager.ChannelModel.CouldGetShareReward(this.Sai);
         this.GetItem(15)?.SetUIActive(!t);
-        this.GetButton(1)?.RootUIComp.SetUIActive(t && 0 < this.Sai);
-        this.GetItem(20)?.SetUIActive(t && e);
+        this.GetButton(1)?.RootUIComp.SetUIActive(t);
+        this.GetItem(20)?.SetUIActive(!1);
         this.GetButton(4)?.RootUIComp.SetUIActive(t);
         this.GetItem(11)?.SetUIActive(t)
     }
@@ -249,8 +243,7 @@ this.Y_p()])
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
                 ExternalTexture: await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync(),
-                DateText: this.f$a,
-                ShareId: this.Sai
+                DateText: this.f$a
             };
             await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", t)
         }

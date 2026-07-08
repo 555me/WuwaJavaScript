@@ -81,6 +81,10 @@ class KurotatoLevelData
     {
         return this.Ls0?.PEp ?? -1
     }
+    get IsArchiveSpecialWave()
+    {
+        return 1 === this.Ls0?.UUv
+    }
     set ArchivedData(t)
     {
         this.Ls0 = t

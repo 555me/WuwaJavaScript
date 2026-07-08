@@ -32,9 +32,12 @@ class KurotatoWeaponMediumItemGrid extends LoopScrollMediumItemGrid_1.LoopScroll
         this.Data = t;
         this.Refresh(t)
     }
-    Refresh(t)
+    Refresh(t, e)
     {
-        0 === (this.Data = t).Type ? this.NdC(t) : this.sbi(t)
+        0 === (this.Data = t).Type ? this.NdC(t) : 1 === t.Type ? this.sbi(t) : this.Apply(
+        {
+            Type: 6
+        }), void 0 !== e && this.SetSelected(e, !0)
     }
     NdC(t)
     {

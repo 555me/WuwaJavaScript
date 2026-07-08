@@ -166,10 +166,9 @@ this.Entity.Id]), t.OnPlayerInteractStart(i, !1, void 0); this.Wan())) : this.Wa
             this.qan = !1;
             this.Nan || this.Xan()
         };
-        this.$an = () =>
+        this.$an = t =>
         {
-            var t;
-            this.jan && (this.qan || this.Nan || this.B6a) ? (this.jan = !1, ControllerHolder_1.ControllerHolder.PlotController.OpenPlotView("PlotView"); t = this.GetInteractController().GetCameraOffsetConfig(), CameraController_1.CameraController.EnterDialogueMode(this.GetInteractController().GetInteractPoint(), !1, t?.CenterOffsetPercent, t?.OffsetZ)) : this.jan = !1
+            this.jan && (this.qan || this.Nan || this.B6a) ? (this.jan = !1, ControllerHolder_1.ControllerHolder.PlotController.OpenPlotView("PlotView", void 0, void 0, t); t = this.GetInteractController().GetCameraOffsetConfig(), CameraController_1.CameraController.EnterDialogueMode(this.GetInteractController().GetInteractPoint(), !1, t?.CenterOffsetPercent, t?.OffsetZ)) : this.jan = !1
         };
         this.Yan = i =>
         {

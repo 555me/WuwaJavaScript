@@ -11,6 +11,7 @@ VideoResUpdate_1 = require("../../DiffPatch/Update/VideoResUpdate");
 HotPatchLogReport_1 = require("../../HotPatchLogReport");
 Platform_1 = require("../../Platform/Platform");
 HotFixManager_1 = require("../../Ui/HotFix/HotFixManager");
+HotFixSubPackageDefine_1 = require("../../Ui/HotFix/HotFixSubPackageDefine");
 LauncherLog_1 = require("../../Util/LauncherLog");
 LauncherStorageLib_1 = require("../../Util/LauncherStorageLib");
 ProcedureUtil_1 = require("../../Util/ProcedureUtil");
@@ -77,6 +78,15 @@ class ResourceDiffUpdaterManager
     {
         LauncherLog_1.LauncherLog.Info("Optional package 更新当前地块列表: " + e);
         this.Context.currentBlockIds = e
+    }
+    static UpdatePositions(e, a, t, i)
+    {
+        var o = new HotFixSubPackageDefine_1.ResourcePackagePositionData;
+        o.instanceId = e;
+        o.x = a;
+        o.y = t;
+        o.z = i;
+        this.Context.positions = [o]
     }
     static async Init()
     {

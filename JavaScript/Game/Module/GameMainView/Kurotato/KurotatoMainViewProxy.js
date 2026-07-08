@@ -21,6 +21,7 @@ KurotatoAttrChangePanel_1 = require("./ChildPanel/KurotatoAttrChangePanel");
 KurotatoBossSpawnTipsPanel_1 = require("./ChildPanel/KurotatoBossSpawnTipsPanel");
 KurotatoBossTrackedMarker_1 = require("./ChildPanel/KurotatoBossTrackedMarker");
 KurotatoCountDownTipsPanel_1 = require("./ChildPanel/KurotatoCountDownTipsPanel");
+KurotatoEliteWaveTipsPanel_1 = require("./ChildPanel/KurotatoEliteWaveTipsPanel");
 KurotatoMainPanel_1 = require("./ChildPanel/KurotatoMainPanel");
 KurotatoResidentWaveTipsPanel_1 = require("./ChildPanel/KurotatoResidentWaveTipsPanel");
 KurotatoTreasureBoxTrackedMarker_1 = require("./ChildPanel/KurotatoTreasureBoxTrackedMarker");
@@ -39,6 +40,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         this.AttrChangePanel = void 0;
         this.WaveTipsPanel = void 0;
         this.BossSpawnTipsPanel = void 0;
+        this.EliteWaveTipsPanel = void 0;
         this.Uht = void 0;
         this.uUp = new Map;
         this.amv = new Map;
@@ -70,6 +72,12 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
             t = void 0 !== t && e > MathUtils_1.MathUtils.LongToNumber(t.oTs);
             this.MainPanel.RefreshChestCount(e, t)
         };
+        this.ABv = (t, e) =>
+        {
+            e = MathUtils_1.MathUtils.LongToNumber(e.oTs);
+            t = void 0 !== t && e > MathUtils_1.MathUtils.LongToNumber(t.oTs);
+            this.MainPanel.RefreshLevelUpCount(e, t)
+        };
         this.pcC = (t, e) =>
         {
             this.MainPanel.RefreshExp()
@@ -84,7 +92,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
             var i = t ? MathUtils_1.MathUtils.LongToNumber(t.oTs) : 0;
             e = MathUtils_1.MathUtils.LongToNumber(e.oTs);
             a = 0 < i && i < e;
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[KurotatoRoleLevelUp] 角色等级变量更新", ["HasLast", void 0 !== t], ["OldLevel", i], ["NewLevel", e], ["IsLevelUp", a]), a && (this.AttrChangePanel.ShowLevelUp(); this.MainPanel.PlayLvUpAnim(); this.MainPanel.PlayLevelUpCountAcquireAnim(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "KurotatoRoleLevelUp"))
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Guide", 95, "[KurotatoRoleLevelUp] 角色等级变量更新", ["HasLast", void 0 !== t], ["OldLevel", i], ["NewLevel", e], ["IsLevelUp", a]), a && (this.AttrChangePanel.ShowLevelUp(); this.MainPanel.PlayLvUpAnim(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGuideTriggerEvent, "KurotatoRoleLevelUp"))
         };
         this.wtv = () =>
         {
@@ -100,7 +108,7 @@ class KurotatoMainViewProxy extends GameMainViewProxy_1.GameMainViewProxy
         };
         this.OnKurotatoBossTrackedMarkerUpdate = (t, e) =>
         {
-            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "OnKurotatoBossTrackedMarkerUpdate", ["EntityId", t], ["IsAdd", e]), e ? (this.BossSpawnTipsPanel.PlayBossSpawn(); this.cUp(t)) : (e = this.uUp.get(t); this.uUp.delete(t), e?.DelayRecycle())
+            Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "OnKurotatoBossTrackedMarkerUpdate", ["EntityId", t], ["IsAdd", e]), e ? this.cUp(t) : (e = this.uUp.get(t); this.uUp.delete(t), e?.DelayRecycle())
         };
         this.OnKurotatoTreasureBoxTrackedMarkerUpdate = (t, e) =>
         {
@@ -115,7 +123,8 @@ this.vRd();
 this.dUp();
 this.QJp();
 this.mRd();
-this._ov()])
+this._ov();
+this.xUv()])
     }
     OnBeforeDestroy()
     {
@@ -158,7 +167,7 @@ this._ov()])
     {
         EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnStepChanged; this.mcC), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPropertyUpdate; this.py0), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoBossTrackedMarkerUpdate; this.OnKurotatoBossTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoTreasureBoxTrackedMarkerUpdate; this.OnKurotatoTreasureBoxTrackedMarkerUpdate), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.KurotatoOnPlayerDie; this.wtv);
         var t = ModelManager_1.ModelManager.KurotatoModel.BattleData.BehaviorDelegate;
-        t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.SpareGold; this.Wdp), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount; this.gcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TotalRoleExp; this.pcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount; this.fcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.RoleLevel; this.vy0)
+        t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.Gold; this.CDf), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.SpareGold; this.Wdp), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TreasureBoxCount; this.gcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.UpgradeCount; this.ABv), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.TotalRoleExp; this.pcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.ConsecutiveKillCount; this.fcC), t.AddTreeVarUpdateDelegate(IQuest_1.EKurotatoSystemVarType.RoleLevel; this.vy0)
     }
     OnRemoveEventListener()
     {
@@ -172,10 +181,10 @@ this._ov()])
     }
     async CreateKurotatoChildPanel(t, e, i; a = !0)
     {
-        var r = new i;
-        return a ? await r.CreateThenShowByResourceIdAsync(t, e) : await r.CreateByResourceIdAsync(t, e);
-        this.KurotatoChildPanelMap.set(i, r);
-        this.PanelResIdMap.set(t, r), r
+        var s = new i;
+        return a ? await s.CreateThenShowByResourceIdAsync(t, e) : await s.CreateByResourceIdAsync(t, e);
+        this.KurotatoChildPanelMap.set(i, s);
+        this.PanelResIdMap.set(t, s), s
     }
     async KUd()
     {
@@ -221,6 +230,13 @@ this._ov()])
         this.BossSpawnTipsPanel = t;
         this.PanelResIdMap.set("UiItem_KurotatoEnemy", t)
     }
+    async xUv()
+    {
+        var t = new KurotatoEliteWaveTipsPanel_1.KurotatoEliteWaveTipsPanel;
+        await t.CreateByResourceIdAsync("UiItem_KurotatoEnemy1"; this.View.GetContentPanel());
+        this.EliteWaveTipsPanel = t;
+        this.PanelResIdMap.set("UiItem_KurotatoEnemy1", t)
+    }
     UpdateTipsByState(t)
     {
         Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "UpdateWaveTipsByState", ["CurStep";
@@ -230,7 +246,7 @@ this.dcC], ["TargetStep", t]);
         switch (t)
         {
             case 0:
-                e.GetIsStepStart() && (this.CountDownTips.InitCountDown(e.GetWaveDuration()); this.ResidentWaveTips.ShowTips(); this.CountDownTips.ShowTips(); this.MainPanel.RefreshExp());
+                e.GetIsStepStart() && (this.CountDownTips.InitCountDown(e.GetWaveDuration()); this.ResidentWaveTips.ShowTips(); this.CountDownTips.ShowTips(); this.MainPanel.RefreshExp(); e.GetIsCurWaveBoss() ? this.BossSpawnTipsPanel.PlayBossSpawn() : e.GetIsCurWaveElite() && this.EliteWaveTipsPanel.PlayEliteWave());
                 break;
             case 1:
             case 2:

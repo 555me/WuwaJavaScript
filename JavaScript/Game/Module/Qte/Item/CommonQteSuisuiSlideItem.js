@@ -16,7 +16,6 @@ InputMultiKeyItem_1 = require("../../Common/InputKey/InputMultiKeyItem");
 LevelSequencePlayer_1 = require("../../Common/LevelSequencePlayer");
 CommonQteDragContext_1 = require("../CommonQte/CommonQteDragContext");
 CommonQteItemBase_1 = require("./CommonQteItemBase");
-GAMEPAD_ENHANCE_RATE = 1.43;
 CENTER_PROGRESS = .5;
 class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
 {
@@ -150,21 +149,21 @@ class CommonQteSuisuiSlideItem extends CommonQteItemBase_1.CommonQteItemBase
         {
             var s = !this.bzt && Math.abs(this.Xcn) > MathUtils_1.MathUtils.SmallNumber;
             let t = 0;
-            Info_1.Info.IsInGamepad() ? (t = 0 <= this.Fdd ? this.Fdd * GAMEPAD_ENHANCE_RATE * this.Kcv : this.Fdd * GAMEPAD_ENHANCE_RATE * this.Wcv, 0 < this.aXa ? Math.abs(this.Fdd) <= MathUtils_1.MathUtils.SmallNumber ? this.Xcn = MathUtils_1.MathUtils.InterpConstantTo(this.Xcn, 0, i; this.aXa) : this.Xcn = MathUtils_1.MathUtils.InterpConstantTo(this.Xcn, t, i; this.aXa * Math.abs(this.Fdd)) : this.Xcn = t) : (t = this.Fdd + this.Qcv, 0 < this.aXa ? this.Xcn = MathUtils_1.MathUtils.InterpConstantTo(this.Xcn, t, i; this.aXa) : this.Xcn = t);
+            Info_1.Info.IsInGamepad() ? (h = 0 <= this.Fdd ? this.Kcv : -this.Wcv, 0 < this.aXa ? Math.abs(this.Fdd) <= MathUtils_1.MathUtils.SmallNumber ? this.Xcn = MathUtils_1.MathUtils.InterpConstantTo(this.Xcn, 0, i; this.aXa) : this.Xcn = MathUtils_1.MathUtils.InterpConstantTo(this.Xcn, h, i; this.aXa * Math.abs(this.Fdd)) : this.Xcn = h; t = this.Xcn) : (t = this.Fdd + this.Qcv, 0 < this.aXa ? this.Xcn = MathUtils_1.MathUtils.InterpConstantTo(this.Xcn, t, i; this.aXa) : this.Xcn = t);
             this.Xcn = this.Xcv(this.Xcn);
-            var i = this.Ycv(this.Xcn);
-            h = (this.CommonQteContext.SetDraggingInfo(i, 0); this.Ycv(t));
-            e = this.yOm ? h : i;
-            h = this.yOm && !this._Lv ? h : i;
-            i = this.CommonQteContext;
-            if (i.IsPending())
+            var h = this.Ycv(this.Xcn);
+            i = (this.CommonQteContext.SetDraggingInfo(h, 0); this.Ycv(t));
+            e = this.yOm ? i : h;
+            i = this.yOm && !this._Lv ? i : h;
+            h = this.CommonQteContext;
+            if (h.IsPending())
             {
-                s && Math.abs(this.Xcn) <= MathUtils_1.MathUtils.SmallNumber && (this.Xcn = 0; i.SetDraggingInfo(CENTER_PROGRESS, 0), i.StopMoveAudioAndSyncProgress());
-                s = i.CheckDragComplete(e, 0);
-                if (s || i.CheckDragFail(h))
+                s && Math.abs(this.Xcn) <= MathUtils_1.MathUtils.SmallNumber && (this.Xcn = 0; h.SetDraggingInfo(CENTER_PROGRESS, 0), h.StopMoveAudioAndSyncProgress());
+                s = h.CheckDragComplete(e, 0);
+                if (s || h.CheckDragFail(i))
                 {
-                    if (!s) return this._Lv ? void this.mLv() : (this.yOm && i.SetPreResult(!1), void i.QteFail());
-                    this.yOm && i.SetPreResult(!0), i.CheckQteConditionAndDoSuccess()
+                    if (!s) return this._Lv ? void this.mLv() : (this.yOm && h.SetPreResult(!1), void h.QteFail());
+                    this.yOm && h.SetPreResult(!0), h.CheckQteConditionAndDoSuccess()
                 }
             }
         }

@@ -60,9 +60,8 @@ class QteHourglassView extends UiTickViewBase_1.UiTickViewBase
         };
         this.oIl = t =>
         {
-            var e, i;
-            this.pE0 || this.Bzt || void 0 === t || this.JIv.has(t) || ((e = ModelManager_1.ModelManager.CommonQteModel?.GetQteContext(t)) ? (i = this.eTv(e.QteId)) < 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd忽略(QteId不在待处理阶段)", ["HandleId", t], ["QteId", e.QteId], ["State";
-this.ac]) : (this.JIv.add(t); this.zIv[i] = this.tTv(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd记录完成", ["HandleId", t], ["QteId", e.QteId], ["QteIndex", i], ["IsSuccess", e.IsSuccess()], ["IsFail", e.IsFail()]); this.ZIv()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd未找到上下文", ["HandleId", t]))
+            var e;
+            this.pE0 || this.Bzt || void 0 === t || ((e = ModelManager_1.ModelManager.CommonQteModel?.GetQteContext(t)) ? this.NotifyCommonQteCompleted(this.tTv(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd未找到上下文", ["HandleId", t]))
         };
         this.BE0 = () =>
         {
@@ -147,6 +146,12 @@ this.pE0]))
     bE0()
     {
         this.pE0 ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] AutoStartQte=true，主动启动当前QTE"); this.NE0()) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] AutoStartQte=false，等待外部QTE")
+    }
+    NotifyCommonQteCompleted(t)
+    {
+        var e;
+        this.pE0 || this.Bzt || this.JIv.has(t.HandleId) || ((e = this.eTv(t.QteId)) < 0 ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd忽略(QteId不在待处理阶段)", ["HandleId", t.HandleId], ["QteId", t.QteId], ["State";
+this.ac]) : (this.JIv.add(t.HandleId); this.zIv[e] = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("LevelPlay", 26, "[QteHourglassView] CommonQteEnd记录完成", ["HandleId", t.HandleId], ["QteId", t.QteId], ["QteIndex", e], ["IsSuccess", t.IsSuccess], ["IsFail", t.IsFail]); this.ZIv()))
     }
     NE0()
     {

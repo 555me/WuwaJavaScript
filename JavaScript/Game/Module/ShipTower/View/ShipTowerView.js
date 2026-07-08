@@ -64,6 +64,7 @@ class ShipTowerView extends UiViewBase_1.UiViewBase
         this.GW_ = !1;
         this.FW_ = !0;
         this.bzt = !1;
+        this.LBv = 0;
         this.pKe = () => (this.bzt = !0, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "拖动开始"), !0);
         this.SKe = () => (this.bzt = !1, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ShipTower", 69, "拖动结束"), !0);
         this.Xtc = t =>
@@ -114,7 +115,7 @@ class ShipTowerView extends UiViewBase_1.UiViewBase
         {
             var i, e;
             t = t.Y;
-            t !== this.Ra_ && (this.Ra_ = t; e = (i = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0) - this.t$_; this.t$_ = i; this.Fa_(i); this.d$_(i); this.UpdateGearScroll(e); this.UpdateCompassPercent(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("ShipTower", 69, "关卡列表滚动", ["比例[0-1]", t], ["增值", e], ["位置", i], ["顶部关卡索引";
+            t !== this.Ra_ && (this.Ra_ = t; this.LBv = TimerSystem_1.RealTimeTimerSystem.Now; e = (i = this.UiScrollViewStage.ContentUIItem.GetAnchorOffsetY() ?? 0) - this.t$_; this.t$_ = i; this.Fa_(i); this.d$_(i); this.UpdateGearScroll(e); this.UpdateCompassPercent(t), Log_1.Log.CheckDebug()) && Log_1.Log.Debug("ShipTower", 69, "关卡列表滚动", ["比例[0-1]", t], ["增值", e], ["位置", i], ["顶部关卡索引";
 this.Da_], ["调试状态", ModelManager_1.ModelManager.ShipTowerModel.DebugParallaxSub])
         };
         this.$W_ = () =>
@@ -361,7 +362,7 @@ this.OpenParam])
     }
     VW_(t)
     {
-        this.FW_ && (ModelManager_1.ModelManager.ShipTowerModel.DebugParallaxSub && this.f$_(); this.UiScrollViewStage.ScrollToDuration = this.ChangeAreaScrollDuration; this.UiCureScrollTo = this.UiCureChangeArea; this.v$_(t))
+        TimerSystem_1.RealTimeTimerSystem.Now - this.LBv < 100 || this.FW_ && (ModelManager_1.ModelManager.ShipTowerModel.DebugParallaxSub && this.f$_(); this.UiScrollViewStage.ScrollToDuration = this.ChangeAreaScrollDuration; this.UiCureScrollTo = this.UiCureChangeArea; this.v$_(t))
     }
     ScrollToIndexFlipPage(t; i = !0)
     {
@@ -393,6 +394,7 @@ this.OpenParam])
     ScrollTweenerStart()
     {
         this.FW_ = !1;
+        this.UiScrollViewStage.SetCanScroll(!1);
         this.UiScrollViewStage.SetRayCastTargetForScrollView(!1);
         this.zW_(!1)
     }
@@ -406,6 +408,7 @@ this.OpenParam])
     ScrollTweenerEnd()
     {
         this.FW_ = !0;
+        this.UiScrollViewStage.SetCanScroll(!0);
         this.UiScrollViewStage.SetRayCastTargetForScrollView(!0);
         this.zW_(!0)
     }

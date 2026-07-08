@@ -108,11 +108,11 @@ class ImmersiveMouseModule
     PauseImmersiveMode(e; t = !0; i = !0)
     {
         this.qua.add(e), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 暂停鼠标沉浸模式 ", ["Reason", e], ["bReset", t], ["bShowCursor", i]);
-        this.KLd && (t && this.Reset(), i) && this.q3C(!0)
+        this.KLd && (t && this.Reset(), i && this.q3C(!0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor))
     }
     ResumeImmersiveMode(e)
     {
-        this.qua.delete(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 恢复鼠标沉浸模式 ", ["Reason", e]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 恢复鼠标沉浸模式失败 ", ["Reason", e])
+        this.qua.delete(e) ? Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 恢复鼠标沉浸模式 ", ["Reason", e]) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("Input", 43, "[ImmersiveMouseModule] 恢复鼠标沉浸模式失败 ", ["Reason", e]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCursor)
     }
     Reset()
     {

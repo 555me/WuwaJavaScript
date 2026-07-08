@@ -184,13 +184,25 @@ class QuestMultiLineView extends UiTickViewBase_1.UiTickViewBase
     }
     async CY0(i)
     {
-        var t, e, s;
-        this.YVm && this.wwp && (t = this.YVm; e = this.wwp; this.uY0 || (this.uY0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer); s = i.UnlockComponents ?? [], await t.RefreshComponents(s), await t.DrawComponentMovePath(s), t.HideAllForSequencer(); t.SetComponentFunction(this.Obp); e.SetUiActive(!1), await this.dY0; this.uY0) && await this.uY0.PlayAsync(i,
+        if (this.YVm && this.wwp)
         {
-            MapPanel: t,
-            TimeLinePanel: e,
-            View: this
-        })
+            var t = this.YVm;
+            e = this.wwp;
+            s = (this.uY0 || (this.uY0 = new QuestMultiLineAnimationSequencer_1.QuestMultiLineAnimationSequencer), i.UnlockComponents ?? []);
+            if (await t.RefreshComponents(s), await t.DrawComponentMovePath(s), t.HideAllForSequencer(); t.SetComponentFunction(this.Obp); t.SetComponentsClickable(!1); e.SetUiActive(!1), await this.dY0; this.uY0) try
+            {
+                await this.uY0.PlayAsync(i,
+                {
+                    MapPanel: t,
+                    TimeLinePanel: e,
+                    View: this
+                })
+            }
+            finally
+            {
+                t.RefreshComponentsClickable()
+            }
+        }
     }
     za0(i)
     {

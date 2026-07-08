@@ -6,69 +6,72 @@ Object.defineProperty(exports, "__esModule",
 exports.GameplayEntityActionExecutor = void 0;
 const Log_1 = require("../../../../../Core/Common/Log");
 IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
+EventDefine_1 = require("../../../../Common/Event/EventDefine");
+EventSystem_1 = require("../../../../Common/Event/EventSystem");
+DAMAGE_BATCH_REASON_IMMEDIATE_BOW_TRAP = "ImmediateBowTrapActionList";
 class GameplayEntityActionExecutor
 {
-    static async ExecuteActionList(t, a)
+    static async ExecuteActionList(t, e)
     {
         t = this.Dp0(t);
         try
         {
-            await this.xp0(a)
+            await this.xp0(e)
         }
         finally
         {
             await this.Bp0(t)
         }
     }
-    static async ExecutePullRodImmediately(t, a)
+    static async ExecutePullRodImmediately(t, e)
     {
-        var e = this.Dp0(t);
-        let i = a.EntityPbDataId;
+        var a = this.Dp0(t);
+        let i = e.EntityPbDataId;
         try
         {
             var o, n, s, r;
-            c = this.kB0();
-            c && (o = t.GameplayEntityLinkService; i = o.GetLinkedGroupRootPbDataId(a.EntityPbDataId), c.ExecutingPullRodGroups.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "检测到联通拉杆递归循环，跳过执行", ["groupRootPbDataId", i]) : (c.ExecutingPullRodGroups.add(i); n = "关卡.Common.状态.常态" == ("关卡.Common.状态.常态" === a.State ? "关卡.Common.状态.常态" : "关卡.Common.状态.激活") ? "关卡.Common.状态.激活" : "关卡.Common.状态.常态"; this.Nov(a.EntityPbDataId, n); s = a.Interact(), o.SyncLinkedEntityState(a.EntityPbDataId, s.CurrentState), await this.KV0(a.EntityPbDataId) && (r = o.FilterLinkedActionList(a.EntityPbDataId, s.StateAction?.ActionList ?? []), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "立即执行拉杆联动", ["entityId", a.Id], ["pbDataId", a.EntityPbDataId], ["previousState", s.PreviousState], ["currentState", s.CurrentState], ["groupRootPbDataId", i]), await this.xp0(r))))
+            _ = this.kB0();
+            _ && (o = t.GameplayEntityLinkService; i = o.GetLinkedGroupRootPbDataId(e.EntityPbDataId), _.ExecutingPullRodGroups.has(i) ? Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "检测到联通拉杆递归循环，跳过执行", ["groupRootPbDataId", i]) : (_.ExecutingPullRodGroups.add(i); n = "关卡.Common.状态.常态" == ("关卡.Common.状态.常态" === e.State ? "关卡.Common.状态.常态" : "关卡.Common.状态.激活") ? "关卡.Common.状态.激活" : "关卡.Common.状态.常态"; this.Nov(e.EntityPbDataId, n); s = e.Interact(), o.SyncLinkedEntityState(e.EntityPbDataId, s.CurrentState), await this.KV0(e.EntityPbDataId) && (r = o.FilterLinkedActionList(e.EntityPbDataId, s.StateAction?.ActionList ?? []), Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "立即执行拉杆联动", ["entityId", e.Id], ["pbDataId", e.EntityPbDataId], ["previousState", s.PreviousState], ["currentState", s.CurrentState], ["groupRootPbDataId", i]), await this.xp0(r))))
         }
         finally
         {
-            this.kB0()?.ExecutingPullRodGroups.delete(i), await this.Bp0(e)
+            this.kB0()?.ExecutingPullRodGroups.delete(i), await this.Bp0(a)
         }
     }
-    static Nov(t, a)
+    static Nov(t, e)
     {
-        var e = this.kB0()?.GameMode;
-        if (e)
-            for (const i of e.GameplayEntityLinkService.GetLinkedGroupPbDataIds(t)) e.GetEntityControllerByPbDataId(i)?.PrepareInteractPresentation?.(a)
+        var a = this.kB0()?.GameMode;
+        if (a)
+            for (const i of a.GameplayEntityLinkService.GetLinkedGroupPbDataIds(t)) a.GetEntityControllerByPbDataId(i)?.PrepareInteractPresentation?.(e)
     }
     static async KV0(t)
     {
-        const a = this.kB0()?.GameMode;
-        return !a || (t = a.GameplayEntityLinkService.GetLinkedGroupPbDataIds(t), (await Promise.all(t.map(async t =>
+        const e = this.kB0()?.GameMode;
+        return !e || (t = e.GameplayEntityLinkService.GetLinkedGroupPbDataIds(t), (await Promise.all(t.map(async t =>
         {
-            return a.GetEntityControllerByPbDataId(t)?.WaitForInteractPresentation?.()
-        }))).every(t => !1 !== t))
+            return e.GetEntityControllerByPbDataId(t)?.WaitForInteractPresentation?.()
+        }))).every(t => t))
     }
     static async xp0(t)
     {
-        for (const a of t) await this.qp0(a)
+        for (const e of t) await this.qp0(e)
     }
     static async qp0(t)
     {
-        var a = t.Params;
-        if (a.EntityIds && 0 !== a.EntityIds.length && a.State)
-            for (const e of a.EntityIds) await this.Gp0(e, a.State);
-        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "Action参数不完整", ["params", a])
+        var e = t.Params;
+        if (e.EntityIds && 0 !== e.EntityIds.length && e.State)
+            for (const a of e.EntityIds) await this.Gp0(a, e.State);
+        else Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "Action参数不完整", ["params", e])
     }
-    static async Gp0(t, a)
+    static async Gp0(t, e)
     {
         await Promise.resolve();
-        var e = (this.kB0()?.GameMode)?.RuntimeGameData.GetGameplayEntityByPbDataId(t);
-        if (e)
+        var a = (this.kB0()?.GameMode)?.RuntimeGameData.GetGameplayEntityByPbDataId(t);
+        if (a)
         {
-            var i = a;
-            o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "执行Action切换状态", ["targetEntityId", t], ["targetState", i], ["entityType", e.EntityType]); e.SetState(i));
-            switch (e.EntityType)
+            var i = e;
+            o = (Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "执行Action切换状态", ["targetEntityId", t], ["targetState", i], ["entityType", a.EntityType]); a.SetState(i));
+            switch (a.EntityType)
             {
                 case IComponent_1.EWuWaGoEntityType.BowTrap:
                     o && "关卡.Common.状态.激活" === i && this.x40(t);
@@ -84,8 +87,8 @@ class GameplayEntityActionExecutor
     }
     static async Op0(t)
     {
-        var a = (this.kB0()?.GameMode)?.GetEntityControllerByPbDataId(t);
-        a ? await a.ExecuteAction() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "即时联动找不到目标Controller", ["pbDataId", t])
+        var e = (this.kB0()?.GameMode)?.GetEntityControllerByPbDataId(t);
+        e ? await e.ExecuteAction() : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "即时联动找不到目标Controller", ["pbDataId", t])
     }
     static Dp0(t)
     {
@@ -119,27 +122,37 @@ this.OB0(t)])
     }
     static x40(t)
     {
-        var a = this.kB0();
-        a ? a.PendingBowTrapPbDataIds.add(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭批量执行上下文不存在", ["pbDataId", t])
+        var e = this.kB0();
+        e ? e.PendingBowTrapPbDataIds.add(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "弓箭批量执行上下文不存在", ["pbDataId", t])
     }
     static qB0(t)
     {
-        var a = this.kB0();
-        a ? a.PendingMovableFloorPbDataIds.add(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "移动板批量执行上下文不存在", ["pbDataId", t])
+        var e = this.kB0();
+        e ? e.PendingMovableFloorPbDataIds.add(t) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("WuWaGo", 18, "移动板批量执行上下文不存在", ["pbDataId", t])
     }
     static async B40(t)
     {
         if (0 !== t.PendingBowTrapPbDataIds.size)
         {
-            var a = [...t.PendingBowTrapPbDataIds];
-            t.PendingBowTrapPbDataIds.clear();
-            for (const e of a) await this.Op0(e)
+            var e = [...t.PendingBowTrapPbDataIds];
+            if (t.PendingBowTrapPbDataIds.clear(), t.GameMode.CanExecuteGameplayEntityAction())
+            {
+                EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged, !0, DAMAGE_BATCH_REASON_IMMEDIATE_BOW_TRAP);
+                try
+                {
+                    await Promise.all(e.map(async t => this.Op0(t)))
+                }
+                finally
+                {
+                    EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWuWaGoDamageBatchStateChanged, !1, DAMAGE_BATCH_REASON_IMMEDIATE_BOW_TRAP)
+                }
+            }
         }
     }
     static async OB0(t)
     {
-        var a;
-        0 !== t.PendingMovableFloorPbDataIds.size && (a = [...t.PendingMovableFloorPbDataIds], t.PendingMovableFloorPbDataIds.clear(), await t.GameMode.ExecuteImmediateMovableFloorBatch(a, "ImmediateActionList"))
+        var e;
+        0 !== t.PendingMovableFloorPbDataIds.size && (e = [...t.PendingMovableFloorPbDataIds], t.PendingMovableFloorPbDataIds.clear(), await t.GameMode.ExecuteImmediateMovableFloorBatch(e, "ImmediateActionList"))
     }
 }(exports.GameplayEntityActionExecutor = GameplayEntityActionExecutor).GB0 = [];
 //# sourceMappingURL=GameplayEntityActionExecutor.js.map

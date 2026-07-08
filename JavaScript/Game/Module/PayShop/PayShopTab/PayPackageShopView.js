@@ -54,19 +54,19 @@ class PayPackageShopView extends DiscountShopView_1.DiscountShopView
     {
         this.IsDestroyOrDestroying || (this.PayShopGoodsList = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabData(3, e); this.LoopScrollView.ReloadProxyData(this.GetProxyData; this.PayShopGoodsList.length, !1); this.GetLoopScrollViewComponent(1).RootUIComp.SetUIActive(0 < this.PayShopGoodsList.length); this.GetItem(8).SetUIActive(this.PayShopGoodsList.length <= 0); this.CheckIfNeedShowPlayStationStoreIcon(), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayPackageShopView Reload"))
     }
-    UpdateTabs(t)
+    UpdateTabs(t; r = !1)
     {
-        const r = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
+        const i = ModelManager_1.ModelManager.PayShopModel.GetPayShopTabIdList(this.CurrentShopId);
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 页签数据", ["ViewName";
-this.GetViewName()], ["Data", r]);
-        var e = r.length;
+this.GetViewName()], ["Data", i]);
+        var e = i.length;
         this.CurTabNum = e;
         this.TabGroup.ResetLastSelectTab();
         this.TabGroup.RefreshTabItemByLength(e, () =>
         {
             var e, o;
-            for ([e, o] of this.TabGroup.GetTabItemMap()) o.UpdateView(this.CurrentShopId, r[e]), o.BindRedDot("PayShopTab", r[e]);
-            this.TabGroup.SelectToggleByIndex(t, !0)
+            for ([e, o] of this.TabGroup.GetTabItemMap()) o.UpdateView(this.CurrentShopId, i[e]), o.BindRedDot("PayShopTab", i[e]);
+            this.TabGroup.SelectToggleByIndex(t, !0), r && this.LateScrollToTab(t)
         }), Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:TabView 选择页签", ["ViewName";
 this.GetViewName()])
     }

@@ -21,7 +21,7 @@ class CaptionItem extends UiPanelBase_1.UiPanelBase
         };
         this.dV1 = () =>
         {
-            UiManager_1.UiManager.OpenView("WuWaGoPauseView")
+            ControllerHolder_1.ControllerHolder.WuWaGoController.IsDamageBatchActive() || UiManager_1.UiManager.OpenView("WuWaGoPauseView")
         }
     }
     OnRegisterComponent()
@@ -34,7 +34,7 @@ this.dV1]]
     async OnBeforeStartAsync()
     {
         await super.OnBeforeStartAsync();
-        this.GetButton(2)?.RootUIComp.SetUIActive(!0);
+        this.GetButton(2)?.RootUIComp.SetUIActive(!1);
         this.GetButton(3)?.RootUIComp.SetUIActive(!0)
     }
     SetCloseButtonInteractive(e)
@@ -43,7 +43,6 @@ this.dV1]]
     }
     SetRightTopButtonsVisible(e)
     {
-        this.GetButton(2)?.RootUIComp.SetUIActive(e);
         this.GetButton(3)?.RootUIComp.SetUIActive(e)
     }
 }

@@ -311,7 +311,7 @@ this.Ta0()]);
     {
         ControllerHolder_1.ControllerHolder.GamepadController.RemoveFeedbackReason("FirstPersonTurret");
         this.Zyv = void 0;
-        for (const t of this.det) t.RestoreActionInput();
+        for (const t of this.det) t.RestoreActionInput(), t.Destroy();
         this.det.length = 0;
         this.Sa0.clear();
         this.nSv()
@@ -382,7 +382,7 @@ this.Ra0(this.GetButton(4),
     {
         var i;
         t = t?.GetOwner();
-        t && (i = new FirstPersonTurretSkillItem; this.AddChild(i), await i.NewByRootActorAsync(t, e); this.det.push(i), void 0 !== (t = i.GetTurretButtonType())) && ((e = this.Sa0.get(t)) ? e.push(i) : this.Sa0.set(t, [i]))
+        t && (await (i = new FirstPersonTurretSkillItem).NewByRootActorAsync(t, e); this.det.push(i), void 0 !== (t = i.GetTurretButtonType())) && ((e = this.Sa0.get(t)) ? e.push(i) : this.Sa0.set(t, [i]))
     }
     Cet()
     {

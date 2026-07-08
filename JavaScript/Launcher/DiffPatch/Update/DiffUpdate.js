@@ -148,7 +148,7 @@ n.GetManifestSavePath()]);
                         if (!i) return !1;
                         e = o
                     }
-                    ResPackageInfo_1.ResPackageInfo.BuildAggregatedItems(a, e)
+                    ResPackageInfo_1.ResPackageInfo.BuildAggregatedItems(a, e), n.ResourceVersionInfo.UpdateVersionRecord()
                 }
         else
         {

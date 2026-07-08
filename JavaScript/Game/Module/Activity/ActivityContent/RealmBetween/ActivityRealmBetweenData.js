@@ -327,6 +327,7 @@ class ActivityRealmBetweenData extends ActivityData_1.ActivityBaseData
         var e = this.MotorChallengePlayDataMap.get(t.Djm);
         if (e)
         {
+            e.IsUnlock = !0;
             e.HighestPoint = t.vE_;
             for (const i of e.RewardIds)
             {

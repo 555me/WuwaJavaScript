@@ -74,7 +74,7 @@ this.vl0]]
     {
         var e = this.OpenParam;
         e = (this.RoleId = e.RoleId; this.CloseCallback = e.CloseCallback; this.ClickedDeleteCallback = e.RefreshCallback, ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(this.RoleId));
-        this.GetText(1)?.ShowTextNew(e.Name);
+        ModelManager_1.ModelManager.RoleModel.IsMainRole(this.RoleId) ? this.GetText(1)?.SetText(ModelManager_1.ModelManager.FunctionModel.GetPlayerName() ?? "") : this.GetText(1)?.ShowTextNew(e.Name);
         this.VoiceScroll = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.gl0);
         this.RefreshVoiceList()
     }

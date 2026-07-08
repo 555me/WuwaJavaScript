@@ -23,6 +23,7 @@ QueryTypeDefine_1 = require("../../../../../Core/Define/QueryTypeDefine");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
+Platform_1 = require("../../../../../Launcher/Platform/Platform");
 Quat_1 = require("../../../../../Core/Utils/Math/Quat");
 Rotator_1 = require("../../../../../Core/Utils/Math/Rotator");
 Transform_1 = require("../../../../../Core/Utils/Math/Transform");
@@ -65,6 +66,7 @@ PORTAL_TEMP_VECTOR_COUNT = 6;
 PORTAL_MOVE_FORWARD_INPUT_SCALE = 1;
 INVALID_VEHICLE_SERVER_ENTITY_ID = 0;
 BLACK_HOLE_SHIELD_RETRACT_DURATION_MS = 3e3;
+JGZD_PORTAL_CONFIG_IDS = new Set([688751185, 688751186, 688751220, 688751221, 688751222, 688751223, 688751224, 688751225, 688751226, 688751227, 688751233, 688751234]);
 class NoRenderPortalTeleportParam
 {
     constructor(e, t, r, o, i, a)
@@ -248,7 +250,7 @@ this.wDe]);
     }
     GetOrCreateWpStreamingPortal()
     {
-        if (ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition)
+        if ((!Platform_1.Platform.IsMobilePlatform() || !JGZD_PORTAL_CONFIG_IDS.has(this.wDe)) && ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition)
         {
             if (!this.dbm?.IsValid())
             {
@@ -261,11 +263,11 @@ this.wDe]);
     }
     gbm()
     {
-        ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && (this.dbm?.IsValid() && (this.dbm.GetTargetStreamingSourceComponent()?.IsValid() && this.dbm.SetTargetStreamingSourceComponent(void 0), ActorSystem_1.ActorSystem.Put("SceneItemNoRenderPortalComponent.ClearWpStreamingPortal"; this.dbm)); this.dbm = void 0)
+        Platform_1.Platform.IsMobilePlatform() && JGZD_PORTAL_CONFIG_IDS.has(this.wDe) || ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && (this.dbm?.IsValid() && (this.dbm.GetTargetStreamingSourceComponent()?.IsValid() && this.dbm.SetTargetStreamingSourceComponent(void 0), ActorSystem_1.ActorSystem.Put("SceneItemNoRenderPortalComponent.ClearWpStreamingPortal"; this.dbm)); this.dbm = void 0)
     }
     Cbm(e)
     {
-        ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && this.dbm?.IsValid() && this.dbm.SetTargetStreamingSourceComponent(e?.GetStreamingSourceComponent())
+        Platform_1.Platform.IsMobilePlatform() && JGZD_PORTAL_CONFIG_IDS.has(this.wDe) || ModelManager_1.ModelManager.GameModeModel?.UseWorldPartition && this.dbm?.IsValid() && this.dbm.SetTargetStreamingSourceComponent(e?.GetStreamingSourceComponent())
     }
     GetTriggerActor()
     {
@@ -429,19 +431,23 @@ this.wDe], ["ActorPos", Vector_1.Vector.Create(r?.D_GetTransform().GetLocation()
                             0 < MathUtils_1.MathUtils.DotProduct(m; this.sSl) ? e = this.sSl : 0 < MathUtils_1.MathUtils.DotProduct(m, c) && (e = c);
                             t = PortalUtils_1.PortalUtils.GetMappingOffsetTransformByPortalTransform(_, n, s, h, e, i ? PORTAL_TELEPORT_VEHICLE_OFFSET : PORTAL_TELEPORT_OFFSET, !0)
                         }
-                        a?.XeC(t);
-                        const T = new NoRenderPortalTeleportParam(r, e, o, i, this, t);
-                        T.AfterTeleportGravityDirect = h;
-                        var m = i?.GetComponent(75) ?? l.Entity?.GetComponent(75);
-                        h = (m && (c = m.GetEnableMovementSync(); T.OriginEnableMovementSync = c) && m.SetEnableMovementSync(!1, "无画面传送门: 传送开始"), l.Entity?.GetComponent(3));
-                        i = h?.MoveComp?.CharacterMovement;
-                        i && (c = i.MovementMode; m = i.CustomMovementMode; 6 === c) && m === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB && h?.Actor.KuroSetMovementMode(
+                        if (t)
                         {
-                            Mode: 3,
-                            Context: "[SceneItemNoRenderPortalComponent.BeforeTeleport]"
-                        }), SceneItemNoRenderPortalComponent_1.P6a.add(r);
-                        this.rRg(r);
-                        this.p4a(T)
+                            a?.XeC(t);
+                            const T = new NoRenderPortalTeleportParam(r, e, o, i, this, t);
+                            T.AfterTeleportGravityDirect = h;
+                            var m = i?.GetComponent(75) ?? l.Entity?.GetComponent(75);
+                            h = (m && (c = m.GetEnableMovementSync(); T.OriginEnableMovementSync = c) && m.SetEnableMovementSync(!1, "无画面传送门: 传送开始"), l.Entity?.GetComponent(3));
+                            i = h?.MoveComp?.CharacterMovement;
+                            i && (c = i.MovementMode; m = i.CustomMovementMode; 6 === c) && m === CustomMovementDefine_1.CUSTOM_MOVEMENTMODE_CLIMB && h?.Actor.KuroSetMovementMode(
+                            {
+                                Mode: 3,
+                                Context: "[SceneItemNoRenderPortalComponent.BeforeTeleport]"
+                            }), SceneItemNoRenderPortalComponent_1.P6a.add(r);
+                            this.rRg(r);
+                            this.p4a(T)
+                        }
+                        else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "无画面传送门: 失败,计算传送后Transform失败")
                     }
                     else Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 7, "无画面传送门: 失败,找不到当前玩家角色")
                 }

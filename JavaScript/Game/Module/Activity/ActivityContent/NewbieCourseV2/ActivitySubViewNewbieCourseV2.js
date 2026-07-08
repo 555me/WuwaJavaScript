@@ -52,7 +52,7 @@ class ActivitySubViewNewbieCourseV2 extends ActivitySubViewBase_1.ActivitySubVie
     async OnBeforeStartAsync()
     {
         var e = this.GetButton(0);
-        i = (e && (i = e.RootUIComp?.GetOwner() ?? e.GetOwner(); this.Cq0 = new NewbieCourseV2RewardBannerPanel_1.NewbieCourseV2RewardBannerPanel; this.Cq0.SetActivityId(this.CNe?.Id ?? 0), await this.Cq0.CreateThenShowByActorAsync(i); this.Cq0.OpenParam = this.OpenParam, e.RootUIComp.SetRaycastTarget(!1)), ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetConfigList(this.CNe?.Id ?? 0));
+        i = (e && (i = e.RootUIComp?.GetOwner() ?? e.GetOwner(); this.Cq0 = new NewbieCourseV2RewardBannerPanel_1.NewbieCourseV2RewardBannerPanel; this.Cq0.SetActivityId(this.CNe?.Id ?? 0), await this.Cq0.CreateThenShowByActorAsync(i), e.RootUIComp.SetRaycastTarget(!1)), ActivityNewbieCourseV2Config_1.activityNewbieCourseV2Config.GetConfigList(this.CNe?.Id ?? 0));
         this.SX0 = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(2); this.sGe; this.GetItem(3).GetOwner());
         this.civ(), await this.SX0.RefreshByDataAsync(i)
     }
@@ -112,7 +112,7 @@ class ActivitySubViewNewbieCourseV2 extends ActivitySubViewBase_1.ActivitySubVie
         i = ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerLevel() ?? 0;
         i = (this.GetText(1)?.SetText(i.toString()); this.GetText(5)?.SetText(this.CNe?.GetTitle() ?? ""); this.GetTexture(4));
         i && (e = 1 === (ModelManager_1.ModelManager.PlayerInfoModel?.GetPlayerGender() ?? 2) ? NEWCOMER_LOGO_MALE_RESOURCE_ID : NEWCOMER_LOGO_FEMALE_RESOURCE_ID; e = ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(e)) && this.SetTextureByPath(e, i);
-        this.Cq0 && (this.Cq0.SetActivityId(this.CNe?.Id ?? 0); this.Cq0.OpenParam = this.OpenParam; this.Cq0.RefreshWeaponPreviewEntrance());
+        this.Cq0 && (this.Cq0.SetActivityId(this.CNe?.Id ?? 0); this.Cq0.RefreshWeaponPreviewEntrance());
         for (const t of this.SX0?.GetScrollItemList() ?? []) t.RefreshCurrentState()
     }
 }

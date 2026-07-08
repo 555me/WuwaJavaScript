@@ -14,7 +14,7 @@ LevelSequencePlayer_1 = require("../../../Common/LevelSequencePlayer");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 GenericLayout_1 = require("../../../Util/Layout/GenericLayout");
 LguiUtil_1 = require("../../../Util/LguiUtil");
-GenericScrollViewNew_1 = require("../../../Util/ScrollView/GenericScrollViewNew");
+LoopScrollView_1 = require("../../../Util/ScrollView/LoopScrollView");
 KurotatoEnemyData_1 = require("../../Data/KurotatoEnemyData");
 KurotatoEnemyDetailBookInfoPanel_1 = require("./KurotatoEnemyDetailBookInfoPanel");
 KurotatoEnemyDetailBookItem_1 = require("./KurotatoEnemyDetailBookItem");
@@ -58,11 +58,16 @@ class KurotatoEnemyDetailBookMainView extends UiViewBase_1.UiViewBase
         {
             return this.RMp?.GetSelectedGridIndex() !== t
         };
-        this.ywf = t =>
+        this.ywf = e =>
         {
-            var e = this.ScrollView.GetScrollItemList();
-            this.rzc(t);
-            for (const i of e) i.CheckSelectedStateIsInBigItem(t);
+            var i = this.ScrollView.GetDisplayGridStartIndex();
+            s = this.ScrollView.GetDisplayGridEndIndex();
+            this.rzc(e);
+            for (let t = i; t <= s; t++)
+            {
+                var o = this.ScrollView.UnsafeGetGridProxy(t);
+                o && o.CheckSelectedStateIsInBigItem(e)
+            }
             this.kMp()
         };
         this.BMp = t =>
@@ -83,7 +88,7 @@ class KurotatoEnemyDetailBookMainView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UIScrollViewWithScrollbarComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIInturnAnimController]]
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIHorizontalLayout], [2, UE.UIItem], [3, UE.UILoopScrollViewComponent], [4, UE.UIItem], [5, UE.UIItem], [6, UE.UIInturnAnimController]]
     }
     async OnBeforeStartAsync()
     {
@@ -92,7 +97,7 @@ class KurotatoEnemyDetailBookMainView extends UiViewBase_1.UiViewBase
         this.lqe = new PopupCaptionItem_1.PopupCaptionItem;
         this.PMp = new KurotatoEnemyDetailBookInfoPanel_1.KurotatoEnemyDetailBookInfoPanel(this);
         this.RMp = new GenericLayout_1.GenericLayout(this.GetHorizontalLayout(1); this.AMp);
-        this.ScrollView = new GenericScrollViewNew_1.GenericScrollViewNew(this.GetScrollViewWithScrollbar(3); this.xMp);
+        this.ScrollView = new LoopScrollView_1.LoopScrollView(this.GetLoopScrollViewComponent(3); this.GetItem(4).GetOwner(); this.xMp);
         this.SPe = new LevelSequencePlayer_1.LevelSequencePlayer(this.RootItem), t.push(this.lqe.CreateThenShowByActorAsync(this.GetItem(0).GetOwner())), t.push(this.PMp.CreateThenShowByActorAsync(this.GetItem(5).GetOwner())), t.push(this.RMp.RefreshByDataAsync(this.LMp)), await Promise.all(t);
         this.lqe.SetCloseCallBack(this.lPe);
         this.qMp()
@@ -121,10 +126,10 @@ class KurotatoEnemyDetailBookMainView extends UiViewBase_1.UiViewBase
             0 < i.GetMonsterGridItemDataList().length && e.push(i)
         }
         var s;
-        r = ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveByLevelId(this.EMp);
-        if (r && 0 !== r.length)
+        o = ConfigManager_1.ConfigManager.KurotatoConfig.GetWaveByLevelId(this.EMp);
+        if (o && 0 !== o.length)
         {
-            for (const o of r) 1 !== o.WaveType && (s = o.Wave; s = new KurotatoEnemyData_1.KurotatoEnemyDetailBookBigItemDataWave(this.EMp, s; this.TMp), t.push(s));
+            for (const r of o) 1 !== r.WaveType && (s = r.Wave; s = new KurotatoEnemyData_1.KurotatoEnemyDetailBookBigItemDataWave(this.EMp, s; this.TMp), t.push(s));
             this.BigItemDataListMap.set(0, e);
             this.BigItemDataListMap.set(1, t)
         }
@@ -139,11 +144,16 @@ class KurotatoEnemyDetailBookMainView extends UiViewBase_1.UiViewBase
             case 1:
                 this.wMp = t
         }
+        for (const e of this.BigItemDataListMap.get(this.IMp))
+        {
+            e.CurSelectedGridItemData = void 0;
+            for (const i of e.GetMonsterGridItemDataList()) i === t && (e.CurSelectedGridItemData = t)
+        }
     }
     Og()
     {
         var t = this.BigItemDataListMap.get(this.IMp);
-        this.ScrollView.RefreshByData(t, () =>
+        this.ScrollView.RefreshByData(t, !1, () =>
         {
             switch (this.IMp)
             {
@@ -152,8 +162,7 @@ class KurotatoEnemyDetailBookMainView extends UiViewBase_1.UiViewBase
                     break;
                 case 1:
                     this.ywf(this.wMp);
-                    var t = this.ScrollView.GetItemByKey(Math.max(this.TMp - 1, 0));
-                    t && this.ScrollView.LateScrollTo(t)
+                    this.ScrollView.ScrollToGridIndexLater(Math.max(this.TMp - 1, 0))
             }
         }, !0)
     }

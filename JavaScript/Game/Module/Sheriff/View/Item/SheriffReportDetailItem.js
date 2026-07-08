@@ -10,7 +10,6 @@ StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
-ControllerHolder_1 = require("../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 UiTabViewBase_1 = require("../../../../Ui/Base/UiTabViewBase");
 UiManager_1 = require("../../../../Ui/UiManager");
@@ -42,10 +41,7 @@ class SheriffReportDetailItem extends UiTabViewBase_1.UiTabViewBase
         this.V7f = e =>
         {
             var i;
-            ModelManager_1.ModelManager.SheriffModel.CheckGameplayActivated(this.AnomalyInfo.AnomalyId) && ModelManager_1.ModelManager.SheriffModel.CheckInBehaviorTreeRange(this.AnomalyInfo.AnomalyId) ? ModelManager_1.ModelManager.SheriffModel.CheckInReasoningNode(this.AnomalyInfo.AnomalyId) ? (i = ConfigManager_1.ConfigManager.SheriffConfig.GetAnomalyConfigById(this.AnomalyInfo.AnomalyId), ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenAnalysisClueView(i.QuestionId)) : UiManager_1.UiManager.ResetToBattleView(e =>
-            {
-                ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_23")
-            }) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGotoAnomaly; this.AnomalyInfo.AnomalyId);
+            ModelManager_1.ModelManager.SheriffModel.CheckGameplayActivated(this.AnomalyInfo.AnomalyId) && ModelManager_1.ModelManager.SheriffModel.CheckInBehaviorTreeRange(this.AnomalyInfo.AnomalyId) && ModelManager_1.ModelManager.SheriffModel.CheckInReasoningNode(this.AnomalyInfo.AnomalyId) ? (i = ConfigManager_1.ConfigManager.SheriffConfig.GetAnomalyConfigById(this.AnomalyInfo.AnomalyId), ActivityControllerHolder_1.ActivityControllerHolder.SheriffController.OpenAnalysisClueView(i.QuestionId)) : EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnGotoAnomaly; this.AnomalyInfo.AnomalyId);
             this.CloseViewCallback?.()
         };
         this.V2e = () =>

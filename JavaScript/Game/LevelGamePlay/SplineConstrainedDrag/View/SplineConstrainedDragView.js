@@ -15,7 +15,6 @@ EventSystem_1 = require("../../../Common/Event/EventSystem");
 PublicUtil_1 = require("../../../Common/PublicUtil");
 ControllerHolder_1 = require("../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../Manager/ModelManager");
-GuideController_1 = require("../../../Module/Guide/GuideController");
 UiViewBase_1 = require("../../../Ui/Base/UiViewBase");
 PopupCaptionItem_1 = require("../../../Ui/Common/PopupCaptionItem");
 InputDistributeController_1 = require("../../../Ui/InputDistribute/InputDistributeController");
@@ -38,7 +37,7 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
         {
             var e = CommonParamById_1.configCommonParamById.GetIntConfig(SplineConstrainedCommonDefine_1.DRAG_ACTOR_PLAY_GUIDE_ID_KEY);
             e = void 0 !== e && 0 < e ? e : SplineConstrainedCommonDefine_1.DEFAULT_DRAG_ACTOR_PLAY_GUIDE_ID;
-            GuideController_1.GuideController.TryStartGuide(e)
+            ControllerHolder_1.ControllerHolder.HelpController.OpenHelpById(e)
         };
         this.dV1 = () =>
         {
@@ -82,10 +81,7 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
                     ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.SwitchActiveDragByDirection(3);
                     break;
                 case InputMappingsDefine_1.actionMappings.UI左摇杆下:
-                    ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.SwitchActiveDragByDirection(1);
-                    break;
-                case InputMappingsDefine_1.actionMappings.UI键盘ESC手柄B:
-                    ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.DisableDragActorPlay()
+                    ControllerHolder_1.ControllerHolder.SplineConstrainedDragController.SwitchActiveDragByDirection(1)
             }
         }
     }
@@ -96,13 +92,13 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
     OnAddEventListener()
     {
         var e = this.GetDraggable(3);
-        e.OnPointerDragCallBack.Bind(this.bQi), e.OnPointerBeginDragCallBack.Bind(this.Pgt), e.OnPointerEndDragCallBack.Bind(this.xgt), e.OnPointerDownCallBack.Bind(this.Pgt), e.OnPointerUpCallBack.Bind(this.xgt), e.OnPointerScrollCallBack.Bind(this.N8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.$Rf), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll2; this.$Rf), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘E手柄RB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆左; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆右; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘ESC手柄B; this.bOi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this._cv)
+        e.OnPointerDragCallBack.Bind(this.bQi), e.OnPointerBeginDragCallBack.Bind(this.Pgt), e.OnPointerEndDragCallBack.Bind(this.xgt), e.OnPointerDownCallBack.Bind(this.Pgt), e.OnPointerUpCallBack.Bind(this.xgt), e.OnPointerScrollCallBack.Bind(this.N8i), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.$Rf), InputDistributeController_1.InputDistributeController.BindAxis(InputMappingsDefine_1.axisMappings.UiScroll2; this.$Rf), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI键盘E手柄RB; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆左; this.bOi), InputDistributeController_1.InputDistributeController.BindAction(InputMappingsDefine_1.actionMappings.UI左摇杆右; this.bOi), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this._cv)
     }
     OnRemoveEventListener()
     {
         EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.DragActorPlayConditionRecheck; this._cv);
         var e = this.GetDraggable(3);
-        e.OnPointerDragCallBack.Unbind(), e.OnPointerBeginDragCallBack.Unbind(), e.OnPointerEndDragCallBack.Unbind(), e.OnPointerDownCallBack.Unbind(), e.OnPointerUpCallBack.Unbind(), e.OnPointerScrollCallBack.Unbind(), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll2; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘E手柄RB; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆左; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆右; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘ESC手柄B; this.bOi)
+        e.OnPointerDragCallBack.Unbind(), e.OnPointerBeginDragCallBack.Unbind(), e.OnPointerEndDragCallBack.Unbind(), e.OnPointerDownCallBack.Unbind(), e.OnPointerUpCallBack.Unbind(), e.OnPointerScrollCallBack.Unbind(), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll1; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAxis(InputMappingsDefine_1.axisMappings.UiScroll2; this.$Rf), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘Q手柄LB; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI键盘E手柄RB; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆上; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆下; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆左; this.bOi), InputDistributeController_1.InputDistributeController.UnBindAction(InputMappingsDefine_1.actionMappings.UI左摇杆右; this.bOi)
     }
     async OnBeforeStartAsync()
     {
@@ -115,6 +111,7 @@ class SplineConstrainedDragView extends UiViewBase_1.UiViewBase
         n = (n && !StringUtils_1.StringUtils.IsBlank(n) && this.GetText(1)?.SetText(PublicUtil_1.PublicUtil.GetConfigTextByKey(n)); e.GetDescTid());
         n = (n && !StringUtils_1.StringUtils.IsBlank(n) && this.GetText(2)?.SetText(PublicUtil_1.PublicUtil.GetConfigTextByKey(n)); e.GetHintTid());
         n && !StringUtils_1.StringUtils.IsBlank(n) && this.GetText(8)?.SetText(PublicUtil_1.PublicUtil.GetConfigTextByKey(n));
+        this.lqe.SetCloseBtnActive(!e.GetDisableExit());
         this.ucv()
     }
     ucv()

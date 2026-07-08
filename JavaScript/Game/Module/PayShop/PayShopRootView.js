@@ -124,9 +124,9 @@ class PayShopRootView extends UiTickViewBase_1.UiTickViewBase
         };
         this.QFi = e =>
         {
-            var t, i;
+            var t, i, o;
             this.uah === e && (PlatformSdkManagerNew_1.PlatformSdkManagerNew.GetPlatformSdk()?.HidePlayStationStoreIcon(); t = ModelManager_1.ModelManager.PayShopModel.GetPayShopInfoDynamicTabId(e); t = ConfigManager_1.ConfigManager.DynamicTabConfig.GetTabViewConfById(t).ChildViewName, Log_1.Log.CheckInfo() && Log_1.Log.Info("Shop", 10, "PayShop:Root 切换界面", ["ViewName", t], ["Switch";
-this.PayShopViewData?.SwitchId]); this.TabComponent?.SetTitleIconVisible(!0); this.PayShopId = e; this.RefreshCurrency(e); i = this.TabShopList.indexOf(e); i = this.TabComponent.GetTabItemByIndex(i); 1 === e ? this.TabViewComponent.ToggleCallBack(e, t, i; this.PayShopViewData?.RecommendId) : this.TabViewComponent.ToggleCallBack(e, t, i; this.PayShopViewData?.SwitchId); this.UpdateGoodsList(); this.UpdateInterval = 0; this.PayShopViewData && (this.PayShopViewData.SwitchId = void 0; this.PayShopViewData.RecommendId = void 0); 100 === e) && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopRechargeRedDot, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, e))
+this.PayShopViewData?.SwitchId]); this.TabComponent?.SetTitleIconVisible(!0); this.PayShopId = e; this.RefreshCurrency(e); i = this.TabShopList.indexOf(e); o = this.TabComponent.GetTabItemByIndex(i); 1 === e ? this.TabViewComponent.ToggleCallBack(e, t, o; this.PayShopViewData?.RecommendId) : this.TabViewComponent.ToggleCallBack(e, t, o; this.PayShopViewData?.SwitchId); this.TabComponent?.LateScrollToToggleByIndex(i); this.UpdateGoodsList(); this.UpdateInterval = 0; this.PayShopViewData && (this.PayShopViewData.SwitchId = void 0; this.PayShopViewData.RecommendId = void 0); 100 === e) && (LocalStorage_1.LocalStorage.SetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.PayShopRechargeRedDot, !0), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshPayShopInstanceRedDot, e))
         };
         this.XFi = (e, t) =>
         {

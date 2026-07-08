@@ -9,6 +9,7 @@ ModelBase_1 = require("../../../../../Core/Framework/ModelBase");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
 EventSystem_1 = require("../../../../Common/Event/EventSystem");
 ConfigManager_1 = require("../../../../Manager/ConfigManager");
+ModelManager_1 = require("../../../../Manager/ModelManager");
 ActivityController_1 = require("../../ActivityController");
 ActivityModel_1 = require("../../ActivityModel");
 class ActivityDirectTrainModel extends ModelBase_1.ModelBase
@@ -72,7 +73,7 @@ this.ForceRemindIndex]), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName
             {
                 var r = n.s5n ?? 0;
                 let t = this.Yjm.get(r);
-                t ? t.Phrase(n) : ((t = ActivityController_1.ActivityController.CreateActivityData(n)).Phrase(n); this.Yjm.set(t.Id, t); this.ActivityDataList.push(t); e = !0)
+                t ? t.Phrase(n) : ((t = ActivityController_1.ActivityController.CreateActivityData(n)).Phrase(n); this.Yjm.set(t.Id, t); this.ActivityDataList.push(t); e = !0), ModelManager_1.ModelManager.DirectTrainModel?.RefreshProSubActivityCache(r)
             }
             if (e)
             {

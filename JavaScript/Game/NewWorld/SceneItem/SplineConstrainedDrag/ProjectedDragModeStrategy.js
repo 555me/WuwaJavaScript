@@ -17,7 +17,7 @@ class ProjectedDragModeStrategy extends BaseDragModeStrategy_1.BaseDragModeStrat
         super(...arguments);
         this.Mode = 1;
         this.$m0 = 20;
-        this.Wm0 = 1;
+        this.Wm0 = .1;
         this.Km0 = 1;
         this.wIv = .2;
         this.Qm0 = new UE.Vector2D;

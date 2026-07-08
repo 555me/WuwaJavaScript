@@ -7,6 +7,7 @@ exports.AppPathMisc = void 0;
 const cpp_1 = require("cpp");
 puerts_1 = require("puerts");
 UE = require("ue");
+Platform_1 = require("../Platform/Platform");
 class AppPathMisc
 {
     constructor()
@@ -30,33 +31,34 @@ class AppPathMisc
         return this.aIr || (this.aIr = UE.KuroLauncherLibrary.GetAppInternalUseType());
         this.aIr
     }
-    GetManifestRoute(t, e, s)
+    GetManifestRoute(t, e, r)
     {
-        return `${t}/${this.GetPlatform()}/${e}/${s}.txt`
+        return `${t}/${this.GetPlatform()}/${e}/${r}.txt`
     }
-    GetResFileRoute(t, e, s)
+    GetResFileRoute(t, e, r)
     {
-        return `${t}/${this.GetPlatform()}/${e}/` + s
+        return `${t}/${this.GetPlatform()}/${e}/` + r
     }
-    GetManifestPath(t, e, s)
+    GetManifestPath(t, e, r)
     {
-        return "" + this.GetPatchSaveDir() + t + `/ResManifest/${s}_${e}.txt`
+        return "" + this.GetPatchSaveDir() + t + `/ResManifest/${r}_${e}.txt`
     }
-    GetResFilePath(t, e, s, r)
+    GetResFilePath(t, e, r, s)
     {
-        return "" + this.GetResFileDir(t, e, s) + r
+        return "" + this.GetResFileDir(t, e, r) + s
     }
-    GetResFileDir(t, e, s)
+    GetResFileDir(t, e, r)
     {
-        return "" + this.GetPatchSaveDir() + t + `/${s}/${e}/`
+        t = "" + this.GetPatchSaveDir() + t + `/${r}/${e}/`;
+        return Platform_1.Platform.IsPs5Platform() ? t.toLowerCase() : t
     }
     GetMountManifestPath(t, e)
     {
         return "" + this.GetPatchSaveDir() + t + "/Mount/" + e
     }
-    GetDiffFilePath(t, e, s, r)
+    GetDiffFilePath(t, e, r, s)
     {
-        return "" + this.GetPatchSaveDir() + t + `/Diff/${s}/${e}/` + r
+        return "" + this.GetPatchSaveDir() + t + `/Diff/${r}/${e}/` + s
     }
     GetTotalAndFreeSpace(t)
     {

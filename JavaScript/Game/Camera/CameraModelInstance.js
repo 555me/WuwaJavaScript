@@ -570,7 +570,8 @@ this.GQf]); this.GQf = -1; this.RyC = 0)
     }
     Init()
     {
-        this.CameraName !== CameraModel_1.MAIN_CAMERA && (this.UL0 = Global_1.Global.CharacterController.SpawnPlayerCameraManager());
+        var t;
+        this.CameraName !== CameraModel_1.MAIN_CAMERA && (this.UL0 = Global_1.Global.CharacterController.SpawnPlayerCameraManager(); this.UL0) && (t = this.UL0.GetComponentByClass(UE.AkComponent.StaticClass()); this.UL0.K2_DestroyComponent(t));
         this.SeparateCameraLayout = new SeparateCameraLayout(this);
         this.CameraName === CameraModel_1.MAIN_CAMERA ? this.SeparateCameraLayout.SetViewInfo(Vector2D_1.Vector2D.Create(0, 0), Vector2D_1.Vector2D.Create(1, 1), !1) : this.SeparateCameraLayout.SetViewInfo(Vector2D_1.Vector2D.Create(1, 0), Vector2D_1.Vector2D.Create(0, 1), !1);
         this.Che = EntitySystem_1.EntitySystem.Create(SequenceCamera_1.SequenceCamera, CAMERA_TICK_PRIORITY, this), EntitySystem_1.EntitySystem.Init(this.Che), EntitySystem_1.EntitySystem.Start(this.Che), EntitySystem_1.EntitySystem.Activate(this.Che), EntitySystem_1.EntitySystem.PostActive(this.Che);

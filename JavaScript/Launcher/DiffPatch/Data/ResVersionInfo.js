@@ -180,7 +180,7 @@ class RoleVoiceItemVersionInfo extends OptionalDownloadVersionInfo
     }
     GetResType()
     {
-        return "RoleVoice"
+        return "RoleVoice/" + this.PackKey
     }
     GetVersionRecordKey()
     {

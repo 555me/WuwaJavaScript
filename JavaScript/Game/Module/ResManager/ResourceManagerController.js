@@ -76,8 +76,9 @@ class ResourceManagerController extends ControllerBase_1.ControllerBase
     }
     static VXf(e)
     {
+        var t;
         this.aGf += e;
-        this.aGf >= CUE_BLOCK_PUSH_TIME && (this.aGf = 0; e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3)) && 0 <= (e = this.GetMapBlockFromPosition(ModelManager_1.ModelManager.GameModeModel.MapId, e?.ActorLocationProxy)) && e !== this.r7f && (this.r7f = e; this.PushCurBlock([e], "地块改变定时推送"), ResourceUpdateManager_1.ResourceDiffUpdaterManager.UpdateCurrentBlockIds([e]))
+        this.aGf >= CUE_BLOCK_PUSH_TIME && (this.aGf = 0; e = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity?.Entity?.GetComponent(3)) && (0 <= (t = this.GetMapBlockFromPosition(ModelManager_1.ModelManager.GameModeModel.MapId, e?.ActorLocationProxy)) && t !== this.r7f && (this.r7f = t; this.PushCurBlock([t], "地块改变定时推送"), ResourceUpdateManager_1.ResourceDiffUpdaterManager.UpdateCurrentBlockIds([t])); t = e.ActorLocationProxy, ResourceUpdateManager_1.ResourceDiffUpdaterManager.UpdatePositions(ModelManager_1.ModelManager.GameModeModel.MapId, t.X, t.Y, t.Z))
     }
     static PushCurBlock(e, t)
     {

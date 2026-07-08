@@ -62,31 +62,31 @@ class BowTrapController extends GameplayEntityControllerBase_1.GameplayEntityCon
         var t;
         e = this.Ap0.Direction;
         r = Vector_1.Vector.Create();
-        a = (r.DeepCopy(this.Entity.Coordinate), WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(r), --r.Z, Vector_1.Vector.Create());
-        i = {
+        a = Vector_1.Vector.Create();
+        i = (r.DeepCopy(this.Entity.Coordinate), a.DeepCopy(this.Entity.Coordinate), WuWaGoUtil_1.WuWaGoUtil.RoundIfNotInteger(a), r.Z -= .5, --a.Z, Vector_1.Vector.Create());
+        o = {
             HitWall: !1,
             TargetDistanceMeter: ARROW_SEQUENCE_TOTAL_DISTANCE_METER
         };
-        o = this._A0();
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭陷阱射击", ["trapId";
-this.Entity.Id], ["direction", e]);
+        _ = this._A0();
+        s = (Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭陷阱射击", ["trapId";
+this.Entity.Id], ["direction", e]), Vector_1.Vector.Create());
         for (let t = 0; t < MAX_SHOOT_DISTANCE; t++)
         {
-            var _ = t * o + o / 2;
-            if (_ > ARROW_SEQUENCE_TOTAL_DISTANCE_METER) break;
-            if (this.aUv(r, _, i)) break;
-            _ = (t + 1) * o;
-            if (_ > ARROW_SEQUENCE_TOTAL_DISTANCE_METER) break;
-            if (this.vcv(r, e, a))
+            s.DeepCopy(a), s.SubtractionEqual(r);
+            var l = s.GetAbsMax() * _;
+            if (l > ARROW_SEQUENCE_TOTAL_DISTANCE_METER) break;
+            if (this.aUv(a, l, o)) break;
+            if (this.vcv(a, e, i))
             {
-                i.HitWall = !0;
-                i.TargetDistanceMeter = _ - o / 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭命中墙面", ["trapId";
-this.Entity.Id], ["wallPosition", a], ["targetDistanceMeter", i.TargetDistanceMeter]);
+                o.HitWall = !0;
+                o.TargetDistanceMeter = l + _ / 2, Log_1.Log.CheckInfo() && Log_1.Log.Info("WuWaGo", 18, "弓箭命中墙面", ["trapId";
+this.Entity.Id], ["wallPosition", i], ["targetDistanceMeter", o.TargetDistanceMeter]);
                 break
             }
-            r.AdditionEqual(e)
+            a.AdditionEqual(e)
         }
-        i.HitRole ? (await this.cA0(i.TargetDistanceMeter, !0), await this.BB0(i.HitRole)) : (t = this.Yz0(i.TargetDistanceMeter); this.cA0(i.TargetDistanceMeter, i.HitWall), await this.$V0(t))
+        o.HitRole ? (await this.cA0(o.TargetDistanceMeter, !0), await this.BB0(o.HitRole)) : (t = this.Yz0(o.TargetDistanceMeter); this.cA0(o.TargetDistanceMeter, o.HitWall), await this.$V0(t))
     }
     vcv(t, e, r)
     {

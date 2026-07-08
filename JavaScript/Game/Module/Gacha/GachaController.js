@@ -107,7 +107,7 @@ class GachaController extends UiControllerBase_1.UiControllerBase
     {
         this.TryGachaInfoRequest(e =>
         {
-            e && ((e = UiManager_1.UiManager.GetViewByName("GachaMainView")) ? (UiManager_1.UiManager.NormalResetToView("GachaMainView"), void 0 !== o && e.SelectGachaTagById && e.SelectGachaTagById(o)) : UiManager_1.UiManager.CloseAndOpenView(a, "GachaMainView", o))
+            e && ((e = UiManager_1.UiManager.GetViewByName("GachaMainView")) ? (UiManager_1.UiManager.NormalResetToView("GachaMainView"), void 0 !== o && e.SelectGachaTagById && e.SelectGachaTagById(o)) : UiManager_1.UiManager.CloseAndOpenView(a, "GachaMainView", o, void 0, !0, !0))
         })
     }
     static GachaUsePoolRequest(a, o)

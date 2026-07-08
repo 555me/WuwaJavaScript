@@ -106,6 +106,10 @@ this.xM0()])
     {
         this.DM0.ClearPreview()
     }
+    HideAttrChangeFx()
+    {
+        this.DM0.HideAllChangeFx()
+    }
 }
 exports.KurotatoCommonPopupPanel = KurotatoCommonPopupPanel;
 class CostInfoItem extends UiPanelBase_1.UiPanelBase

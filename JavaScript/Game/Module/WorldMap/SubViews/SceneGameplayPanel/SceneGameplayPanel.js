@@ -104,7 +104,7 @@ class SceneGameplayPanel extends WorldMapSecondaryUiLayoutA_1.WorldMapSecondaryU
     }
     OnShowWorldMapSecondaryUi(e)
     {
-        e ? (this.u2o = e; this.LayoutContext.MarkItem = e; this.SetSpriteByPath(this.u2o.IconPath; this.GetSprite(0), !1); this.Ymt = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e.MarkConfig.RelativeId); this.Ymt || (this.Ymt = new LevelPlay_1.LevelPlayInfo(e.MarkConfig.RelativeId); this.Ymt.InitConfig(), ModelManager_1.ModelManager.LevelPlayModel.InstShareLevelPlayFirstList.includes(this.Ymt.Id) && this.Ymt.UpdateFirstPass(!0)); this.IRe = void 0; this.nFo = 1 === this.u2o?.MarkConfig?.RelativeSubType || 2 === this.u2o?.MarkConfig?.RelativeSubType; this.SHe(); this.l_i(); this.hFo()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 17, "玩法弹窗打开错误，地图标记不存在")
+        e ? (this.u2o = e; this.LayoutContext.MarkItem = e; this.SetSpriteByPath(this.u2o.IconPath; this.GetSprite(0), !1); this.Ymt = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e.MarkConfig.RelativeId); this.Ymt || (this.Ymt = new LevelPlay_1.LevelPlayInfo(e.MarkConfig.RelativeId); this.Ymt.InitConfig()), ModelManager_1.ModelManager.LevelPlayModel.InstShareLevelPlayFirstList.includes(this.Ymt.Id) && this.Ymt.UpdateFirstPass(!0); this.IRe = void 0; this.nFo = 1 === this.u2o?.MarkConfig?.RelativeSubType || 2 === this.u2o?.MarkConfig?.RelativeSubType; this.SHe(); this.l_i(); this.hFo()) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneGameplay", 17, "玩法弹窗打开错误，地图标记不存在")
     }
     OnCloseWorldMapSecondaryUi()
     {

@@ -47,9 +47,13 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         this.TI0 = 1;
         this.mtv = [];
         this.$pt = void 0;
+        this.Pxv = !0;
         this.oAC = () =>
         {
-            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView")
+            ModelManager_1.ModelManager.SheriffModel.ClearShopRedDot(), UiManager_1.UiManager.OpenView("SheriffShopView", void 0, (e, t) =>
+            {
+                e && UiManager_1.UiManager.GetViewByName("WorldMapView")?.AddChildViewById(t)
+            })
         };
         this.nAc = (e, t, i) =>
         {
@@ -125,18 +129,29 @@ class SheriffMapPanel extends WorldMapExtraUiPanel_1.WorldMapExtraUiPanel
         this.Zb0 = e =>
         {
             var t;
-            e = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e).MarkId;
-            const i = this.ExtraUiPanelComponent.WorldMapUiComponent.Map?.GetMarkItem(49, e);
-            i ? (t = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(this.ExtraUiPanelComponent.WorldMapUiComponent.Map, i)) ? (TrackHelper_1.TrackHelper.SetMarkItemTrack(i, () =>
+            i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e).MarkId;
+            a = this.ExtraUiPanelComponent.WorldMapUiComponent.Map?.GetMarkItem(49, i);
+            a ? ModelManager_1.ModelManager.SheriffModel.CheckInBehaviorTreeRange(e) ? ((t = ModelManager_1.ModelManager.MapModel.GetCurTrackMark()) && ControllerHolder_1.ControllerHolder.MapController.RequestTrackMapMark(
+            {
+                MarkType: t.MarkType,
+                MarkId: t.MarkId,
+                Track: !1
+            }), ModelManager_1.ModelManager.SheriffModel.IsBehaviorTreeTracking(e) || TrackHelper_1.TrackHelper.SetMarkItemTrack(a, () =>
             {
                 this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
-            }), t instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem && (ControllerHolder_1.ControllerHolder.MapController.RequestTeleportToTargetByTemporaryTeleport(t.TeleportId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt)), t instanceof ConfigMarkItem_1.ConfigMarkItem && (ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(t.MarkConfigId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt))) : UiManager_1.UiManager.ResetToBattleView(e =>
+            }), UiManager_1.UiManager.ResetToBattleView(e =>
             {
-                ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_17"), TrackHelper_1.TrackHelper.SetMarkItemTrack(i, () =>
-                {
-                    this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
-                })
-            }) : Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "获取不到异常事件标记", ["MarkId", e])
+                ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_23")
+            })) : (t = MarkUiUtils_1.MarkUiUtils.FindNearbyValidGotoMark(this.ExtraUiPanelComponent.WorldMapUiComponent.Map, a)) ? (TrackHelper_1.TrackHelper.SetMarkItemTrack(a, () =>
+            {
+                this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
+            }), t instanceof TemporaryTeleportMarkItem_1.TemporaryTeleportMarkItem && (ControllerHolder_1.ControllerHolder.MapController.RequestTeleportToTargetByTemporaryTeleport(t.TeleportId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt)), t instanceof ConfigMarkItem_1.ConfigMarkItem && (ControllerHolder_1.ControllerHolder.WorldMapController.TryTeleport(t.MarkConfigId), EventSystem_1.EventSystem.Once(EventDefine_1.EEventName.TeleportComplete; this.Ilt))) : (TrackHelper_1.TrackHelper.SetMarkItemTrack(a, () =>
+            {
+                this.ExtraUiPanelComponent.WorldMapUiComponent?.UpdateMarkItems()
+            }), UiManager_1.UiManager.ResetToBattleView(e =>
+            {
+                ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsByTextId("FunctionMap_Content_17")
+            })) : Log_1.Log.CheckError() && Log_1.Log.Error("Sheriff", 87, "获取不到异常事件标记", ["MarkId", i])
         };
         this.Ilt = () =>
         {
@@ -227,14 +242,16 @@ this.BI0()])
             case this.mtv.length = 0:
                 var t = ModelManager_1.ModelManager.SheriffModel.GetAnomalyProgress();
                 this.aEv(0, "SP_IconMapMonster", "FunctionMap_Content_1", t.CompletedCount, t.TotalCount);
+                this.Pxv || this.Axv();
                 break;
             case 1:
                 var i;
                 t = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.TI0, 1);
                 a = ModelManager_1.ModelManager.SheriffModel.GetQuestState(this.TI0, 2);
                 0 < t.TotalList.length && (i = t.TotalList.length - t.UnFinishList.length; this.aEv(1, "SP_IconMap_Task_10_UI", "FunctionMap_Content_5", i, t.TotalList.length)), 0 < a.TotalList.length && (i = a.TotalList.length - a.UnFinishList.length; this.aEv(2, "SP_IconMap_Task_02_UI", "FunctionMap_Content_6", i, a.TotalList.length));
-                this.hEv(t, a)
+                this.Pxv || this.hEv(t, a)
         }
+        this.Pxv = !1;
         this.MI0?.RefreshByData(this.mtv);
         this.$pt?.PlayOrReplaySequenceByName("Switch");
         this.GetUiNiagara(10)?.ActivateSystem(!0)
@@ -248,6 +265,16 @@ this.BI0()])
             TabIcon: ConfigManager_1.ConfigManager.UiResourceConfig.GetResourcePath(t),
             TabTxt: StringUtils_1.StringUtils.Format(i, a.toString(), r.toString()),
             IsFinished: r <= a
+        })
+    }
+    Axv()
+    {
+        var e = ModelManager_1.ModelManager.SheriffModel.GetTargetAnomalyMarkId();
+        0 !== e && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.WorldMapNavigate,
+        {
+            MarkId: e,
+            MarkType: 49,
+            Focal: !1
         })
     }
     hEv(t, i)
@@ -335,12 +362,26 @@ this.BI0()])
     }
     OnClickMarkItem(e)
     {
-        return 49 === e.MarkType ? (AudioSystem_1.AudioSystem.PostEvent("play_ui_skyeye_button_npc_click"); e = ConfigManager_1.ConfigManager.SheriffConfig.GetAnomalyConfigByMarkId(e.MarkId); e = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(e.Id); this.GI0(e); this.ClickMarkItemRet.IsExtraUiLogic = !0; this.ClickMarkItemRet.IsNeedSelected = !1) : (this.ClickMarkItemRet.IsExtraUiLogic = !1; this.ClickMarkItemRet.IsNeedSelected = !0);
-        this.ClickMarkItemRet
+        var t = e.MarkType;
+        if (49 === t)
+        {
+            AudioSystem_1.AudioSystem.PostEvent("play_ui_skyeye_button_npc_click");
+            t = ConfigManager_1.ConfigManager.SheriffConfig.GetAnomalyConfigByMarkId(e.MarkId);
+            const i = ModelManager_1.ModelManager.SheriffModel.GetAnomalyInfo(t.Id);
+            this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.IsInternalSecondaryUiOpen() ? this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.CloseUi(() =>
+            {
+                this.GI0(i)
+            }, !0) : this.GI0(i);
+            this.ClickMarkItemRet.IsExtraUiLogic = !0;
+            this.ClickMarkItemRet.IsNeedSelected = !1
+        }
+        else this.ClickMarkItemRet.IsExtraUiLogic = !1;
+        this.ClickMarkItemRet.IsNeedSelected = !0;
+        return this.ClickMarkItemRet
     }
     OnClickEmpty(e)
     {
-        return !this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.IsSecondaryUiOpening || !!this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.CheckSecondaryUiIsOpen(WorldMapDefine_1.ESecondaryPanel.SheriffCriminalPanel)
+        return !this.ExtraUiPanelComponent.WorldMapUiComponent?.SecondaryUiComponent.IsSecondaryUiOpening
     }
     GI0(e)
     {

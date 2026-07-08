@@ -86,6 +86,14 @@ class WuWaGoRole extends WuWaGoBaseUnit_1.WuWaGoBaseUnit
         var t = this.ActorInner?.CapsuleComponent;
         return t?.IsValid() ? t.GetScaledCapsuleHalfHeight() : 0
     }
+    GetActorEnableCollision()
+    {
+        return this.ActorInner?.GetActorEnableCollision() ?? !1
+    }
+    SetActorEnableCollision(t)
+    {
+        this.ActorInner?.SetActorEnableCollision(t)
+    }
     RegisterAttackHitListener(t)
     {
         WuWaGoFactory_1.WuWaGoFactory.RegisterAttackHitListener(this.ActorInner, t)
@@ -201,7 +209,7 @@ this.Id], ["InitPosition", i]), !1)
     {
         var i = i ?? ModelManager_1.ModelManager.WuWaGoModel?.GetGridById(this.ts0);
         e = t?.Id ?? WuWaGoDefine_1.INVALID_UNIT_ID;
-        this.ts0 !== e && this.MarkRollbackDirty(), i && i !== t && i.SetOccupiedUnit();
+        this.ts0 !== e && this.MarkRollbackDirty(), i && i !== t && i.OccupiedUnitId === this.Id && i.SetOccupiedUnit();
         this.ts0 = e, t && (this.SetCoordinate(t.Coordinate); t.SetOccupiedUnit(this.Id)), i !== t && this.Vk0(i, t)
     }
     SetHp(t)

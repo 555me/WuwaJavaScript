@@ -27,6 +27,8 @@ class SheriffMainProxy
         this.CurQuestionIndex = 0;
         this.QuestionCount = 0;
         this.NeedRemainHoverItem = !1;
+        this.GamepadHoverIndex = -1;
+        this.ConfirmClueIndex = -1;
         this.QuestionIds = [];
         this.QuestionConfigRecord = new Map;
         this.ClueRecordsMap = new Map;
@@ -108,8 +110,13 @@ class SheriffMainProxy
     ClickClueDetail(t)
     {
         this.NeedRemainHoverItem = !0;
+        this.ConfirmClueIndex = this.GamepadHoverIndex;
         this.CurrentClickedClueIndex = t;
         this.OnCheckClueDetailCallback?.()
+    }
+    OnHoverClue(t)
+    {
+        this.GamepadHoverIndex = t
     }
     CloseClueDetail()
     {
@@ -145,7 +152,7 @@ class SheriffMainProxy
     }
     DoAfterAnalysisClueLogic(t, i)
     {
-        this.SetNeedHintToggle(!1), t ? (this.NeedRemainHoverItem = !0; this.ClueRecordsMap.delete(this.GetCurQuestionIndex()); this.OnAnalysisClueEndCallback?.(!1)) : void 0 !== i?.EndingId ? (this.EndingConfigCache = i; this.OnConclusionInfoCallback?.()) : (this.QuestionIds.push(i.NextQuestionId); this.CurQuestionIndex++; this.OnAnalysisClueEndCallback?.(!0))
+        this.SetNeedHintToggle(!1), t ? (this.NeedRemainHoverItem = !0; this.ConfirmClueIndex = this.GamepadHoverIndex; this.ClueRecordsMap.delete(this.GetCurQuestionIndex()); this.OnAnalysisClueEndCallback?.(!1)) : void 0 !== i?.EndingId ? (this.EndingConfigCache = i; this.OnConclusionInfoCallback?.()) : (this.QuestionIds.push(i.NextQuestionId); this.CurQuestionIndex++; this.OnAnalysisClueEndCallback?.(!0))
     }
     RestartGameplay()
     {

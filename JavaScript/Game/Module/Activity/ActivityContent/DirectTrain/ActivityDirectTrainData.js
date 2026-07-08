@@ -48,20 +48,11 @@ class ActivityDirectTrainData extends ActivityData_1.ActivityBaseData
     }
     IsShowRedDot()
     {
-        return !this.GetExDataFinishShowState() && !this.HaveDisplayedGotoRedDot && this.IsUnLock()
+        return !1
     }
     get RedPointShowState()
     {
-        if (!this.CheckIfInShowTime()) return !1;
-        try
-        {
-            return this.IsShowRedDot()
-        }
-        catch (t)
-        {
-            return t instanceof Error && Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("Activity", 37, "[Activity] 活动红点异常", t, ["id";
-this.Id], ["error", t.message]), !1
-        }
+        return !1
     }
     GetExDataFinishShowState()
     {

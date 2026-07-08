@@ -11,6 +11,8 @@ TimerSystem_1 = require("../../../Core/Timer/TimerSystem");
 IAction_1 = require("../../../UniverseEditor/Interface/IAction");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
+EARLY_OPEN_FADE_OUT_TIME_FLAG = .6;
+EARLY_OPEN_FADE_OUT_TIME_TOLERANCE = 1e-4;
 class SpecialTransitionController extends ControllerBase_1.ControllerBase
 {
     static IsTeleportPbLoadingMode(e)
@@ -20,6 +22,11 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase
     static HasScreenEffectFadeIn(e)
     {
         return !!e?.Axd?.uT0
+    }
+    static ShouldOpenSpecialTransitionEarly(e)
+    {
+        e = e?.Axd?.jxd?.Wxd;
+        return void 0 !== e && Math.abs(e - EARLY_OPEN_FADE_OUT_TIME_FLAG) < EARLY_OPEN_FADE_OUT_TIME_TOLERANCE
     }
     static async OpenSpecialTransitionLoadingByFadeScreen(a, o, t)
     {
@@ -60,30 +67,30 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase
             await this.OpenSpecialTransitionLoading(n, !0), t && t()
         }
     }
-    static async OpenSpecialTransitionLoadingByTeleportPb(e, i)
+    static async OpenSpecialTransitionLoadingByTeleportPb(e, i, a, o)
     {
-        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在") : (e = this.Grv(e), await this.OpenSpecialTransitionLoading(e, !1), i && i())
+        ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "OpenSpecialTransitionLoadingByTeleportPb打开失败，params已存在") : (e = this.Grv(e), await this.OpenSpecialTransitionLoading(e, !1, a, o), i && i())
     }
     static async OpenSpecialTransitionLoadingByConfig(e, i)
     {
         ModelManager_1.ModelManager.SpecialTransitionModel.GetSpecialTransitionParams() ? Log_1.Log.CheckError() && Log_1.Log.Error("Loading", 87, "OpenSpecialTransitionLoadingByConfig打开失败，params已存在") : (e = this.uuv(e), await this.OpenSpecialTransitionLoading(e, !1), i && i())
     }
-    static async OpenSpecialTransitionLoading(e, i)
+    static async OpenSpecialTransitionLoading(e, i, a, o)
     {
         if (ModelManager_1.ModelManager.SpecialTransitionModel.SetSpecialTransitionParams(e))
             if (void 0 !== e.LoadingType) this.YD0(e, i);
             else
             {
-                var a = e.FlowParams.FadeInEffect;
-                o = (this.zD0(a), a?.FadeOutTime);
-                const t = new CustomPromise_1.CustomPromise;
+                var t = e.FlowParams.FadeInEffect;
+                n = (this.zD0(t), t?.FadeOutTime);
+                const r = new CustomPromise_1.CustomPromise;
                 ControllerHolder_1.ControllerHolder.LevelLoadingController.OpenLoading(20, 6, void 0, () =>
                 {
                     Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:打开SpecialTransitionView(完成)");
-                    t.SetResult()
+                    r.SetResult()
                 }, e);
-                this.JD0(a, o);
-                this.rOd(e), i && this.CloseSpecialTransitionLoading(), await t.Promise
+                t = this.JD0(t, n);
+                this.rOd(e), i && this.CloseSpecialTransitionLoading(), await r.Promise, o && o(), a && t && await t.Promise
             }
     }
     static async YD0(e, i)
@@ -103,10 +110,15 @@ class SpecialTransitionController extends ControllerBase_1.ControllerBase
     }
     static JD0(e, i)
     {
-        e && !e.ScreenEffect && void 0 !== i && ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "SpecialTransition", () =>
+        if (e && !e.ScreenEffect && void 0 !== i)
         {
-            Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:进入效果：黑幕淡出(完成)")
-        }, i)
+            const a = new CustomPromise_1.CustomPromise;
+            return ControllerHolder_1.ControllerHolder.LevelLoadingController.CloseLoading(0, "SpecialTransition", () =>
+            {
+                Log_1.Log.CheckInfo() && Log_1.Log.Info("Loading", 87, "SpecialTransition:进入效果：黑幕淡出(完成)");
+                a.SetResult()
+            }, i), a
+        }
     }
     static rOd(e)
     {

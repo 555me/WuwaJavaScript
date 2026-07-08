@@ -81,7 +81,7 @@ class DollGrabMachineView extends UiTickViewBase_1.UiTickViewBase
         };
         this.UU0 = e =>
         {
-            UiManager_1.UiManager.IsViewOpen("DollGrabMachineSeltView") && UiManager_1.UiManager.CloseView("DollGrabMachineSeltView");
+            UiManager_1.UiManager.IsViewOpen("DollGrabMachineSeltView") && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[OnDollGrabMachineStartCoolDown] Close DollGrabMachineSeltView"), UiManager_1.UiManager.CloseView("DollGrabMachineSeltView"));
             var t = ConfigManager_1.ConfigManager.TextConfig.GetMultiTextByKey("Btn_GrabDoll_Text");
             this.TU0?.SetText(t ?? "抓取");
             this.TU0?.SetUIActive(!0);
@@ -127,16 +127,17 @@ class DollGrabMachineView extends UiTickViewBase_1.UiTickViewBase
             }
             UiManager_1.UiManager.IsViewOpen("DollGrabFloatCountDownView") && UiManager_1.UiManager.CloseView("DollGrabFloatCountDownView");
             this.PNp?.SetUIActive(!1);
+            this.cG0?.SetSelfInteractive(!1);
             2 === this.hW0 && this.ufv?.HideBattleVisibleChildView(), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode && this.cPv()
         };
         this.dG0 = () =>
         {
-            UiManager_1.UiManager.IsViewOpen("DollGrabMachineSeltView") && UiManager_1.UiManager.CloseView("DollGrabMachineSeltView"), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.TU0, "Btn_GrabDoll_Text"); this.TU0?.SetUIActive(!0); this.r_v(2); this.cG0?.SetSelfInteractive(!1), UiManager_1.UiManager.OpenView("DollGrabEndlessStartView")) : (this.TU0?.SetUIActive(!1); this.r_v(0); this.AU0?.SetUIActive(!0));
+            UiManager_1.UiManager.IsViewOpen("DollGrabMachineSeltView") && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("DollGrabMachine", 93, "[OnDollGrabMachineRestart] Close DollGrabMachineSeltView"), UiManager_1.UiManager.CloseView("DollGrabMachineSeltView")), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? (LguiUtil_1.LguiUtil.SetLocalTextNew(this.TU0, "Btn_GrabDoll_Text"); this.TU0?.SetUIActive(!0); this.r_v(2); this.cG0?.SetSelfInteractive(!1), UiManager_1.UiManager.OpenView("DollGrabEndlessStartView")) : (this.TU0?.SetUIActive(!1); this.r_v(0); this.AU0?.SetUIActive(!0); this.cG0?.SetSelfInteractive(!0));
             this.o_v(!1)
         };
         this.mG0 = e =>
         {
-            switch (e)
+            if (ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsGameplayReady) switch (e)
             {
                 case 1:
                 case 4:
@@ -161,14 +162,7 @@ class DollGrabMachineView extends UiTickViewBase_1.UiTickViewBase
         this.GU0 = (e, t) =>
         {
             var i = new ItemHintViewNew_1.ItemHintViewNewData;
-            t = ConfigManager_1.ConfigManager.RewardConfig.GetDropPackagePreview(t);
-            if (t && 0 < t.size)
-                for (var [s, n] of t) this.zuo.push(
-                {
-                    ItemId: s,
-                    Count: n
-                });
-            UiManager_1.UiManager.IsViewOpen("ItemHintViewNew") || (i.CheckPriorNext = () => 0 < this.zuo.length; i.ShiftPriorItem = () =>
+            this.zuo.push(...t), UiManager_1.UiManager.IsViewOpen("ItemHintViewNew") || (i.CheckPriorNext = () => 0 < this.zuo.length; i.ShiftPriorItem = () =>
             {
                 var e = this.zuo.shift();
                 t = new ItemHintDefines_1.ItemRewardInfo;

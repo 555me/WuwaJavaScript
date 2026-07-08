@@ -90,6 +90,10 @@ this.LevelName], ["Visible", t], ["NeedHidden", e], ["Reason", s]), t ? (this.On
     {
         return this.InteractionActor
     }
+    SetStreamingPriority(t)
+    {
+        this.LevelStreamingDynamic?.IsValid() && this.LevelStreamingDynamic.SetPriority(t)
+    }
     GetAllActorsInLevel()
     {
         var t;

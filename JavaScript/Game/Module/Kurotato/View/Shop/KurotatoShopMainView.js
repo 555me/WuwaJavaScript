@@ -73,7 +73,8 @@ class KurotatoShopMainView extends UiViewBase_1.UiViewBase
         };
         this.tNo = () =>
         {
-            this.I$p()
+            this.I$p();
+            for (const e of this.UdC?.GetLayoutItemList() ?? []) e.RefreshHoldNum()
         };
         this.DUv = () =>
         {
@@ -195,6 +196,7 @@ this.BH1])
     }
     OnBeforeShow()
     {
+        this.OcC.HideAttrChangeFx();
         this.HcC()
     }
     kdC()
@@ -241,7 +243,8 @@ this.BH1])
     Ldm()
     {
         var e = ModelManager_1.ModelManager.KurotatoModel;
-        this.GetText(3).SetText(e.BattleData.GetBatch() + "/" + e.BattleData.GetMaxBatch())
+        t = this.GetText(3);
+        e.GetIsSpecialWave() ? t.ShowTextNew("Kurotato_Special_Boss") : t.SetText(e.BattleData.GetBatch() + "/" + e.BattleData.GetMaxBatch())
     }
     qdC()
     {
@@ -283,40 +286,23 @@ this.BH1])
         t = ConfigManager_1.ConfigManager.KurotatoConfig;
         r = e.GetCurLevelId();
         i = e.BattleData.GetBatch();
-        t = t.GetWaveByLevelId(r) ?? [];
-        const o = i + 1;
-        r = t.find(e => e.Wave === o);
-        r = !!r && this.T$p(r, 3);
-        this.GetItem(11).SetUIActive(r);
-        r = e.GetIsNextWaveSpecial();
-        this.GetItem(15).SetUIActive(r);
+        r = t.GetWaveByLevelId(r) ?? [];
+        const o = e.GetNextWaveNum() || i + 1;
+        i = r.find(e => e.Wave === o);
+        t = !!i && t.WaveHasRiskType(i, 3);
+        i = e.GetIsNextWaveSpecial();
         let a = 0;
-        for (const n of t)
-            if (!(n.Wave <= i) && n.IsPowerWave)
+        for (const n of r)
+            if (!(n.Wave < o) && n.IsPowerWave)
             {
                 a = n.Wave;
                 break
-            } this.GetItem(16).SetUIActive(a === i + 1);
-        this.GetItem(10).SetUIActive(a > i + 1), a > i + 1 && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "PrefabTextItem_3621275509_Text", a.toString())
-    }
-    T$p(e, t)
-    {
-        var r = ConfigManager_1.ConfigManager.KurotatoConfig;
-        for (const a of e.MonsterSpawnGroup)
-        {
-            var i = r.GetSpawnById(a);
-            if (i)
-                for (const n of i.MonsterIds)
-                {
-                    var o = r.GetMonsterConfigById(n);
-                    if (o)
-                    {
-                        o = r.GetMonsterTypeById(o.MonsterType);
-                        if (o && o.RiskType === t) return !0
-                    }
-                }
-        }
-        return !1
+            } e = a === o;
+        r = a > o;
+        this.GetItem(15).SetUIActive(i);
+        this.GetItem(11).SetUIActive(!i && t);
+        this.GetItem(16).SetUIActive(!i && !t && e);
+        this.GetItem(10).SetUIActive(!i && !t && !e && r), r && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(12), "PrefabTextItem_3621275509_Text", a.toString())
     }
     hD0(e)
     {

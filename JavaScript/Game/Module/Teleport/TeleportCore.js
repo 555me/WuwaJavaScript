@@ -69,7 +69,7 @@ class TeleportCore extends TeleportContextHolder_1.TeleportContextHolder
         ModelManager_1.ModelManager.TeleportModel.IsSkillBlocked = !0;
         var t = ModelManager_1.ModelManager.SceneTeamModel.GetCurrentEntity;
         if (e ? (o = this.l4f()?.GetComponent(252); this.Ulm(e, o)) : (o = t?.Entity?.GetComponent(1); this.Ulm(e, o)); this.Dlm(!1); this.EmitTeleportStartEvent(t?.Entity), ModelManager_1.ModelManager.GameModeModel.AddLoadMapHandle("TeleportPlayerWithLoading"); ModelManager_1.ModelManager.GameModeModel.LoadingPhase = 3, await this.TeleportContext.TeleportTransitionHelper.PlayTeleportTransition(), TeleportMisc_1.TeleportMisc.BackToGameIfTargetPositionInvalid(ModelManager_1.ModelManager.TeleportModel.TargetPosition; this.TeleportContext.ClientReason)) return !1;
-        LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "Teleport");
+        this.TeleportContext.Seamless && this.TeleportContext.ForceInGameLoadMode ? LoadModeManager_1.LoadModeManager.SetLoadModeByReason("ForceInGame", "Teleport") : LoadModeManager_1.LoadModeManager.SetLoadModeByReason("Loading", "Teleport");
         ModelManager_1.ModelManager.GameModeModel.LoadingPhase = 4;
         this.EmitTeleportOpenLoadingEndEvent(t?.Entity), e || this.TeleportContext.Seamless || (EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnChangeRole; this.xie); this.xie());
         var o = !this.TeleportContext.Seamless || Info_1.Info.IsLowMemoryDevice;

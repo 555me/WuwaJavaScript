@@ -535,7 +535,7 @@ this.Cfc], ["gravity", e]), new Promise(i =>
             {
                 this.TLc = [e, t, e - 1, t, e, t - 1, e - 1, t - 1];
                 var _ = this.izs(i, e, t);
-                r = (this.rzs(this.qUi; this.TLc, _), 0 !== a && void 0 !== this.HUi);
+                r = (this.rzs(this.qUi; this.TLc, _), 0 !== a && void 0 !== a && void 0 !== this.HUi && ModelManager_1.ModelManager.MapModel.CheckUnlockMultiMapIds(a));
                 if (r)
                 {
                     this.rzs(this.GUi; this.TLc, _);

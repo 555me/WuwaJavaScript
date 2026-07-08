@@ -34,13 +34,6 @@ class BabelTowerHardLevelInfoViewNew extends UiViewBase_1.UiViewBase
             this.z50?.Refresh();
             this.YGl?.SetRoleDetailBtnVisible(!0)
         };
-        this.VQ0 = e =>
-        {
-            this.PGd && (this.PGd.RoleList = e);
-            this.z50?.RefreshPanel();
-            this.YGl?.RefreshTeamRole();
-            this.HQ0()
-        };
         this.jQ0 = () =>
         {
             this.YGl?.RefreshTeamRole()
@@ -114,7 +107,6 @@ this.wcg]]
         this.z50 = new BabelTowerHardLevelRoleTeamPanel_1.BabelTowerHardLevelRoleTeamPanel, await this.z50.CreateByActorAsync(this.GetItem(6).GetOwner());
         this.z50.SetUiActive(!1);
         this.z50.OnRefreshCallBack = this.jQ0;
-        this.z50.OnTeamSelectComplete = this.VQ0;
         this.z50.OnSelectModeChange = this.fof;
         this.z50.OnPanelClose = this.Btv;
         this.YGl?.SetRoleDetailBtnVisible(!1)
@@ -139,9 +131,9 @@ this.wcg]]
             if (e)
             {
                 var i = e.VX_;
-                s = e.ajC;
-                if (0 !== i.length && i.length === s.length)
-                    for (let e = 0; e < i.length; e++) t.SetRoleSkillBranchGamePlayCache(i[e], s[e], "BabelTower")
+                a = e.ajC;
+                if (0 !== i.length && i.length === a.length)
+                    for (let e = 0; e < i.length; e++) t.SetRoleSkillBranchGamePlayCache(i[e], a[e], "BabelTower")
             }
         }
     }
@@ -149,11 +141,6 @@ this.wcg]]
     {
         var e;
         this.PGd && (this.e60(); this.ch_(); this.YGl?.SetLevelInfo(this.PGd); this.z50?.SetLevelInfo(this.PGd); this.z50?.Refresh(); e = !ConfigManager_1.ConfigManager.BabelTowerConfig.GetBabelTowerLevelConfig(this.PGd.BabelTowerLevelId)?.IsDifficult; this.GetButton(7)?.RootUIComp.SetUIActive(!e))
-    }
-    HQ0()
-    {
-        this.z50?.SetUiActive(!1);
-        this.GetItem(4)?.SetUIActive(!0)
     }
     e60()
     {

@@ -52,7 +52,7 @@ class AudioSystem
         else
         {
             var s = await this.a8.GetAudioEvent(e);
-            if (s)
+            if (s && s.IsValid())
             {
                 var
                 {
@@ -80,7 +80,7 @@ class AudioSystem
                     {
                         StopWhenOwnerDestroyed: u = !1
                     } = i;
-                    t = s.PostOnActor(o, r, n, u)
+                    t = s.PostOnActor(o.IsValid() ? o : void 0, r, n, u)
                 }
                 else
                 {
@@ -89,10 +89,10 @@ class AudioSystem
                     {
                         StopWhenOwnerDestroyed: d = !1
                     } = i;
-                    t = s.PostOnComponent(o, r, n, d)
+                    t = s.PostOnComponent(o.IsValid() ? o : void 0, r, n, d)
                 }
                 if (t !== INVALID_PLAYING_ID) return "play_external_vo_subtitle_assist" === a && Log_1.Log.CheckInfo() && Log_1.Log.Info("Audio", 56, "[Core.AudioSystem] EndOfEvent 回调注册", ["PlayingId", t], ["Event", e]), t;
-                Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56, "[Core.AudioSystem] PostEvent 执行失败", ["Event", e], ["Target", void 0 === o ? "Global" : o instanceof UE.TransformDouble ? o.ToString() : o.GetName()], ["Args", i], ["Reason", "SoundEngine 内部异常"])
+                Log_1.Log.CheckError() && Log_1.Log.Error("Audio", 56, "[Core.AudioSystem] PostEvent 执行失败", ["Event", e], ["Target", void 0 === o ? "Global" : o instanceof UE.TransformDouble ? o.ToString() : o.IsValid() ? o.GetName() : "InValid Object"], ["Args", i], ["Reason", "SoundEngine 内部异常"])
             }
         }
     }

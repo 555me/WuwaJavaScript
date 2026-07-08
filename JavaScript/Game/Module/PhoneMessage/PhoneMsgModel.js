@@ -192,40 +192,40 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
         0 < e.pIc.length && EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneHaveMsgToRemove);
         this.UpdateNewPartnerAndSpeakerSet(e.dy0)
     }
-    AddMessages(e; t = void 0; i = !0)
+    AddMessages(e; t = void 0; i = !0; r = !0)
     {
-        let r = i;
-        s = 0;
-        for (const g of e)
+        let s = i;
+        o = 0;
+        for (const l of e)
         {
-            var o = g.v9n;
-            n = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(o);
-            if (n)
+            var n = l.v9n;
+            a = ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(n);
+            if (a)
             {
-                var a = new PhoneSystemDefine_1.PhoneMsgShortMsgData(o);
-                h = (this.Id2ShortMessagesDict.set(o, a); a.IsRead = g.qSs; a.IsReceived = g.Gaf; a.LatestProgress = g.Oaf; a.UnLockTime = g.yzs, ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(o));
-                f = Number(MathUtils_1.MathUtils.LongToBigInt(a.UnLockTime));
-                _ = (!a.IsRead && 1 === h.TipType && f > s && (s = f), g.to1);
-                for (const l of Object.keys(_))
+                var h = new PhoneSystemDefine_1.PhoneMsgShortMsgData(n);
+                f = (this.Id2ShortMessagesDict.set(n, h); h.IsRead = l.qSs; h.IsReceived = l.Gaf; h.LatestProgress = l.Oaf; h.UnLockTime = l.yzs, ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(n));
+                _ = Number(MathUtils_1.MathUtils.LongToBigInt(h.UnLockTime));
+                u = (!h.IsRead && 1 === f.TipType && _ > o && (o = _), l.to1);
+                for (const d of Object.keys(u))
                 {
-                    var u = _[l];
-                    a.SelectedOptionsDict.set(Number(l), u)
+                    var g = u[d];
+                    h.SelectedOptionsDict.set(Number(d), g)
                 }
-                h = n.WhichChat;
-                switch (this.ChatPartnerIdList.includes(h) || this.ChatPartnerIdList.push(h); this.ChatPartnerId2ShortMessagesIdsDict.has(h) ? (f = this.ChatPartnerId2ShortMessagesIdsDict.get(h)).includes(o) || f.push(o) : this.ChatPartnerId2ShortMessagesIdsDict.set(h, [o]), t)
+                f = a.WhichChat;
+                switch (this.ChatPartnerIdList.includes(f) || this.ChatPartnerIdList.push(f); this.ChatPartnerId2ShortMessagesIdsDict.has(f) ? (_ = this.ChatPartnerId2ShortMessagesIdsDict.get(f)).includes(n) || _.push(n) : this.ChatPartnerId2ShortMessagesIdsDict.set(f, [n]), t)
                 {
                     case Protocol_1.Aki.Protocol.Qaf.Proto_None:
                         Log_1.Log.CheckError() && Log_1.Log.Error("PhoneSystem", 43, "短信通知原因为Proto_None, 请联系后端");
-                        r = !1;
+                        s = !1;
                         break;
                     case Protocol_1.Aki.Protocol.Qaf.Proto_QuestFix:
                     case Protocol_1.Aki.Protocol.Qaf.Proto_ActionRevert:
-                        r = !1
+                        s = !1
                 }
-                r && n.TipType && ((1 === n.TipType ? this.CurrentToBeNotifiedMsgInSmallHeadQueue : this.CurrentToBeNotifiedMsgArray).push(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNewPhoneMsgNeedShowTips))
+                s && a.TipType && ((1 === a.TipType ? this.CurrentToBeNotifiedMsgInSmallHeadQueue : this.CurrentToBeNotifiedMsgArray).push(n), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnNewPhoneMsgNeedShowTips))
             }
         }
-        this.SetLatestShortMsgTime(s), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgAdd, 0);
+        r && this.SetLatestShortMsgTime(o), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnPhoneMsgAdd, 0);
         this.SortChatPartnerAndMessages()
     }
     SortChatPartnerAndMessages()
@@ -435,7 +435,7 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
         r = new PhoneSystemDefine_1.ShortMessageDisplayData(i);
         e = (r.ReadIndex = this.CoverServerProgressToReadIndex(e.LatestProgress); r.OptionSelectedMap = new Map(e.SelectedOptionsDict); r.IsReceivedReward = e.IsReceived; r.ChatDataList.length = 0, ConfigManager_1.ConfigManager.PhoneMsgConfig.GetPhoneMsgConfig(i));
         i = ConfigManager_1.ConfigManager.FlowConfig.GetFlowStateActions(e.FlowParam[0], Number(e.FlowParam[1]), Number(e.FlowParam[2]));
-        return i && ((t = i.find(e => "SetPlotMode" === e.Name)) && (t = t.Params; this.Lkf(t, r)), (t = i.find(e => "ShowTalk" === e.Name)) && (i = t.Params, r.InitTalkItemData(i), await this.adv(i); this.wkf(i, e, r)), r.IsJumpToFirstOption && 0 === r.OptionSelectedMap.size && (r.ReadIndex = r.ChatDataList.length - 1); r.ReadIndex = MathCommon_1.MathCommon.Clamp(r.ReadIndex, -1, r.ChatDataList.length - 1)), r
+        return i && ((t = i.find(e => "SetPlotMode" === e.Name)) && (t = t.Params; this.Lkf(t, r)), (t = i.find(e => "ShowTalk" === e.Name)) && (i = t.Params, r.InitTalkItemData(i), await this.adv(i); this.wkf(i, e, r)), (r.IsJumpToFirstOption && 0 === r.OptionSelectedMap.size || !r.IsLastOption()) && (r.ReadIndex = r.ChatDataList.length - 1); r.ReadIndex = MathCommon_1.MathCommon.Clamp(r.ReadIndex, -1, r.ChatDataList.length - 1)), r
     }
     async GetLastChatTextByShortMsgId(e; t = 0)
     {
@@ -828,17 +828,22 @@ class PhoneMsgModel extends ModelBase_1.ModelBase
         if (!t) return !1;
         e = ModelManager_1.ModelManager.PhoneMsgModel.GetAllPhoneMsgShortMsgDataByChatPartnerId(e);
         if (!e) return !1;
-        for (const r of e)
-            if (!this.IsThisMessageCanShow(r.ShortMsgId)) return !1;
-        e = t.IsGroupChat ? PhoneSystemDefine_1.GROUP_CHAT_FILTER_ID : t.TypeFilter;
-        e = this.Z80(e);
         let i = !1;
-        for (const s of t.RegionFilterList)
-            if (this.Z80(s))
+        for (const s of e)
+            if (this.IsThisMessageCanShow(s.ShortMsgId))
             {
                 i = !0;
                 break
-            } return e && i
+            } if (!i) return !1;
+        e = t.IsGroupChat ? PhoneSystemDefine_1.GROUP_CHAT_FILTER_ID : t.TypeFilter;
+        e = this.Z80(e);
+        let r = !1;
+        for (const o of t.RegionFilterList)
+            if (this.Z80(o))
+            {
+                r = !0;
+                break
+            } return e && r
     }
     IsThisMessageCanShow(e)
     {

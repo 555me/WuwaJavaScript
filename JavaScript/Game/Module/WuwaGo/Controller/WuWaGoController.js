@@ -8,6 +8,7 @@ const CustomPromise_1 = require("../../../../Core/Common/CustomPromise");
 Log_1 = require("../../../../Core/Common/Log");
 WuWaGoLevelCsvByKey_1 = require("../../../../Core/Define/ConfigQuery/WuWaGoLevelCsvByKey");
 ControllerBase_1 = require("../../../../Core/Framework/ControllerBase");
+TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 Rotator_1 = require("../../../../Core/Utils/Math/Rotator");
 Transform_1 = require("../../../../Core/Utils/Math/Transform");
 Vector_1 = require("../../../../Core/Utils/Math/Vector");
@@ -60,6 +61,14 @@ class WuWaGoController extends ControllerBase_1.ControllerBase
     static IsRollbackAvailable()
     {
         return WuWaGoController.jn0?.IsRollbackAvailable() ?? !1
+    }
+    static IsDamageBatchActive()
+    {
+        return WuWaGoController.jn0?.IsDamageBatchActive() ?? !1
+    }
+    static CanUsePlayTip()
+    {
+        return WuWaGoController.jn0?.CanUsePlayTip() ?? !1
     }
     static SetMainControlInputAccepting(o)
     {
@@ -176,6 +185,10 @@ WuWaGoController.EndGameplay = o =>
 };
 WuWaGoController.G3p = o =>
 {
-    o === WuWaGoController.k3p && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnViewShow, WuWaGoController.G3p); WuWaGoController.k3p = void 0, WuWaGoController.q3p?.SetResult(); WuWaGoController.q3p = void 0)
+    o === WuWaGoController.k3p && (EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnViewShow, WuWaGoController.G3p); WuWaGoController.k3p = void 0, TimerSystem_1.TimerSystem.Delay(() =>
+    {
+        WuWaGoController.q3p?.SetResult();
+        WuWaGoController.q3p = void 0
+    }, 2e3))
 };
 //# sourceMappingURL=WuWaGoController.js.map

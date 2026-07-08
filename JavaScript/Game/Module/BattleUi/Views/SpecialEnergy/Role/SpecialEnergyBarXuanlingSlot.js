@@ -23,15 +23,14 @@ class SpecialEnergyBarXuanlingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     RefreshBarPercent(e = !1)
     {
         var r = this.PercentMachine.GetCurPercent();
-        t = this.GetKeyEnable();
         for (let t = 0; t < this.SlotItemList.length; t++)
         {
-            var _ = this.SlotItemList[t];
-            s = Math.max(0, Math.min(1, r));
-            s = this.GSv(s);
-            _.UpdatePercentWithFullEffect(s, s, e)
+            var s = this.SlotItemList[t];
+            i = Math.max(0, Math.min(1, r));
+            i = this.GSv(i);
+            s.UpdatePercentWithFullEffect(i, i, e)
         }
-        this.KeyItem?.RefreshKeyEnable(t, e)
+        this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), e)
     }
     GSv(t)
     {
@@ -40,19 +39,20 @@ class SpecialEnergyBarXuanlingSlot extends SpecialEnergyBarSlot_1.SpecialEnergyB
     }
     GetKeyEnable()
     {
-        return !((this.AttributeComponent?.GetCurrentValue(this.AttributeId) ?? 0) <= 0) && super.GetKeyEnable()
+        return (this.C1v || !((this.AttributeComponent?.GetCurrentValue(this.AttributeId) ?? 0) <= 0)) && super.GetKeyEnable()
     }
     SetKeyActionBySpEnergy(t; e = !1)
     {
         if (this.C1v !== t || e)
         {
             const r = (this.C1v = t) ? KEY_ACTION_SP_ENERGY_FULL : KEY_ACTION_SP_ENERGY_NOT_FULL;
-            e = this.Config.KeyInfoList.map(t => (
+            t = this.Config.KeyInfoList.map(t => (
             {
                 Action: r,
                 ActionType: t.ActionType
             }));
-            this.KeyItem?.SwitchToKeyInfoList(e)
+            this.KeyItem?.SwitchToKeyInfoList(t);
+            this.KeyItem?.RefreshKeyEnable(this.GetKeyEnable(), e)
         }
     }
 }

@@ -371,7 +371,7 @@ class AreaTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem]]
+        this.ComponentRegisterInfos = [[0, UE.UITexture], [1, UE.UIText], [2, UE.UIItem], [3, UE.UIItem]]
     }
     OnStart()
     {
@@ -392,6 +392,8 @@ class AreaTitleItem extends SyncGridProxyAbstract_1.SyncGridProxyAbstract
             }
         }
         e = this.GetText(1);
+        e.SetChangeColor(!t.IsUnlock, e.changeColor);
+        e = this.GetTexture(0);
         e.SetChangeColor(!t.IsUnlock, e.changeColor);
         this.GetItem(2).SetUIActive(!t.IsUnlock);
         this.GetItem(3).SetUIActive(i)

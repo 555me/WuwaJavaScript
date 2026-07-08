@@ -64,6 +64,8 @@ class WorldMapModel extends ModelBase_1.ModelBase
         this.WorldExtraUiCount = 0;
         this.AreaMarkProgressVisible = !0;
         this.IsCanAutoPilotTrack = !0;
+        this.IsMapRangeVisible = !0;
+        this.IsMultiMapVisible = !0;
         this.p3o = void 0;
         this.GEr = Info_1.Info.IsPlayInEditor;
         this.iMd = (e, t) =>
@@ -142,7 +144,9 @@ class WorldMapModel extends ModelBase_1.ModelBase
         this.NDl.clear();
         this.FDl.clear();
         this.WorldExtraUiCount = 0;
-        this.IsCanAutoPilotTrack = !0, MapLogger_1.MapLogger.Clear(), !0
+        this.IsCanAutoPilotTrack = !0;
+        this.IsMapRangeVisible = !0;
+        this.IsMultiMapVisible = !0, MapLogger_1.MapLogger.Clear(), !0
     }
     OnLeaveLevel()
     {

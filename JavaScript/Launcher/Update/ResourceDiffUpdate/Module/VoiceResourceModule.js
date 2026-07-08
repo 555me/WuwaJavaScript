@@ -7,12 +7,14 @@ exports.VoiceResourceModule = void 0;
 const ResPackageInfo_1 = require("../../../DiffPatch/Data/ResPackageInfo");
 DiffUpdate_1 = require("../../../DiffPatch/Update/DiffUpdate");
 UpdateEvent_1 = require("../../../DiffPatch/Update/UpdateEvent");
+VideoResUpdate_1 = require("../../../DiffPatch/Update/VideoResUpdate");
 UrlPrefixDownload_1 = require("../../../Download/UrlPrefixDownload");
 LanguageUpdateManager_1 = require("../../LanguageUpdateManager");
 LauncherLanguageLib_1 = require("../../../Util/LauncherLanguageLib");
 LauncherLog_1 = require("../../../Util/LauncherLog");
 PackSelectionTypes_1 = require("../PackSelectionTypes");
 ResourceDiffUpdater_1 = require("../Updater/ResourceDiffUpdater");
+Platform_1 = require("../../../Platform/Platform");
 BaseResourceModule_1 = require("./BaseResourceModule");
 class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
 {
@@ -26,43 +28,45 @@ class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
         o = new ResourceDiffUpdater_1.ResourceUpdateViewAgent;
         r = new ResourceDiffUpdater_1.ResourceDiffUpdateUiEvent;
         o = (r.InitEvent(o), "VoiceLanguageManifestUpdater");
-        n = new UpdateEvent_1.UpdateReportEvent(o);
-        a = new DiffUpdate_1.DiffUpdate(e, a, r, n, !0, DiffUpdate_1.EUpdateType.IndependentLang);
-        let t = !0;
+        t = new UpdateEvent_1.UpdateReportEvent(o);
+        a = new DiffUpdate_1.DiffUpdate(e, a, r, t, !0, DiffUpdate_1.EUpdateType.IndependentLang);
+        let n = !0;
         try
         {
             var i = await a.HasContentOnRemote();
-            (t = await a.DownloadManifests(i)) || LauncherLog_1.LauncherLog.Info("DownloadManifests failed", ["Updater", o]), (t = await a.ResolveManifests()) || LauncherLog_1.LauncherLog.Info("ResolveManifests failed", ["Updater", o])
+            (n = await a.DownloadManifests(i)) || LauncherLog_1.LauncherLog.Info("DownloadManifests failed", ["Updater", o]), (n = await a.ResolveManifests()) || LauncherLog_1.LauncherLog.Info("ResolveManifests failed", ["Updater", o])
         }
         catch (e)
         {
-            t = !1, e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("analysis language manifests exception.", e, ["Updater", o]) : LauncherLog_1.LauncherLog.Error("analysis language manifests exception.", ["error", e])
+            n = !1, e instanceof Error ? LauncherLog_1.LauncherLog.ErrorWithStack("analysis language manifests exception.", e, ["Updater", o]) : LauncherLog_1.LauncherLog.Error("analysis language manifests exception.", ["error", e])
         }
-        return t
+        return n
     }
     ClassifyPacks(e; a = 0)
     {
         var o, r;
-        n = new Set(LauncherLanguageLib_1.LauncherLanguageLib.GetUsedAudioCodes());
-        t = [];
-        let i = 0n;
+        t = new Set(LauncherLanguageLib_1.LauncherLanguageLib.GetUsedAudioCodes());
+        n = !VideoResUpdate_1.VideoResUpdate.GetIsSeparateVideo() || Platform_1.Platform.IsCloudGame();
+        i = [];
+        let c = 0n;
         for ([o, r] of ResPackageInfo_1.ResPackageInfo.RoleVoiceInfos)
         {
-            var c = this.m_v(o);
-            if (n.has(c) || r.ResourceVersionInfo.RecordVersion)
+            if (!n)
             {
-                var [c] = r.AnalyzeRequireFiles();
-                let e = 0n;
-                for (const s of c) e += s.Size;
-                t.push(r), i += e
+                var s = this.m_v(o);
+                if (!t.has(s) && !r.ResourceVersionInfo.RecordVersion) continue
             }
+            var [s] = r.AnalyzeRequireFiles();
+            let e = 0n;
+            for (const f of s) e += f.Size;
+            i.push(r), c += e
         }
-        return LauncherLog_1.LauncherLog.Info("RoleVoice package 分类完成", ["usedAudioCodes", [...n].join(",")], ["count", t.length], ["totalSize", Number(i / PackSelectionTypes_1.MB_SIZE) + " MB"]),
+        return LauncherLog_1.LauncherLog.Info("RoleVoice package 分类完成", ["downloadAll", n], ["usedAudioCodes", [...t].join(",")], ["count", i.length], ["totalSize", Number(c / PackSelectionTypes_1.MB_SIZE) + " MB"]),
         {
-            minPacks: t,
-            maxPacks: t,
-            minSize: i,
-            maxSize: i
+            minPacks: i,
+            maxPacks: i,
+            minSize: c,
+            maxSize: c
         }
     }
     GetLocalSize(e)
@@ -91,8 +95,8 @@ class VoiceResourceModule extends BaseResourceModule_1.BaseResourceModule
         r && ([, , , , , , , r] = r.AnalyzeRequireFiles(), a += r);
         for ([, o] of this.d_v(e))
         {
-            var [, , , , , , , n] = o.AnalyzeRequireFiles();
-            a += n
+            var [, , , , , , , t] = o.AnalyzeRequireFiles();
+            a += t
         }
         return a
     }

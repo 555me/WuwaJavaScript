@@ -86,8 +86,7 @@ class KurotatoBossTrackedMarker extends UiPanelBase_1.UiPanelBase
     OnAfterShow()
     {
         super.OnAfterShow();
-        this.AnimSequencePlayer.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close");
-        this.AnimSequencePlayer.PlayOrReplaySequenceByName("Start")
+        this.InRange ? this.SetUiActive(!1) : (this.AnimSequencePlayer?.IsPlayingSequence("Close") && this.AnimSequencePlayer.StopSequenceByKey("Close"); this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Start"))
     }
     OnBeforeShow()
     {
@@ -114,9 +113,9 @@ class KurotatoBossTrackedMarker extends UiPanelBase_1.UiPanelBase
     }
     DelayRecycle()
     {
-        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoBossTrackedMarker.DelayRecycle"); this.AnimSequencePlayer.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
-        else if (this.AnimSequencePlayer.IsPlayingSequence("Close")) return;
-        this.AnimSequencePlayer.PlayOrReplaySequenceByName("Close")
+        if (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Kurotato", 86, "KurotatoBossTrackedMarker.DelayRecycle"); this.AnimSequencePlayer?.IsPlayingSequence("Start")) this.AnimSequencePlayer.StopSequenceByKey("Start");
+        else if (this.AnimSequencePlayer?.IsPlayingSequence("Close")) return;
+        this.AnimSequencePlayer?.PlayOrReplaySequenceByName("Close")
     }
     OnTick(t)
     {

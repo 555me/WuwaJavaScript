@@ -45,11 +45,6 @@ class BabelTowerSettlementView extends UiViewBase_1.UiViewBase
         this.CCc = void 0;
         this.avc = 0;
         this.Sai = 0;
-        this.xDv = () =>
-        {
-            var e;
-            this.Pe && (e = BabelTowerController_1.BabelTowerController.GetBabelTowerData().IsRankImproved(this.Pe.LevelId); this.GetButton(22)?.RootUIComp.SetUIActive(e))
-        };
         this.PRc = () =>
         {
             var e = new BabelTowerSettlementDeTermLayoutItem_1.BabelTowerSettlementDeTermLayoutItem;
@@ -87,10 +82,6 @@ class BabelTowerSettlementView extends UiViewBase_1.UiViewBase
             };
             UiManager_1.UiManager.OpenView("BabelTowerItemInfoView", e)
         };
-        this.Nnv = () =>
-        {
-            UiManager_1.UiManager.OpenView("BabelTowerRankView", BabelTowerController_1.BabelTowerController.ActivityId)
-        };
         this.tv1 = () =>
         {
             this.iv1()
@@ -98,13 +89,12 @@ class BabelTowerSettlementView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIArtText], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UITexture], [9, UE.UIVerticalLayout], [10, UE.UIHorizontalLayout], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIVerticalLayout], [17, UE.UIButtonComponent], [18, UE.UIItem], [19, UE.UIButtonComponent], [20, UE.UIButtonComponent], [21, UE.UIItem], [22, UE.UIButtonComponent], [23, UE.UIText]];
+        this.ComponentRegisterInfos = [[0, UE.UIArtText], [1, UE.UISprite], [2, UE.UIText], [3, UE.UIText], [4, UE.UIText], [5, UE.UIArtText], [6, UE.UIItem], [7, UE.UITexture], [8, UE.UITexture], [9, UE.UIVerticalLayout], [10, UE.UIHorizontalLayout], [11, UE.UIHorizontalLayout], [12, UE.UIItem], [13, UE.UIItem], [14, UE.UIButtonComponent], [15, UE.UIText], [16, UE.UIVerticalLayout], [17, UE.UIButtonComponent], [18, UE.UIItem], [19, UE.UIButtonComponent], [20, UE.UIButtonComponent], [21, UE.UIItem], [22, UE.UIItem], [23, UE.UIText]];
         this.BtnBindInfo = [[14;
 this.T_c], [17;
 this.xco], [19;
 this.HQ1], [20;
-this.$Q1], [22;
-this.Nnv]]
+this.$Q1]]
     }
     OnBeforeCreate()
     {
@@ -133,11 +123,15 @@ this.Nnv]]
     }
     OnAddEventListener()
     {
-        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.tv1), EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo; this.xDv)
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.OnFirstShare; this.tv1)
     }
     OnRemoveEventListener()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.tv1), EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.BabelTowerRefreshLevelInfo; this.xDv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.OnFirstShare; this.tv1)
+    }
+    static axv(e, i)
+    {
+        return !(i <= 0) && (e <= 0 || i < e)
     }
     b_c()
     {
@@ -234,8 +228,8 @@ this.Nnv]]
         }
         else this.GetVerticalLayout(9).RootUIComp.SetUIActive(!1);
         await this.tFe.RefreshByDataAsync(i.TeamRoleIdList);
-        r = BabelTowerController_1.BabelTowerController.GetBabelTowerData().IsRankImproved(i.LevelId);
-        this.GetButton(22)?.RootUIComp.SetUIActive(r)
+        r = BabelTowerSettlementView.axv(i.OldLevelRank, i.NewLevelRank) || BabelTowerSettlementView.axv(i.OldTotalRank, i.NewTotalRank);
+        this.GetItem(22)?.SetUIActive(r)
     }
     iv1()
     {

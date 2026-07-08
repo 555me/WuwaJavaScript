@@ -126,9 +126,9 @@ e.GetViewId()]), e.OpenPromise && e.OpenPromise.SetResult(!0), e.ClosePromise ||
         e.ClosePromise = void 0, Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseViewAsync]关闭界面成功", ["界面名称", r.Name], ["ViewId";
 e.GetViewId()]), !0 === e.Info?.IsFullScreen ? cpp_1.FKuroPerfSightHelper.EndExtTag(`UiViewInFullScreen[${e.Info.Name}]`) : !1 === e.Info?.IsFullScreen && cpp_1.FKuroPerfSightHelper.EndExtTag(`UiViewInWindow[${e.Info.Name}]`), !0
     }
-    static CloseAndOpenView(i, a; e = void 0, r; n = !0)
+    static CloseAndOpenView(i, a; e = void 0, r; n = !0; o = !1)
     {
-        UiManager.CloseAndOpenViewAsync(i, a, e, n).then(() =>
+        UiManager.CloseAndOpenViewAsync(i, a, e, n, o).then(() =>
         {
             r?.(!0)
         }; e =>
@@ -136,10 +136,10 @@ e.GetViewId()]), !0 === e.Info?.IsFullScreen ? cpp_1.FKuroPerfSightHelper.EndExt
             e instanceof Error ? Log_1.Log.CheckError() && Log_1.Log.ErrorWithStack("UiCore", 16, "[CloseAndOpenView]流程执行异常", e, ["error", e.message], ["closeViewName", i], ["openViewName", a]) : Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenView]流程执行异常", ["closeViewName", i], ["openViewName", a], ["error", e]), r?.(!1)
         })
     }
-    static async CloseAndOpenViewAsync(e, i, a; r = !0)
+    static async CloseAndOpenViewAsync(e, i, a; r = !0; n = !1)
     {
-        var n, o;
-        return UiConfig_1.UiConfig.TryGetViewInfo(i).Type !== UiLayerType_1.ELayerType.Normal ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]非栈容器的界面不允许使用该接口"), !1) : (n = UiManager.GCr(e)) ? (o = !!a && a?.IsMultipleView, UiManager.iVe(i, o, a) ? ((o = UiManager.BCr(i, a)).OpenParam = a; a = UiManager.bCr.get(UiLayerType_1.ELayerType.Normal), r && (r = o.GetViewId() - 1, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.CloseAndOpenRedirectToCs, e, i, r)), await a.CloseAndOpenNewAsync(n, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行成功", ["closeViewName", e], ["openViewName", i]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行失败, 不满足界面打开条件", ["closeViewName", e], ["openViewName", i]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]未找到待关闭界面", ["closeViewName", e]), !1)
+        var o;
+        return UiConfig_1.UiConfig.TryGetViewInfo(i).Type !== UiLayerType_1.ELayerType.Normal ? (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]非栈容器的界面不允许使用该接口"), !1) : (n = UiManager.GCr(e, n)) ? (o = !!a && a?.IsMultipleView, UiManager.iVe(i, o, a) ? ((o = UiManager.BCr(i, a)).OpenParam = a; a = UiManager.bCr.get(UiLayerType_1.ELayerType.Normal), r && (r = o.GetViewId() - 1, EventCSharpBridge_1.EventCSharpBridge.Emit(EventDefine_1.EEventName.CloseAndOpenRedirectToCs, e, i, r)), await a.CloseAndOpenNewAsync(n, o), Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行成功", ["closeViewName", e], ["openViewName", i]), !0) : (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiCore", 16, "[CloseAndOpenView]流程执行失败, 不满足界面打开条件", ["closeViewName", e], ["openViewName", i]), !1)) : (Log_1.Log.CheckError() && Log_1.Log.Error("UiCore", 16, "[CloseAndOpenViewAsync]未找到待关闭界面", ["closeViewName", e]), !1)
     }
     static async PreOpenViewAsync(e; i = !0)
     {
@@ -295,11 +295,19 @@ e.GetViewId()]), !0 === e.Info?.IsFullScreen ? cpp_1.FKuroPerfSightHelper.EndExt
     {
         UiManager.bCr.get(UiLayerType_1.ELayerType.Float).StartWaitingNormalView()
     }
-    static GCr(e)
+    static GCr(i; e = !1)
     {
-        e = this.Ncr.get(e);
-        if (e && 0 !== e.size)
-            for (const i of e.values()) return i
+        i = this.Ncr.get(i);
+        if (i && 0 !== i.size)
+        {
+            if (e)
+            {
+                let e = void 0;
+                for (const a of i.values()) e = a;
+                return e
+            }
+            for (const r of i.values()) return r
+        }
     }
     static async Initialize()
     {

@@ -13,7 +13,6 @@ ResourceSystem_1 = require("../../../../Core/Resource/ResourceSystem");
 TimerSystem_1 = require("../../../../Core/Timer/TimerSystem");
 MathUtils_1 = require("../../../../Core/Utils/MathUtils");
 IElevatorMoveStrategy_1 = require("./IElevatorMoveStrategy");
-ELEVATOR_SEQUENCE_TAG = new UE.FName("Elevator");
 SEQUENCE_TIME_EPSILON = .001;
 class ElevatorSequenceMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveStrategyBase
 {
@@ -24,10 +23,10 @@ class ElevatorSequenceMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveS
         this.Av0 = void 0;
         this.Uv0 = 0;
         this.Dv0 = 0;
-        this.xv0 = UE.NewArray(UE.Actor);
         this.qv0 = void 0;
         this.Gv0 = [];
         this.Ov0 = 0;
+        this.dxv = void 0;
         this.Nv0 = !1;
         this.Vv0 = 0
     }
@@ -72,18 +71,37 @@ class ElevatorSequenceMoveStrategy extends IElevatorMoveStrategy_1.ElevatorMoveS
         var e = Math.abs(this.Dv0 - this.Uv0);
         return e > CommonDefine_1.THOUSAND ? CommonDefine_1.THOUSAND : e
     }
+    Qxv(e)
+    {
+        var t;
+        i = this.Pv0?.SequencePlayer;
+        i && ((t = new UE.MovieSceneSequencePlaybackParams).Time = e; t.PositionType = 1; t.UpdateMethod = 1; i.SetPlaybackPosition(t))
+    }
+    Xxv(e)
+    {
+        if (e)
+        {
+            var t = e.GetAllSpawnedObjects();
+            if (t)
+                for (let e = 0; e < t.Num(); e++)
+                {
+                    var i = t.Get(e);
+                    i?.IsValid() && i instanceof UE.Actor && i.K2_DestroyActor()
+                }
+        }
+    }
     Xv0(e)
     {
         var t;
-        this.Pv0 && this.Av0 ? (e = e * MathUtils_1.MathUtils.MillisecondToSecond) <= 0 || (t = Math.abs(this.Dv0 - this.Uv0), e + SEQUENCE_TIME_EPSILON >= t ? this.Uv0 = this.Dv0 : (t = this.Dv0 > this.Uv0 ? 1 : -1; this.Uv0 += e * t); this.Pv0.SequencePlayer?.PlayToSeconds(this.Uv0)) : (this.Uv0 = this.Dv0, Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "TickSequenceMove: ElevatorSequenceActor 或 ElevatorSequence 异常丢失", ["EntityConfigId";
+        this.Pv0 && this.Av0 ? (e = e * MathUtils_1.MathUtils.MillisecondToSecond) <= 0 || (t = Math.abs(this.Dv0 - this.Uv0), e + SEQUENCE_TIME_EPSILON >= t ? this.Uv0 = this.Dv0 : (t = this.Dv0 > this.Uv0 ? 1 : -1; this.Uv0 += e * t); this.Qxv(this.Uv0)) : (this.Uv0 = this.Dv0, Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "TickSequenceMove: ElevatorSequenceActor 或 ElevatorSequence 异常丢失", ["EntityConfigId";
 this.Ctx.EntityConfigId]))
     }
     ey0(e)
     {
         var t;
         this.Uv0 = this.Dv0;
-        this.Pv0?.SequencePlayer?.PlayToSeconds(this.Dv0);
-        this.Nv0 && (this.Nv0 = !1; t = this.ry0(); this.Uv0 = t; this.Dv0 = this.Vv0; this.Pv0?.SequencePlayer?.PlayToSeconds(t), !this.Zv0(this.Uv0; this.Dv0)) || e()
+        this.Qxv(this.Dv0);
+        this.Nv0 && (this.Nv0 = !1; t = this.ry0(); this.Uv0 = t; this.Dv0 = this.Vv0; this.Qxv(t), !this.Zv0(this.Uv0; this.Dv0)) || e()
     }
     ny0(e)
     {
@@ -124,11 +142,6 @@ this.Dv0]), !1)
         var e;
         return this.Pv0?.SequencePlayer ? ((e = this.Pv0.SequencePlayer.GetEndTime()).Time.FrameNumber.Value + e.Time.SubFrame) * e.Rate.Denominator / e.Rate.Numerator : 0
     }
-    hy0(e)
-    {
-        var t = this.Gv0[this.Ctx.CurFloor - 1];
-        if (t) return this.sy0(e, t)
-    }
     ly0()
     {
         if (this.Pv0)
@@ -146,18 +159,19 @@ this.Dv0]), !1)
     }
     Kv0()
     {
-        if (this.Ov0 += 1; this.Pv0)
+        if (this.mxv(); this.Ov0 += 1; this.Pv0)
         {
-            this.Pv0.SequencePlayer?.Stop();
-            const e = this.Pv0;
+            var e = this.Pv0.SequencePlayer;
+            e?.Stop();
+            this.Xxv(e);
+            const t = this.Pv0;
             TimerSystem_1.TimerSystem.Next(() =>
             {
-                ActorSystem_1.ActorSystem.Put("GamePlayElevatorComponent.ReleaseElevatorSequenceActor", e)
+                ActorSystem_1.ActorSystem.Put("GamePlayElevatorComponent.ReleaseElevatorSequenceActor", t)
             });
             this.Pv0 = void 0
         }
-        this.Av0 = void 0;
-        this.xv0.Empty()
+        this.Av0 = void 0
     }
     _y0(t)
     {
@@ -181,14 +195,25 @@ this.Ctx.EntityConfigId])
             if (this.Kv0(); this.Av0 = e; this.Pv0 = ActorSystem_1.ActorSystem.Get(UE.LevelSequenceActor.StaticClass(), new UE.TransformDouble, void 0, !1), !this.Pv0) return Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "获取LevelSequenceActor失败", ["EntityConfigId";
 this.Ctx.EntityConfigId]), !1;
             this.Pv0.SetSequence(e);
-            this.ly0();
-            this.xv0.Add(this.Ctx.ActorComp.Owner);
-            this.Pv0.SetBindingByTag(ELEVATOR_SEQUENCE_TAG; this.xv0, !1);
-            this.xv0.Empty();
-            this.Uv0 = this.hy0(e) ?? this.ry0();
-            this.Pv0.SequencePlayer?.PlayToSeconds(this.Uv0)
+            this.ly0()
         }
         return !0
+    }
+    gxv(e)
+    {
+        this.mxv();
+        const t = this.Ctx.Entity.GetComponent(178);
+        var i;
+        t ? t.AllActorReady ? e() : (Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "Sequence电梯引用Actor未全部就绪, 等待加载完成", ["EntityConfigId";
+this.Ctx.EntityConfigId]); this.dxv = i = () =>
+        {
+            t.AllActorReady && (this.mxv(), e())
+        }, t.AddOnRefActorReadyCallback(i)) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "Sequence电梯不存在SceneItemReferenceComponent", ["EntityConfigId";
+this.Ctx.EntityConfigId])
+    }
+    mxv()
+    {
+        this.dxv && (this.Ctx.Entity.GetComponent(178)?.RemoveOnRefActorReadyCallback(this.dxv); this.dxv = void 0)
     }
     jv0()
     {
@@ -213,23 +238,33 @@ this.Ctx.EntityConfigId], ["ExpectedFloor", i], ["ActualFloor", t[e].Floor]))
         else Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "UseFloorSeqMarkMapping开启但SceneItemReferenceComponent映射配置缺失", ["EntityConfigId";
 this.Ctx.EntityConfigId])
     }
-    $v0(t)
+    $v0(i)
     {
-        const i = this.Ctx.CurFloor;
-        o = this.Gv0[i - 1];
-        o ? this._y0(e =>
+        const o = this.Ctx.CurFloor;
+        r = this.Gv0[o - 1];
+        r ? this._y0(e =>
         {
-            this.uy0(e) && (void 0 === (e = this.sy0(e, o)) ? Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "JumpElevatorSequenceToInitFloor Mark配置非法", ["EntityConfigId";
-this.Ctx.EntityConfigId], ["Mark", o]) : (this.Uv0 = e; this.Dv0 = e; this.Pv0.SequencePlayer?.PlayToSeconds(e), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "JumpElevatorSequenceToInitFloor 完成", ["EntityConfigId";
-this.Ctx.EntityConfigId], ["InitFloor", i], ["TargetTime", e]))), t?.()
+            if (this.uy0(e))
+            {
+                const t = this.sy0(e, r);
+                void 0 === t ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "JumpElevatorSequenceToInitFloor Mark配置非法", ["EntityConfigId";
+this.Ctx.EntityConfigId], ["Mark", r]), i?.()) : this.gxv(() =>
+                {
+                    this.Uv0 = t;
+                    this.Dv0 = t;
+                    this.Qxv(t), Log_1.Log.CheckInfo() && Log_1.Log.Info("SceneItem", 79, "JumpElevatorSequenceToInitFloor 完成", ["EntityConfigId";
+this.Ctx.EntityConfigId], ["InitFloor", o], ["TargetTime", t]), i?.()
+                })
+            }
+            else i?.()
         }) : (Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 79, "JumpElevatorSequenceToInitFloor 找不到初始楼层对应Mark", ["EntityConfigId";
-this.Ctx.EntityConfigId], ["InitFloor", i]), t?.())
+this.Ctx.EntityConfigId], ["InitFloor", o]), i?.())
     }
     Rb0(e, t)
     {
         this.Gv0[e - 1] ? this._y0(e =>
         {
-            this.uy0(e) && t()
+            this.uy0(e) && this.gxv(t)
         }) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 79, "电梯楼层-SeqMark映射缺少目标楼层Mark", ["EntityConfigId";
 this.Ctx.EntityConfigId], ["CurFloor";
 this.Ctx.CurFloor], ["TargetFloor", e], ["FloorSeqMarkCount";

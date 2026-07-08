@@ -158,7 +158,9 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
         this.M9s = () =>
         {
             this.uId()
-        }
+        };
+        this.fxv = void 0;
+        this.Cxv = void 0
     }
     OnInit()
     {
@@ -220,7 +222,9 @@ this.UTu]), AudioSystem_1.AudioSystem.SetSwitch("role_interact_water"; this.UTu;
             {
                 let e = this.CreatureData.GetSkinId();
                 e = e || t.SkinId, Log_1.Log.CheckDebug() && Log_1.Log.Debug("Audio", 42, "[Game.Role] LoadConfig", ["pbDataId", i], ["SkinId", e]);
-                this.Lo = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(e)
+                this.Lo = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleConfig(e);
+                this.pxv();
+                this.vxv()
             }
         }
     }
@@ -299,27 +303,29 @@ this.ActorComp?.CreatureData.GetPbDataId()], ["Event", ROLE_GO_DOWN_FINISH_EVENT
     {
         return this.Lo?.DeathEvent
     }
+    vxv()
+    {
+        this.fxv = this.Lo?.FootstepEvent;
+        var e = this.CreatureData?.GetPbDataId() ?? 0;
+        e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
+        e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(e)?.FootstepEvent;
+        e && (this.fxv = e)
+    }
     GetFootstepEvent()
     {
-        let e = this.Lo?.FootstepEvent;
-        var t = this.ISe();
-        t = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(t)?.FootstepEvent;
-        return e = t ? t : e
+        return this.fxv
+    }
+    pxv()
+    {
+        this.Cxv = this.Lo?.FoleyEvent;
+        var e = this.CreatureData?.GetPbDataId() ?? 0;
+        e = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
+        e = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(e)?.FoleyEvent;
+        e && (this.Cxv = e)
     }
     GetFoleyEvent()
     {
-        let e = this.Lo?.FoleyEvent;
-        var t = this.ISe();
-        t = ConfigManager_1.ConfigManager.AudioConfig?.GetRoleInfoConfig(t)?.FoleyEvent;
-        return e = t ? t : e
-    }
-    ISe()
-    {
-        if (!this.CreatureData) return 0;
-        var e = this.CreatureData.GetPbDataId();
-        let t = ConfigManager_1.ConfigManager.RoleConfig.GetBaseRoleId(e);
-        e = ConfigManager_1.ConfigManager.RoleConfig.GetRoleConfig(t);
-        return t = e && 1 !== e.RoleType && e.ParentId ? e.ParentId : t
+        return this.Cxv
     }
     UpdateIsInAudioShrubEvent(e, t)
     {

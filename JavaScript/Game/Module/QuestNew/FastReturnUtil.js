@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule",
 exports.FastReturnUtil = void 0;
 const Log_1 = require("../../../Core/Common/Log");
 Protocol_1 = require("../../../Core/Define/Net/Protocol");
+LevelEventLockInputState_1 = require("../../LevelGamePlay/LevelEventLockInputState");
 LevelGeneralContextDefine_1 = require("../../LevelGamePlay/LevelGeneralContextDefine");
 LevelGeneralController_1 = require("../../LevelGamePlay/LevelGeneralController");
 ConfigManager_1 = require("../../Manager/ConfigManager");
@@ -18,11 +19,11 @@ class FastReturnUtil
 {
     static Resolve(e)
     {
-        var r, o, t, n, a;
+        var r, o, t, n, l;
         if (e) return r = this.RUv(e);
         o = e.BtType;
         t = e.GetBlackBoard();
-        o === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay ? t.IsTrackBoundToParent ? (a = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e.TreeConfigId)?.IsInTrackRange() ?? !1; t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.BoundParentTreeId), a && t ? (a = FastReturnUtil.AIv(e, "LevelPlay")) && (n = FastReturnUtil.DIv(t)).Node ? (a.NodeId = n.Node.NodeId; a.TreeIncId = t.TreeIncId, a) : void 0 : ((n = FastReturnUtil.AIv(t, "LevelPlay")) && (n.LevelPlayId = e.TreeConfigId), n)) : void 0 : o === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? r ? ((a = FastReturnUtil.AIv(e, "LevelPlay")) && (a.LevelPlayId = r.LevelPlayId), a) : FastReturnUtil.AIv(e, "Quest") : void 0
+        o === Protocol_1.Aki.Protocol.hps.Proto_BtTypeLevelPlay ? t.IsTrackBoundToParent ? (l = ModelManager_1.ModelManager.LevelPlayModel.GetLevelPlayInfo(e.TreeConfigId)?.IsInTrackRange() ?? !1; t = ModelManager_1.ModelManager.GeneralLogicTreeModel.GetBehaviorTree(t.BoundParentTreeId), l && t ? (l = FastReturnUtil.AIv(e, "LevelPlay")) && (n = FastReturnUtil.DIv(t)).Node ? (l.NodeId = n.Node.NodeId; l.TreeIncId = t.TreeIncId, l) : void 0 : ((n = FastReturnUtil.AIv(t, "LevelPlay")) && (n.LevelPlayId = e.TreeConfigId), n)) : void 0 : o === Protocol_1.Aki.Protocol.hps.Proto_BtTypeQuest ? r ? ((l = FastReturnUtil.AIv(e, "LevelPlay")) && (l.LevelPlayId = r.LevelPlayId), l) : FastReturnUtil.AIv(e, "Quest") : void 0
     }
     static AIv(e, r)
     {
@@ -86,7 +87,7 @@ class FastReturnUtil
     }
     static BIv(e, r; o = !1; t = void 0)
     {
-        ModelManager_1.ModelManager.FunctionModel.IsLockByBehaviorTree(10015) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ErrorCode_200123_Text"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：地图传送功能被禁用，无法传送", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId]), t?.()) : ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? (o = o ? 543 : 542, (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(o)).FunctionMap.set(1, () =>
+        ModelManager_1.ModelManager.FunctionModel.IsLockByBehaviorTree(10015) ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ErrorCode_200123_Text"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：地图传送功能被禁用，无法传送", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId]), t?.()) : ModelManager_1.ModelManager.TeleportModel.AllowTeleportByUi ? LevelEventLockInputState_1.LevelEventLockInputState.InputLimitView.includes("WorldMapView") ? (ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ErrorCode_200123_Text"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：地图界面被屏蔽，不可传送", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId]), t?.()) : (o = o ? 543 : 542, (o = new ConfirmBoxDefine_1.ConfirmBoxDataNew(o)).FunctionMap.set(1, () =>
         {
             t?.()
         }), o.FunctionMap.set(2, () =>
@@ -103,27 +104,28 @@ class FastReturnUtil
             if (ControllerHolder_1.ControllerHolder.RoleController.IsInRoleTrial() && !n) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("GenericPrompt_TrialRoleDungeonsLimit_TipsText"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：试用角色无法进入副本", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId], ["DungeonId", t]), o?.();
             else if (ModelManager_1.ModelManager.FunctionModel.IsLockByBehaviorTree(10015)) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ErrorCode_200123_Text"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：地图传送功能被禁用，无法传送", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId], ["DungeonId", t]), o?.();
             else if (ControllerHolder_1.ControllerHolder.InstanceDungeonController.IsForbidDungeon(t)) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ErrorCode_200123_Text"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：禁用副本", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId], ["DungeonId", t]), o?.();
+            else if (LevelEventLockInputState_1.LevelEventLockInputState.InputLimitView.includes("WorldMapView")) ControllerHolder_1.ControllerHolder.ScrollingTipsController.ShowTipsById("ErrorCode_200123_Text"), Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：地图界面被屏蔽，不可传送", ["TreeIncId", e.TreeIncId], ["TreeConfigId", e.TreeConfigId]), o?.();
             else
             {
                 n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.IsDungeonArchiveActivate(t);
-                const a = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetEntranceIdByInstanceId(t);
-                n && a && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.InstEntranceDetailRequest(a);
+                const l = ConfigManager_1.ConfigManager.InstanceDungeonEntranceConfig.GetEntranceIdByInstanceId(t);
+                n && l && await ControllerHolder_1.ControllerHolder.InstanceDungeonEntranceController.InstEntranceDetailRequest(l);
                 n = ModelManager_1.ModelManager.InstanceDungeonEntranceModel.HasDungeonArchive(t);
-                const l = r.TrackReturnDungeon?.IsRegroup ?? !1;
+                const a = r.TrackReturnDungeon?.IsRegroup ?? !1;
                 ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1;
                 let e = void 0;
                 n ? ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(281)).FunctionMap.set(1, () =>
                 {
-                    ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, FastReturnUtil.YRe(t, a, r, l), o?.()
+                    ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !1, FastReturnUtil.YRe(t, l, r, a), o?.()
                 }), e.FunctionMap.set(2, () =>
                 {
-                    ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !0, FastReturnUtil.YRe(t, a, r, l), o?.()
+                    ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue = !0, FastReturnUtil.YRe(t, l, r, a), o?.()
                 })) : ((e = new ConfirmBoxDefine_1.ConfirmBoxDataNew(544)).FunctionMap.set(1, () =>
                 {
                     o?.()
                 }), e.FunctionMap.set(2, () =>
                 {
-                    FastReturnUtil.YRe(t, a, r, l), o?.()
+                    FastReturnUtil.YRe(t, l, r, a), o?.()
                 })), e.FunctionMap.set(0, () =>
                 {
                     o?.()
@@ -139,9 +141,9 @@ class FastReturnUtil
         ModelManager_1.ModelManager.InstanceDungeonEntranceModel.EntranceId = r;
         ModelManager_1.ModelManager.EditBattleTeamModel.InstanceMultiEnter = !1;
         var n = ModelManager_1.ModelManager.InstanceDungeonModel.InstanceContinue;
-        a = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
-        a = !!a && 0 !== a.FightFormationId && t;
-        Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：进入副本", ["DungeonId", e], ["EntranceId", r], ["NeedReTeam", a], ["InstanceContinue", n]), a ? (ModelManager_1.ModelManager.EditBattleTeamModel.FastReturnDungeonContext = {
+        l = ConfigManager_1.ConfigManager.InstanceDungeonConfig.GetConfig(e);
+        l = !!l && 0 !== l.FightFormationId && t;
+        Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：进入副本", ["DungeonId", e], ["EntranceId", r], ["NeedReTeam", l], ["InstanceContinue", n]), l ? (ModelManager_1.ModelManager.EditBattleTeamModel.FastReturnDungeonContext = {
             TreeIncId: o.TreeIncId,
             NodeId: o.NodeId,
             IsContinue: n
@@ -160,9 +162,9 @@ class FastReturnUtil
             if (!t) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：副本没有编队配置", ["DungeonId", r]), [];
             var n = t.AutoRole;
             if (!n || 0 === n.length) return Log_1.Log.CheckInfo() && Log_1.Log.Info("Quest", 74, "快速返回：自动上阵角色列表为空", ["DungeonId", r]), [];
-            var a = [];
-            for (const l of n) a.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(l));
-            return a
+            var l = [];
+            for (const a of n) l.push(ConfigManager_1.ConfigManager.RoleConfig.GetTrialRoleIdConfigByGroupId(a));
+            return l
         }
         Log_1.Log.CheckError() && Log_1.Log.Error("Quest", 74, "快速返回：副本配置不存在", ["DungeonId", r])
     }

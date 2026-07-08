@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.BabelTowerHardLevelRightItem = void 0;
 const UE = require("ue");
+StringUtils_1 = require("../../../../../../Core/Utils/StringUtils");
 ConfigManager_1 = require("../../../../../Manager/ConfigManager");
 ControllerHolder_1 = require("../../../../../Manager/ControllerHolder");
 ModelManager_1 = require("../../../../../Manager/ModelManager");
@@ -14,6 +15,7 @@ RoleDefine_1 = require("../../../../RoleUi/RoleDefine");
 FormationRoleSkillBranchPopView_1 = require("../../../../RoleUi/RoleSkill/FormationRoleSkillBranchPopView");
 LguiUtil_1 = require("../../../../Util/LguiUtil");
 BabelTowerController_1 = require("../BabelTowerController");
+BabelTowerDefine_1 = require("../BabelTowerDefine");
 BabelTowerLevelBuffItem_1 = require("../BabelTowerLevelBuffItem");
 BabelTowerTeamItem_1 = require("../BabelTowerTeamItem");
 class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
@@ -22,7 +24,6 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
     {
         super(...arguments);
         this.OnClickBattleTeamCallBack = void 0;
-        this.OnRoleTeamSelectComplete = void 0;
         this.xs_ = void 0;
         this.Rs_ = void 0;
         this.d8t = void 0;
@@ -34,17 +35,17 @@ class BabelTowerHardLevelRightItem extends UiPanelBase_1.UiPanelBase
             r = i.OptionalBabelBuff;
             s = [];
             a = BabelTowerController_1.BabelTowerController.GetBabelTowerData();
-            for (const l of r)
+            for (const o of r)
             {
                 let e = 0;
-                t && (a.GetBuffIsLock(l) ? e = 1 : 0 < (o = a.GetBuffIsUse(l)) && o !== this.PGd.BabelTowerLevelId && (e = 2));
-                var o = {
-                    Id: l,
+                t && (a.GetBuffIsLock(o) ? e = 1 : 0 < (l = a.GetBuffIsUse(o)) && l !== this.PGd.BabelTowerLevelId && (e = 2));
+                var l = {
+                    Id: o,
                     State: e,
                     LevelId: this.PGd?.BabelTowerLevelId,
-                    IsRecommend: i.RecommendBuff.includes(l)
+                    IsRecommend: i.RecommendBuff.includes(o)
                 };
-                s.push(o)
+                s.push(l)
             }
             r = {
                 LevelId: this.PGd.BabelTowerLevelId,
@@ -120,7 +121,7 @@ this.vUv]]
         i = e?.IsDifficult ?? !1;
         this.GetItem(1)?.SetUIActive(i);
         this.GetItem(0)?.SetUIActive(!i);
-        this.GetItem(4)?.SetUIActive(i), i && e?.BossTitleTexture && this.SetTextureByPath(e.BossTitleTexture; this.GetTexture(3)), i && e?.BossNameText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.BossNameText), e?.DesText && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.LevelDesText);
+        this.GetItem(4)?.SetUIActive(i), i && e?.BossTitleTexture && this.SetTextureByPath(e.BossTitleTexture; this.GetTexture(3)), i && e?.BossNameText && !StringUtils_1.StringUtils.IsBlank(e?.BossNameText) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(2), e.BossNameText), e?.LevelDesText && !StringUtils_1.StringUtils.IsBlank(e?.LevelDesText) && LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(5), e.LevelDesText);
         this.tst();
         this.RefreshTeamRole()
     }
@@ -128,14 +129,17 @@ this.vUv]]
     {
         if (this.PGd)
         {
-            var i = [];
-            for (let e = 0; e < 3; e++)
+            var i = this.PGd.RoleList;
+            t = [];
+            for (let e = 0; e < BabelTowerDefine_1.BABEL_TOWER_TEAM_ROLE_SLOT_COUNT; e++)
             {
-                var t = this.PGd.RoleList[e] ?? 0;
-                0 === t ? i.push(0) : i.push(t)
+                var r = e < i.length ? i[e] : 0;
+                t.push(r)
             }
-            this.d8t.RefreshItem(i; this.PGd.InstanceId);
-            this.$Sn()
+            this.d8t.RefreshItem(t; this.PGd.InstanceId);
+            this.$Sn();
+            var e = BabelTowerController_1.BabelTowerController.BuildSkillBranchListFromRoleList(i).some(e => 0 < e);
+            this.GetButton(10).RootUIComp.SetUIActive(e)
         }
     }
     $Sn()

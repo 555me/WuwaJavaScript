@@ -98,13 +98,9 @@ this.bHm()]), await this.cQa();
     }
     rD0()
     {
-        var
-        {
-            Spent: e,
-            Held: t
-        } = ModelManager_1.ModelManager.SheriffModel.GetShopGoodsPriceInfo();
-        i = this.GetText(1);
-        i && i.SetText("" + (e + t))
+        var e = ModelManager_1.ModelManager.SheriffModel;
+        t = this.GetText(1);
+        t && t.SetText("" + e.GetShopItemCount())
     }
 }
 exports.SheriffShopView = SheriffShopView;

@@ -55,7 +55,7 @@ class WheelTowerSeasonMedalView extends UiViewBase_1.UiViewBase
     }
     OnRegisterComponent()
     {
-        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIText], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIHorizontalLayout], [11, UE.UIItem], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UISprite]];
+        this.ComponentRegisterInfos = [[0, UE.UIItem], [1, UE.UIItem], [2, UE.UISprite], [3, UE.UIText], [4, UE.UITexture], [5, UE.UIText], [6, UE.UIButtonComponent], [7, UE.UIItem], [8, UE.UIHorizontalLayout], [9, UE.UIItem], [10, UE.UIHorizontalLayout], [11, UE.UIItem], [12, UE.UIButtonComponent], [13, UE.UIItem], [14, UE.UISprite], [15, UE.UIItem]];
         this.BtnBindInfo = [[6;
 this.xsv], [12;
 this.Fwn]]
@@ -230,9 +230,10 @@ this.Fwn]]
             await this.c2a();
             var e = this.GetButton(12);
             t = this.GetButton(6);
-            i = !this.OpenParam?.HideAllSeasonBtn;
-            r = (e.RootUIComp.SetUIActive(!1), t.RootUIComp.SetUIActive(!1); this.lqe?.SetCloseBtnShowState(!1); this.lqe?.SetHomeBtnShowState(!1), await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync());
-            a = {
+            i = this.GetItem(15);
+            r = !this.OpenParam?.HideAllSeasonBtn;
+            a = (e.RootUIComp.SetUIActive(!1), t.RootUIComp.SetUIActive(!1); this.lqe?.SetCloseBtnShowState(!1); this.lqe?.SetHomeBtnShowState(!1), i?.SetUIActive(!1), await ScreenShotManager_1.ScreenShotManager.TakeFullScreenShotToTextureAsync());
+            s = {
                 ScreenShot: !1,
                 IsHiddenBattleView: !1,
                 HandBookPhotoData: void 0,
@@ -241,12 +242,11 @@ this.Fwn]]
                 GachaData: void 0,
                 FragmentMemory: void 0,
                 RoleSkinData: void 0,
-                ExternalTexture: r,
-                ShareId: 10
+                ExternalTexture: a
             };
-            await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", a), e.RootUIComp.SetUIActive(!0), t.RootUIComp.SetUIActive(i);
+            await UiManager_1.UiManager.OpenViewAsync("PhotoSaveView", s), e.RootUIComp.SetUIActive(!0), t.RootUIComp.SetUIActive(r);
             this.lqe?.SetCloseBtnShowState(!0);
-            this.lqe?.SetHomeBtnShowState(!0)
+            this.lqe?.SetHomeBtnShowState(!0), i?.SetUIActive(!0)
         }
         catch (e)
         {

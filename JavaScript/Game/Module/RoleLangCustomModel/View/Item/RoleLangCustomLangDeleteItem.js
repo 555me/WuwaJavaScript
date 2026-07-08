@@ -71,8 +71,8 @@ class RoleLangCustomLangDeleteItem extends GridProxyAbstract_1.GridProxyAbstract
             let e = "";
             t = (e = i ? "Label_VoiceDIY_Use" : s ? "VoiceDIY_DefaultVoice" : a ? "Label_VoiceDIY_Downloading" : "Label_VoiceDIY_Not_Downloaded"; this.GetText(5).ShowTextNew(e); this.GetSprite(14).SetUIActive(o || s), !1);
             a && (t = ModelManager_1.ModelManager.RoleLangCustomModel.GetUpdateManager().IsDownloading(this.ItemData));
-            this.GetSprite(15).SetUIActive(a && !t);
-            this.GetSprite(16).SetUIActive(a && t);
+            this.GetSprite(15).SetUIActive(a && t);
+            this.GetSprite(16).SetUIActive(a && !t);
             this.GetSprite(17).SetUIActive(i), i ? this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.Zx0) : o || s ? this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.eB0) : a && this.GetSprite(4)?.SetColor(RoleLangCustomLangDeleteItem.tB0)
         }
     }

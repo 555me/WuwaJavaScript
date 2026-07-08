@@ -607,6 +607,11 @@ this.RNa]);
             const t = MathUtils_1.MathUtils.Clamp(e, 0, GameSettingsDeviceRender.eMe.length - 1);
             return GameSettingsDeviceRender.eMe[t]
         }
+        if (9 === Info_1.Info.PlatformType)
+        {
+            const t = MathUtils_1.MathUtils.Clamp(e, 0, GameSettingsDeviceRenderDefine_1.frameRateListXSX.length - 1);
+            return GameSettingsDeviceRenderDefine_1.frameRateListXSX[t]
+        }
         if (10 === Info_1.Info.PlatformType)
         {
             const t = MathUtils_1.MathUtils.Clamp(e, 0, GameSettingsDeviceRenderDefine_1.frameRateListOpenHarmony.length - 1);

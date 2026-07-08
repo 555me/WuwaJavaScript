@@ -17,6 +17,7 @@ MultiTemplateScrollView_1 = require("../../../Util/ScrollView/MultiTemplateScrol
 KurotatoUtil_1 = require("../../KurotatoUtil");
 KurotatoPopupWeaponBuildItem_1 = require("../PopupItemDetail/KurotatoPopupWeaponBuildItem");
 KurotatoWeaponTagItem_1 = require("./KurotatoWeaponTagItem");
+INFINITE_STACK_COUNT = 999;
 class KurotatoCardInfoItem extends UiPanelBase_1.UiPanelBase
 {
     constructor()
@@ -164,11 +165,14 @@ this.Ggv]]
         this.GetItem(6).SetUIActive(this.Pe.IsRecommend);
         this.GetExtendToggle(7).GetRootComponent().SetUIActive(this.Pe.ShowLock && !this.Pe.HasBuy);
         this.GetExtendToggle(7).SetToggleState(this.Pe.HasLock ? 0 : 1);
-        t = ModelManager_1.ModelManager.KurotatoModel.GetHoldItemCount(i.Id);
-        this.GetItem(22).SetUIActive(i.MaxStackCount < 999);
-        this.GetText(21).SetText(t + "/" + i.MaxStackCount);
+        this.RefreshHoldNum();
         this.GetSprite(25).SetUIActive(!1);
         this.GetItem(26).SetUIActive(!1)
+    }
+    RefreshHoldNum()
+    {
+        var t, i;
+        this.Pe && 0 !== this.Pe.CardType && (t = ConfigManager_1.ConfigManager.KurotatoConfig.GetItemConfigByItemId(this.Pe.Id)) && (i = ModelManager_1.ModelManager.KurotatoModel.GetHoldItemCount(t.Id); this.GetItem(22).SetUIActive(t.MaxStackCount < INFINITE_STACK_COUNT); this.GetText(21).SetText(i + "/" + t.MaxStackCount))
     }
     rdC()
     {

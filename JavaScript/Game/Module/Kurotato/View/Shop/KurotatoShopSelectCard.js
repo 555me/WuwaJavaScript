@@ -80,6 +80,10 @@ this.p5t]]
     {
         this.Bvu.RefreshBuildTagLevel()
     }
+    RefreshHoldNum()
+    {
+        this.Bvu.RefreshHoldNum()
+    }
     b5m()
     {
         this.Bvu.Refresh(

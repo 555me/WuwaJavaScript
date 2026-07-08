@@ -638,6 +638,11 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase
         var t = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle();
         t && t.HasGamepadControlMouse() && (Log_1.Log.CheckInfo() && Log_1.Log.Info("UiNavigation", 10, "引导设置了光标位置", ["名字", i.displayName]), t.UpdateMousePositionForGuide(i))
     }
+    static RefreshNavigationMousePositionForGuide(i)
+    {
+        var t;
+        Info_1.Info.IsInGamepad() && i?.IsValid() && (t = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()) && t.HasGamepadControlMouse() && t.UpdateMousePositionByItem(i)
+    }
     static SetNavigationFocusForGuide(i)
     {
         var t, a;
@@ -716,8 +721,8 @@ class UiNavigationNewController extends UiControllerBase_1.UiControllerBase
     }
     static HandleCommonConsumeNavigationToLast(i)
     {
-        var t, a, e;
-        StringUtils_1.StringUtils.IsBlank(i) || (a = this.QBo()) && (i = i ? a.GroupNameMap.Get(i) : a.NextGroupName, StringUtils_1.StringUtils.IsEmpty(i) || (i = (e = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle()).GetActiveNavigationGroupByNameCheckAll(i)) && (1 < i.ListenerList.length ? (t = this.afv(i)) && (this.ebo(t); this.SwitchNavigationFocus(t); i.PrevGroupName = a.GroupName) : 1 === i.ListenerList.length && (a = (t = e.GetFocusListener()).IsInScrollOrLayoutCanFocus(); e = i.ListenerList[0]; this.Dje(e), a) && !t.IsInScrollOrLayoutCanFocus() && this.MarkViewHandleRefreshNavigationDirty()))
+        var t, a;
+        StringUtils_1.StringUtils.IsBlank(i) || (t = this.QBo()) && (i = i ? t.GroupNameMap.Get(i) : t.NextGroupName, StringUtils_1.StringUtils.IsEmpty(i) || (i = UiNavigationViewManager_1.UiNavigationViewManager.GetCurrentViewHandle().GetActiveNavigationGroupByNameCheckAll(i)) && (a = this.afv(i)) && (this.ebo(a); this.SwitchNavigationFocus(a); i.PrevGroupName = t.GroupName))
     }
     static HandleCommonConsumeNavigationInside()
     {

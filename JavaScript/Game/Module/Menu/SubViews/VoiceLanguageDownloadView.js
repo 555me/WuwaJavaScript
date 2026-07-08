@@ -159,7 +159,7 @@ e.GetIndex()], ["targetIndex", t], ["updaterStatus", a.Status], ["isDownloading"
     }
     CheckRoleLangCustom()
     {
-        return 2 === (this.SelectedToggle?.Updater.Status ?? 0) && !!CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom") && (!GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || 0 < (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleLangCustomRecord) ?? new Set).size)
+        return !CloudGameManager_1.CloudGameManager.IsCloudGame && 2 === (this.SelectedToggle?.Updater.Status ?? 0) && !!CommonParamById_1.configCommonParamById.GetBoolConfig("NeedShowRoleLangCustom") && (!GameSettingsManager_1.GameSettingsManager.IsGameSettingsAppliedOnOpenLoading || 0 < (LocalStorage_1.LocalStorage.GetPlayer(LocalStorageDefine_1.ELocalStoragePlayerKey.RoleLangCustomRecord) ?? new Set).size)
     }
     RefreshRoleHint(e)
     {
@@ -241,7 +241,7 @@ this.IRn])
     {
         var i = this.GetText(2);
         if (this.Updater)
-            if (i.SetUIActive(!0); this.Updater.IsDownloading) i.SetText(this.pDv);
+            if (i.SetUIActive(!0); this.Updater.IsDownloading) this.pDv === StringUtils_1.EMPTY_STRING ? this.VBi(this.Updater.LocalDiskSize; this.Updater.TotalDiskSize, 0n) : i.SetText(this.pDv);
             else
             {
                 let e = StringUtils_1.EMPTY_STRING;
@@ -268,7 +268,7 @@ this.IRn]);
     {
         super.OnStart();
         this.IRn = GameSettingsManager_1.GameSettingsManager.GetAudioCodeById(this.Index);
-        this.IRn ? (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(this.IRn); this.Updater ? (this.Updater.UpdateView.SetImplement(this); this.Updater.CalculateDownloadStatus("VoiceLanguageToggle OnStart"); this.RefreshUi()) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "创建VoiceLanguageToggle时，找不到对应的LanguageUpdater", ["languageCode";
+        this.IRn ? (this.Updater = LanguageUpdateManager_1.LanguageUpdateManager.GetUpdater(this.IRn); this.Updater ? (this.Updater.UpdateView.SetImplement(this); this.RefreshUi()) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "创建VoiceLanguageToggle时，找不到对应的LanguageUpdater", ["languageCode";
 this.IRn])) : Log_1.Log.CheckError() && Log_1.Log.Error("HotPatch", 64, "创建VoiceLanguageToggle时，找不到对应的语言配置", ["Index";
 this.Index])
     }

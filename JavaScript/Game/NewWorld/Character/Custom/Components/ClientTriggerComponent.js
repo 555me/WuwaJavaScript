@@ -1,12 +1,12 @@
 "use strict";
-var __decorate = this && this.__decorate || function (t, e, i, r)
+var __decorate = this && this.__decorate || function (t, e, i, s)
 {
-    var s;
+    var r;
     n = arguments.length;
-    h = n < 3 ? e : null === r ? r = Object.getOwnPropertyDescriptor(e, i) : r;
-    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, r);
+    h = n < 3 ? e : null === s ? s = Object.getOwnPropertyDescriptor(e, i) : s;
+    if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(t, e, i, s);
     else
-        for (var o = t.length - 1; 0 <= o; o--)(s = t[o]) && (h = (n < 3 ? s(h) : 3 < n ? s(e, i, h) : s(e, i)) || h);
+        for (var o = t.length - 1; 0 <= o; o--)(r = t[o]) && (h = (n < 3 ? r(h) : 3 < n ? r(e, i, h) : r(e, i)) || h);
     return 3 < n && h && Object.defineProperty(e, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
@@ -14,11 +14,13 @@ Object.defineProperty(exports, "__esModule",
     value: !0
 });
 exports.ClientTriggerComponent = void 0;
-const Log_1 = require("../../../../../Core/Common/Log");
+const UE = require("ue");
+Log_1 = require("../../../../../Core/Common/Log");
 EntityComponent_1 = require("../../../../../Core/Entity/EntityComponent");
 RegisterComponent_1 = require("../../../../../Core/Entity/RegisterComponent");
 TimerSystem_1 = require("../../../../../Core/Timer/TimerSystem");
 MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
+StringUtils_1 = require("../../../../../Core/Utils/StringUtils");
 IComponent_1 = require("../../../../../UniverseEditor/Interface/IComponent");
 IUtil_1 = require("../../../../../UniverseEditor/Interface/IUtil");
 EventDefine_1 = require("../../../../Common/Event/EventDefine");
@@ -34,8 +36,16 @@ class InRangeEntityInfo
 {
     constructor(t)
     {
-        this.IsEnterMatched = !1;
-        this.Entity = t
+        this.Entity = t;
+        this.IsEnterMatched = !1
+    }
+}
+class InRangeActorInfo
+{
+    constructor(t)
+    {
+        this.Actor = t;
+        this.IsEnterMatched = !1
     }
 }
 class InRangePlayerInfo
@@ -60,9 +70,11 @@ let ClientTriggerComponent = class ClientTriggerComponent extends EntityComponen
         this.WKC = 0;
         this.KKC = !1;
         this.QKC = new Map;
+        this.$Uv = new Map;
         this.XKC = void 0;
         this.YKC = void 0;
         this.GAa = void 0;
+        this.WUv = void 0;
         this.OAa = void 0;
         this.dwl = !1;
         this.Cwl = void 0;
@@ -82,6 +94,11 @@ let ClientTriggerComponent = class ClientTriggerComponent extends EntityComponen
             this.eQC(t);
             this.ZKC()
         };
+        this.KUv = (t, e) =>
+        {
+            this.QUv(t, e);
+            this.ZKC()
+        };
         this.VAa = () =>
         {
             if (ModelManager_1.ModelManager.SundryModel?.GetModuleDebugLevel("ClientTriggerComponent") && Log_1.Log.CheckDebug() && Log_1.Log.Debug("SceneGameplay", 39, "[ClientTriggerComponent] RequestUpdate", ["CreatureDataId";
@@ -90,10 +107,13 @@ this.EIe.GetPbDataId()]); this._un?.IsLocked) this.HAa();
             else
             {
                 var t = new Set;
-                for (const i of this.QKC.values()) i.IsEnterMatched || t.add(i.Entity);
-                var e = this.XKC && !this.XKC.IsEnterMatched;
-                for (const r of t) this.JKC(!0, r);
-                e && this.eQC(!0);
+                for (const s of this.QKC.values()) s.IsEnterMatched || t.add(s.Entity);
+                var e = new Set;
+                for (const r of this.$Uv.values()) r.IsEnterMatched || e.add(r.Actor);
+                var i = this.XKC && !this.XKC.IsEnterMatched;
+                for (const n of t) this.JKC(!0, n);
+                for (const h of e) this.QUv(!0, h);
+                i && this.eQC(!0);
                 this.ZKC()
             }
         }
@@ -103,6 +123,10 @@ this.EIe.GetPbDataId()]); this._un?.IsLocked) this.HAa();
         let e = 0;
         return this.XKC?.IsEnterMatched && e++;
         this.QKC.forEach(t =>
+        {
+            t.IsEnterMatched && e++
+        });
+        this.$Uv.forEach(t =>
         {
             t.IsEnterMatched && e++
         }), e
@@ -119,9 +143,9 @@ this.EIe.GetPbDataId()]); this._un?.IsLocked) this.HAa();
     {
         this.EIe = this.Entity.GetComponent(0);
         var e, i;
-        r = this.EIe.GetPbEntityInitData()?.ComponentsData;
-        return !(!r || (e = (0, IComponent_1.getComponent)(r, "ClientTriggerComponent"); r = (0, IComponent_1.getComponent)(r, "TriggerComponent"), e || r ? e && r?.ClientPrePerformance ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器预表现配置同时存在", ["ConfigId";
-this.HYo]), 1) : ((i = this.Entity.GetComponent(136)) && !i.LogicRange && i.SetLogicRange(300); this.Lo = e; this.HYo = this.EIe.GetPbDataId(); this.WKC = this.Lo?.TriggerMatch?.EntityMatchCount || 0, 0 < this.WKC && (this.$KC = !0; this.KKC = !1); this.h11 = this.Lo?.OnTriggerEnter.MaxTriggerTimes; this.l11 = this.Lo?.OnTriggerExit.MaxTriggerTimes, r?.ClientPrePerformance && (this.Cwl = r; this.dwl = !0; this.h11 = r?.MaxTriggerTimes, (i = this.EIe.ComponentDataMap.get("hys")) ? this.ClientPrePerformancePreMessageId = MathUtils_1.MathUtils.LongToBigInt(i.hys._Vn) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId")), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", ["ConfigId";
+        s = this.EIe.GetPbEntityInitData()?.ComponentsData;
+        return !(!s || (e = (0, IComponent_1.getComponent)(s, "ClientTriggerComponent"); s = (0, IComponent_1.getComponent)(s, "TriggerComponent"), e || s ? e && s?.ClientPrePerformance ? (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器预表现配置同时存在", ["ConfigId";
+this.HYo]), 1) : ((i = this.Entity.GetComponent(136)) && !i.LogicRange && i.SetLogicRange(300); this.Lo = e; this.HYo = this.EIe.GetPbDataId(); this.WKC = this.Lo?.TriggerMatch?.EntityMatchCount || 0, 0 < this.WKC && (this.$KC = !0; this.KKC = !1); this.h11 = this.Lo?.OnTriggerEnter.MaxTriggerTimes; this.l11 = this.Lo?.OnTriggerExit.MaxTriggerTimes, s?.ClientPrePerformance && (this.Cwl = s; this.dwl = !0; this.h11 = s?.MaxTriggerTimes, (i = this.EIe.ComponentDataMap.get("hys")) ? this.ClientPrePerformancePreMessageId = MathUtils_1.MathUtils.LongToBigInt(i.hys._Vn) : Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 72, "[ClientTriggerComponent] 触发器客户端预表现的情况下，没有拿到TriggerComponentPb的ContextId")), 0) : (Log_1.Log.CheckError() && Log_1.Log.Error("SceneItem", 39, "[ClientTriggerComponent] 配置出错！客户端触发器配置和触发器配置都缺失", ["ConfigId";
 this.HYo]), 1)))
     }
     OnStart()
@@ -141,6 +165,11 @@ this.HYo]), 1)))
                     this.wAa = !0;
                     this.GAa = t.MatchEntity, EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC);
                     break;
+                case "SpecificBp":
+                    this.WUv = [];
+                    for (const e of t.SpecificBpList) e.endsWith("_C") ? this.WUv.push(e) : this.WUv.push(e + "_C");
+                    EventSystem_1.EventSystem.AddWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.KUv);
+                    break;
                 case "Player":
                     this.PAa = t.ChangeRoleTrigger || !1;
                     this.YKC = t.MatchRoleOption;
@@ -151,7 +180,7 @@ this.HYo]), 1)))
     }
     OnEnd()
     {
-        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n);
+        return EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnEntityInOutRangeLocal; this.zKC), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnMyPlayerInOutRangeLocal; this.Q1n), EventSystem_1.EventSystem.HasWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.KUv) && EventSystem_1.EventSystem.RemoveWithTarget(this.Entity, EventDefine_1.EEventName.OnActorInOutRangeLocal; this.KUv);
         this.Lo = void 0;
         this.HAa(), !0
     }
@@ -186,6 +215,47 @@ this.HYo]), 1)))
             this.XKC = void 0, t?.IsEnterMatched && this.iLe(e) && (t = ModelManager_1.ModelManager.SceneTeamModel?.GetCurrentEntity)?.Valid && this.c11(t)
         }
     }
+    QUv(e, i)
+    {
+        if (i?.IsValid())
+            if (e)
+            {
+                let t = this.$Uv.get(i);
+                t || (t = new InRangeActorInfo(i); this.$Uv.set(i, t)), t.IsEnterMatched || (t.IsEnterMatched = this.XUv(e, i), t.IsEnterMatched && this.YUv(!0))
+            }
+        else
+        {
+            var t = this.$Uv.get(i);
+            this.$Uv.delete(i), t?.IsEnterMatched && this.XUv(e, i) && this.YUv(!1)
+        }
+    }
+    XUv(t, e)
+    {
+        return !!e?.IsValid() && !this._un?.IsLocked && !!this.zUv(e) && (!(e = (t ? this.Lo?.OnTriggerEnter : this.Lo?.OnTriggerExit)?.Condition) || ControllerHolder_1.ControllerHolder.LevelGeneralController.CheckConditionNew(e, void 0; this.CreateTriggerContext(0, t ? 1 : 2)))
+    }
+    zUv(t)
+    {
+        if (this.WUv && !(this.WUv.length <= 0))
+        {
+            t = t.GetClass();
+            if (t?.IsValid())
+            {
+                var e = UE.KismetSystemLibrary.GetPathName(t);
+                for (const i of this.WUv)
+                    if (!StringUtils_1.StringUtils.IsBlank(i) && i === e) return !0
+            }
+        }
+        return !1
+    }
+    YUv(t)
+    {
+        this.nQC(t) && (t ? (this.s11++; this.$KC && (this.KKC = !0); this.JUv(!0)) : (this.a11++; this.$KC && (this.KKC = !1); this.JUv(!1)))
+    }
+    JUv(t)
+    {
+        var e = t ? this.Lo?.OnTriggerEnter.OnlineDisableTip ?? !1 : this.Lo?.OnTriggerExit.OnlineDisableTip ?? !1;
+        this.Utc(e) && ((e = t ? this.Actions : this.ExitActions) ? LevelGeneralController_1.LevelGeneralController.ExecuteActionsNew(e; this.CreateTriggerContext(0, t ? 1 : 2)) : Log_1.Log.CheckWarn() && Log_1.Log.Warn("SceneItem", 31, "[ClientTriggerComponent] 没有配置触发行为"))
+    }
     ZKC()
     {
         if (this._un?.IsLocked) this.HAa();
@@ -194,6 +264,8 @@ this.HYo]), 1)))
         {
             for (const t of this.QKC.values())
                 if (!t.IsEnterMatched) return void this.QAa();
+            for (const e of this.$Uv.values())
+                if (!e.IsEnterMatched) return void this.QAa();
             this.HAa()
         }
     }
@@ -233,12 +305,12 @@ this.HYo]), 1)))
         if (t)
         {
             if (this.$KC && (this.KKC || this.tQC + 1 < this.WKC)) return !1;
-            if (null != this.h11 && this.s11 >= this.h11) return !1
+            if (void 0 !== this.h11 && this.s11 >= this.h11) return !1
         }
         else
         {
             if (this.$KC && (!this.KKC || this.tQC - 1 >= this.WKC)) return !1;
-            if (null != this.l11 && this.a11 >= this.l11) return !1
+            if (void 0 !== this.l11 && this.a11 >= this.l11) return !1
         }
         return !0
     }

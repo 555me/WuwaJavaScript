@@ -530,7 +530,7 @@ this.o7f.EnterFlow.FlowId]); this._ir(this.o7f.EnterFlow; this.uKo, !1))
     {
         t && this.uKo && this._ir(t; this.uKo, !0), e && (e.Duration && 0 < e.Duration ? (TimerSystem_1.TimerSystem.Delay(() =>
         {
-            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDeliveryFinish)
+            EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDeliveryFinish, !0)
         }, 1e3 * e.Duration), e.Path && "" !== e.Path && this.PlayMontage(
         {
             MontagePath: e.Path,
@@ -543,7 +543,7 @@ this.o7f.EnterFlow.FlowId]); this._ir(this.o7f.EnterFlow; this.uKo, !1))
             AnimStateParam: e.State,
             OnEndCallback: (t, e) =>
             {
-                e || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDeliveryFinish)
+                e || EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnDollGrabMachineDeliveryFinish, !0)
             }
         }))
     }

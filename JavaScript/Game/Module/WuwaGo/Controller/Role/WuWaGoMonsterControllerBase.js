@@ -48,7 +48,7 @@ class WuWaGoMonsterControllerBase extends WuWaGoRoleController_1.WuWaGoRoleContr
     {
         super.OnRollbackRestore();
         this.sw0();
-        this.Bx0("WuWaGo.AttackRange.RollbackRestore")
+        this.Role.IsDead ? this.xx0("WuWaGo.AttackRange.RollbackRestoreDead") : this.Bx0("WuWaGo.AttackRange.RollbackRestore")
     }
     SyncRuntimePresentationAfterCoordinateChanged()
     {

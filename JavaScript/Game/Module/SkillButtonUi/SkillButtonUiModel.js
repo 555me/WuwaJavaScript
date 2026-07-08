@@ -276,7 +276,7 @@ class SkillButtonUiModel extends ModelBase_1.ModelBase
             var i = this.Gxa.GetSkillButtonDataByButton(t);
             if (i?.IsOccupy()) return i
         }
-        if (this.m3_)
+        if (this.m3_ && ModelManager_1.ModelManager.BattleUiModel.MotorcycleData?.IsDriving)
         {
             i = this.m3_.GetSkillButtonDataByButton(t);
             if (i) return i

@@ -5,6 +5,7 @@ Object.defineProperty(exports, "__esModule",
 });
 exports.BabelTowerTeamRoleItem = void 0;
 const UE = require("ue");
+ConfigManager_1 = require("../../../../Manager/ConfigManager");
 ModelManager_1 = require("../../../../Manager/ModelManager");
 GridProxyAbstract_1 = require("../../../Util/Grid/GridProxyAbstract");
 class BabelTowerTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
@@ -18,9 +19,22 @@ class BabelTowerTeamRoleItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         this.ComponentRegisterInfos = [[0, UE.UIButtonComponent], [1, UE.UISprite], [2, UE.UITexture], [3, UE.UISprite]]
     }
-    Refresh(e, r, t)
+    Refresh(r, e, t)
     {
-        0 === (this.dFe = e) ? (this.GetTexture(2).SetUIActive(!1); this.GetSprite(3).SetUIActive(!1)) : (this.GetTexture(2).SetUIActive(!0), (e = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(e)) && this.SetRoleSkinIcon(e.GetRoleConfig().RoleHeadIconCircle; this.GetTexture(2); e.GetRoleSkinId()); this.RefreshSkillBranchIcon())
+        if (0 === (this.dFe = r)) this.GetTexture(2).SetUIActive(!1);
+        this.GetSprite(3).SetUIActive(!1);
+        else
+        {
+            r = ModelManager_1.ModelManager.RoleModel?.GetRoleDataById(r);
+            if (r)
+            {
+                var a = r.GetRoleSkinId();
+                let e = void 0;
+                e = (0 < a ? ConfigManager_1.ConfigManager.SkinConfig.GetRoleSkinConfig(a) : r.GetRoleConfig()).RoleHeadIconCircle;
+                this.SetTextureShowUntilLoaded(e; this.GetTexture(2))
+            }
+            this.RefreshSkillBranchIcon()
+        }
     }
     RefreshSkillBranchIcon()
     {

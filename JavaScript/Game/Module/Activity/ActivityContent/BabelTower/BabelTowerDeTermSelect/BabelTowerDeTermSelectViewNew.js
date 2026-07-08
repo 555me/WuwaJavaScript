@@ -84,7 +84,7 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
         };
         this.Ylv = () =>
         {
-            this.p50 ? this.SSv() : this.CloseMe()
+            this.p50 ? this.SSv() : (this.xPv(!1); this.CloseMe())
         };
         this.ESv = () =>
         {
@@ -135,9 +135,8 @@ class BabelTowerDeTermSelectViewNew extends UiViewBase_1.UiViewBase
             var t;
             0 <= (this.C50?.GetSelectedQuickIndex() ?? -1) ? ((t = new ConfirmBoxDefine_1.ConfirmBoxDataNew(539)).FunctionMap.set(2, () =>
             {
-                this.bY0();
-                this.xPv(!1)
-            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : (this.bY0(); this.xPv(!1))
+                this.bY0()
+            }), ControllerHolder_1.ControllerHolder.ConfirmBoxController.ShowConfirmBoxNew(t)) : this.bY0()
         };
         this.O2m = () =>
         {

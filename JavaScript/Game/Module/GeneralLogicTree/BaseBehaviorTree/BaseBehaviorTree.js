@@ -476,7 +476,7 @@ this.TreeIncId]) : this.BlackBoard.IsSleeping ? this.oQt(
     }
     GetNodeCustomTrackBoardPriority(e)
     {
-        return "ChildQuest" !== e.NodeType ? 0 : e.TrackCustomBoard?.TrackReturnDungeon ? 2 : e.TrackCustomBoard?.TrackPhoneMessageBoard ? 3 : 1
+        return "ChildQuest" !== e.NodeType ? 0 : e.TrackCustomBoard?.TrackReturnDungeon ? 2 : e.TrackCustomBoard?.TrackPhoneMessageBoard ? 3 : e.TrackCustomBoard?.SheriffAnomalyProgressBoard ? 4 : e.TrackCustomBoard?.SheriffReasoningBoard ? 7 : e.TrackCustomBoard?.SheriffClueDetailBoard ? 6 : 1
     }
     DoAction(t, r, i, s, o, n, h)
     {

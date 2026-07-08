@@ -15,6 +15,10 @@ class LifeMaxCustomization
     {
         return this.id()
     }
+    get LifeCustomType()
+    {
+        return this.lifecustomtype()
+    }
     get SingleTubeLife()
     {
         return this.singletubelife()
@@ -31,10 +35,6 @@ class LifeMaxCustomization
     {
         return this.initlifecount()
     }
-    get LifeCustomType()
-    {
-        return this.lifecustomtype()
-    }
     __init(t, i)
     {
         return this.z7 = t;
@@ -49,27 +49,27 @@ class LifeMaxCustomization
         var t = this.J7.__offset(this.z7, 4);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    singletubelife()
+    lifecustomtype()
     {
         var t = this.J7.__offset(this.z7, 6);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifecount()
+    singletubelife()
     {
         var t = this.J7.__offset(this.z7, 8);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    ragemaxcustom()
+    lifecount()
     {
         var t = this.J7.__offset(this.z7, 10);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    initlifecount()
+    ragemaxcustom()
     {
         var t = this.J7.__offset(this.z7, 12);
         return t ? this.J7.readInt32(this.z7 + t) : 0
     }
-    lifecustomtype()
+    initlifecount()
     {
         var t = this.J7.__offset(this.z7, 14);
         return t ? this.J7.readInt32(this.z7 + t) : 0

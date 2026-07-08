@@ -31,7 +31,8 @@ class DgmClawGrabState extends DgmClawBaseMoveState_1.DgmClawBaseMoveState
         };
         this.StateInternal = 3;
         this.NextStateMap.set(2, () => 1 === this.Owner.LastClawState);
-        this.NextStateMap.set(0, () => 4 === this.Owner.LastClawState)
+        this.NextStateMap.set(0, () => 4 === this.Owner.LastClawState && this.Owner.IsMachineActive);
+        this.NextStateMap.set(5, () => 4 === this.Owner.LastClawState && !this.Owner.IsMachineActive)
     }
     Enter()
     {

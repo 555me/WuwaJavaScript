@@ -47,7 +47,7 @@ class FightPhotoFilterPanel extends FightPhotoTabPanelBase_1.FightPhotoTabPanelB
     moc(e)
     {
         e = this.TV1?.GetItemByKey(e);
-        e && 0 !== this.TV1.IsItemInViewport(e, 0) && this.TV1.ScrollTo(e)
+        e && this.TV1.LateScrollTo(e)
     }
 }
 exports.FightPhotoFilterPanel = FightPhotoFilterPanel;

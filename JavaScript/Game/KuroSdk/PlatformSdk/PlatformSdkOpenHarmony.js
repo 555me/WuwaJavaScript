@@ -15,7 +15,6 @@ StringUtils_1 = require("../../../Core/Utils/StringUtils");
 BaseConfigController_1 = require("../../../Launcher/BaseConfig/BaseConfigController");
 EventDefine_1 = require("../../Common/Event/EventDefine");
 EventSystem_1 = require("../../Common/Event/EventSystem");
-PublicUtil_1 = require("../../Common/PublicUtil");
 ControllerHolder_1 = require("../../Manager/ControllerHolder");
 ModelManager_1 = require("../../Manager/ModelManager");
 KuroSdkData_1 = require("../KuroSdkData");
@@ -82,9 +81,9 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     {
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var i = new KuroSdkData_1.OpenWebViewParamAndroid;
-        i = (i.title = e; i.url = r; i.isLandscape = o; i.transparent = t; i.webAccelerated = n; i.identifier = KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER; i.showInDialog = !1, Json_1.Json.Stringify(i));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER, i)
+        var s = new KuroSdkData_1.OpenWebViewParamAndroid;
+        s = (s.title = e; s.url = r; s.isLandscape = o; s.transparent = t; s.webAccelerated = n; s.identifier = KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER; s.showInDialog = !1, Json_1.Json.Stringify(s));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER, s)
     }
     OpenFeedback()
     {
@@ -92,13 +91,13 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
         r = BaseConfigController_1.BaseConfigController.GetFeedBackUrl();
         r ? (e = this.GetFeedBackOpenUrl(), ControllerHolder_1.ControllerHolder.KuroSdkController.CanUseSdk() ? this.OpenWebView(r.title, e, !0, !1, !0, KuroSdkDefine_1.DEFAULTWEBVIEWIDENTIFIER) : UE.KismetSystemLibrary.LaunchURL(e)) : Log_1.Log.CheckDebug() && Log_1.Log.Debug("KuroSdk", 27, "CDN没有反馈配置")
     }
-    OpenWebView(e, r, o, t, n, i)
+    OpenWebView(e, r, o, t, n, s)
     {
         if (0 !== this.LastOpenTime && Time_1.Time.Now - this.LastOpenTime <= WEBVIEWCD) return void ControllerHolder_1.ControllerHolder.GenericPromptController.ShowPromptByCode("InDisplayCd");
         this.LastOpenTime = Time_1.Time.Now;
-        var s = new KuroSdkData_1.OpenWebViewParamAndroid;
-        s = (s.title = e; s.url = r; s.isLandscape = o; s.transparent = t; s.webAccelerated = n; s.identifier = i; s.showInDialog = !1, Json_1.Json.Stringify(s));
-        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, i, s)
+        var i = new KuroSdkData_1.OpenWebViewParamAndroid;
+        i = (i.title = e; i.url = r; i.isLandscape = o; i.transparent = t; i.webAccelerated = n; i.identifier = s; i.showInDialog = !1, Json_1.Json.Stringify(i));
+        ue_1.KuroSDKManager.OpenWebView(e, r, o, t, n, s, i)
     }
     Vbv()
     {
@@ -233,10 +232,9 @@ class PlatformSdkOpenHarmony extends PlatformSdkBase_1.PlatformSdkBase
     {
         var e = new Array;
         r = new KuroSdkData_1.OpenCustomerServiceExtendsInfoData;
-        r = (r.key = "version"; r.label = "version"; r.value = BaseConfigController_1.BaseConfigController.GetP4Version(), e.push(r), new KuroSdkData_1.OpenCustomerServiceExtendsInfoData);
-        return r.key = "custom_info";
-        r.label = "custom_info";
-        r.value = PublicUtil_1.PublicUtil.GetExternalUrl("customer_info/", 3), e.push(r), JSON.stringify(e)
+        return r.key = "version";
+        r.label = "version";
+        r.value = BaseConfigController_1.BaseConfigController.GetP4Version(), e.push(r), JSON.stringify(e)
     }
 }
 exports.PlatformSdkOpenHarmony = PlatformSdkOpenHarmony;

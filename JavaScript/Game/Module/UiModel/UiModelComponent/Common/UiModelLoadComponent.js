@@ -6,7 +6,7 @@ var __decorate = this && this.__decorate || function (e, t, i, s)
     h = o < 3 ? t : null === s ? s = Object.getOwnPropertyDescriptor(t, i) : s;
     if ("object" == typeof Reflect && "function" == typeof Reflect.decorate) h = Reflect.decorate(e, t, i, s);
     else
-        for (var a = e.length - 1; 0 <= a; a--)(r = e[a]) && (h = (o < 3 ? r(h) : 3 < o ? r(t, i, h) : r(t, i)) || h);
+        for (var l = e.length - 1; 0 <= l; l--)(r = e[l]) && (h = (o < 3 ? r(h) : 3 < o ? r(t, i, h) : r(t, i)) || h);
     return 3 < o && h && Object.defineProperty(t, i, h), h
 };
 Object.defineProperty(exports, "__esModule",
@@ -43,31 +43,30 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
         this.MeshStreamTaskId = MeshStreamDefine_1.INVALID_MESH_STREAM_TASK_ID;
         this.LoadFinishCallBack = void 0;
         this.zY1 = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.EUv = ResourceSystem_1.ResourceSystem.InvalidId;
-        this.OnPostLoadAnimClass = (S, e, v, t; C = 0) =>
+        this.OnPostLoadAnimClass = (v, e, C, t; p = 0) =>
         {
-            const p = this.GetMainMeshPath();
+            const S = this.GetMainMeshPath();
             var i = this.GetLevelMaterialDaPath();
             const L = this.GetChildMeshPathList();
             var s = this.GetAllMorphPathList();
-            r = this.GetEffectAssetByAssetClass(S);
+            r = this.GetEffectAssetByAssetClass(v);
             o = this.GetDecorationMeshPathList();
             h = [];
-            p && !StringUtils_1.StringUtils.IsEmpty(p) && h.push(p), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, L), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, s), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, t), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, r), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, o), i && !StringUtils_1.StringUtils.IsEmpty(i) && h.push(i);
+            S && !StringUtils_1.StringUtils.IsEmpty(S) && h.push(S), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, L), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, s), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, t), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, r), UiModelUtil_1.UiModelUtil.CheckPathListAndAdd(h, o), i && !StringUtils_1.StringUtils.IsEmpty(i) && h.push(i);
             this.LoadHandleId = UiModelResourcesManager_1.UiModelResourcesManager.LoadUiModelResources(h, (e, t) =>
             {
                 this.DestroyLoadMesh();
                 this.ResourceLoadCache = t;
                 var i = UE.NewArray(UE.SkeletalMesh);
-                t = this.GetLoadedResource(p);
+                t = this.GetLoadedResource(S);
                 i.Add(t);
                 let s = void 0;
                 if (L)
                 {
                     s = [];
-                    for (const M of L)
+                    for (const _ of L)
                     {
-                        var r = this.GetLoadedResource(M);
+                        var r = this.GetLoadedResource(_);
                         s.push(r), i.Add(r)
                     }
                 }
@@ -75,30 +74,30 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
                 o = this.GetModelMeshDecorationList(o);
                 for (const u of o) i.Add(u.SkeletalMesh);
                 let h = void 0;
-                a = void 0;
-                var l;
+                l = void 0;
+                var a;
                 n = [];
-                _ = this.GetSpecialMorphIdList();
-                let d = [];
-                if (_)
-                    for (const c of _)
+                d = this.GetSpecialMorphIdList();
+                let M = [];
+                if (d)
+                    for (const f of d)
                     {
-                        if (c.MainMeshPath && (l = this.GetLoadedResource(c.MainMeshPath), i.Add(l); h = l), c.AnimPath && (a = this.GetLoadedResource(c.AnimPath)), c.ChildMeshPathList)
-                            for (const m of c.ChildMeshPathList)
+                        if (f.MainMeshPath && (a = this.GetLoadedResource(f.MainMeshPath), i.Add(a); h = a), f.AnimPath && (l = this.GetLoadedResource(f.AnimPath)), f.ChildMeshPathList)
+                            for (const c of f.ChildMeshPathList)
                             {
-                                var U = this.GetLoadedResource(m);
+                                var U = this.GetLoadedResource(c);
                                 i.Add(U), n.push(U)
                             }
-                        if (c.DecorationMeshConfigArray)
-                            for (const f of d = this.GetModelMeshDecorationList(c.DecorationMeshConfigArray)) i.Add(f.SkeletalMesh)
+                        if (f.DecorationMeshConfigArray)
+                            for (const m of M = this.GetModelMeshDecorationList(f.DecorationMeshConfigArray)) i.Add(m.SkeletalMesh)
                     }
-                0 !== (this.UiModelMorphComponent?.GetMorphType() ?? 0) ? (h || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 78, "形态mainMesh为空"), a || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 78, "形态animClass为空"); this.UiModelActorComponent?.ChangeMesh(h, a, n, d, C)) : this.UiModelActorComponent?.ChangeMesh(t, S, s, o, C), v ? ((_ = new MeshStreamTaskContext_1.MeshStreamTaskContext).SkeletalMeshes = i; _.OnTaskFinish = () =>
+                0 !== (this.UiModelMorphComponent?.GetMorphType() ?? 0) ? (h || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 78, "形态mainMesh为空"), l || Log_1.Log.CheckError() && Log_1.Log.Error("Character", 78, "形态animClass为空"); this.UiModelActorComponent?.ChangeMesh(h, l, n, M, p)) : this.UiModelActorComponent?.ChangeMesh(t, v, s, o, p), C ? ((d = new MeshStreamTaskContext_1.MeshStreamTaskContext).SkeletalMeshes = i; d.OnTaskFinish = () =>
                 {
                     this.FinishLoad();
                     var e = this.UiModelDataComponent?.GetLoadingVisible() ?? !0;
                     this.UiModelDataComponent?.SetVisible(e);
                     this.UiModelDataComponent?.ClearLoadingVisible()
-                }; this.MeshStreamTaskId = ControllerHolder_1.ControllerHolder.MeshStreamController.AddMeshStreamTask(_)) : (this.FinishLoad(); this.MeshArray.Empty())
+                }; this.MeshStreamTaskId = ControllerHolder_1.ControllerHolder.MeshStreamController.AddMeshStreamTask(d)) : (this.FinishLoad(); this.MeshArray.Empty())
             })
         };
         this.JY1 = (0, puerts_1.$ref)(UE.NewSet(UE.AnimationAsset));
@@ -174,17 +173,8 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
         this.LoadFinishCallBack = i;
         this.LoadModel(t, s)
     }
-    ReloadAnimClass(t)
-    {
-        const i = this.GetAnimClassPath();
-        StringUtils_1.StringUtils.IsEmpty(i) ? t?.(!0) : (this.EUv !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.EUv); this.EUv = ResourceSystem_1.ResourceSystem.InvalidId), Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 97, "开始重载动画蓝图", ["path", i]); this.EUv = ResourceSystem_1.ResourceSystem.LoadAsync(i, UE.Class; e =>
-        {
-            this.EUv = ResourceSystem_1.ResourceSystem.InvalidId, e ? this.GetAnimClassPath() !== i ? (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 97, "重载动画蓝图回调时模型已切换，丢弃本次结果", ["path", i]), t?.(!1)) : (Log_1.Log.CheckDebug() && Log_1.Log.Debug("Character", 97, "重载动画蓝图加载成功", ["path", i]); this.UiModelActorComponent?.SetMainMeshAnimClass(e), t?.(!0)) : (Log_1.Log.CheckError() && Log_1.Log.Error("Character", 97, "重载动画蓝图加载失败", ["path", i]), t?.(!1))
-        }, 100, "Ui.UiSceneModel"))
-    }
     LoadModel(i, s; r = 0)
     {
-        this.EUv !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.EUv); this.EUv = ResourceSystem_1.ResourceSystem.InvalidId);
         1 === this.UiModelDataComponent?.GetModelLoadState() && (this.CancelLoad(), Log_1.Log.CheckWarn()) && Log_1.Log.Warn("Character", 43, "取消上一个模型加载");
         this.UiModelDataComponent?.ClearLoadingVisible(), i && this.UiModelDataComponent?.SetVisible(!1);
         this.UiModelMorphComponent?.ClearData();
@@ -220,8 +210,8 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
                                 for (let e = 0; e < h;
                                     ++e)
                                 {
-                                    var a = o.Get(e);
-                                    a.NotifyStateClass?.IsValid() && a.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass()) && (a = a.NotifyStateClass, FNameUtil_1.FNameUtil.IsNothing(a.EffectSlotName) || (a = a.EffectDataAssetRef?.ToAssetPathName()) && 0 !== a.length && "None" !== a && i.push(a))
+                                    var l = o.Get(e);
+                                    l.NotifyStateClass?.IsValid() && l.NotifyStateClass.IsA(UE.AnimNotifyStateEffect_C.StaticClass()) && (l = l.NotifyStateClass, FNameUtil_1.FNameUtil.IsNothing(l.EffectSlotName) || (l = l.EffectDataAssetRef?.ToAssetPathName()) && 0 !== l.length && "None" !== l && i.push(l))
                                 }
                         }
                 }
@@ -241,7 +231,6 @@ let UiModelLoadComponent = class UiModelLoadComponent extends UiModelComponentBa
     {
         1 === this.UiModelDataComponent?.GetModelLoadState() && (UiModelResourcesManager_1.UiModelResourcesManager.CancelUiModelResourceLoad(this.LoadHandleId); this.LoadHandleId = UiModelResourcesManager_1.UiModelResourcesManager.InvalidValue; this.DestroyLoadMesh(); this.zY1 !== ResourceSystem_1.ResourceSystem.InvalidId) && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.zY1); this.zY1 = ResourceSystem_1.ResourceSystem.InvalidId);
         this.ResourceLoadCache = void 0;
-        this.EUv !== ResourceSystem_1.ResourceSystem.InvalidId && (ResourceSystem_1.ResourceSystem.CancelAsyncLoad(this.EUv); this.EUv = ResourceSystem_1.ResourceSystem.InvalidId);
         this.UiModelDataComponent?.SetModelLoadState(0);
         this.UiModelMorphComponent?.ClearData()
     }

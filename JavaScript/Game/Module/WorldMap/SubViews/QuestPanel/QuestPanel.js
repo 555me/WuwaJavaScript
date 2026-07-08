@@ -92,6 +92,7 @@ this.eFo.CreateThenShowByActorAsync(this.GetItem(8).GetOwner(), !0)])
         this.LayoutContext.MarkItem = e;
         this.iFo();
         this.Zno(), WorldMapSecondaryUiLayoutHelper_1.WorldMapSecondaryUiLayoutHelper.UpdateIcon(this.LayoutContext);
+        this.UpdateRightDownIconActive();
         e = this.UpdateQuickGoto();
         this.LayoutContext?.SetConfirmBtnActive(!e)
     }

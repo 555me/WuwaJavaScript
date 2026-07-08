@@ -90,7 +90,7 @@ class PlatformModel extends ModelBase_1.ModelBase
     }
     mWa(e)
     {
-        this.IsKeyFromGamepadKey(e.KeyName.toString()) && ((e = this.GetCurrentDeviceInputController()) ? MobileSwitchInputController_1.MobileSwitchInputController.SwitchToGamepad(e, "PressAnyKey") : Log_1.Log.CheckError() && Log_1.Log.Error("MobileInputSwitch", 10, "有手柄按钮输入但是识别不到对应的手柄设备"))
+        this.IsKeyFromGamepadKey(e.KeyName.toString()) && ((e = this.GetCurrentDeviceInputController()) ? MobileSwitchInputController_1.MobileSwitchInputController.SwitchToGamepad(e, "PressAnyKey") : Log_1.Log.CheckInfo() && Log_1.Log.Info("MobileInputSwitch", 10, "有手柄按钮输入但是识别不到对应的手柄设备"))
     }
     dWa(e)
     {

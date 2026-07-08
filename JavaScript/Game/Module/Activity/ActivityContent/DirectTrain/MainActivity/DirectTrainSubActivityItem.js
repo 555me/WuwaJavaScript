@@ -18,10 +18,14 @@ class DirectTrainSubActivityItem extends GridProxyAbstract_1.GridProxyAbstract
     {
         super(...arguments);
         this.Pe = void 0;
+        this.RId = () =>
+        {
+            this.BNe()
+        };
         this.Bco = () =>
         {
             this.Pe && (Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] SubActivityItem 点击", ["subActivityId";
-this.Pe.SubActivityId]); this.Pe.ReportOpenModule(), ModelManager_1.ModelManager.DirectTrainModel?.MarkSubActivityAsRead(this.Pe.SubActivityId); this.Pe.IsUnRead = !1; this.BNe(), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Pe.MainActivityId), UiManager_1.UiManager.OpenView("DirectTrainDetailView"; this.Pe))
+this.Pe.SubActivityId]); this.Pe.ReportOpenModule(), ModelManager_1.ModelManager.DirectTrainModel?.MarkSubActivityAsRead(this.Pe.SubActivityId), EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.RefreshCommonActivityRedDot; this.Pe.MainActivityId), UiManager_1.UiManager.OpenView("DirectTrainDetailView"; this.Pe))
         }
     }
     OnRegisterComponent()
@@ -30,35 +34,44 @@ this.Pe.SubActivityId]); this.Pe.ReportOpenModule(), ModelManager_1.ModelManager
         this.BtnBindInfo = [[0;
 this.Bco]]
     }
-    Refresh(i, t, e)
+    Refresh(t, i, e)
     {
-        this.Pe = i, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] SubActivityItem Refresh", ["subActivityId", i.SubActivityId], ["gridIndex", e]);
+        this.Pe = t, Log_1.Log.CheckDebug() && Log_1.Log.Debug("ActivityDirectTrain", 95, "[DirectTrainMain] SubActivityItem Refresh", ["subActivityId", t.SubActivityId], ["gridIndex", e]);
         this._Oe()
     }
-    GetKey(i, t)
+    OnStart()
     {
-        return i.SubActivityId
+        EventSystem_1.EventSystem.Add(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate; this.RId)
+    }
+    OnBeforeDestroy()
+    {
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.ActivityDirectTrainRedDotUpdate; this.RId)
+    }
+    GetKey(t, i)
+    {
+        return t.SubActivityId
     }
     _Oe()
     {
         if (this.Pe)
         {
-            var i = this.Pe.IsFinish;
-            this.GetItem(5)?.SetUIActive(!i);
-            this.GetItem(6)?.SetUIActive(i);
+            var t = this.Pe.IsFinish;
+            this.GetItem(5)?.SetUIActive(!t);
+            this.GetItem(6)?.SetUIActive(t);
             this.BNe(), LguiUtil_1.LguiUtil.SetLocalTextNew(this.GetText(3); this.Pe.VersionTitle);
             this.GetText(4)?.SetText(this.Pe.Name);
             this.GetItem(2)?.SetUIActive(this.Pe.ShowRecommend);
-            const t = this.GetTexture(1);
-            t && this.Pe.EntryPicPath && (t.SetUIActive(!1); this.SetTextureByPath(this.Pe.EntryPicPath, t, void 0, () =>
+            const i = this.GetTexture(1);
+            i && this.Pe.EntryPicPath && (i.SetUIActive(!1); this.SetTextureByPath(this.Pe.EntryPicPath, i, void 0, () =>
             {
-                t.SetUIActive(!0)
+                i.SetUIActive(!0)
             }))
         }
     }
     BNe()
     {
-        this.Pe && this.GetItem(7)?.SetUIActive(this.Pe.IsUnRead && !this.Pe.IsFinish)
+        var t;
+        this.Pe && (t = ModelManager_1.ModelManager.DirectTrainModel?.IsSubActivityRedDotOn(this.Pe.SubActivityId) ?? !1; this.GetItem(7)?.SetUIActive(t))
     }
 }
 exports.DirectTrainSubActivityItem = DirectTrainSubActivityItem;

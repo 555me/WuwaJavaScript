@@ -47,7 +47,7 @@ class DollGrabMachineMissionPanel extends UiPanelBase_1.UiPanelBase
     RefreshPanel()
     {
         var e;
-        this.RootItem?.SetUIActive(!0), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? (e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData; this.Mdv(e?.CurrentAccumulatedScore ?? 0, e?.TargetAccumulatedScore ?? 0)) : this.GU0(ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount, 0)
+        this.RootItem?.SetUIActive(!0), ControllerHolder_1.ControllerHolder.DollGrabMachineController.IsEndlessMode ? (e = ControllerHolder_1.ControllerHolder.DollGrabMachineController.EndlessRewardData; this.Mdv(e?.CurrentAccumulatedScore ?? 0, e?.TargetAccumulatedScore ?? 0)) : this.GU0(ControllerHolder_1.ControllerHolder.DollGrabMachineController.LeaveDollCount, [])
     }
 }
 exports.DollGrabMachineMissionPanel = DollGrabMachineMissionPanel;

@@ -52,24 +52,25 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
     }
     OnRemove()
     {
-        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapAfterChangeMap; this.JTv)
+        EventSystem_1.EventSystem.Remove(EventDefine_1.EEventName.WorldMapAfterChangeMap; this.JTv);
+        this.CloseAllUi()
     }
     async OpenUi(e, t, i)
     {
-        var r = this.iaf.Peek();
-        if (r)
+        var a = this.iaf.Peek();
+        if (a)
         {
-            if (r.PanelName === e) return this.LogInfo(87, "外部二级界面无需打开，直接处理逻辑", ["panelName", e]), void r.OnHandleShowParam?.(i);
-            r.Hide()
+            if (a.PanelName === e) return this.LogInfo(87, "外部二级界面无需打开，直接处理逻辑", ["panelName", e]), void a.OnHandleShowParam?.(i);
+            a.Hide()
         }
         Log_1.Log.CheckInfo() && Log_1.Log.Info("Map", 87, "打开地图外部二级界面", ["panelName", e]);
-        r = WorldMapExtraUiPanelComponent.WdC[e];
-        e = new r[0](e, this);
-        e.OpenParam = i;
+        a = WorldMapExtraUiPanelComponent.WdC[e];
+        e = new a[0](e, this);
+        e.SetOpenParam(i);
         this.iaf.Push(e);
         this.Ez0();
         i = e.GetStartSequenceInfo();
-        i && (this.Iz0(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType)), await e.CreateThenShowByResourceIdAsync(r[1], t);
+        i && (this.Iz0(), await UiSequenceOncePlayPanel_1.UiSequenceOncePlayPanel.PlayAsync(i.ResourceId, t, i.SequenceType)), await e.CreateThenShowByResourceIdAsync(a[1], t);
         this.naf(e)
     }
     CloseUi(e)
@@ -84,10 +85,11 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
     }
     Ez0()
     {
-        this.WorldMapUiComponent?.MultiFloorComponent.DeSelectMultiMapFloor();
+        this.Mxv();
         this.eT0(!0);
         this.Y1g();
-        this.RefreshDragAndScaleParam()
+        this.RefreshDragAndScaleParam();
+        this.Exv()
     }
     ZTv()
     {
@@ -109,6 +111,8 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         this.eT0(!1);
         this.Y1g();
         this.iT0(!1);
+        this.Exv();
+        this.Mxv();
         this.Mwv(e), ModelManager_1.ModelManager.WorldMapModel.WorldExtraUiCount--, EventSystem_1.EventSystem.Emit(EventDefine_1.EEventName.OnWorldMapExtraUiClose, e.PanelName)
     }
     Swv(e)
@@ -198,13 +202,13 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
                 MaxY: -1 / 0,
                 MinY: 1 / 0
             };
-            for (const a of e)
+            for (const r of e)
             {
-                var i = a.split("_");
-                r = Number(i[0]);
+                var i = r.split("_");
+                a = Number(i[0]);
                 i = Number(i[1]);
-                t.MaxX = Math.max(r, t.MaxX);
-                t.MinX = Math.min(r, t.MinX);
+                t.MaxX = Math.max(a, t.MaxX);
+                t.MinX = Math.min(a, t.MinX);
                 t.MaxY = Math.max(i, t.MaxY);
                 t.MinY = Math.min(i, t.MinY)
             }
@@ -239,9 +243,9 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
             var i = this.iaf.Peek()?.GetUnlockFogs();
             if (i && this.JI0)
             {
-                var r = new Set;
-                for (const a of this.JI0) i.includes(a) && r.add(a);
-                t.OpenFogSet = r
+                var a = new Set;
+                for (const r of this.JI0) i.includes(r) && a.add(r);
+                t.OpenFogSet = a
             }
             else t.OpenFogSet = this.JI0;
             t.UpdateOpenArea()
@@ -257,17 +261,17 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         ModelManager_1.ModelManager.MapModel?.ClearExtraUiMarkType(2);
         var e = this.iaf.Peek()?.GetExtraMarkTypes();
         if (e)
-            for (const r of e)
+            for (const a of e)
             {
-                ModelManager_1.ModelManager.MapModel?.AddExtraUiMarkType(2, r);
-                var t = this.WorldMapUiComponent?.Map?.GetMarkItemsByType(r);
+                ModelManager_1.ModelManager.MapModel?.AddExtraUiMarkType(2, a);
+                var t = this.WorldMapUiComponent?.Map?.GetMarkItemsByType(a);
                 if (t)
                     for (var [, i] of t) i.NeedPlayStartSequence = !0
             }
         ModelManager_1.ModelManager.MapModel?.ClearExtraUiMarkId(2);
         e = this.iaf.Peek()?.GetExtraMarkIds();
         if (e)
-            for (const a of e) ModelManager_1.ModelManager.MapModel?.AddExtraUiMarkId(2, a);
+            for (const r of e) ModelManager_1.ModelManager.MapModel?.AddExtraUiMarkId(2, r);
         this.WorldMapUiComponent?.UpdateMarkItems(!0)
     }
     Iz0()
@@ -282,6 +286,18 @@ class WorldMapExtraUiPanelComponent extends MapComponent_1.MapComponent
         e && 1 === this.iaf.Size && (this.ZI0 = ModelManager_1.ModelManager.WorldMapModel.IsCanAutoPilotTrack);
         e = this.iaf.Peek();
         ModelManager_1.ModelManager.WorldMapModel.IsCanAutoPilotTrack = e ? e.GetIsCanAutoPilotTrack() : this.ZI0
+    }
+    Exv()
+    {
+        var e = this.iaf.Peek();
+        ModelManager_1.ModelManager.WorldMapModel.IsMapRangeVisible = e?.GetIsMapRangeVisible() ?? !0;
+        this.WorldMapUiComponent?.Map?.MapRangePanel?.CheckExploreMarkRangeInfo()
+    }
+    Mxv()
+    {
+        var e = this.iaf.Peek();
+        ModelManager_1.ModelManager.WorldMapModel.IsMultiMapVisible = e?.GetIsMultiMapVisible() ?? !0;
+        this.WorldMapUiComponent?.MultiFloorComponent.UpdateMultiMap()
     }
     HideTopPanel()
     {

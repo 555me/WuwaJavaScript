@@ -51,6 +51,7 @@ DEFAULT_SKI_MAX_TURN_ANGLE = 50;
 DEFAULT_SKI_MAX_SPEED = 3500;
 DEFAULT_SKI_MIN_SPEED = 20;
 ENTER_SKI_BUFFER_TIME = 300;
+SKI_LOG_BUFF_ID = 600030004;
 class SkiParams
 {
     constructor(t)
@@ -96,6 +97,7 @@ let CharacterSlideComponent = CharacterSlideComponent_1 = class CharacterSlideCo
         this.osn = void 0;
         this.I5r = void 0;
         this.cBe = void 0;
+        this.$zo = void 0;
         this.Lie = void 0;
         this.Nce = void 0;
         this.Lz = Vector_1.Vector.Create();
@@ -304,7 +306,7 @@ this.Lz]);
     }
     OnStart()
     {
-        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(193); this.oRe = this.Entity.GetComponent(192); this.osn = this.Entity.GetComponent(187); this.Nce = this.Entity.GetComponent(70); this.I5r = this.Entity.GetComponent(190); this.cBe = this.Entity.GetComponent(45); this.Lie = this.Entity.GetComponent(222); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
+        if (this.Hte = this.Entity.GetComponent(3); this.Gce = this.Entity.GetComponent(193); this.oRe = this.Entity.GetComponent(192); this.osn = this.Entity.GetComponent(187); this.Nce = this.Entity.GetComponent(70); this.I5r = this.Entity.GetComponent(190); this.cBe = this.Entity.GetComponent(45); this.$zo = this.Entity.GetComponent(189); this.Lie = this.Entity.GetComponent(222); this.Lz.Reset(); this.lJr.Reset(); this.Lie?.Valid)
             for (const i of CharacterSlideComponent_1.I2r) this.Cer.push(this.Lie.ListenForTagAnyCountChanged(i; t =>
             {
                 this.Sri(i, t)
@@ -486,7 +488,10 @@ this.Lz]);
     }
     ixn()
     {
-        return !!this.exn && !(this.MJr && UE.KuroCollisionLibrary.ActorHasTag(this.MJr, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE; this.I6g) || this.EJr.ContainsNaN() || 0 === GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.EJr) || Math.acos(Vector_1.Vector.DotProduct(this.EJr; this.Hte.MoveComp.GravityUp)) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE)
+        var t;
+        i = this.$zo?.HasBuff(SKI_LOG_BUFF_ID) ?? !1;
+        return this.exn ? this.MJr && UE.KuroCollisionLibrary.ActorHasTag(this.MJr, CharacterNameDefines_1.CharacterNameDefines.NO_SLIDE; this.I6g) ? (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "地板含有NO_SLIDE标签"]), !1) : this.EJr.ContainsNaN() || 0 === GravityUtils_1.GravityUtils.GetZnInGravityForActor(this.Hte; this.EJr) ? (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "滑坡法线异常"], ["Normal";
+this.EJr]), !1) : !((t = Math.acos(Vector_1.Vector.DotProduct(this.EJr; this.Hte.MoveComp.GravityUp))) * MathUtils_1.MathUtils.RadToDeg >= SKI_GROUND_MAX_ANGLE && (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "滑坡法线与重力夹角过大"], ["Angle", t * MathUtils_1.MathUtils.RadToDeg], ["MaxAngle", SKI_GROUND_MAX_ANGLE]), 1)) : (i && Log_1.Log.CheckWarn() && Log_1.Log.Warn("Movement", 50, "滑雪自动进入失败", ["Reason", "脚下没有碰撞信息"]), !1)
     }
     V8a(t)
     {

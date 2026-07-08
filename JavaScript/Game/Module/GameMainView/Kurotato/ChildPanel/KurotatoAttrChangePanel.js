@@ -34,10 +34,11 @@ class KurotatoAttrChangePanel extends UiPanelBase_1.UiPanelBase
     {
         this.R0m = new GenericLayout_1.GenericLayout(this.GetVerticalLayout(1), () => new KurotatoAttrChangeItem);
         this.Hea = new LevelSequencePlayer_1.LevelSequencePlayer(this.GetRootItem());
-        this.Hide()
+        this.GetVerticalLayout(1).RootUIComp.SetUIActive(!1)
     }
     ShowLevelUp()
     {
+        this.SetUiActive(!0);
         this.GetText(0).SetUIActive(!0);
         this.gy0 = HIDE_DELAY;
         this.Hea.PlayOrReplaySequenceByName("Start")
@@ -52,20 +53,16 @@ class KurotatoAttrChangePanel extends UiPanelBase_1.UiPanelBase
             i = i - a;
             0 != i && ((a = ConfigManager_1.ConfigManager.KurotatoConfig.GetPropertyById(e)) && !a.IsBlockFloat) && (s = 0 <= i ? "+" : "-"; e = KurotatoUtil_1.KurotatoUtil.GetPropertyShowValue(e, Math.abs(i)); r = MultiTextLang_1.configMultiTextLang.GetLocalTextNew(a.ShowName) ?? a.ShowName; s = KurotatoUtil_1.KurotatoUtil.WrapAttrValueColor(s + e, i, a.BasicValue); this.my0.push(
             {
-                Text: "" + s + r,
+                Text: r + " " + s,
                 IconPath: a.Icon
             }))
         }
-        0 !== this.my0.length && (this.my0.length > MAX_ATTR_COUNT && this.my0.splice(0; this.my0.length - MAX_ATTR_COUNT); this.R0m.RefreshByData(this.my0); this.GetVerticalLayout(1).RootUIComp.SetUIActive(!0); this.fy0 = HIDE_DELAY)
+        0 !== this.my0.length && (this.my0.length > MAX_ATTR_COUNT && this.my0.splice(0; this.my0.length - MAX_ATTR_COUNT); this.R0m.RefreshByData(this.my0); this.fy0 = HIDE_DELAY)
     }
     OnTick(t)
     {
         0 < this.gy0 && (this.gy0 -= t; this.gy0 <= 0) && this.GetText(0).SetUIActive(!1), 0 < this.fy0 && (this.fy0 -= t; this.fy0 <= 0) && (this.my0.length = 0; this.GetVerticalLayout(1).RootUIComp.SetUIActive(!1));
         this.gy0 <= 0 && this.fy0 <= 0 && this.SetUiActive(!1)
-    }
-    HideTip()
-    {
-        this.SetUiActive(!0)
     }
 }
 exports.KurotatoAttrChangePanel = KurotatoAttrChangePanel;

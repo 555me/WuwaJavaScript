@@ -153,7 +153,8 @@ class PlotView extends UiTickViewBase_1.UiTickViewBase
         };
         this.t2e = () =>
         {
-            ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("UI点击跳过(PlotView)", !0, !1, !0)
+            this.HQc(!1);
+            this.pha(), ControllerHolder_1.ControllerHolder.FlowController.BackgroundFlow("UI点击跳过(PlotView)", !0, !1, !0)
         };
         this.Neo = () =>
         {
@@ -502,13 +503,13 @@ this.DZ_]]
     LyC(t)
     {
         var i = ModelManager_1.ModelManager.PlotModel.PlotConfig.CanPause;
-        t && i ? (this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)) : (this.StopTweenAnim(40); this.StopTweenAnim(51); this.bnt(41); this.StopTweenAnim(52));
+        t && i ? (this.StopTweenAnim(41); this.StopTweenAnim(52); this.bnt(40); this.bnt(51)) : (this.StopTweenAnim(40); this.StopTweenAnim(51); this.bnt(41); this.bnt(52));
         this.deo && (i = this.deo.IsSkipButtonEnabled(), t && i ? (this.StopTweenAnim(37); this.bnt(36)) : (this.StopTweenAnim(36); this.bnt(37)));
         this.Fuc && (i = this.Fuc.IsReviewButtonEnabled(), t && i ? (this.StopTweenAnim(39); this.bnt(38)) : (this.StopTweenAnim(38); this.bnt(39)))
     }
     HQc(t)
     {
-        t ? (this.geo.MuteTimeLimitedOption = !0; ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = 0; this.seo?.Pause(); this.Oeo(); this.geo.OnAutoPlayStateChanged()) : (this.geo.MuteTimeLimitedOption = !1, (t = ModelManager_1.ModelManager.PlotModel.PlotConfig).AutoPlayState = t.AutoPlayStateCache; this.Oeo(); this.geo.OnAutoPlayStateChanged(); this.seo?.IsPause() && this.seo?.Resume(), 0 !== t.AutoPlayState && this.fTv && (this.Yeo(!1); this.Jeo()))
+        t ? (this.geo.MuteTimeLimitedOption = !0; ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState = 0; this.seo?.Pause(); this.Oeo(); this.geo.OnAutoPlayStateChanged()) : (this.geo.MuteTimeLimitedOption = !1, (t = ModelManager_1.ModelManager.PlotModel.PlotConfig).AutoPlayState = t.AutoPlayStateCache; this.Oeo(); this.geo.OnAutoPlayStateChanged(), TimerSystem_1.TimerSystem.Has(this.seo) && this.seo.IsPause() && this.seo?.Resume(), 0 !== t.AutoPlayState && this.fTv && (this.Yeo(!1); this.Jeo()))
     }
     OnTick(t)
     {
@@ -600,10 +601,12 @@ this.DZ_]]
         this.Feo();
         let t = 1;
         this.geo.IsInteraction ? t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeInteraction : "LevelC" === ModelManager_1.ModelManager.PlotModel.PlotConfig.PlotLevel && (t = ModelManager_1.ModelManager.PlotModel.PlotGlobalConfig.EndWaitTimeLevelC), t < ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime && (t = ModelManager_1.ModelManager.PlotModel.PlotTemplate.MinWaitingTime), t *= CommonDefine_1.MILLIONSECOND_PER_SECOND;
-        this.seo = TimerSystem_1.TimerSystem.Delay(() =>
+        const i = TimerSystem_1.TimerSystem.Delay(() =>
         {
+            this.seo === i && (this.seo = void 0);
             this.fTv = !0, 0 !== ModelManager_1.ModelManager.PlotModel.PlotConfig.AutoPlayState && (this.Yeo(!1); this.Jeo())
-        }, Math.max(this.geo.PlayDelayTime, t))
+        }, Math.max(this.geo.PlayDelayTime, t));
+        this.seo = i
     }
     Jeo()
     {

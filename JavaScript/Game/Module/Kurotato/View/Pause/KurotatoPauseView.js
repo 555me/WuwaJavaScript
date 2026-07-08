@@ -67,7 +67,7 @@ this.IOp.CreateThenShowByActorAsync(this.GetItem(11).GetOwner())])
             this.CloseMe()
         })
     }
-    OnStart()
+    OnBeforeShow()
     {
         this.U5t();
         this.QUu();

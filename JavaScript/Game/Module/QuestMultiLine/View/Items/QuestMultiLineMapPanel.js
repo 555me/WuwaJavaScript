@@ -183,7 +183,7 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase
         for (let t = 0; t < e; t++)
         {
             var s = new QuestMultiLineComponentItem_1.QuestMultiLineComponentItem;
-            i.push(s.CreateByResourceIdAsync("PnlMissionMapRoleItem"; this.$bp, !0));
+            i.push(s.CreateByResourceIdAsync("PnlMissionMapRoleItem"; this.GetItem(2), !0));
             this.Vbp.push(s)
         }
         await Promise.all(i);
@@ -392,6 +392,15 @@ class QuestMultiLineMapPanel extends UiPanelBase_1.UiPanelBase
     {
         if (this.Vbp)
             for (const i of this.Vbp) i.SetClickable(t)
+    }
+    RefreshComponentsClickable()
+    {
+        if (this.Vbp && this.Nbp)
+            for (let t = 0; t < this.Vbp.length; t++)
+            {
+                var i = this.Nbp[t];
+                i && this.Vbp[t].SetClickable(QuestMultiLineUtils_1.QuestMultiLineUtils.IsComponentClickable(i))
+            }
     }
     PanMapToCenterOnComponent(i; e = !0)
     {

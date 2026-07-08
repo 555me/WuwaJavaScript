@@ -3,18 +3,19 @@ Object.defineProperty(exports, "__esModule",
 {
     value: !0
 });
-exports.SequenceQteGroup = void 0;
+exports.SequenceQteGroup = exports.MovieSceneSubQteParamsProxy = void 0;
 const MathUtils_1 = require("../../../../../Core/Utils/MathUtils");
 SequenceQteHandleBase_1 = require("./SequenceQteHandleBase");
 PAUSED_TIME_BUFFER = 50;
 class MovieSceneSubQteParamsProxy
 {
-    constructor()
+    constructor(e, t)
     {
-        this.SubQteId = void 0;
-        this.SpineInfo = void 0
+        this.SubQteId = e;
+        this.SpineInfo = t
     }
 }
+exports.MovieSceneSubQteParamsProxy = MovieSceneSubQteParamsProxy;
 class SequenceQteGroup extends SequenceQteHandleBase_1.SequenceQteHandleBase
 {
     constructor(e, t)
@@ -62,20 +63,10 @@ class SequenceQteGroup extends SequenceQteHandleBase_1.SequenceQteHandleBase
             this.Progress = MathUtils_1.MathUtils.Clamp(e / this.Context.ContextMap.size * SequenceQteHandleBase_1.PERCENT, 0, 1)
         }
     }
-    SetSubQteParams(t)
+    SetSubQteParams(e)
     {
-        if (t)
-        {
-            var s = t.Num();
-            for (let e = 0; e < s; e++)
-            {
-                var i = t.Get(e);
-                h = new MovieSceneSubQteParamsProxy;
-                h.SubQteId = i.SubQteId;
-                h.SpineInfo = SequenceQteHandleBase_1.QteSpineInfoProxy.CreateQteSpineInfo(i.SpineInfo);
-                this.jfm.set(i.SubQteId, h)
-            }
-        }
+        if (e)
+            for (const t of e) this.jfm.set(t.SubQteId, t)
     }
     kcv(e, t)
     {

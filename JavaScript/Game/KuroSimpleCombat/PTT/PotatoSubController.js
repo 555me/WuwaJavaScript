@@ -30,7 +30,6 @@ KscSubControllerBase_1 = require("../KscSubControllerBase");
 PotatoEntityRedirectFilter_1 = require("./PotatoEntityRedirectFilter");
 PotatoSubModel_1 = require("./PotatoSubModel");
 PLAYER_DEATH_FORCE_FEEDBACK_PATH = "/Game/Aki/Data/SimpleCombat/3_4Potato/Player/PlayerDeath_ForceFeedback.PlayerDeath_ForceFeedback";
-attrId = [1, 2, 13, 3, 4, 7, 8, 9, 10, 190, 117, 119, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 99, 100, 101, 102, 103, 104, 105, 106, 44, 45, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151];
 MULTI_RELATED_DAMAGE = 6;
 ITEM_HEAL = 8;
 class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
@@ -293,9 +292,11 @@ class PotatoSubController extends KscSubControllerBase_1.KscSubControllerBase
             if (o && r)
             {
                 var a = Math.max(1, o[2] ?? 0);
-                for (const s of attrId)
+                t.GetSkillComp()?.AttrSet_?.Attrs_?.Empty();
+                for (const n of Object.keys(o))
                 {
-                    let e = o[s] ?? 0;
+                    var s = Number(n);
+                    let e = o[s];
                     2 === s ? (e = a; r.SetAttr(s, e)) : 3 === s ? e = Math.min(a, e) : r.SetAttr(s, e);
                     t.SetAttr(s, e)
                 }
